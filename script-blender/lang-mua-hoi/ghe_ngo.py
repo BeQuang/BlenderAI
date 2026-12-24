@@ -7,41 +7,44 @@ from nhe import *
 don_canh()
 DEN, VANG, DO, KEM, GO, XANH, DA, TOC, SAT = "#2a1c18", "#ffc93a", "#d8322c", "#fff3d9", "#9a6638", "#2f8fb8", "#e9b48a", "#231a18", "#66727c"
 
-k = Khoi("gn-ghe")  # thân ghe theo trục z, mũi hướng +z, mặt nước ở y = 0
-M = 28
-Z = np.linspace(-11.5, 11.5, M + 1)
+def than_ghe(ten, dai, ban, dau):
+    """Thân ghe dài 2 * dai theo trục z, mũi hướng +z, mặt nước ở y = 0; `ban` tấm ván ngồi, tấm đầu ở z = `dau`."""
+    k, M = Khoi(ten), 28
+    Z = np.linspace(-dai, dai, M + 1)
+
+    def mat(z):
+        a = abs(z) / dai
+        return .62 * max(.05, 1 - a ** 3.2), .12 + 1.75 * a ** 4.2 * (1.25 if z > 0 else 1.0), -.32 + 1.5 * a ** 4.5
+
+    V, F, FT = [], [], []
+    for z in Z:
+        r, tren, day = mat(z)
+        V += [(-r, tren + .3, z), (-r * .72, (tren + day) / 2, z), (0, day, z), (r * .72, (tren + day) / 2, z), (r, tren + .3, z), (0, tren + .08, z)]
+    for i in range(M):
+        a, b = i * 6, i * 6 + 6
+        for j in range(4):
+            F.append((a + j, a + j + 1, b + j + 1, b + j))
+        FT += [(a + 0, b + 0, b + 5, a + 5), (a + 5, b + 5, b + 4, a + 4)]
+    with k.o("mau"):
+        k.them(V, F, KEM)
+    k.them([(x * .97, y - .02, z) for x, y, z in V], FT, GO)
+    for s in (-1, 1):  # viền vàng, vảy rồng chạy dọc thân, con mắt ở mũi
+        k.ong(VANG, [(s * mat(z)[0] * 1.02, mat(z)[1] + .31, z) for z in Z], .045, 5)
+        for i in range(3, M - 2):
+            z = (Z[i] + Z[i + 1]) / 2; r, t, d = mat(z)
+            k.cau(VANG if i % 2 else KEM, s * r * .93, t + .1, z, .05, .12, .24, 1)
+        r, t, d = mat(dai * .817)
+        k.cau(KEM, s * r * .95, t + .12, dai * .817, .06, .15, .2, 2); k.cau(DEN, s * (r * .95 + .045), t + .12, dai * .82, .03, .08, .09, 1)
+    k.ong(DO, [(0, 1.95, dai - 0.4), (0, 2.6, dai + 0.2), (0, 3.3, dai + 0.1), (0, 3.7, dai - 0.4)], [.16, .13, .1, .03], 8)  # mũi cong
+    k.ong(DO, [(0, 1.6, .3 - dai), (0, 2.5, -dai - .4), (0, 3.3, -dai + 0.1)], [.14, .1, .03], 8)
+    k.cau(VANG, 0, 3.72, dai - 0.5, .12, .16, .12, 2)
+    for i in range(ban):  # ván ngồi
+        k.hop(GO, 0, .3, dau + i * 1.6, 1.12, .06, .3)
+    k.xong(dam=.3, tia=2)
 
 
-def mat(z):
-    a = abs(z) / 11.5
-    return .62 * max(.05, 1 - a ** 3.2), .12 + 1.75 * a ** 4.2 * (1.25 if z > 0 else 1.0), -.32 + 1.5 * a ** 4.5
-
-
-V, F, FT = [], [], []
-for z in Z:
-    r, tren, day = mat(z)
-    V += [(-r, tren + .3, z), (-r * .72, (tren + day) / 2, z), (0, day, z), (r * .72, (tren + day) / 2, z), (r, tren + .3, z), (0, tren + .08, z)]
-for i in range(M):
-    a, b = i * 6, i * 6 + 6
-    for j in range(4):
-        F.append((a + j, a + j + 1, b + j + 1, b + j))
-    FT += [(a + 0, b + 0, b + 5, a + 5), (a + 5, b + 5, b + 4, a + 4)]
-with k.o("mau"):
-    k.them(V, F, KEM)
-k.them([(x * .97, y - .02, z) for x, y, z in V], FT, GO)
-for s in (-1, 1):  # viền vàng, vảy rồng chạy dọc thân, con mắt ở mũi
-    k.ong(VANG, [(s * mat(z)[0] * 1.02, mat(z)[1] + .31, z) for z in Z], .045, 5)
-    for i in range(3, M - 2):
-        z = (Z[i] + Z[i + 1]) / 2; r, t, d = mat(z)
-        k.cau(VANG if i % 2 else KEM, s * r * .93, t + .1, z, .05, .12, .24, 1)
-    r, t, d = mat(9.4)
-    k.cau(KEM, s * r * .95, t + .12, 9.4, .06, .15, .2, 2); k.cau(DEN, s * (r * .95 + .045), t + .12, 9.45, .03, .08, .09, 1)
-k.ong(DO, [(0, 1.95, 11.1), (0, 2.6, 11.7), (0, 3.3, 11.6), (0, 3.7, 11.1)], [.16, .13, .1, .03], 8)  # mũi cong
-k.ong(DO, [(0, 1.6, -11.2), (0, 2.5, -11.9), (0, 3.3, -11.6)], [.14, .1, .03], 8)
-k.cau(VANG, 0, 3.72, 11.0, .12, .16, .12, 2)
-for i in range(10):  # ván ngồi
-    k.hop(GO, 0, .3, -7.2 + i * 1.6, 1.12, .06, .3)
-k.xong(dam=.3, tia=2)
+than_ghe("gn-ghe", 11.5, 10, -7.2)
+than_ghe("gn-ghe-nho", 6.6, 5, -2.4)
 
 for ten, s in (("gn-cheo-t", -1), ("gn-cheo-p", 1)):
     k = Khoi(ten)  # tay chèo ngồi, gốc ở hông; mái chèo chìa sang một bên
