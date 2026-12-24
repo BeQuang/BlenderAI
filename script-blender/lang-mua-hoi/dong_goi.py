@@ -26,7 +26,7 @@ def ghi(a):
     dai += len(b)
 
 
-for ten in ("nha-cua", "cay-coi", "do-vat", "nhan-vat", "le-hoi", "thanh-pho", "vung-mien", "xe-co", "vui-choi", "the-thao", "vung-moi", "tro-choi", "trang-ram", "duoi-nuoc", "thu-cung", "vu-tru", "pho-phuong"):
+for ten in ("nha-cua", "cay-coi", "do-vat", "nhan-vat", "le-hoi", "thanh-pho", "vung-mien", "xe-co", "vui-choi", "the-thao", "vung-moi", "tro-choi", "trang-ram", "duoi-nuoc", "thu-cung", "vu-tru", "pho-phuong", "phim-truong"):
     d = (RA / f"{ten}.glb").read_bytes()
     n = struct.unpack_from("<I", d, 12)[0]
     J, B = json.loads(d[20:20 + n]), d[28 + n:]
