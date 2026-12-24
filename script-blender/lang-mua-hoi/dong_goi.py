@@ -26,7 +26,7 @@ def ghi(a):
     dai += len(b)
 
 
-for ten in ("nha-cua", "cay-coi", "do-vat", "nhan-vat", "le-hoi", "thanh-pho", "vung-mien", "xe-co", "vui-choi", "the-thao", "vung-moi", "tro-choi", "trang-ram", "duoi-nuoc", "thu-cung", "vu-tru", "pho-phuong", "phim-truong", "truyen-bon", "duong-sat", "pho-vui", "cuu-lut", "phi-vu", "kinh-thanh", "bong-xe", "nong-trai", "vit-vang", "bao-tang", "noel", "duong-may", "su-kien", "gon", "bida", "dia-bay", "hang", "hoi-cho", "xay", "cuop-co", "tau-luon"):
+for ten in ("nha-cua", "cay-coi", "do-vat", "nhan-vat", "le-hoi", "thanh-pho", "vung-mien", "xe-co", "vui-choi", "the-thao", "vung-moi", "tro-choi", "trang-ram", "duoi-nuoc", "thu-cung", "vu-tru", "pho-phuong", "phim-truong", "truyen-bon", "duong-sat", "pho-vui", "cuu-lut", "phi-vu", "kinh-thanh", "bong-xe", "nong-trai", "vit-vang", "bao-tang", "noel", "duong-may", "su-kien", "gon", "bida", "dia-bay", "hang", "hoi-cho", "xay", "cuop-co", "tau-luon", "ghe-ngo"):
     d = (RA / f"{ten}.glb").read_bytes()
     n = struct.unpack_from("<I", d, 12)[0]
     J, B = json.loads(d[20:20 + n]), d[28 + n:]
