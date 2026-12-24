@@ -152,6 +152,7 @@ async function mo(file, url, nang_, luc) {
     dinh += p.count; tg += (o.geometry.index?.count ?? p.count) / 3;
     for (const m of [o.material].flat()) { vl.add(m); for (const v of Object.values(m)) if (v?.isTexture) anh.add(v.source); }
   });
+  dat.position.y = 0; // bỏ độ nâng của mô hình trước, nếu không phép đo dưới đây bị lệch
   const hop = new T.Box3().setFromObject(g.scene, true), kt = hop.getSize(new T.Vector3());
   if (hop.isEmpty()) kt.set(1, 1, 1);
   if (!lai) {

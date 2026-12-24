@@ -18,7 +18,21 @@ Từ đó, mỗi lần nhấn **Ctrl+S** hoặc bấm **Xuất sang trang xem** 
 
 Mở `chay-script.bat` để dựng lại nghê con, hoặc kéo một script khác thả vào file đó. Không cần mở Blender.
 Đổi màu trong bảng `MAU` ở đầu `script-blender/tao_nghe_con.py` rồi chạy lại là ra màu mới.
-**Chú ý:** script ghi đè `file-blender/nghe-con.blend` và `mo-hinh/nghe-con.glb`. Nếu bạn đã sửa tay trong Blender, hãy lưu bằng tên khác trước.
+Muốn dựng dân làng quê (3 người, 4 con vật) thì kéo `script-blender/tao_dan_lang_que.py` thả vào `chay-script.bat`. Bảng màu từng nhân vật cũng nằm ở đầu file đó.
+**Chú ý:** script ghi đè file cùng tên trong `file-blender/` và `mo-hinh/`. Nếu bạn đã sửa tay trong Blender, hãy lưu bằng tên khác trước.
+
+## Các nhân vật có sẵn
+
+| File | Nhân vật | Động tác |
+|---|---|---|
+| `nghe-con` | Nghê con | Đứng thở, chạy, ăn mừng |
+| `bac-nong-dan` | Bác nông dân vác cuốc, quấn khăn rằn | Đứng thở, đi bộ, cuốc đất |
+| `co-gai-ganh-hang` | Cô gái áo bà ba, quang gánh | Đứng thở, gánh hàng, vẫy tay |
+| `cau-be-chan-trau` | Cậu bé tóc trái đào, sáo trúc | Đứng thở, đi bộ, thổi sáo, cưỡi trâu thổi sáo |
+| `trau` | Con trâu | Đứng thở, đi, gặm cỏ |
+| `ga-trong` | Gà trống | Đứng thở, đi, gáy |
+| `vit` | Con vịt | Đứng thở, đi lạch bạch, vẫy cánh |
+| `cho-co` | Chó cỏ | Đứng thở, chạy, sủa mừng |
 
 ## Các folder
 
