@@ -90,4 +90,49 @@ k = Khoi("bong-nuoc")
 with k.o("mau"):
     k.cau("#ffffff", 0, 0, 0, 1, 1.05, 1, 2).tru("#ffffff", 0, 1.08, 0, .1, .2, .2, 8)
 k.xong(dam=0, tia=1, dat=False)
+k = Khoi("thuyen-vit")  # Thuyền đạp vịt: vịt trắng to, khoang hở hai ghế, mái che sọc
+with k.o("mau"):
+    k.tien("#ffffff", [(-.35, 1.0), (-.05, 1.42), (.3, 1.6), (.52, 1.58), (.6, 1.5)], 24, tam=(0, -.1))
+    k.ong("#ffffff", [(0, .45, 1.35), (0, 1.1, 1.75), (0, 1.8, 1.55)], [.42, .34, .3], 12)
+    k.cau("#ffffff", 0, 2.05, 1.62, .46, .44, .5, 3)
+    for s in (-1, 1):
+        k.cau("#ffffff", s * 1.42, .62, -.35, .2, .36, .95, 2)
+    k.la("#ffffff", (0, .55, -1.75), (0, .9, -1), .9, .8, None, .2, dot=3); k.la("#ffffff", (0, .53, -1.75), (0, .9, -1), .9, .8, None, .2, (0, -1, 0), dot=3)
+k.cau(CAM, 0, 1.98, 2.14, .27, .07, .24, 2).cau("#e8621a", 0, 1.9, 2.1, .22, .05, .18, 1)
+for s in (-1, 1):
+    k.cau(TRANG, s * .2, 2.18, 1.98, .1, .12, .07, 2).cau(DEN, s * .205, 2.18, 2.04, .055, .075, .045, 1)
+    hop_nhe(k, "#e0302a", s * .5, .82, -.55, .8, .14, .7); hop_nhe(k, "#e0302a", s * .5, 1.16, -.92, .8, .6, .12, rx=-.12)
+    for z in (-1.05, .75):
+        k.ong("#c9d2d8", [(s * 1.12, .55, z), (s * 1.12, 2.55, z)], .035, 6)
+k.cau("#e0302a", 0, 1.62, 1.98, .3, .1, .12, 1)
+hop_nhe(k, "#d9c7a0", 0, .62, -.1, 2.1, .1, 2.0)
+for i in range(6):
+    hop_nhe(k, "#fff6dc" if i % 2 else "#ffb52e", -1.05 + i * .42, 2.6, -.15, .42, .07, 2.3, day=True)
+k.vanh(DEN, 0, 1.2, .5, .2, .026, rx=1.0, canh=14, ngang=4)
+nhe_xong(k, dam=.25, tia=4)
+k = Khoi("long-vit")  # cọng lông vịt vàng dựng nghiêng
+for dz, q in ((0, 1), (-.02, -1)):
+    k.la(VANG, (0, .05, dz), (.25, 1, 0), .8, .26, None, .12, (0, 0, q), dot=5)
+k.ong("#fff3c0", [(-.03, -.02, -.01), (.06, .4, -.01), (.2, .82, -.01)], .016, 5)
+k.xong(dam=0, tia=1, dat=False)
+
+k = Khoi("dong-cat")  # đụn cát lòi góc ván sơn vàng
+k.cau("#e6cf98", 0, .02, 0, .85, .34, .75, 2).cau("#dcc288", .5, 0, .25, .45, .22, .4, 2)
+hop_nhe(k, VANG, .05, .42, -.05, .7, .55, .07, rx=-.35, rz=.3); hop_nhe(k, "#c98a1e", .05, .42, -.1, .72, .57, .03, rx=-.35, rz=.3)
+nhe_xong(k, dam=.2, tia=4)
+
+k = Khoi("cong-vit")  # cổng công viên: hai cột sọc, vòm vàng, đầu vịt giữa vòm, dây đèn
+for s in (-1, 1):
+    for i in range(5):
+        k.tru("#e0302a" if i % 2 else "#fff6dc", s * 2.6, .35 + i * .7, 0, .26, .28, .7, 14)
+    k.cau(VANG, s * 2.6, 3.68, 0, .36, .36, .36, 2)
+P = [(2.6 * math.cos(a), 3.3 + 1.7 * math.sin(a), 0) for a in np.linspace(0, math.pi, 15)]
+k.ong(VANG, P, .2, 8)
+k.cau(VANG, 0, 5.45, .05, .72, .7, .66, 3).cau(CAM, 0, 5.3, .78, .34, .09, .3, 2).cau("#e8621a", 0, 5.2, .74, .28, .06, .24, 1)
+for s in (-1, 1):
+    k.cau(TRANG, s * .28, 5.6, .6, .15, .18, .1, 2).cau(DEN, s * .285, 5.6, .69, .08, .11, .06, 1)
+with k.o("sang"):
+    for x, y, z in P[1:-1:1]:
+        k.cau("#ffe9a0", x * 1.02, y + .02, .24, .085, .085, .085, 1)
+nhe_xong(k, dam=.25, tia=4)
 xuat("vit-vang", 1.4)
