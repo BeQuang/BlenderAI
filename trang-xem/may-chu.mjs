@@ -14,10 +14,13 @@ const CONG = Number(process.env.CONG) || 5180;
 const DIA_CHI = `http://localhost:${CONG}`;
 const KIEU = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.glb': 'model/gltf-binary', '.png': 'image/png' };
 
+// Mô hình nằm ngay trong mo-hinh/, hoặc trong một folder con: mỗi folder con là một nhóm trên trang xem.
 async function danhSach() {
-  const ds = [];
-  for (const f of await readdir(MO_HINH)) {
-    if (!/\.glb$/i.test(f) || f.startsWith('_')) continue;
+  const ds = [], muc = await readdir(MO_HINH, { withFileTypes: true });
+  const thu = muc.filter((m) => !m.isDirectory()).map((m) => m.name);
+  for (const m of muc) if (m.isDirectory()) for (const f of await readdir(join(MO_HINH, m.name)).catch(() => [])) thu.push(`${m.name}/${f}`);
+  for (const f of thu) {
+    if (!/\.glb$/i.test(f) || /(^|\/)_/.test(f)) continue;
     const s = await stat(join(MO_HINH, f)).catch(() => null);
     if (s?.size) ds.push({ file: f, nang: s.size, luc: Math.round(s.mtimeMs) });
   }

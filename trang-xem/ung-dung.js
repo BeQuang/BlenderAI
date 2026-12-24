@@ -153,6 +153,7 @@ async function mo(file, url, nang_, luc) {
     for (const m of [o.material].flat()) { vl.add(m); for (const v of Object.values(m)) if (v?.isTexture) anh.add(v.source); }
   });
   dat.position.y = 0; // bỏ độ nâng của mô hình trước, nếu không phép đo dưới đây bị lệch
+  dat.updateMatrixWorld(true);
   const hop = new T.Box3().setFromObject(g.scene, true), kt = hop.getSize(new T.Vector3());
   if (hop.isEmpty()) kt.set(1, 1, 1);
   if (!lai) {
@@ -191,7 +192,7 @@ async function mo(file, url, nang_, luc) {
     ['Dung lượng', cNang(nang_), nang_ > 5e6, 'File hơi nặng: nên dưới 5 MB.'],
     ['C × R × D (m)', `${so(kt.y, 2)}×${so(kt.x, 2)}×${so(kt.z, 2)}`, kt.y > 20 || kt.y < 0.05, 'Kích thước lạ: kiểm tra tỉ lệ, đơn vị là mét.'],
   ];
-  $('ten').textContent = file.replace(/\.glb$/i, '');
+  $('ten').textContent = tenGon(file);
   $('chi-so').replaceChildren(...hang.map(([t, v, qua]) => { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = t; b.textContent = v; d.append(a, b); if (qua) d.className = 'qua'; return d; }));
   $('goi-y').textContent = hang.filter((h) => h[2]).map((h) => h[3]).join(' ') || 'Đủ nhẹ để đưa vào game.';
   $('trong').hidden = true;
@@ -227,14 +228,23 @@ function datCheDo() {
 }
 
 /* ----- Danh sách, tự cập nhật ----- */
+const TEN_NHOM = { '': 'Làng quê', 'tuong-co': 'Tướng cờ' };
+const nhomCua = (f) => f.includes('/') ? f.split('/')[0] : '';
+const tenGon = (f) => f.split('/').pop().replace(/\.glb$/i, '');
 function veDs() {
-  $('ds').replaceChildren(...tt.ds.map((m) => {
-    const li = document.createElement('li'), b = document.createElement('button'), t = document.createElement('b'), g = document.createElement('small');
-    t.textContent = m.file.replace(/\.glb$/i, '');
-    g.textContent = new Date(m.luc).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-    b.append(t, g); b.setAttribute('aria-current', m.file === tt.ten);
-    b.onclick = () => moTuDs(m);
-    li.append(b); return li;
+  const nhom = [...new Set(tt.ds.map((m) => nhomCua(m.file)))]; // nhóm vừa xuất gần nhất nằm trên
+  $('ds').replaceChildren(...nhom.flatMap((n) => {
+    const dau = document.createElement('li');
+    dau.className = 'nhom'; dau.textContent = TEN_NHOM[n] ?? n;
+    const muc = tt.ds.filter((m) => nhomCua(m.file) === n).map((m) => {
+      const li = document.createElement('li'), b = document.createElement('button'), t = document.createElement('b'), g = document.createElement('small');
+      t.textContent = tenGon(m.file);
+      g.textContent = new Date(m.luc).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      b.append(t, g); b.setAttribute('aria-current', m.file === tt.ten);
+      b.onclick = () => moTuDs(m);
+      li.append(b); return li;
+    });
+    return nhom.length > 1 ? [dau, ...muc] : muc;
   }));
 }
 const moTuDs = (m) => mo(m.file, `/mo-hinh/${encodeURIComponent(m.file)}?v=${m.luc}`, m.nang, m.luc);
