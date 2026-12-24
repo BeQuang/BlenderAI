@@ -26,7 +26,7 @@ def ghi(a):
     dai += len(b)
 
 
-for ten in ("nha-cua", "cay-coi", "do-vat", "nhan-vat", "le-hoi", "thanh-pho", "vung-mien", "xe-co", "vui-choi", "the-thao", "vung-moi", "tro-choi", "trang-ram", "duoi-nuoc"):
+for ten in ("nha-cua", "cay-coi", "do-vat", "nhan-vat", "le-hoi", "thanh-pho", "vung-mien", "xe-co", "vui-choi", "the-thao", "vung-moi", "tro-choi", "trang-ram", "duoi-nuoc", "thu-cung"):
     d = (RA / f"{ten}.glb").read_bytes()
     n = struct.unpack_from("<I", d, 12)[0]
     J, B = json.loads(d[20:20 + n]), d[28 + n:]
@@ -51,6 +51,7 @@ for ten in ("nha-cua", "cay-coi", "do-vat", "nhan-vat", "le-hoi", "thanh-pho", "
     for q in J["nodes"]:
         if "mesh" not in q:
             continue
+        assert q["name"] not in muc["mau"], f"trùng tên mô hình {q['name']}"
         manh = []
         for p in J["meshes"][q["mesh"]]["primitives"]:
             A = p["attributes"]
