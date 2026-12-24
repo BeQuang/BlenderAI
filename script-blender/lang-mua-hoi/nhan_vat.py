@@ -575,6 +575,12 @@ with k.theo("dau"):
     for s in (1, -1):
         k.cau("#ffb3c4", s * .132, 2.11, -.004, .036, .16, .02, 2, xoay_=(-.12, 0, -s * .2))
 xong(k, dam=.3)
+k = Khoi("mu-an-ten")  # hai cọng râu bắt sóng của Tí Sao
+with k.theo("dau"):
+    for s in (1, -1):
+        k.ong("#6fbf8f", [(s * .1, 2.0, 0), (s * .15, 2.2, -.03), (s * .24, 2.36, .02)], [.024, .02, .016], 6)
+        k.cau("#ffd23f", s * .25, 2.41, .03, .07, .07, .07, 2)
+xong(k, dam=.2)
 k = Khoi("mu-vuong-mien")
 with k.theo("dau"):
     k.tien("#ffc933", [(1.86, .2, .19, 0, -.02), (1.93, .212, .2, 0, -.02)], 20, dau=False).tien("#d99a1a", [(1.93, .2, .188, 0, -.02), (1.86, .188, .178, 0, -.02)], 20, dau=False)
