@@ -285,4 +285,25 @@ for i in range(6):
     for j in range(15):
         hop_nhe(k, ("#d8cfbc", "#cfc5b0", "#c6bca6")[(i * 7 + j * 5) % 3] if i not in (2, 3) else ("#c9a98a", "#c09e7e")[(i + j) % 2], -6.2 + i * 2.48, .075, -16.8 + j * 2.4, 2.36, .02, 2.28)
 nhe_xong(k, dam=.1, tia=4)
+
+k = Khoi("boc-vai")  # cái bọc vải thắt nút, thò ra cuộn giấy và cái bay thợ hồ
+k.cau("#2f3550", 0, .2, 0, .28, .2, .24, 2)
+for s in (-1, 1):
+    k.ong("#3d4566", [(0, .38, 0), (s * .1, .48, .02), (s * .2, .44, .05)], [.06, .05, .01], 6)
+k.ong("#f4ecd6", [(-.3, .3, .1), (.3, .42, -.1)], .05, 8).ong(GO, [(.05, .3, .2), (.2, .5, .32)], .025, 5)
+hop_nhe(k, "#b8c0c8", .27, .58, .39, .12, .02, .18, day=True, rx=-.7)
+k.xong(dam=.3, tia=6)
+
+k = Khoi("chong-ngoi")  # chồng ngói lưu ly trên kệ gỗ
+hop_nhe(k, GO2, 0, .08, 0, 1, .1, .8, day=True)
+for i in range(6):
+    for j in range(4):
+        hop_nhe(k, (NGOI, "#dc951a", "#f0b429")[(i + j) % 3], -.36 + j * .24, .18 + i * .1, .02 * (i % 2), .22, .06, .7, day=True)
+k.xong(dam=.3, tia=6)
+
+k = Khoi("cot-chong")  # cây chống xiên 3,4 m tựa vào mái, chân kê đá
+hop_nhe(k, DA2, 0, .12, 0, .6, .24, .6)
+k.ong(GO, [(0, .2, 0), (0, 3.4, -.9)], .1, 7).ong(GO2, [(-.5, .1, .1), (0, 1.7, -.4)], .06, 6).ong(GO2, [(.5, .1, .1), (0, 1.7, -.4)], .06, 6)
+k.vanh("#d9c7a0", 0, 1.7, -.4, .12, .03, canh=10, ngang=4)
+k.xong(dam=.3, tia=6)
 xuat("kinh-thanh", 1.2)
