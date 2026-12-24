@@ -1,0 +1,8 @@
+# Bản sao lưu tự động của Blender
+*.blend1
+*.blend2
+*.blend@
+__pycache__/
+# File đang xuất dở và ảnh chụp
+mo-hinh/_*
+anh-chup/*.png

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bàn xoay</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Signika:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="kieu.css">
+<script type="importmap">{"imports":{"three":"./thu-vien/three.module.js","three/addons/":"./thu-vien/addons/"}}</script>
+</head>
+<body>
+<main id="san">
+  <canvas id="c" tabindex="0" aria-label="Mô hình 3D, kéo để xoay"></canvas>
+  <div id="nhin">
+    <fieldset id="che-do"><legend>Bề mặt</legend></fieldset>
+    <fieldset id="den"><legend>Ánh sáng</legend></fieldset>
+    <fieldset id="hien"><legend>Hiện thêm</legend>
+      <label><input type="checkbox" id="xuong"><span>Khung xương</span></label>
+      <label><input type="checkbox" id="nguoi"><span>Người 1,6 m</span></label>
+      <label><input type="checkbox" id="xoay"><span>Xoay bàn</span></label>
+    </fieldset>
+  </div>
+  <p id="bao" role="status"></p>
+  <div id="trong" hidden><h2>Chưa có mô hình nào</h2><p>Trong Blender, nhấn N, mở thẻ BlenderAI rồi bấm “Xuất sang trang xem”. Bạn cũng có thể thả file .glb vào đây.</p></div>
+  <section id="phim" aria-label="Động tác">
+    <button id="chay">Dừng</button>
+    <div id="dong-tac"></div>
+    <input type="range" id="thanh" min="0" max="1" step="0.001" value="0" aria-label="Thời điểm trong động tác">
+    <output id="gio"></output>
+    <label id="toc">Tốc độ <select id="toc-do"><option value="0.25">¼</option><option value="0.5">½</option><option value="1" selected>1</option><option value="2">2</option></select></label>
+  </section>
+</main>
+<aside>
+  <h1>Bàn xoay</h1>
+  <p id="noi">Đang kết nối…</p>
+  <ul id="ds"></ul>
+  <section id="so"><h2 id="ten"></h2><dl id="chi-so"></dl><p id="goi-y"></p></section>
+  <div id="nut"><button id="chup" class="chinh">Chụp ảnh</button><button id="ve">Về góc đầu</button></div>
+  <div id="huong"><button data-h="0,0">Trước</button><button data-h="90,0">Trái</button><button data-h="180,0">Sau</button><button data-h="0,88">Trên</button></div>
+</aside>
+<script type="module" src="ung-dung.js"></script>
+</body>
+</html>
