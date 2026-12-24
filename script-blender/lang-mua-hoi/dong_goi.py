@@ -1,0 +1,88 @@
+"""Gói các file .glb thành một file nhỏ cho game: lang-mua-hoi.bin (chạy được bằng Python thường, cần numpy).
+
+Trong file: dãy nén gzip gồm 4 byte độ dài, phần mục lục JSON, rồi các mảng số.
+Toạ độ rút còn 16 bit, pháp tuyến và màu 8 bit; mắt thường không thấy khác mà nhẹ hơn khoảng 5 lần.
+"""
+import gzip
+import json
+import struct
+import sys
+from pathlib import Path
+
+import numpy as np
+
+GOC = Path(__file__).resolve().parents[2]
+RA = GOC / "mo-hinh" / "lang-mua-hoi"
+KIEU = {5120: "i1", 5121: "u1", 5122: "<i2", 5123: "<u2", 5125: "<u4", 5126: "<f4"}
+SO = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
+
+muc, khoi, dai = {"xuong": [], "mau": {}}, [], 0
+
+
+def ghi(a):
+    global dai
+    b = a.tobytes()
+    khoi.append(b)
+    dai += len(b)
+
+
+for ten in ("nha-cua", "cay-coi", "do-vat", "nhan-vat", "le-hoi"):
+    d = (RA / f"{ten}.glb").read_bytes()
+    n = struct.unpack_from("<I", d, 12)[0]
+    J, B = json.loads(d[20:20 + n]), d[28 + n:]
+
+    def doc(i):
+        a = J["accessors"][i]
+        v = J["bufferViews"][a["bufferView"]]
+        t, k = np.dtype(KIEU[a["componentType"]]), SO[a["type"]]
+        o = v.get("byteOffset", 0) + a.get("byteOffset", 0)
+        assert v.get("byteStride", t.itemsize * k) == t.itemsize * k
+        x = np.frombuffer(B, t, a["count"] * k, o).reshape(-1, k)
+        return x.astype("f8") / np.iinfo(t).max if a.get("normalized") else x
+
+    if J.get("skins"):
+        kh = J["skins"][0]
+        cha = {c: i for i, q in enumerate(J["nodes"]) for c in q.get("children", [])}
+        bi = doc(kh["inverseBindMatrices"]).reshape(-1, 4, 4)
+        for j, m in zip(kh["joints"], bi):
+            q = np.linalg.inv(m.T)[:3, 3]
+            c = cha.get(j)
+            muc["xuong"].append([J["nodes"][j]["name"], [round(float(x), 4) for x in q], kh["joints"].index(c) if c in kh["joints"] else -1])
+    for q in J["nodes"]:
+        if "mesh" not in q:
+            continue
+        manh = []
+        for p in J["meshes"][q["mesh"]]["primitives"]:
+            A = p["attributes"]
+            P, N, C = doc(A["POSITION"]), doc(A["NORMAL"]), doc(A["COLOR_0"])[:, :3]
+            I = doc(p["indices"]).ravel().astype("i8")
+            lo, ro = P.min(0), np.maximum(np.ptp(P, 0), 1e-5)
+            u = np.round((P - lo) / ro * 65535).astype("i8")
+            du = np.diff(u, axis=0, prepend=0) & 0xFFFF
+            for k in range(3):
+                ghi((du[:, k] & 255).astype("u1"))
+                ghi((du[:, k] >> 8).astype("u1"))
+            for k in range(3):
+                ghi(np.round(np.clip(N[:, k], -1, 1) * 127).astype("i1"))
+            for k in range(3):
+                ghi(np.round(np.sqrt(np.clip(C[:, k], 0, 1)) * 255).astype("u1"))
+            di = np.diff(I, prepend=0)
+            zz = ((di << 1) ^ (di >> 63)).astype("u4")
+            for k in range(3):
+                ghi(((zz >> (8 * k)) & 255).astype("u1"))
+            e = {"o": J["materials"][p["material"]]["name"], "v": len(P), "i": len(I), "lo": [round(float(x), 5) for x in lo], "ro": [round(float(x), 5) for x in ro]}
+            if "JOINTS_0" in A and J.get("skins"):
+                e["x"] = 1
+                W = doc(A["WEIGHTS_0"])
+                w = np.round(W / W.sum(1, keepdims=True) * 255).astype("i8")
+                w[:, 0] += 255 - w.sum(1)
+                for k in range(4):
+                    ghi(doc(A["JOINTS_0"])[:, k].astype("u1"))
+                for k in range(4):
+                    ghi(np.clip(w[:, k], 0, 255).astype("u1"))
+            manh.append(e)
+        muc["mau"][q["name"]] = manh
+h = json.dumps(muc, separators=(",", ":")).encode()
+ra = Path(sys.argv[1]) if len(sys.argv) > 1 else RA / "lang-mua-hoi.bin"
+ra.write_bytes(gzip.compress(struct.pack("<I", len(h)) + h + b"".join(khoi), 9, mtime=0))
+print("XONG", ra, ra.stat().st_size // 1024, "KB |", len(muc["mau"]), "mô hình,", sum(e["i"] for m in muc["mau"].values() for e in m) // 3, "tam giác")

@@ -20,6 +20,22 @@ Mở `chay-script.bat` để dựng lại nghê con, hoặc kéo một script kh
 Đổi màu trong bảng `MAU` ở đầu `script-blender/tao_nghe_con.py` rồi chạy lại là ra màu mới.
 **Chú ý:** script ghi đè `file-blender/nghe-con.blend` và `mo-hinh/nghe-con.glb`. Nếu bạn đã sửa tay trong Blender, hãy lưu bằng tên khác trước.
 
+## Bộ mô hình Làng Mùa Hội
+
+Folder `script-blender/lang-mua-hoi/` dựng toàn bộ làng và nhân vật cho [game Làng Mùa Hội](https://github.com/BeQuang/game-mua-le-hoi). Muốn sửa thì kéo script thả vào `chay-script.bat`.
+
+| Script | Dựng gì |
+|---|---|
+| `nha_cua.py` | Đình, cổng làng, nhà ba gian, nhà sàn, nhà ống, cửa hàng |
+| `cay_coi.py` | Đa, dừa, tre, chuối, đào, mai, sen, lúa, cỏ, núi |
+| `do_vat.py` | Đồ ngoài phố, đồ Tết, xe, thuyền, con vật, mây |
+| `nhan_vat.py` | Thân người có xương, tóc, mũ nón, áo tứ thân, áo dài, ngũ thân, bà ba |
+| `le_hoi.py` | Con lân, cá chép, rồng |
+| `thu_vien.py` | Hàm dùng chung: khối, ống, lá, mái ngói, tính bóng khe |
+| `dong_goi.py` | Gói các file `.glb` thành một file cho game: `python script-blender/lang-mua-hoi/dong_goi.py ../game-mua-le-hoi/src/assets/lang-mua-hoi.bin` |
+
+Vật liệu tên `goc` giữ nguyên màu; các tên khác (`tuong`, `mai`, `ao`, `quan`, `toc`, `da`...) là chỗ game tự tô màu. Đừng đổi tên mô hình và vật liệu, vì game tìm theo tên.
+
 ## Các folder
 
 | Folder | Nội dung |

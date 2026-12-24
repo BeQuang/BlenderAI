@@ -2,7 +2,7 @@
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
 import { mkdir, readdir, stat, writeFile } from 'node:fs/promises';
-import { extname, join, resolve, sep } from 'node:path';
+import { basename, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 
@@ -16,10 +16,10 @@ const KIEU = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
 
 async function danhSach() {
   const ds = [];
-  for (const f of await readdir(MO_HINH)) {
-    if (!/\.glb$/i.test(f) || f.startsWith('_')) continue;
+  for (const f of await readdir(MO_HINH, { recursive: true })) {
+    if (!/\.glb$/i.test(f) || basename(f).startsWith('_')) continue;
     const s = await stat(join(MO_HINH, f)).catch(() => null);
-    if (s?.size) ds.push({ file: f, nang: s.size, luc: Math.round(s.mtimeMs) });
+    if (s?.size) ds.push({ file: f.split(sep).join('/'), nang: s.size, luc: Math.round(s.mtimeMs) });
   }
   return ds.sort((a, b) => b.luc - a.luc);
 }
