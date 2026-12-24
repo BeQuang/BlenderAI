@@ -2,7 +2,7 @@
 bl_info = {
     "name": "BlenderAI: xuất sang trang xem",
     "author": "BlenderAI",
-    "version": (1, 0, 0),
+    "version": (1, 1, 0),
     "blender": (4, 2, 0),
     "location": "3D View > N > BlenderAI",
     "category": "Import-Export",
@@ -30,6 +30,10 @@ def tuy_chon(context):
 def xuat(context):
     s = context.scene.blenderai
     thu_muc = bpy.path.abspath(tuy_chon(context).thu_muc)
+    # File nằm trong folder con của file-blender (ví dụ tuong-co) thì xuất vào folder con cùng tên.
+    cha = os.path.dirname(bpy.data.filepath)
+    if os.path.basename(os.path.dirname(cha)) == "file-blender":
+        thu_muc = os.path.join(thu_muc, os.path.basename(cha))
     os.makedirs(thu_muc, exist_ok=True)
     ten = s.ten or bpy.path.display_name_from_filepath(bpy.data.filepath) or "mo-hinh"
     dich = os.path.join(thu_muc, ten_file(ten) + ".glb")
