@@ -1,4 +1,4 @@
-"""Thú cưng đi theo người chơi: chó Vàng, mèo Mun, vịt Bầu, nghé con. Mỗi con gồm thân, một chân và cái đuôi rời để game cử động.
+"""Thú cưng đi theo người chơi: chó Vàng, mèo Mun, vịt Bầu, nghé con, khủng long con Rột. Mỗi con gồm thân, một chân và cái đuôi rời để game cử động.
 
 Chạy: python3 thu_cung.py  (hoặc blender -b -P thu_cung.py)
 """
@@ -93,5 +93,34 @@ nhe_xong(k, dam=.2, tia=4)
 k = Khoi("thu-nghe-duoi")
 k.ong(N1, [(0, 0, 0), (0, -.08, -.08), (0, -.36, -.11)], [.03, .022, .016], 5).cau("#2f2a33", 0, -.4, -.11, .035, .07, .035, 1)
 nhe_xong(k, dam=0)
+
+# ----- Khủng long con Rột: xanh mạ, bụng kem, gai cam, khăn đỏ -----
+L, L2, BUNG = "#7fc27a", "#4f9a5a", "#fbf0c8"
+k = Khoi("thu-long-than")
+k.nan([((0, .44, -.06), (.2, .19, .26), 0, L), ((0, .58, .08), (.15, .18, .16), 0, L), ((0, .8, .14), (.2, .18, .2), 0, L), ((0, .74, .31), (.14, .1, .13), 0, L)], .03, 5, .09)
+k.cau(BUNG, 0, .43, .09, .14, .16, .13, 2).cau(BUNG, 0, .69, .33, .1, .05, .1, 2)
+for s in (1, -1):
+    k.ong(L, [(s * .13, .56, .16), (s * .19, .48, .26), (s * .15, .47, .32)], [.045, .035, .025], 6)
+    k.cau("#ffffff", s * .14, .86, .24, .062, muc=2).cau(DEN, s * .16, .865, .285, .036, muc=1).cau("#ffffff", s * .165, .885, .312, .012, muc=1)
+    k.cau(DEN, s * .04, .775, .435, .012, muc=1).cau("#ff9fa8", s * .165, .755, .27, .03, .018, .03, 1)
+for i in range(6):
+    k.ong("#ff9a3c", [(0, .95 - i * .1, .1 - i * .062), (0, 1.07 - i * .105, .03 - i * .075)], [.045, .005], 4)
+for x, y, z in ((.13, .6, -.05), (.15, .48, -.16), (.12, .92, .05)):
+    for s in (1, -1):
+        k.cau(L2, s * x, y, z, .035, muc=1)
+k.ong("#d92b3a", [(math.cos(a) * .165, .665, .1 - math.sin(a) * .15) for a in np.linspace(0, TAU, 13)], .028, 5)
+k.them([(-.09, .66, .24), (.09, .66, .24), (0, .5, .27)], [[0, 2, 1]], "#d92b3a")
+nhe_xong(k, dam=.3, tia=8)
+k = Khoi("thu-long-chan")
+k.nan([((0, 0, 0), (.09, .13, .12), 0, L), ((0, -.2, .02), (.075, .1, .08), 0, L)], .025, 4, .05)
+k.cau(L2, 0, -.265, .05, .08, .035, .11, 1)
+for j in (-1, 0, 1):
+    k.cau(BUNG, j * .045, -.27, .15, .02, muc=1)
+nhe_xong(k, dam=.2, tia=3)
+k = Khoi("thu-long-duoi")
+k.ong(L, [(0, 0, .06), (0, -.06, -.14), (0, -.05, -.32), (0, .06, -.48)], [.13, .1, .06, .01], 8)
+for i in range(3):
+    k.ong("#ff9a3c", [(0, .04 - i * .015, -.12 - i * .11), (0, .15 - i * .02, -.18 - i * .12)], [.035, .005], 4)
+nhe_xong(k, dam=0, tia=3)
 
 xuat("thu-cung", cach=3)
