@@ -3,9 +3,11 @@
 Chạy: python3 hoi_cho.py  rồi  python3 dong_goi.py
 """
 from nhe import *
+from xe_co_khuon import *
 
 don_canh()
 DO, DO2, VANG, KEM, GO, GO2, SAT, XANH, HONG = "#c8262c", "#8f1a20", "#ffc93a", "#fff3d9", "#8a5a34", "#b07a48", "#5b6474", "#2f8fb8", "#ef7fa6"
+DEN_XE = "#22242c"
 DEN = ("#e8a01f", "#d8362f", "#2f8fd0", "#3f9f4a", "#b04fc0")
 
 k = Khoi("cong-hoi-cho")  # cổng vòm rộng 9 m, đầu lân ở giữa
@@ -135,4 +137,35 @@ with k.o("sang"):
         a = i * TAU / 12
         k.cau(DEN[i % 5], 1.1 * math.cos(a), 2.42, 1.1 * math.sin(a), .06, .06, .06, 1)
 k.xong(dam=.2, tia=2)
+k = Khoi("xe-loa")  # xe loa dạo phố: xe tải chở sân khấu nhỏ, loa phóng thanh và dây đèn
+with k.o("mau"):
+    vo(k, "#ffffff", [(1.2, 1.0, .5, 2.2), (1.5, 1.05, .45, 2.35), (2.5, 1.05, .45, 2.3), (2.95, .98, .5, 1.5), (3.05, .9, .5, 1.3)], 6, 24)
+    hop_nhe(k, "#ffffff", 0, .78, -1.0, 2.3, .5, 4.3)
+vo(k, KIN, [(1.75, 1.07, 1.45, 2.05), (2.45, 1.065, 1.45, 2.05)], 8, 12); vo(k, KIN, [(2.5, .92, 1.45, 2.12), (2.86, .9, 1.42, 1.72)], 6, 12)
+hop_nhe(k, DEN_XE, 0, .5, -.9, 1.0, .24, 6, day=True); hop_nhe(k, GO2, 0, 1.06, -1.0, 2.24, .06, 4.24)
+for i in range(9):  # diềm sọc quanh thùng
+    for s in (-1, 1):
+        k.hop((DO, KEM)[i % 2], s * 1.17, .8, -2.9 + i * .475, .03, .4, .46)
+for s in (-1, 1):
+    for z in (-3.0, 1.0):
+        k.tru(VANG, s * 1.05, 2.1, z, .05, .06, 2.1, 8)
+    k.hop("#23252e", s * .72, 1.62, .72, .62, 1.05, .5)
+    for y in (1.36, 1.84):
+        k.cau("#4a5062", s * .72, y, .46, .2, .2, .05, 2)
+    # loa phóng thanh trên nóc cabin: miệng loe về phía trước
+    for i, (z, r0, r1) in enumerate(((2.2, .09, .16), (2.45, .16, .27), (2.62, .27, .42))):
+        k.ong(("#c9ccd2", "#d9dce2", VANG)[i], [(s * .52, 2.72, z - .14), (s * .52, 2.72, z + .12)], [r0, r1], 14)
+    k.tru(SAT, s * .52, 2.48, 2.2, .04, .05, .3, 6)
+for i in range(8):  # mái vải sọc cong
+    z = -3.15 + i * .55
+    A = [(1.25 * math.cos(a), 3.1 + .55 * math.sin(a)) for a in np.linspace(0, math.pi, 9)]
+    for a, b in zip(A, A[1:]):
+        q = [(a[0], a[1], z), (b[0], b[1], z), (b[0], b[1], z + .55), (a[0], a[1], z + .55)]
+        k.them(q, [(0, 1, 2, 3)], (DO, KEM)[i % 2]); k.them([(x, y - .012, w) for x, y, w in q], [(3, 2, 1, 0)], (DO, KEM)[i % 2])
+with k.o("sang"):
+    for i in range(10):
+        for s in (-1, 1):
+            k.cau(DEN[i % 5], s * 1.27, 3.06, -3.05 + i * .47, .07, .07, .07, 1)
+den_pha(k, .75, .8, 3.02); den_pha(k, .85, .7, -3.13, sau=True)
+hop_nhe(k, "#c9ccd2", 0, .52, 3.05, 2, .16, .14, day=True); bien_so(k, .75, 3.1); hoan(k)
 xuat("hoi-cho", 1.0)
