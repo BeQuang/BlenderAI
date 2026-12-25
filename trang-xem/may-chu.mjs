@@ -2,7 +2,7 @@
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
 import { mkdir, readdir, stat, writeFile } from 'node:fs/promises';
-import { basename, extname, join, resolve, sep } from 'node:path';
+import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 
@@ -14,10 +14,11 @@ const CONG = Number(process.env.CONG) || 5180;
 const DIA_CHI = `http://localhost:${CONG}`;
 const KIEU = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.glb': 'model/gltf-binary', '.png': 'image/png' };
 
+// Mô hình nằm ngay trong mo-hinh/, hoặc trong một folder con: mỗi folder con là một nhóm trên trang xem.
 async function danhSach() {
   const ds = [];
   for (const f of await readdir(MO_HINH, { recursive: true })) {
-    if (!/\.glb$/i.test(f) || basename(f).startsWith('_')) continue;
+    if (!/\.glb$/i.test(f) || f.split(sep).some((p) => p.startsWith('_'))) continue;
     const s = await stat(join(MO_HINH, f)).catch(() => null);
     if (s?.size) ds.push({ file: f.split(sep).join('/'), nang: s.size, luc: Math.round(s.mtimeMs) });
   }

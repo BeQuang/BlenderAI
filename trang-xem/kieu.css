@@ -39,10 +39,11 @@ h1 { font-size: 34px; line-height: 1; color: var(--cham); }
 h2 { font-size: 21px; line-height: 1.2; overflow-wrap: anywhere; }
 #noi { font-size: 14px; margin-top: -8px; }
 #noi.mat { color: #9c2c0c; font-weight: 700; }
-#ds { list-style: none; max-height: 34vh; overflow-y: auto; margin-inline: -10px; flex: none; }
+#ds { list-style: none; max-height: 44vh; overflow-y: auto; margin-inline: -10px; flex: none; }
 #ds button { width: 100%; display: flex; justify-content: space-between; gap: 10px; border: 0; text-align: left; background: none; padding: 8px 10px; }
 #ds button:hover { background: #e3ebfa; }
 #ds button[aria-current=true] { background: var(--cham); color: #fff; }
+#ds .nhom { padding: 10px 10px 2px; font-size: 14px; font-weight: 700; color: var(--gach); }
 #ds b { font-weight: 500; overflow-wrap: anywhere; }
 #ds small { font-size: 14px; white-space: nowrap; align-self: center; }
 #chi-so { margin-top: 6px; }
