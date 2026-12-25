@@ -747,15 +747,32 @@ k.xong(dam=.3, tia=8)
 
 k = bat_dau("cay-noel")  # cây thông Noel 14 m, đèn màu và ngôi sao
 Q = thong(k, 13.6, 4.35, 1.5, 15, 1.6, .36, moi=(10, 7), tru=.1)
+
+
+def len_tan_xa(e):  # dời một điểm vào mặt các tầng nón của bản xa (cùng công thức với thong())
+    lon, e = .05, np.array([e[0], max(e[1], 1.0), e[2]])
+    for i in range(9):
+        t = i / 9
+        y, r = 1.5 + (13.6 * .93 - 1.5) * t ** .92, 4.35 * (1 - t) ** .82 + .435
+        dinh, mep = min(13.6, y + 12.1 / 9 * 1.7), y - r * (.40 - .22 * t) * .78
+        if mep <= e[1] <= dinh:
+            lon = max(lon, r * .73 * (dinh - e[1]) / (dinh - mep))
+    q = e.copy()
+    q[[0, 2]] *= min(1, lon / max(1e-6, math.hypot(e[0], e[2])))
+    return q
+
+
 for i, (p, h, ng, l) in enumerate(Q):  # quả châu treo dưới đầu cành, bóng đèn bám lưng cành
     e = p + h * l * .86
     if i % 3 == 0:
         c, r = ("#a81e24", "#c79a3a", "#b8bcc0", "#24563a", "#8a1c3a")[(i // 3) % 5], .17 - .05 * e[1] / 14
-        qua(k, e - UP * (r + .1), r, c, "vang" if c == "#c79a3a" else "men")
+        qua(k, e - UP * (r + .1), r, c, "vang" if c == "#c79a3a" else "men", tam_xa=len_tan_xa(e - UP * (r + .1)))
     elif i % 3 == 1:
         with k.o("den"):
             with k.chat("nhua"):
-                k.them(_cau(1)[0] * .10 + e + UP * .06, _cau(1)[1], MAU[i % 6], _cau(1)[0])
+                for noi, q in (("gan", e + UP * .06), ("xa", len_tan_xa(e))):
+                    with k.chi(noi):
+                        k.them(_cau(1)[0] * .10 + q, _cau(1)[1], MAU[i % 6], _cau(1)[0])
 
 
 def xoan(s):  # dây đèn quấn xoắn ốc từ chân lên ngọn
@@ -783,7 +800,7 @@ for i in range(9):  # hộp quà gói giấy, ruy băng và nơ
             k.hop(b, 0, h / 2 + .005, 0, w + .06, h + .018, w * .11, vat=.004)
             for q in (1, -1):
                 k.ong(b, [(0, h, 0), (q * .17, h + .15, .04), (q * .26, h + .06, 0), (0, h + .01, 0)], [.02, .055, .05, .02], 4, det=.35)
-xong(k, ao=1.2, xa=1100)
+xong(k, ao=1.2, xa=1700)
 
 k = Khoi("co-trai")  # cọc cờ đánh dấu đường trượt
 k.mau_san = {"mau": "#b8322a"}

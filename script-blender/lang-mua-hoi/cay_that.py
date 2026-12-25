@@ -202,8 +202,8 @@ def the(k, P, N, co, loai, c=1.0, tam=None, truc=None, dai=1.0, cuong=False):
         k.them(V, np.arange(4 * n).reshape(n, 4), np.repeat(c, 4, 0), dv(phap), uv=uv)
 
 
-def qua(k, tam, r, c, chat="men"):
-    """Quả nhỏ mọc nhiều: 80 tam giác, bản xa còn 8."""
+def qua(k, tam, r, c, chat="men", tam_xa=None):
+    """Quả nhỏ mọc nhiều: 80 tam giác, bản xa còn 8. tam_xa: chỗ đặt ở bản xa, khi tán bản xa hẹp hơn."""
     tam, r = np.asarray(tam, float), np.broadcast_to(np.asarray(r, float), (3,))
     P, F = _cau(2)
     B = np.array([(1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, 1, 0), (0, -1, 0)], float)
@@ -211,7 +211,7 @@ def qua(k, tam, r, c, chat="men"):
         with k.chi("gan"):
             k.them(P * r + tam, F, tron(mau(c) * .8, mau(c) * 1.15, P[:, 1] * .5 + .5), P)
         with k.chi("xa"):
-            k.them(B * r * 1.15 + tam, [[4, 2, 0], [4, 1, 2], [4, 3, 1], [4, 0, 3], [5, 0, 2], [5, 2, 1], [5, 1, 3], [5, 3, 0]], c)
+            k.them(B * r * 1.15 + (tam if tam_xa is None else tam_xa), [[4, 2, 0], [4, 1, 2], [4, 3, 1], [4, 0, 3], [5, 0, 2], [5, 2, 1], [5, 1, 3], [5, 3, 0]], c)
 
 
 def mui(k, tam, r, c, c2, muc=3, go=.30):

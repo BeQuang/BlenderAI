@@ -182,10 +182,45 @@ with k.tai(.2, 4.2, 0):  # thuỷ đình ngồi trong lòng trăng
     mai_ngoi(k, 5.9, 4.3, 1.15, 2.6, 2.9, up=.45, cot=.36, hang=5, c1="#5d5570", o="goc", bo="#8a8494")
     mai_ngoi(k, 3.6, 2.8, .95, 1.9, 4.4, up=.35, cot=.36, hang=4, c1="#5d5570", o="goc", bo="#8a8494", dau_dao=.25)
 may_sach(k, nhe_xong(k, dam=.4, xa=2600))
+VOM, mui_cu = [], ct.mui
+def mui_gom(k, tam, r, c, c2, muc=3, go=.3):
+    """Thay ct.mui: chỉ ghi lại vòm tán để dựng một khối chung; vẫn rút đủ số ngẫu nhiên để bản gần không đổi dáng."""
+    for _ in range(4):
+        ct.g.normal(0, 1, 3), ct.g.uniform(0, 6)
+    VOM.append((np.asarray(tam, float), np.asarray(r, float) * np.ones(3), c, c2))
+
+
+def tan_xa(k, O, muc=4):
+    """Tán bản xa: một lưới cầu căng ra tới mặt ngoài của mọi vòm nên không có chỗ cắt nhau; khe giữa vòm sẫm, chỏm sáng."""
+    from thu_vien import _cau
+    P, F = _cau(muc)
+    P, O = P / np.linalg.norm(P, axis=1, keepdims=True), np.asarray(O, float)
+    R = []
+    for t, r, *_ in VOM:  # khoảng cách từ O theo hướng P tới mặt ngoài từng vòm
+        o, d = (O - t) / r, P / r
+        A, B, D = (d * d).sum(1), (d * o).sum(1), (o * o).sum() - 1
+        q = B * B - A * D
+        R.append(np.where(q > 0, (-B + np.sqrt(np.maximum(q, 0))) / A, 0))
+    R = np.array(R)
+    xa = np.log(np.exp(R * 1.6).sum(0)) / 1.6  # nối mềm các vòm
+    V0 = O + P * xa[:, None]
+    n = sum(np.sin(V0 @ np.array(h) + p) for h, p in (((1.5, .7, .4), 0), ((-.5, 1.3, 1.4), 2), ((.9, -1.5, 1.2), 4))) / 3
+    V = O + P * (xa * (1 + .035 * n))[:, None]
+    ke = np.sort(R, 0)
+    khe = np.clip((ke[-1] - ke[-2]) / 2.2, 0, 1)  # 0 ở chỗ hai vòm giáp nhau
+    cao = np.clip((V[:, 1] - V[:, 1].min()) / np.ptp(V[:, 1]), 0, 1)
+    s = np.clip(.02 + .5 * cao + .34 * khe * (P[:, 1] > -.35) + .42 * n, 0, 1)
+    with k.chi("xa"), k.chat("phang"):
+        k.them(V, F, tron(mau("#2c4a1c"), mau("#86ad45"), s))
+
+
 k = ct.bat_dau("cay-da-cuoi")  # cây đa cao 22 m của chú Cuội, rễ phụ buông thành rèm
 dang = [((math.cos(i * TAU / 8 + .3) * (6.6 + 1.5 * (i % 3)), 12.2 + 1.5 * (i % 3), math.sin(i * TAU / 8 + .3) * (6.6 + 1.5 * (i % 3))), (4.6, 3.0, 4.6)) for i in range(8)]
+ct.mui = mui_gom
 dang = [((0, 17.2, 0), (5.6, 4.4, 5.6))] + dang + [((3.4, 18, 2.4), (4, 3.2, 4)), ((-3.6, 18.2, -1.8), (4.2, 3.2, 4.2))]
 ct.cay(k, [(0, -.5, 0), (.25, 3, .1), (0, 6.2, .1), (0, 8.2, 0)], [2.0, 1.55, 1.35, 1.2], dang, n=14, co=5.6, vo="#7d7264", vo2="#8f8474", re=9, xoe=1.1, canh=22, sac=("#d8e2bc", "#fffbd8"), nhanh=3, chum=6, sang=1.9)
+ct.mui = mui_cu
+tan_xa(k, (0, 14, 0))
 ct.re_noi(k, 1.9, 3.6, 9, "#7d7264", 1.3)
 r_ = np.random.default_rng(3)
 for i in range(16):  # rễ phụ: rễ già chạm đất to như thân, bện nhiều sợi; rễ non lơ lửng
@@ -200,7 +235,7 @@ for i in range(16):  # rễ phụ: rễ già chạm đất to như thân, bện 
             q = r_.normal(0, .7, 2)
             ct.ong(k, "#6f6253", [(x + q[0], 11, z + q[1]), (x + q[0] * 1.1, 7, z + q[1]), (x + q[0], r_.uniform(2.5, 6), z + q[1])], [.035, .025, .006], 3, 3, xa=False)
 vua_bao(k, (-13.48, -0.52, -11.66), (14.61, 22.32, 16.01))
-k.xong(ao=3, dam=.7, tia=10, goc_nhon=82, xa=2600)
+k.xong(ao=3, dam=.7, tia=10, goc_nhon=82, xa=1950)
 
 k = Khoi("sap-den")  # sạp bán lồng đèn 4,4 x 2,6 m, mặt trước +z
 with k.chat("go"):
