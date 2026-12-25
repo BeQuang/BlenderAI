@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from nhe import *
+from con_vat import *
 from thu_vien import _cau as bau
 
 don_canh()
@@ -202,12 +202,7 @@ sao5(k, -2.1, 1.35, -.3, .3, DO)
 nhe_xong(k, dam=.35, tia=8)
 
 k = Khoi("tho-ngoc")  # thỏ ngọc cao 1 m, mặt nhìn +z
-k.cau("#ffffff", 0, .34, -.08, .27, .3, .36, 2).cau("#ffffff", 0, .68, .2, .2, .19, .2, 2).cau("#ffffff", 0, .36, -.46, .1, muc=1)
-for s in (1, -1):
-    k.cau("#ffffff", s * .09, 1, .1, .055, .24, .045, 2, xoay_=(-.2, 0, -s * .16)).cau("#ffb7cf", s * .095, 1, .14, .03, .17, .02, 1, xoay_=(-.2, 0, -s * .16))
-    k.cau("#ffffff", s * .15, .08, .2, .08, .07, .16, 1).cau("#ffffff", s * .2, .16, -.14, .1, .16, .2, 1)
-    k.cau("#d9304a", s * .13, .72, .35, .035, muc=1)
-k.cau("#ff8fb3", 0, .66, .4, .028, muc=1)
+tho_ngoi(k)
 nhe_xong(k, dam=.3, tia=8)
 
 k = Khoi("den-ong-sao")  # đèn ông sao cầm tay, cán ở gốc toạ độ

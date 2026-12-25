@@ -2,7 +2,7 @@
 
 Chạy: python3 noel.py  rồi  python3 dong_goi.py
 """
-from nhe import *
+from con_vat import *
 
 don_canh()
 mac_dinh(nau="long", do="vai", trang="vai", xanh_la="vai")
@@ -54,22 +54,8 @@ for i in range(8):
 k.xong(dam=0, tia=1, dat=False)
 
 k = Khoi("tuan-loc")  # tuần lộc đang phi, mặt hướng +z, chân rời sàn
-k.cau(NAU, 0, 1.0, 0, .3, .32, .62, 2)
-k.cau("#c9a27a", 0, .9, .1, .24, .24, .5, 2)
-k.ong(NAU, [(0, 1.1, .45), (0, 1.45, .72)], [.2, .14], 8)
-k.cau(NAU, 0, 1.58, .86, .17, .18, .28, 2).cau("#c9a27a", 0, 1.5, 1.08, .1, .1, .12, 1)
-with k.o("sang"):
-    k.cau("#ff3a3a", 0, 1.54, 1.2, .065, .065, .065, 1)
-for s in (-1, 1):
-    k.cau(THAN, s * .14, 1.64, .98, .035, .045, .035, 1)
-    k.cau(NAU2, s * .24, 1.68, .74, .1, .05, .04, 1)
-    k.ong(KEM, [(s * .08, 1.72, .78), (s * .24, 2.0, .7), (s * .26, 2.3, .8)], [.035, .028, .02], 5)
-    k.ong(KEM, [(s * .2, 1.93, .72), (s * .38, 2.1, .84)], [.025, .015], 4)
-    k.ong(NAU, [(s * .16, .85, .42), (s * .17, .6, .85), (s * .17, .38, .72)], [.09, .06, .05], 6)
-    k.ong(NAU, [(s * .16, .85, -.42), (s * .17, .55, -.8), (s * .17, .3, -1.05)], [.1, .06, .05], 6)
-k.cau(KEM, 0, 1.18, -.64, .09, .11, .09, 1)
-k.vanh(DO, 0, 1.22, .55, .2, .04, rx=1.0, canh=12, ngang=4)
-k.xong(dam=.2, tia=1, dat=False)
+tuan_loc_bay(k)
+k.xong(dam=.2, tia=4, dat=False)
 
 k = Khoi("xe-qua")  # xe trượt chở bao quà
 hop_nhe(k, DO, 0, .62, -.1, 1.5, .5, 2.4, day=True, tren=(1.12, 1.06)); hop_nhe(k, DO2, 0, 1.12, -1.15, 1.6, .7, .16, rx=-.2)

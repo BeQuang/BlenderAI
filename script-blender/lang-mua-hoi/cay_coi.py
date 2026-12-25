@@ -3,40 +3,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from thu_vien import *
+from cay_that import *
 
 don_canh()
 mac_dinh(nau="vo-cay", be="tranh", vang="tranh", xam="da", xanh_la="la-xanh")
-
-
-def huong_cau(n):
-    i = np.arange(n) + .5
-    y = 1 - 2 * i / n
-    a = i * 2.39996
-    r = np.sqrt(1 - y * y)
-    return np.stack([np.cos(a) * r, y, np.sin(a) * r], 1)
-
-
-def tan_la(k, tam, r, n, co, c, c2, tron_=.35):
-    """Vòm lá: lõi tối bên trong, bên ngoài phủ n chiếc lá; pháp tuyến theo hình cầu nên bóng mềm."""
-    tam, r = np.array(tam, float), np.array(r, float)
-    P, F = _cau_nhan(2)
-    k.them(P * r * .80 + tam, F, tron(mau(c) * .5, mau(c) * .85, (P[:, 1] + 1) / 2), P)
-    for d in huong_cau(n):
-        d = d + rng.normal(0, .12, 3)
-        d /= np.linalg.norm(d)
-        p = tam + d * r * rng.uniform(.80, 1.04)
-        t = rng.normal(0, 1, 3)
-        t = t - d * (t @ d)
-        h = t / np.linalg.norm(t) + d * rng.uniform(.0, .7)
-        s = co * rng.uniform(.75, 1.25)
-        sang = np.clip((d[1] + 1) / 2 * .8 + rng.uniform(-.1, .25), 0, 1)
-        m = mau(c) * (1 - sang) + mau(c2) * sang
-        q = np.cross(h, d)
-        q /= np.linalg.norm(q)
-        h /= np.linalg.norm(h)
-        V = [p - h * s * .5, p + q * s * tron_ + d * s * .06, p + h * s * .55, p - q * s * tron_ + d * s * .06]
-        k.them(V, [[0, 1, 2, 3]], m, np.tile(d * .8 + (0, .25, 0), (4, 1)))
 
 
 def _cau_nhan(m):
@@ -44,234 +14,216 @@ def _cau_nhan(m):
     return _cau(m)
 
 
-VO, VO2 = "#6b4a32", "#9a7752"
-
 # ===== CÂY LỚN (đa, nhãn): 3 dáng =====
 DANG = [
     [((0, 3.35, 0), (1.35, 1.1, 1.3)), ((1.0, 2.65, .5), (.95, .75, .9)), ((-1.0, 2.8, -.35), (1.0, .8, .95)), ((.1, 2.6, -1.05), (.85, .7, .8)), ((-.3, 2.55, 1.0), (.85, .65, .8))],
     [((.2, 3.6, 0), (1.1, 1.0, 1.1)), ((.95, 2.8, -.3), (.95, .8, .9)), ((-.8, 2.95, .5), (1.0, .85, .95)), ((-.35, 2.35, -.9), (.8, .6, .75))],
     [((-.1, 3.2, .1), (1.5, .95, 1.45)), ((1.15, 2.7, .3), (.8, .65, .8)), ((-1.2, 2.75, .2), (.85, .7, .85)), ((.2, 2.5, 1.15), (.8, .6, .75)), ((0, 2.6, -1.15), (.85, .65, .8))],
 ]
-MAU_LA = [("#2f7a34", "#9bd154"), ("#3b8a3a", "#b4dc5c"), ("#2b7040", "#7fc45a")]
-for i, (dang, (c, c2)) in enumerate(zip(DANG, MAU_LA)):
-    k = Khoi(f"cay-{i + 1}")
-    k.ong(VO, [(0, -.1, 0), (.05, .5, .02), (-.04, 1.2, 0), (0, 2.2, 0), (0, 2.9, 0)], [.42, .27, .22, .19, .1], 10, c2=VO2)
-    for a in np.arange(5) * TAU / 5 + i:  # rễ nổi
-        k.ong(VO, [(math.cos(a) * .12, .45, math.sin(a) * .12), (math.cos(a) * .36, .12, math.sin(a) * .36), (math.cos(a) * .72, -.08, math.sin(a) * .72)], [.13, .11, .04], 6)
-    for t, r in dang:
-        k.ong(VO, [(0, 1.5, 0), (t[0] * .45, 1.5 + (t[1] - 1.5) * .6, t[2] * .45), (t[0] * .8, t[1], t[2] * .8)], [.14, .1, .05], 6, c2=VO2)
-        tan_la(k, t, r, int(330 * r[0] * r[1]) + 60, .30, c, c2, .27)
-    k.xong(ao=1.0, dam=.45, tia=12)
+KIEU = [(TAN, VO_XAM, ("#ccd6bc", "#fff6d4")), (LA_KEP, VO, ("#d4d8b8", "#fff4c8")), (NHO, VO_XAM, ("#c8d4bc", "#f8f8d8"))]
+for i, (dang, (loai, vo, sac)) in enumerate(zip(DANG, KIEU)):
+    k = bat_dau(f"cay-{i + 1}")
+    cay(k, [[(0, -.12, 0), (.07, .5, .03), (-.05, 1.15, 0), (.03, 1.9, .02)], [(0, -.12, 0), (-.06, .6, .04), (.08, 1.3, -.03), (.02, 2.1, 0)], [(0, -.12, 0), (.1, .45, -.03), (-.02, 1.05, .05), (-.1, 1.7, 0)]][i],
+        [.27, .2, .17, .13], dang, loai, 230, .62, vo, re=5 + i % 2, re_dai=.5, ho=.45, sac=sac)
+    xong(k, xa=560)
 
 # ===== DỪA =====
-k = Khoi("dua")
-H = 5.5
-t = np.linspace(0, 1, 23)
-P = np.stack([np.sin(t * 1.25) * .5, t * H, 0 * t], 1)
-r = (.17 + .12 * np.exp(-t * 9)) * (1 - .25 * t) + .018 * (np.arange(23) % 2)
-k.ong("#8a6d48", P, r, 9, c2="#b59a70")
-top = P[-1]
-for i in range(15):
-    a, lop = i * 2.39996, i / 15
-    nang = 1.15 - lop * 1.35
-    d = np.array([math.cos(a), 0, math.sin(a)])
-    L = 2.7 - .5 * abs(lop - .4)
-    song = [top + d * L * s * math.cos(nang * (1 - s * .4)) + np.array([0, 1, 0]) * (L * s * math.sin(nang) - 1.75 * s ** 2.1 * (.8 + lop * .5)) for s in np.linspace(0, 1, 13)]
-    k.ong("#8fae4a", song, np.linspace(.045, .01, 13), 4)
-    ngang = np.cross(d, (0, 1, 0))
-    for j in range(1, 13):
-        g = np.array(song[j])
-        ti = np.array(song[j]) - np.array(song[j - 1])
-        ti /= np.linalg.norm(ti)
-        s = j / 12
-        dai = .78 * math.sin(math.pi * min(1, .22 + s * .74)) + .1
-        for q in (1, -1):
-            for lech_ in (0, .5):
-                k.la("#2f7d3a", g - ti * lech_ * L / 12, ngang * q + ti * .75 - np.array([0, .35, 0]), dai, .12, "#a6d256", .35, dot=2, phap=(d[0] * .3, 1, d[2] * .3))
-for i in range(6):
-    a = i * TAU / 6
-    k.cau(("#7f9a3a", "#96ad45", "#8a6a35")[i % 3], top[0] + math.cos(a) * .27, top[1] - .28 - i % 2 * .1, math.sin(a) * .27, .17, .2, .17)
-k.cau("#7a6238", *top, .2, .25, .2)
-k.xong(ao=.8, dam=.45, tia=12)
+k = bat_dau("dua")
+dua(k, [(0, -.03, 0), (.12, 1.2, 0), (.34, 3.2, .04), (.48, 5.45, 0)], [.2, .15, .125, .115], 17, 2.75, 30, .66, qua=8)
+xong(k, xa=520)
 
 # ===== TRE =====
-k = Khoi("tre")
-for i in range(11):
-    a, R = i * 2.39996, .3 * math.sqrt(i)
-    x0, z0, h = math.cos(a) * R, math.sin(a) * R, 6 + (i * 7 % 5) * .55
-    nga = .10 + .09 * R
-    f = lambda s: np.array([x0 + math.cos(a) * nga * h * s ** 2.2, h * s - .5 * s ** 5, z0 + math.sin(a) * nga * h * s ** 2.2])
-    n = 11
-    d1, r1 = [], []
-    for j in range(n):
-        for e in (0, .06, .94):
-            d1.append(f((j + e) / n))
-            r1.append((.082 + (.014 if e == 0 else 0)) * (1 - .65 * j / n))
-    k.ong(("#7d9a33", "#96ad3e", "#6d8c30")[i % 3], d1, r1, 7, c2="#c3cf62")
-    for j in range(4, n):
-        for q in range(2):
-            g, b = f((j + .02) / n), a + j * 2.4 + q * 2.9
-            d = np.array([math.cos(b), .55, math.sin(b)])
-            L = 1.0 - .04 * j
-            e = [g + d * L * s - np.array([0, .55, 0]) * s * s * L for s in (0, .5, 1)]
-            k.ong("#8fa83c", e, [.016, .012, .005], 3)
-            for m in range(9):
-                s = .25 + m * .09
-                g2 = g + d * L * s - np.array([0, .55, 0]) * s * s * L
-                b2 = b + (1 if m % 2 else -1) * .9
-                k.la("#3f8a35", g2, (math.cos(b2), -.2, math.sin(b2)), .5, .085, "#b2da5a", .5, dot=2, phap=(math.cos(b) * .4, .9, math.sin(b) * .4))
-for i in range(3):  # măng
-    k.tien("#8a6a3a", [(0, .11), (.2, .1), (.5, .01)], 7, tam=(math.cos(i * 2.1) * 1.15, math.sin(i * 2.1) * 1.15))
-k.xong(ao=.8, dam=.4, tia=12)
+k = bat_dau("tre")
+tre(k, 20, .85, 7.3, 2.3, 26, .85)
+xong(k, xa=600)
 
 # ===== CHUỐI =====
-k = Khoi("chuoi")
-for x, z, s in ((0, 0, 1), (.65, .35, .72), (-.5, .5, .5)):
+
+
+def tau_chuoi(k, goc, a, dai, rong, nang, ru, kho=False):
+    """Lá chuối: gân giữa to, phiến rách từng mảnh theo gân ngang, mép rủ."""
+    h, ng = np.array([math.cos(a), 0, math.sin(a)]), np.array([-math.sin(a), 0, math.cos(a)])
+    m = 11
+    t = np.linspace(0, 1, m + 1)
+    th = nang - ru * t ** 1.3
+    S = np.asarray(goc, float) + np.r_[np.zeros((1, 3)), np.cumsum((h * np.cos(th)[:, None] + UP * np.sin(th)[:, None])[:-1] * dai / m, 0)]
+    c, c2 = ("#7c6238", "#a88c58") if kho else ("#4d7a30", "#86a24a")
+    ong(k, "#a8b06a" if not kho else c, S[::2], [.035, .022, .006], 5, 5, "#8fa050", chat="son", xa=False)
+    for ben in (-1, 1):
+        V, F, C, N, U = [], [], [], [], []
+        xe = 0.0
+        for i in range(1, m):
+            if g.random() < .38:
+                xe = g.uniform(.1, .35)  # mảnh rách rủ thấp hơn mảnh kề
+            s = g.uniform(.86, 1.12)
+            for q, e in ((i, .06 if xe else 0), (i + 1, 0)):
+                w = rong / 2 * math.sin(math.pi * min(.985, .13 + .87 * q / (m + .3))) ** .55
+                p = S[q] + (S[min(m, q + 1)] - S[q - 1]) * e
+                for r, r2 in ((0, 0), (.55, .06), (1, .3 + xe)):
+                    V.append(p + ng * ben * w * r + UP * w * (.16 * r - r2 * r))
+                    C.append(tron(c, c2, .2 + .5 * r) * s)
+                    N.append(UP + ng * ben * r * .5 + h * .2)
+                    U.append((r * .5, q / m * 1.5))
+            j = len(V) - 6
+            f = [[j, j + 1, j + 4, j + 3], [j + 1, j + 2, j + 5, j + 4]]
+            F += f if ben > 0 else [x[::-1] for x in f]
+            xe *= .5
+        with k.chat("la-xanh"), ban_gan(k):
+            k.them(V, F, np.array(C), dv(N), uv=np.array(U) / k.S)
+    i, w = [0, 4, 8, 11], np.array([.06, .5, .42, .04])[:, None] * rong
+    with k.chi("xa"), k.chat("la-xanh"):
+        k.them(np.stack([S[i] - ng * w - UP * w * .4, S[i], S[i] + ng * w - UP * w * .4], 1).reshape(-1, 3), [[3 * j + m, 3 * j + m + 1, 3 * j + m + 4, 3 * j + m + 3] for j in range(3) for m in (0, 1)], tron(c, c2, np.tile([.6, .1, .6], 4)))
+
+
+k = bat_dau("chuoi")
+for x, z, s in ((0, 0, 1), (.62, .35, .74), (-.48, .5, .52)):
     with k.tai(x, 0, z, ry=x * 5, s=s):
-        k.ong("#8c9a4a", [(0, 0, 0), (0, .9, 0), (.03, 2, 0)], [.19, .16, .11], 9, c2="#b8c868")
-        for i in range(8):
-            a = i * 2.39996
-            d = np.array([math.cos(a), .95 + .12 * i, math.sin(a)])
-            k.la("#3f9440", (.03, 1.95, 0), d, 1.75, .62, "#a8dc58", .62, dot=7)
+        ong(k, "#8a7d4c", [(0, -.02, 0), (.01, .9, 0), (.03, 1.75, 0)], [.17, .135, .085], 10, 7, "#93a052", chat="vai", nut=.03)
+        for i in range(4):  # bẹ khô ôm thân
+            a = i * 2.4
+            la(k, (math.cos(a) * .13, 1.35 - i * .25, math.sin(a) * .13), (math.cos(a) * .35, -1, math.sin(a) * .35), .55, .13, "#7a5f3a", "#a58a58", .05, 2, chat="tranh", len_=(math.cos(a), .2, math.sin(a)))
+        for i in range(9):
+            tau_chuoi(k, (.03, 1.68, 0), i * 2.39996, 1.35 if i else 1.1, .48, .35 + .12 * i, 1.55 - .04 * i, i == 0)
         if s == 1:
-            k.ong("#6d8c30", [(0, 1.95, 0), (.3, 2.15, .15), (.52, 1.8, .26), (.55, 1.35, .28)], [.05, .05, .04, .03], 6)
-            for r in range(3):
-                for i in range(8):
-                    a = i * TAU / 8
-                    k.ong("#c9c83e", [(.54 + math.cos(a) * .06, 1.72 - r * .15, .27 + math.sin(a) * .06), (.54 + math.cos(a) * .17, 1.72 - r * .15, .27 + math.sin(a) * .17), (.54 + math.cos(a) * .19, 1.83 - r * .15, .27 + math.sin(a) * .19)], [.03, .036, .015], 5)
-            k.tien("#8a2f52", [(1.0, .01), (1.12, .08), (1.25, .09), (1.36, .03)], 8, tam=(.55, .28))
-k.xong(ao=.7, dam=.5, tia=14)
+            ong(k, "#7a8a45", [(.02, 1.7, 0), (.26, 1.93, .13), (.46, 1.7, .23), (.5, 1.05, .25)], [.04, .035, .028, .016], 6, 9, chat="son")
+            for r in range(5):
+                for i in range(10):
+                    a, R = i * TAU / 10 + r * .3, .10 - r * .008
+                    c_, s_ = math.cos(a), math.sin(a)
+                    q = np.array([.485, 1.56 - r * .1, .245])
+                    ong(k, "#93a13c", [q + (c_ * .02, 0, s_ * .02), q + (c_ * R, -.01, s_ * R), q + (c_ * R * 1.25, .085, s_ * R * 1.25)], [.012, .021, .006], 5, 3, "#b8b04a", chat="son", xa=False)
+            with k.chat("son"):
+                k.tien("#5e2338", [(.84, .006), (.9, .05), (.99, .062), (1.08, .02)], 9, tam=(.5, .25))
+xong(k, xa=620)
 
 # ===== ĐÀO, MAI =====
-for ten, (c, c2, tim) in {"dao": ("#e8658f", "#ffd3df", "#d6336c"), "mai": ("#f0ab12", "#ffe873", "#c9641a")}.items():
-    k = Khoi(ten)
-    k.ong("#54362a", [(0, -.05, 0), (.08, .35, .04), (-.07, .8, 0), (.05, 1.3, -.03), (.02, 1.75, 0)], [.2, .14, .12, .1, .07], 8, c2="#7d5640")
+for ten, loai, sac, vo in (("dao", DAO, ("#f4dcdc", "#ffffff"), "#4c3a30"), ("mai", MAI, ("#f4e4c8", "#ffffff"), "#54463a")):
+    k = bat_dau(ten)
+    P = ong(k, vo, [(0, -.06, 0), (.09, .3, .04), (-.08, .72, 0), (.06, 1.15, -.04), (.0, 1.6, 0), (.04, 2.05, .02)], [.15, .11, .095, .075, .05, .02], 9, 15, song=goc_re(4, .8, .06, .08), nut=.08)
+    re_noi(k, .1, .28, 4, vo, .16)
     ngon = []
-    for i in range(11):
-        a, y = i * 2.39996, .85 + i * .1
-        L = 1.12 - i * .045
-        d = np.array([math.cos(a), 0, math.sin(a)])
-        e = np.array([[0, y, 0], [d[0] * L * .4, y + .28, d[2] * L * .4], [d[0] * L * .75, y + .55, d[2] * L * .75], [d[0] * L, y + 1.0, d[2] * L]])
-        k.ong("#54362a", e, [.06, .045, .03, .01], 5, c2="#7d5640")
-        ngon += [(e[1] * (1 - s) + e[2] * s) for s in (.2, .6)] + [(e[2] * (1 - s) + e[3] * s) for s in np.linspace(0, 1, 6)]
-        for j in (1, -1):
-            b = a + j * .8
-            q = e[2] + np.array([math.cos(b) * .42, .3, math.sin(b) * .42])
-            k.ong("#6b4736", [e[2], (e[2] + q) / 2 + (0, .02, 0), q], [.022, .016, .006], 4)
-            ngon += [e[2] * (1 - s) + q * s for s in (.4, .7, 1)]
-    for g in ngon:
-        for _ in range(4):
-            p = g + rng.normal(0, .085, 3)
-            n = p - np.array([0, 1.5, 0])
-            n = n / np.linalg.norm(n) + rng.normal(0, .25, 3) + (0, .35, 0)
-            n /= np.linalg.norm(n)
-            u = np.cross(n, (.3, .1, 1))
-            u /= np.linalg.norm(u)
-            v = np.cross(n, u)
-            s = rng.uniform(.075, .12)
-            V, F = [p + n * .012], []
-            for m in range(5):
-                th = m * TAU / 5
-                for dt, rr in ((-.5, .85), (0, 1.15), (.5, .85)):
-                    V.append(p + s * rr * (math.cos(th + dt) * u + math.sin(th + dt) * v) + n * .03)
-                F.append([0, 1 + m * 3, 2 + m * 3, 3 + m * 3])
-            t = rng.uniform(0, 1)
-            C = np.array([mau(c)] + [mau(c) * (1 - t) + mau(c2) * t] * 15)
-            k.them(V, F, C, np.tile(n, (16, 1)))
-            k.them([p + n * .035 + s * .28 * (math.cos(q) * u + math.sin(q) * v) for q in (0, 2.1, 4.2)], [[0, 1, 2]], tim, np.tile(n, (3, 1)))
-        if rng.random() < .35:
-            k.la("#5d9e3a", g, rng.normal(0, 1, 3) + (0, .8, 0), .2, .07, "#a9d65c", .2, dot=2)
-    for i in range(26):  # cánh hoa rụng
-        a, R = i * 2.39996, .25 * math.sqrt(i) + .2
-        x, z = math.cos(a) * R, math.sin(a) * R
-        k.them([(x, .125, z), (x + .07, .13, z + .02), (x + .09, .125, z + .08), (x + .02, .13, z + .07)], [[3, 2, 1, 0]], (c, c2)[i % 2], [(0, 1, 0)] * 4)
-    k.xong(ao=.5, dam=.35, tia=10)
+    for i in range(12):
+        y = .72 + i * .098
+        L = 1.12 - i * .055
+        d = np.array([math.cos(i * 2.39996), 0, math.sin(i * 2.39996)])
+        b = np.array([-d[2], 0, d[0]]) * g.uniform(-.2, .2)
+        goc = P[int(np.argmin(np.abs(P[:, 1] - y)))]
+        E = ong(k, vo, [goc, goc + d * L * .35 + UP * .12 + b, goc + d * L * .66 + UP * .42 - b, goc + d * L * .93 + UP * .8], [.045 - i * .002, .032, .02, .006], 6, 7, "#6b5142", nut=.12)
+        for m in range(3, 8):
+            ngon.append((E[m], d))
+            e = E[m] + dv(d * .3 + g.normal(0, .8, 3) + UP * .35) * g.uniform(.2, .36)
+            ong(k, "#5d4638", [E[m], (E[m] + e) / 2 + g.normal(0, .02, 3), e], [.012, .009, .003], 4, 2, xa=False)
+            ngon += [(e, d), (e * .5 + E[m] * .5, d)]
+    Q = np.array([p for p, _ in ngon for _ in range(2)]) + g.normal(0, .07, (2 * len(ngon), 3))
+    n = len(Q)
+    the(k, Q, dv(Q - (0, 1.4, 0)) * .5 + g.normal(0, .55, (n, 3)) + UP * .2, g.uniform(.34, .52, n), loai, nhuom(sac, n) * (1.15 * g.uniform(.85, 1.1, (n, 1))), (0, 1.0, 0))
+    for i in range(9):
+        a, R = i * 2.39996, .85 if i < 6 else .25
+        mui(k, (math.cos(a) * R, 1.62 + .1 * (i % 3) + (.55 if i > 5 else 0), math.sin(a) * R), (.46, .42, .46), mau(loai[2]) * .75, loai[2], 2, .25)
+    a, R = np.arange(34) * 2.39996, .25 * np.sqrt(np.arange(34)) * .8 + .15  # cánh hoa rụng
+    with ban_gan(k):
+        for x, z, b in zip(np.cos(a) * R, np.sin(a) * R, a):
+            u = np.array([math.cos(b * 3), 0, math.sin(b * 3)]) * .028
+            w = np.array([-u[2], 0, u[0]]) * .8
+            p = np.array([x, .02, z])
+            k.them([p - u, p + w + UP * .006, p + u, p - w + UP * .006], [[0, 1, 2, 3]], loai[2], [UP] * 4)
+    xong(k, xa=560)
 
 # ===== BỤI, LÁ DONG, LÚA, CỎ, HOA =====
-for i, (c, c2) in enumerate((("#2f7a34", "#9bd154"), ("#3a8240", "#8fcc5a"))):
-    k = Khoi(f"bui-{i + 1}")
-    tan_la(k, (0, .42, 0), (.62, .5, .58), 170, .2, c, c2, .27)
-    tan_la(k, (.5, .28, .2), (.4, .34, .4), 90, .18, c, c2, .27)
-    if i:
-        for d in huong_cau(26):
-            if d[1] > -.1:
-                k.cau("#ff6f9c", d[0] * .62, .42 + d[1] * .52, d[2] * .6, .06, muc=1)
-    k.xong(ao=.5, dam=.5, tia=12)
+for i, sac in enumerate((("#c4d4b8", "#fffadc"), ("#b8ccb4", "#eef4d4"))):
+    k = bat_dau(f"bui-{i + 1}")
+    for a in range(9):
+        d = np.array([math.cos(a * 2.4), 0, math.sin(a * 2.4)])
+        ong(k, "#5d4c3a", [(d[0] * .04, -.05, d[2] * .04), d * .22 + UP * .3, d * .4 + UP * .62], [.02, .014, .005], 4, 2, xa=False)
+    tan(k, (0, .42, 0), (.6, .5, .56), NHO if i == 0 else TAN, 110, .36, sac, (.1, .1, 0), 8, -.6, muc=2)
+    tan(k, (.48, .28, .16), (.4, .34, .38), NHO if i == 0 else TAN, 60, .32, sac, (.1, .1, 0), 6, -.6, muc=2)
+    if i:  # bụi hoa
+        D = np.array([d for d in huong_cau(46) if d[1] > -.15])
+        Q = D * (.62, .5, .58) * g.uniform(.86, 1.02, (len(D), 1)) + (.12, .42, .04)
+        the(k, Q, D + g.normal(0, .4, D.shape), g.uniform(.2, .3, len(D)), DAO, nhuom(("#ff9ab8", "#ffc4d4"), len(D)) * 1.2, (.1, .2, 0))
+        with k.chi("xa"), k.chat("phang"):
+            for q in Q[::3]:
+                k.cau("#c96484", *q, .09, .07, .09, muc=1)
+    xong(k, xa=240)
 
-k = Khoi("la-dong")
-for i in range(11):
-    a = i * 2.39996
-    h = .35 + i % 4 * .13
+k = bat_dau("la-dong")
+for i in range(13):
+    a, h = i * 2.39996, .3 + i % 4 * .12
     d = np.array([math.cos(a), 0, math.sin(a)])
-    k.ong("#4f8a3a", [(0, 0, 0), d * .12 + (0, h, 0)], [.016, .01], 4)
-    k.la("#1f7a3a", d * .12 + (0, h, 0), d + (0, .8, 0), .78, .34, "#62bd52", .55, dot=5)
-k.xong(ao=.5, dam=.5, tia=12)
+    P = ong(k, "#5c7a3a", [d * .02 - UP * .01, d * .07 + UP * h * .6, d * .15 + UP * h], [.012, .009, .006], 4, 3, "#7d9450", chat="son")
+    la(k, P[-1], d + UP * g.uniform(.6, 1.1), g.uniform(.52, .68), .24, "#2c5526", "#6c9446", .62, 5, .03, .12)
+xong(k, xa=230)
 
-for ten, c, c2, hat in (("lua-xanh", "#3f9436", "#b5e05a", None), ("lua-chin", "#b08a26", "#f2d45a", "#ffcf3f")):
-    k = Khoi(ten)
-    for i in range(9):
-        a = i * 2.39996
-        d = np.array([math.cos(a) * .34, 1, math.sin(a) * .34])
-        k.la(c, (math.cos(a) * .05, 0, math.sin(a) * .05), d, .72 + i % 3 * .1, .05, c2, .22, dot=3, phap=(d[0] * .5, 1, d[2] * .5), len_=(math.cos(a), 0, math.sin(a)))
-        if hat and i % 2 == 0:
-            q = np.array([math.cos(a), 0, math.sin(a)])
-            for m in range(5):
-                k.la(hat, q * (.2 + m * .045) + (0, .82 - m * m * .018, 0), (q[0], -.9, q[2]), .1, .05, cong=0, dot=2, phap=(q[0], 1, q[2]))
-    k.xong(ao=.4, dam=.4, tia=8)
+k = bat_dau("lua-xanh"); chum_lua(k, 30, .72, False); xong(k, ao=.4)
+k = bat_dau("lua-chin"); chum_lua(k, 26, .78, True, 8); xong(k, ao=.4)
 
-for i in range(3):
-    k = Khoi(f"co-{i + 1}")
-    for j in range(7 + i * 2):
-        a = j * 2.39996 + i
-        R = .05 * math.sqrt(j)
-        k.la("#4f8f2e", (math.cos(a) * R, -.02, math.sin(a) * R), (math.cos(a) * .4, 1, math.sin(a) * .4), .2 + (j * 5 % 4) * .06 + i * .04, .05, "#a4d052", .3, dot=2, phap=(0, 1, 0), len_=(math.cos(a), 0, math.sin(a)))
-    k.xong(dam=0)
+for i, (n, cao) in enumerate(((22, .2), (28, .23), (34, .26))):
+    k = bat_dau(f"co-{i + 1}")
+    a = np.arange(n) * 2.39996
+    goc = np.stack([np.cos(a), 0 * a, np.sin(a)], 1) * (.09 * np.sqrt(np.arange(n) / n))[:, None] - UP * .02
+    co(k, goc, a + g.normal(0, .5, n), cao * g.uniform(.45, 1.1, n), g.uniform(.1, .55, n), .011 + .002 * i, "#46602a", ("#8fa04c", "#a3a65a", "#7f9a44")[i], 2, g.uniform(.1, .5, n))
+    xong(k, ao=.2)
 
-for i, (c, c2) in enumerate((("#ffffff", "#ffd23f"), ("#ffcf3f", "#e07a1f"), ("#e88bd0", "#ffe27a"), ("#ff6a4d", "#ffd23f"))):
-    k = Khoi(f"hoa-{i + 1}")
+# cúc trắng, cúc vàng, hoa mười giờ, dã quỳ cam: mỗi mẫu một khóm bốn bông
+HOA = (("#e9e6da", "#ffffff", "#d9a21e", 13, .042, .2), ("#d99a14", "#f4c838", "#8a4f1a", 14, .042, .24), ("#b4558c", "#e2a0c8", "#e0b63c", 8, .042, .5), ("#c84a22", "#ec7c3e", "#5c3418", 11, .045, .28))
+for i, (c, c2, nhi, so, r, rong) in enumerate(HOA):
+    k = bat_dau(f"hoa-{i + 1}")
+    n = 12
+    a = np.arange(n) * 2.39996
+    co(k, np.stack([np.cos(a), 0 * a, np.sin(a)], 1) * .035, a, g.uniform(.1, .2, n), .35, .02, "#3f5f28", "#7f9a48", 2, .5)
     for j in range(4):
-        a = j * 2.39996
-        x, z, h = math.cos(a) * .1 * math.sqrt(j), math.sin(a) * .1 * math.sqrt(j), .2 + j % 3 * .07
-        k.ong("#4f8f38", [(x * .5, 0, z * .5), (x, h, z)], [.009, .007], 3)
-        k.la("#5a9636", (x * .5, 0, z * .5), (math.cos(a + 1), 1, math.sin(a + 1)), .17, .045, "#a9d65c", .3, dot=2, phap=(0, 1, 0))
-        for m in range(6):
-            b = m * TAU / 6
-            k.la(c, (x, h, z), (math.cos(b), .35, math.sin(b)), .075, .05, dot=2, cong=0, phap=(0, 1, 0))
-        k.cau(c2, x, h + .012, z, .02, .014, .02, 1)
-    k.xong(dam=0)
+        a = j * 2.39996 + 1
+        x, z, h = math.cos(a) * .11 * math.sqrt(j), math.sin(a) * .11 * math.sqrt(j), .22 + j % 3 * .06
+        ong(k, "#56713a", [(x * .3, 0, z * .3), (x * .8, h * .6, z * .8), (x, h, z)], [.004, .003, .003], 3, 2, chat="son")
+        for q in range(2):
+            la(k, (x * .7, h * (.3 + .25 * q), z * .7), (math.cos(a + q * 3), .7, math.sin(a + q * 3)), .075, .028, "#456628", "#7f9a48", .3, 2)
+        bong(k, np.array([x, h, z]), (x * 2.5 + .1, 1, z * 2.5 + .25), r * g.uniform(.9, 1.1), so, c, c2, rong * 1.3, .22, nhi=nhi, dot=1 if so > 10 else 2)
+    xong(k, ao=.2, xa=190)
 
 # ===== SEN =====
-k = Khoi("la-sen")
+k = bat_dau("la-sen")
 for x, z, r in ((0, 0, .55), (.95, .35, .42), (.25, .95, .36), (-.75, .55, .46)):
-    n = 18
-    a = np.linspace(.18, TAU - .18, n) + x
-    V = [(x, -.015, z)] + [(x + math.cos(b) * r * .6, .0, z + math.sin(b) * r * .6) for b in a] + [(x + math.cos(b) * r, .03 + .03 * math.sin(b * 5), z + math.sin(b) * r) for b in a]
-    F = [[0, i + 2, i + 1] for i in range(n - 1)] + [[i + 1, i + 2, i + 2 + n, i + 1 + n] for i in range(n - 1)]
-    k.them(V, F, tron("#2f8a4a", "#8fd06a", np.array([.7] + [.2 + .3 * (i % 2) for i in range(n)] + [.75] * n)), [(0, 1, 0)] * len(V))
-k.xong(dam=0)
-k = Khoi("hoa-sen")
-k.ong("#4f8a3a", [(0, -.6, 0), (.03, 0, 0), (0, .42, 0)], [.02, .018, .015], 5)
-for lop, (n, ng, L) in enumerate(((8, .95, .3), (8, .55, .3), (6, .22, .26))):
+    n = 26  # số gân toả từ rốn lá; mép lượn sóng, một khe chữ V
+    a = np.linspace(.07, TAU - .07, n) + x * 3
+    V, C = [(x, -.004, z)], [mau("#8f9f62")]
+    for t, y in ((.12, .0), (.5, .008), (.86, .018), (1, .03)):
+        for j, b in enumerate(a):
+            q = r * t * (1 - .035 * (j % 2) * (t == 1)) * (1 + .03 * math.sin(b * 3))
+            V.append((x + math.cos(b) * q, y + t ** 3 * .018 * math.sin(b * 5 + x), z + math.sin(b) * q))
+            C.append(tron("#38623a", "#6b8f4c", t * .55 + .4 * (j % 2 == 0) - .1) * (1.3 if t == .12 else 1) if t < 1 else mau("#8a8c4a"))
+    F = [[0, j + 2, j + 1] for j in range(n - 1)] + [[1 + q * n + j, 2 + q * n + j, 2 + q * n + n + j, 1 + q * n + n + j] for q in range(3) for j in range(n - 1)]
+    with k.chat("la-xanh", co=.6):
+        k.them(V, F, np.array(C), [UP] * len(V))
+xong(k, ao=.2)
+
+k = bat_dau("hoa-sen")
+ong(k, "#5d7a42", [(0, -.6, 0), (.03, -.1, 0), (0, .42, 0)], [.013, .012, .011], 6, 4, chat="son")
+for lop, (n, ng, L, W) in enumerate(((8, 1.12, .27, .18), (8, .74, .29, .19), (7, .4, .27, .17), (5, .2, .21, .13))):
     for i in range(n):
-        a = i * TAU / n + lop * .4
+        a = i * TAU / n + lop * .42 + g.uniform(-.06, .06)
         d = np.array([math.cos(a) * math.sin(ng), math.cos(ng), math.sin(a) * math.sin(ng)])
-        k.la("#fff0f4", (0, .42, 0), d, L, .17, "#f0609a", -.12, len_=(math.cos(a), .2, math.sin(a)), dot=4, phap=(math.cos(a) * .5, 1, math.sin(a) * .5))
-k.tien("#e8c23a", [(.42, .03), (.5, .06), (.52, .055)], 9)
-k.xong(ao=.3, dam=.3, tia=10, dat=False)
+        # cánh khum lòng thuyền, trắng ở gốc, hồng dần ra ngọn
+        la(k, (d[0] * .02, .42, d[2] * .02), d, L, W, "#f3e4dc", "#d4688c", .28, 5, 0, .30, "thuon", dv((-d[0] * .3, 1, -d[2] * .3)), "vai", (math.cos(a), .2, math.sin(a)), .42)
+with k.chat("son"):
+    k.tien("#b9b04e", [(.42, .022), (.46, .04), (.495, .05), (.5, .046)], 12)
+    with ban_gan(k):
+        for i in range(8):
+            k.cau("#8a8038", math.cos(i * 2.4) * .013 * math.sqrt(i), .5, math.sin(i * 2.4) * .013 * math.sqrt(i), .006, muc=1)
+V = np.concatenate([[(math.cos(a) * .03, .43, math.sin(a) * .03), (math.cos(a) * r, .5, math.sin(a) * r), (math.cos(a + .12) * r, .505, math.sin(a + .12) * r)] for a, r in zip(np.arange(40) * TAU / 40, g.uniform(.06, .08, 40))])
+with k.chat("la-xanh"), ban_gan(k):
+    k.them(V, np.arange(120).reshape(-1, 3), "#e0b84a", np.tile(UP, (120, 1)))
+xong(k, ao=.3, dat=False, xa=260)
 
 # ===== ĐÁ, ĐỐNG RƠM =====
-for i in range(3):
-    k = Khoi(f"da-{i + 1}")
-    P, F = _cau_nhan(3)
-    h = huong_cau(7) + rng.normal(0, .2, (7, 3))
-    s = np.ones(len(P))
-    for q in h:
-        q /= np.linalg.norm(q)
-        s = np.minimum(s, rng.uniform(.72, .9) / np.maximum(P @ q, .05))
-    V = P * s[:, None] * ((.6, .42, .5), (.45, .55, .42), (.8, .36, .6))[i] + (0, .18, 0)
-    k.them(V, F, tron("#8b8578", "#c4bda9", (P[:, 1] + 1) / 2))
-    k.cau("#7fa552", .1, .18 + (.36, .48, .3)[i] * .72, .05, .3, .07, .24)
-    k.xong(ao=.6, dam=.6, goc_nhon=28, tia=16)
+for i, (P_co, y) in enumerate((((.6, .42, .5), .18), ((.45, .55, .42), .18), ((.8, .36, .6), .18))):
+    k = bat_dau(f"da-{i + 1}")
+    da(k, P_co, (0, y, 0), 9 + i)
+    xong(k, ao=.6, goc_nhon=30, xa=240)
+
+# giữ nguyên dãy ngẫu nhiên cho đống rơm và núi ở dưới
+s = rng.bit_generator.state
+s["state"]["state"] = 296790094204928545282276872605471220355
+rng.bit_generator.state = s
 
 k = Khoi("dong-rom")
 k.tien("#c99b3a", [(0, 1.25), (.5, 1.42), (1.2, 1.3), (1.9, .85), (2.4, .3), (2.55, .08)], 22, nep=.04, so_nep=7)

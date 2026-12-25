@@ -24,10 +24,10 @@ CO_ANH = {
 # không có ảnh: (độ nhám, kim loại)
 CO_TRON = {"nhua": (.45, 0), "men": (.12, 0), "da-nguoi": (.6, 0), "kinh": (.06, 0), "thep": (.28, .95), "vang": (.3, .9), "dong": (.42, .85), "cao-su": (.85, 0), "nuoc": (.04, 0), "ngoc": (.15, 0), "phang": (.75, 0)}
 # bảng lá có nền trong suốt: (file, cắt nền)
-CO_LA = {"la": "la-mau.png"}
+CO_LA = {"la": "la-mau.png", "la-2": "la-2-mau.png"}
 # màu nhuộm sẵn cho các ô để trắng, chỉ để xem; game tự đổi baseColorFactor
 MAU_O = {"tuong": "#e9d3a4", "mai": "#b5563a", "mau": "#b8433a", "ao": "#8a3f4f", "quan": "#2c2b30", "toc": "#1f1815", "da": "#d9a67f", "mu": "#d8c08a", "phu": "#d6b35a", "dai": "#8f2a2a"}
-TU_SANG = {"den": ("#ffcf87", .85), "sang": ("#ffe2a8", .6)}
+TU_SANG = {"den": .35, "sang": .45}  # phần của màu trung bình tự phát ra; ban đêm game tăng emissiveIntensity
 
 
 def tuyen_tinh(h):
@@ -92,8 +92,7 @@ def ghi_glb(ten, manh, sau, mau_o=None, xa=False):
         if chat == "la-xanh":
             m["doubleSided"] = True
         if o in TU_SANG:
-            h, s = TU_SANG[o]
-            m["emissiveFactor"] = [round(float(x) * s, 4) for x in tuyen_tinh(h)]
+            m["emissiveFactor"] = [round(float(x) * TU_SANG[o] * (.3 if chat == "kinh" else 1), 4) for x in np.clip(C.mean(0), 0, 1)]
         J["materials"].append(m)
         A = {"POSITION": day(P.astype("<f4"), 5126, "VEC3", 34962, bien=True)}
         if xa:

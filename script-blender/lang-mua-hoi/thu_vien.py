@@ -677,9 +677,8 @@ def vat_lieu(ten, nhuom=None):
         s.inputs["Roughness"].default_value, s.inputs["Metallic"].default_value = bang_chat.CO_TRON.get(ch, (.75, 0))
     l.new(ra, s.inputs["Base Color"])
     if o in bang_chat.TU_SANG:
-        h, m = bang_chat.TU_SANG[o]
-        s.inputs["Emission Color"].default_value = (*bang_chat.tuyen_tinh(h), 1)
-        s.inputs["Emission Strength"].default_value = m
+        l.new(a.outputs["Color"], s.inputs["Emission Color"])
+        s.inputs["Emission Strength"].default_value = bang_chat.TU_SANG[o] * (.3 if ch == "kinh" else 1)
     return v
 
 

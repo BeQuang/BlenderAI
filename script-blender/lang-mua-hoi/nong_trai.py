@@ -3,6 +3,8 @@
 Mỗi mô hình cây là sáu gốc trồng sẵn trên một luống 4 x 3 m. Chạy: python3 nong_trai.py  rồi  python3 dong_goi.py
 """
 from nhe import *
+import cay_that
+from cay_that import *
 
 don_canh()
 mac_dinh(nau="dat", be="tranh", xam="kim-loai", xanh_la="la-xanh", trang="la-xanh")
@@ -16,138 +18,180 @@ for z in (-.72, .72):
 nhe_xong(k, dam=.2, tia=4)
 
 
-def cay(ten, ve, dam=.3):
-    k = Khoi(ten)
+def cay_trong(ten, ve, xa=700, quay=1.3):
+    """Sáu gốc trên một luống, mỗi gốc xoay và lệch chỗ một chút."""
+    k = bat_dau(ten)
     for i, (x, z) in enumerate(GOC):
-        ve(k, x + rng.uniform(-.06, .06), .24, z + rng.uniform(-.05, .05), i * 1.3 + rng.uniform(0, 1))
-    k.xong(dam=dam, tia=2, dat=False)
+        with k.tai(x + gieo(.05), .24, z + gieo(.05), ry=i * quay + gieo(.3), s=1 + gieo(.07)):
+            ve(k)
+    xong(k, ao=.4, dat=False, xa=xa)
 
 
-def vong(k, c, x, y, z, a0, n, dai, rong, ngua=.5, c2=None, dot=2, cong=.35):
-    for j in range(n):
-        a = a0 + j * TAU / n
-        k.la(c, (x, y, z), (math.sin(a), ngua, math.cos(a)), dai, rong, c2, cong, dot=dot)
+def gieo(r):
+    return float(cay_that.g.uniform(-r, r))
 
 
-cay("cay-mam", lambda k, x, y, z, a: (k.ong(XANH, [(x, y - .05, z), (x, y + .12, z)], .025, 4), vong(k, LA2, x, y + .1, z, a, 3, .22, .1)))
+def huong(a, y=0.0):
+    return np.array([math.cos(a), y, math.sin(a)])
+
+
+def mam(k):
+    ong(k, "#8fae5a", [(0, -.05, 0), (.006, .06, 0), (0, .11, 0)], .008, 5, 3, chat="son")
+    for a in (0, math.pi):  # hai lá mầm tròn, rồi cặp lá thật nhỏ hơn
+        la(k, (0, .105, 0), huong(a, .35), .14, .075, "#5c8a38", "#8fb25a", .3, 3, 0, .2, "xeng")
+        la(k, (0, .11, 0), huong(a + 1.5, 1.1), .10, .045, "#5f9238", "#a2c268", .3, 3)
 
 
 def lua(chin):
-    def ve(k, x, y, z, a):
-        for j in range(9):
-            b, r = a + j * .7, .06 + .2 * (j % 3) / 2
-            px, pz, h = x + math.sin(b) * r, z + math.cos(b) * r, .62 + .12 * (j % 2)
-            k.la("#d8c04a" if chin else XANH, (px, y - .04, pz), (math.sin(b) * .22, 1, math.cos(b) * .22), h, .05, "#f0dc78" if chin else LA2, .3, dot=3)
-            if chin and j % 2 == 0:
-                ux, uz = math.sin(b), math.cos(b)
-                k.ong("#f2c230", [(px + ux * .1, y + h * .82, pz + uz * .1), (px + ux * .24, y + h * .9, pz + uz * .24), (px + ux * .36, y + h * .66, pz + uz * .36)], [.03, .055, .02], 5)
+    def ve(k):
+        chum_lua(k, 24, .72, chin, 6 if chin else 0, .09)
     return ve
 
 
-cay("cay-lua-lon", lua(0)); cay("cay-lua-chin", lua(1))
-
-
-def rau(s):
-    def ve(k, x, y, z, a):
-        vong(k, XANH2, x, y, z, a, 7, .42 * s, .24 * s, .35, XANH, 3)
-        vong(k, LA2, x, y + .04, z, a + .4, 5, .3 * s, .2 * s, .9, "#d4f08a", 2)
-        if s > .8:
-            k.cau("#cdea86", x, y + .14, z, .15, .13, .15, 1)
+def rau(s, cuon):
+    """Cải bắp: lá ngoài xoè to xanh sẫm phủ phấn, lá trong khum dần, bắp cuộn tròn."""
+    def ve(k):
+        for lop, (n, ngua, L, c, c2) in enumerate(((6, .30, .36, "#476b3c", "#7c9c62"), (6, .75, .31, "#54783f", "#8fab6a"), (5, 1.5, .25, "#6a8c48", "#a5bc78"))):
+            for i in range(n):
+                a = i * TAU / n + lop * .55 + gieo(.15)
+                la(k, huong(a) * .02 + UP * .02 * lop, huong(a, ngua), L * s * (1 + gieo(.1)), L * s * .95, c, c2, .45 - .2 * lop, 4, .055, .16, "xeng", ngoc=.25 + .15 * lop)
+        if cuon:
+            with k.chat("la-xanh"):
+                k.nan([((0, .13, 0), (.125, .11, .125), 0, "#9db878"), ((.03, .17, .02), (.09, .07, .09), .4, "#b4c78c")], luoi=.03, muot=3, giu=.5)
+            for i in range(4):
+                a = i * 1.7
+                la(k, huong(a) * .10 + UP * .02, huong(a, 3.2), .21, .2, "#8aa862", "#b7c98e", .0, 4, .02, -.22, "xeng", len_=huong(a), phap=huong(a, .8))
     return ve
-
-
-cay("cay-rau-lon", rau(.65)); cay("cay-rau-chin", rau(1.12))
 
 
 def bap(chin):
-    def ve(k, x, y, z, a):
-        h = 1.5 if chin else 1.0
-        k.ong(XANH, [(x, y - .05, z), (x + .02, y + h, z)], [.045, .025], 5)
-        for j in range(6):
-            b = a + j * 2.4
-            k.la(XANH2 if j % 2 else XANH, (x, y + h * (.18 + j * .12), z), (math.sin(b), .75, math.cos(b)), .6, .11, LA2, .6, dot=3)
+    def ve(k):
+        h = 1.38 if chin else .92
+        P = ong(k, "#6f8a42", [(0, -.05, 0), (.015, h * .5, 0), (0, h, 0)], [.024, .019, .009], 6, 6, "#8ea256", chat="son")
+        for a in np.arange(5) * TAU / 5:  # rễ chân nơm
+            ong(k, "#8a7a4c", [UP * .07, huong(a) * .05 - UP * .04], [.006, .003], 3, 1, chat="son", xa=False)
+        for j in range(9 if chin else 7):  # lá mọc hai bên, bẹ ôm thân, phiến dài rủ, mép gợn
+            a = j * math.pi + gieo(.45)
+            y = h * (.12 + j * (.085 if chin else .12))
+            la(k, huong(a) * .012 + UP * y, huong(a, 1.25 + .1 * j), (.70 if chin else .62) * (1 - .035 * j), .075, "#476f2c" if j or not chin else "#9c8a4c", "#8aa648" if j or not chin else "#c0ab6c", .95 - .05 * j, 7, .06, .22, "dai", ngoc=-.05)
         if chin:
-            for s in (0, 2.6):
-                ux, uz = math.sin(a + s), math.cos(a + s)
-                y0 = y + (.62 if s else .82)
-                k.ong(VANG, [(x + ux * .06, y0, z + uz * .06), (x + ux * .13, y0 + .16, z + uz * .13), (x + ux * .17, y0 + .32, z + uz * .17)], [.07, .08, .03], 7)
-                k.la(LA2, (x + ux * .04, y0 - .02, z + uz * .04), (ux * .5, 1, uz * .5), .26, .12, None, .2, dot=2)
-            vong(k, "#e8c860", x, y + h, z, a, 4, .26, .035, 1.6, dot=2)
+            for a, y in ((.4, .52), (3.4, .68)):
+                d = huong(a)
+                g0 = d * .02 + UP * y
+                with k.chat("la-xanh"):
+                    ong(k, "#8aa04e", [g0, g0 + d * .035 + UP * .09, g0 + d * .07 + UP * .19, g0 + d * .085 + UP * .245], [.018, .034, .031, .012], 8, 6, "#b2b868", chat="la-xanh")
+                ong(k, "#dcae34", [g0 + d * .062 + UP * .165, g0 + d * .083 + UP * .235, g0 + d * .097 + UP * .28], [.027, .024, .006], 9, 4, "#e8c858", chat="vay")
+                for q in (-1, 1):
+                    la(k, g0 + d * .03 + UP * .07, d * .35 + UP + huong(a + 1.57) * .18 * q, .21, .06, "#7f984a", "#b7b468", -.05, 3, 0, .3, len_=d)
+                n = 9
+                co(k, np.tile(g0 + d * .097 + UP * .27, (n, 1)), a + np.linspace(-1.6, 1.6, n), .09, .6, .005, "#8a4f2c", "#5c301c", 2, .9)
+            n = 9  # cờ bắp
+            co(k, np.tile(P[-1] - UP * .02, (n, 1)), np.arange(n) * 2.4, [.30, .26, .24] * 3, [.05, .35, .5] * 3, .014, "#a89a52", "#cbb478", 3, .3)
     return ve
 
 
-cay("cay-bap-lon", bap(0)); cay("cay-bap-chin", bap(1))
+def la_ca(k, y0, y1, n, r, co_, loai=LA_KEP, sac=("#c8d8b4", "#f4f4cc")):
+    """Lá kép quanh thân, bằng thẻ lá, thêm khối xanh thay thế ở bản xa."""
+    g = cay_that.g
+    a = np.arange(n) * 2.39996
+    y = np.linspace(y0, y1, n)
+    D = np.stack([np.cos(a), .15 + 0 * a, np.sin(a)], 1)
+    R = r * (1 - .45 * ((y - y0) / (y1 - y0 + 1e-6)))
+    the(k, D * R[:, None] * .55 + np.outer(y, UP), D * .5 + UP * .8 + g.normal(0, .3, (n, 3)), co_ * g.uniform(.8, 1.15, n), loai, nhuom(sac, n) * (1.3 * g.uniform(.85, 1.1, (n, 1))), np.outer(y, UP) - UP * .25)
+    mui(k, UP * (y0 + y1) / 2, (r * .66, (y1 - y0) / 2 + co_ * .1, r * .66), mau(loai[2]) * .8, loai[2], 2)
 
 
 def ca_chua(chin):
-    def ve(k, x, y, z, a):
-        k.ong(GO_, [(x, y - .05, z), (x, y + .95, z)], .025, 4)
-        for j in range(8):
-            b = a + j * 2.4
-            k.la(XANH2 if j % 2 else XANH, (x, y + .16 + j * .09, z), (math.sin(b), .3, math.cos(b)), .36, .2, LA2, .4, dot=2)
-        for j in range(6 if chin else 0):
-            b = a + 1 + j * 2.1
-            k.cau(DO if j < 5 else "#ff9a3c", x + math.sin(b) * .22, y + .2 + j * .1, z + math.cos(b) * .22, .095, .085, .095, 1)
+    def ve(k):
+        with k.chat("go-tron"):
+            k.ong("#8a6a48", [(.05, -.05, .02), (.05, .93, .02)], .011, 4)
+        P = ong(k, "#5f7a3a", [(0, -.05, 0), (.04, .3, .01), (.03, .6, .03), (.05, .84, .02)], [.012, .010, .008, .004], 5, 6, "#7f9a4c", chat="son")
+        for y in (.3, .62):  # dây buộc vào cọc
+            with k.chat("vai"), ban_gan(k):
+                k.vanh("#c9b48a", .045, y, .02, .02, .004, canh=8, ngang=4)
+        la_ca(k, .12, .84, 20 if chin else 22, .34, .36)
+        for j in range(5 if chin else 0):  # chùm hai quả, quả thấp chín trước
+            a, y = 1 + j * 2.4, .22 + j * .115
+            for q in range(2):
+                p = huong(a + q * .55) * (.17 + .02 * q) + UP * (y - q * .05)
+                c = ("#b3261a", "#c23a1e", "#b52c1c", "#cf6a28", "#8f9a3c")[j]
+                qua(k, p, (.044, .036, .044), c)
+                for e in range(4):
+                    la(k, p + UP * .031, huong(e * 1.57, .1), .04, .012, "#4f6f30", "#6f8c42", .5, 1)
+                ong(k, "#6a8440", [P[2 + j // 2], (p + P[2 + j // 2]) / 2 + UP * .05, p + UP * .032], .004, 3, 3, chat="son", xa=False)
     return ve
-
-
-cay("cay-ca-chua-lon", ca_chua(0)); cay("cay-ca-chua-chin", ca_chua(1))
 
 
 def dua_hau(chin):
-    def ve(k, x, y, z, a):
-        k.ong(XANH2, [(x - .4, y, z), (x - .1, y + .05, z + .12), (x + .2, y, z - .1), (x + .5, y + .02, z + .1)], .025, 4)
-        for j in range(7):
-            b = a + j * 1.9
-            k.la(XANH if j % 2 else XANH2, (x + math.sin(b) * .2, y + .02, z + math.cos(b) * .2), (math.sin(b), .5, math.cos(b)), .32, .22, LA2, .4, dot=2)
+    def ve(k):
+        for a, L in ((.3, .5), (2.4, .42), (4.4, .46)):
+            d, n = huong(a), huong(a + 1.57)
+            P = ong(k, "#6f8a48", [UP * .0, d * L * .35 + n * .07 + UP * .03, d * L * .7 - n * .06 + UP * .015, d * L + n * .04 + UP * .03], [.011, .009, .007, .003], 5, 7, "#93a860", chat="long")
+            co(k, P[-2:], [a - .6, a + .8], .09, .5, .004, "#8fae5c", "#a8c070", 3, 1.2)  # tua cuốn
+            for i in range(1, 7):
+                b = a + (1 if i % 2 else -1) * 1.2 + gieo(.3)
+                q = P[i] + huong(b) * .05 + UP * .075
+                ong(k, "#7d9a50", [P[i], q], .004, 3, 1, chat="son", xa=False)
+                for t in (-.95, 0, .95):  # lá xẻ ba thuỳ
+                    la(k, q - huong(b) * .02, huong(b + t, .25), .15 if t else .19, .085, "#4c7040", "#86a066", .35, 2, .05, .1, "thuon", len_=UP)
         if chin:
-            k.tien("#2f7a34", [(y - .1, .1), (y, .27), (y + .16, .32), (y + .33, .26), (y + .42, .06)], 14, tam=(x + .05, z + .08))
-            for j in range(7):
-                b = j * TAU / 7
-                k.ong("#a9dd7c", [(x + .05 + math.sin(b) * r, y + h, z + .08 + math.cos(b) * r) for h, r in ((0, .275), (.16, .326), (.32, .268), (.42, .05))], .024, 3)
+            t, a = np.linspace(0, 1, 11), np.arange(28) * TAU / 28
+            th = np.pi * (t * .98 + .01)
+            V = np.stack([(np.sin(u) * np.cos(a), -np.cos(u) + 0 * a, np.sin(u) * np.sin(a)) for u in th], 0).transpose(0, 2, 1).reshape(-1, 3)
+            soc = np.array([[(j % 4 == 0) * 1.0 + (j % 4 in (1, 3)) * (.45 + .3 * math.sin(i * 2.6 + j)) for j in range(28)] for i in range(11)]).ravel()
+            C = tron("#8fa560", "#243f22", soc)  # sọc sẫm răng cưa trên nền xanh nhạt
+            F = [[i * 28 + j, (i + 1) * 28 + j, (i + 1) * 28 + (j + 1) % 28, i * 28 + (j + 1) % 28] for i in range(10) for j in range(28)]
+            with k.tai(.05, .155, .1, rz=1.15, ry=.5), k.chat("men"):
+                with ban_gan(k):
+                    k.them(V * (.17, .215, .17), F, C, V)
+                with k.chi("xa"):
+                    k.cau("#47632f", 0, 0, 0, .17, .215, .17, muc=2)
+                ong(k, "#7d8a48", [(0, .21, 0), (.02, .25, .01), (.06, .27, .03)], [.012, .008, .007], 5, 3, chat="son")
     return ve
-
-
-cay("cay-dua-hau-lon", dua_hau(0)); cay("cay-dua-hau-chin", dua_hau(1))
 
 
 def huong_duong(chin):
-    def ve(k, x, y, z, a):
-        h = 1.35 if chin else .85
-        k.ong(XANH, [(x, y - .05, z), (x, y + h, z), (x, y + h + .06, z + .08)], [.045, .035, .03], 5)
-        for j in range(5):
-            b = a + j * 2.4
-            k.la(XANH2, (x, y + .2 + j * h * .15, z), (math.sin(b), .35, math.cos(b)), .36, .22, XANH, .5, dot=2)
+    def ve(k):
+        h = 1.42 if chin else .82
+        P = ong(k, "#6b8540", [(0, -.05, 0), (.02, h * .5, 0), (0, h, 0), (0, h + .07, .035), (0, h + .055, .09)], [.024, .021, .016, .013, .018], 7, 8, "#86a052", chat="long")
+        for j in range(8 if chin else 7):
+            a, y = j * 2.39996 + gieo(.2), h * (.16 + j * .1)
+            L = .30 - .013 * j
+            q = huong(a) * .10 + UP * (y + .07)
+            ong(k, "#7d9450", [UP * y, q], [.008, .005], 4, 1, chat="son", xa=False)
+            la(k, q, huong(a, .25), L, L * .82, "#3f6229", "#7f984a", .55, 4, .035, .12, "tim")
         if chin:
-            for j in range(13):
-                b = j * TAU / 13
-                k.la("#ffc21f", (x + math.sin(b) * .13, y + h + .08 + math.cos(b) * .13, z + .13), (math.sin(b), math.cos(b), .18), .22, .11, "#ffe45c", .1, (0, 0, 1), dot=1)
-            k.cau("#6b3a1c", x, y + h + .08, z + .12, .16, .16, .07, 1)
-        else:
-            k.cau(LA2, x, y + h + .06, z + .06, .1, .1, .08, 1)
+            tam_, n = np.array([0, h + .06, .115]), dv((0, .12, 1))
+            with k.tai(*tam_, rx=1.45):
+                with k.chat("hat", co=.25):
+                    k.tien("#3c2616", [(-.018, .10), (.004, .125), (.018, .10), (.012, .045), (.010, .002)], 20)
+                with k.chat("vay", co=.15), ban_gan(k):
+                    k.vanh("#8a5a1c", 0, .014, 0, .088, .016, canh=20, ngang=5)
+                with k.chat("la-xanh"):
+                    k.tien("#6f8c44", [(-.04, .03), (-.03, .10), (-.012, .135)], 14)
+            bong(k, tam_, n, .25, 17, "#d08a12", "#f0b828", .30, .12, lop=2)
+            for i in range(11):  # đài lá xanh phía sau
+                a = i * TAU / 11
+                la(k, tam_ - n * .02 + np.array([math.cos(a), math.sin(a), 0]) * .10, (math.cos(a), math.sin(a), -.1), .09, .045, "#5c7a38", "#86a050", .0, 1, len_=n)
+        else:  # nụ còn khép
+            with k.tai(0, h + .06, .09, rx=1.1), k.chat("la-xanh"):
+                k.tien("#6b8a42", [(-.02, .02), (0, .055), (.035, .06), (.06, .03), (.065, .005)], 10)
+                for i in range(9):
+                    la(k, huong(i * TAU / 9) * .045, huong(i * TAU / 9, .9), .085, .035, "#5f8038", "#93aa58", .0, 2)
     return ve
-
-
-cay("cay-huong-duong-lon", huong_duong(0)); cay("cay-huong-duong-chin", huong_duong(1))
 
 
 def thanh_long(chin):
-    def ve(k, x, y, z, a):
-        hop_nhe(k, "#b9b3a6", x, y + .5, z, .13, 1.1, .13)
-        for j in range(8):
-            b = a + j * TAU / 8
-            ux, uz = math.sin(b), math.cos(b)
-            k.ong(XANH2 if j % 2 else XANH, [(x + ux * .06, y + .98, z + uz * .06), (x + ux * .3, y + 1.14, z + uz * .3), (x + ux * .46, y + .86, z + uz * .46), (x + ux * .5, y + .5, z + uz * .5)], [.06, .065, .05, .03], 4, det=.6)
-            if chin and j % 2 == 0:
-                q = (x + ux * .5, y + .44, z + uz * .5)
-                k.cau("#e8347f", *q, .1, .13, .1, 1)
-                for i in range(4):
-                    c = i * TAU / 4
-                    k.la("#ff7fb0", (q[0], q[1] + .02, q[2]), (math.sin(c), -.9, math.cos(c)), .16, .06, "#a8d85a", .2, dot=1)
+    def ve(k):
+        tru_thanh_long(k, 1.12, .055, 11, .36, .62, 5 if chin else 0)
     return ve
 
 
-cay("cay-thanh-long-lon", thanh_long(0)); cay("cay-thanh-long-chin", thanh_long(1))
+CAY = {"cay-mam": mam, "cay-lua-lon": lua(0), "cay-lua-chin": lua(1), "cay-rau-lon": rau(.8, False), "cay-rau-chin": rau(1.12, True), "cay-bap-lon": bap(0), "cay-bap-chin": bap(1),
+       "cay-ca-chua-lon": ca_chua(0), "cay-ca-chua-chin": ca_chua(1), "cay-dua-hau-lon": dua_hau(0), "cay-dua-hau-chin": dua_hau(1),
+       "cay-huong-duong-lon": huong_duong(0), "cay-huong-duong-chin": huong_duong(1), "cay-thanh-long-lon": thanh_long(0), "cay-thanh-long-chin": thanh_long(1)}
+for ten, ve in CAY.items():
+    cay_trong(ten, ve, 1250 if "chin" in ten or "thanh" in ten else 800, 0 if "huong" in ten else 1.3)  # hướng dương cùng ngả về phía nắng
 
 k = Khoi("kho-thoc")  # kho thóc 9 x 7 m, cửa hướng +z
 for i in range(18):

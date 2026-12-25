@@ -4,6 +4,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nhe import *
+import cay_that
+from cay_that import *
 
 don_canh()
 mac_dinh(nau="go", be="voi", trang="voi", xam="be-tong", do="dat-nung", vang="tranh", xanh_la="la-xanh")
@@ -170,15 +172,35 @@ k.nan([((0, 3.4, .5), (3.4, 1.0, 2.4), 0, W_), ((0, 5.6, 0), (1.9, 2.4, 1.5), 0,
 nhe_xong(k, ao=2)
 
 # ===== ĐỒI CHÈ =====
-k = Khoi("luong-che")  # một luống chè dài 6 m
-t = np.linspace(-3, 3, 9)
-V, C = [], []
-for i, x in enumerate(t):
-    for a, y, r in ((-1, 0, .62), (-.8, .5, .62), (-.35, .78, .62), (.35, .78, .62), (.8, .5, .62), (1, 0, .62)):
-        V.append((x, y + rng.uniform(-.05, .05), a * r + rng.uniform(-.04, .04)))
-        C.append(mau("#2f6f2c") * .6 if y == 0 else tron("#3f8a34", "#8fce4a", y))
-k.them(V, [[i * 6 + j, i * 6 + j + 1, (i + 1) * 6 + j + 1, (i + 1) * 6 + j][::-1] for i in range(8) for j in range(5)], np.array(C).reshape(-1, 3))
-k.xong(dam=0)
+def hang_cay(k, L, cao, day, loai, n, co_, sac, tron_=.5, go=.05, m=13, muc_xa=1.0, buoc=0):
+    """Hàng cây cắt tỉa: lõi tối gợn sóng, ngoài phủ thẻ lá; bản xa chỉ còn lõi. buoc: khoảng cách giữa các gốc, tán nhô lên theo từng gốc."""
+    g = cay_that.g
+    t, a = np.linspace(-L / 2, L / 2, m), np.linspace(-.16, math.pi + .16, 8)
+    f = lambda x, b: np.stack([x, cao * (.24 + .72 * np.sign(np.sin(b)) * np.abs(np.sin(b)) ** tron_), day * np.sign(np.cos(b)) * np.abs(np.cos(b)) ** tron_], -1) * (np.stack([1 + 0 * x, 1 + (.16 * np.cos(x * TAU / buoc) - .1 if buoc else 0 * x), 1 + (.16 * np.cos(x * TAU / buoc) - .1 if buoc else 0 * x)], -1))
+    X, B = np.meshgrid(t, a, indexing="ij")
+    V = f(X, B) + g.normal(0, go, (*X.shape, 3)) * (0, 1, 1)
+    F = [[i * 8 + j, i * 8 + 8 + j, i * 8 + 9 + j, i * 8 + j + 1] for i in range(m - 1) for j in range(7)]
+    F += [list(range(8)), list(range(8 * m - 8, 8 * m))[::-1]]
+    tb = mau(loai[2])
+    C = tron(tb * .35, tb * 1.1, np.clip(V[..., 1] / cao, 0, 1).ravel() ** 1.5) * g.uniform(.8, 1.2, (8 * m, 1))
+    with k.chat("phang"):
+        with k.chi("gan"):
+            k.them(V.reshape(-1, 3) * (1, .88, .85), F, C * .55)
+        with k.chi("xa"):
+            k.them(V.reshape(-1, 3) * (1, 1.02, 1.05), F, C * 1.2)
+    x, b = g.uniform(-L / 2 + co_ * .2, L / 2 - co_ * .2, n), g.uniform(-.1, math.pi + .1, n)
+    P = f(x, b)
+    N = P - np.stack([x, 0 * x + cao * .35, 0 * x], 1)
+    the(k, P, dv(N) + g.normal(0, .35, (n, 3)) + UP * .2, co_ * g.uniform(.8, 1.2, n), loai, nhuom(sac, n) * (1.35 * (.55 + .5 * np.clip(P[:, 1:2] / cao, 0, 1)) * g.uniform(.85, 1.12, (n, 1))), np.stack([x, 0 * x, 0 * x], 1))
+    return f
+
+
+k = bat_dau("luong-che")  # một luống chè dài 6 m, mặt trên hái phẳng, búp non sáng màu
+hang_cay(k, 6, .74, .42, NHO, 260, .34, ("#c8d8a4", "#fbffcc"), .45)
+for x in np.arange(-2.7, 2.8, .6):
+    ong(k, "#6a5442", [(x, -.04, 0), (x + .04, .4, .03)], [.035, .02], 5, 2, xa=False)
+xong(k, ao=.35, xa=260)
+rng.uniform(size=108)  # giữ nguyên dãy ngẫu nhiên của các mẫu sau
 k = Khoi("coi-xay")  # cối xay gió, thân
 k.tien("#f4ecd8", [(0, 2.6), (.4, 2.6), (.5, 2.3), (8, 1.6)], 10)
 k.tien("#a8412a", [(8, 1.9), (8.3, 1.9), (10, .1)], 10)
@@ -271,17 +293,17 @@ hop_nhe(k, "#22181a", 0, 1.1, 3.55, 1.6, 2.2, .5)
 for i in range(3):
     hop_nhe(k, "#b5603f", 5.2, .5 + i, -1 + i * .2, 1.8 - i * .4, 1, 2.6 - i * .4, lech=.1)
 nhe_xong(k)
-k = Khoi("cay-ban")  # cây bần, dừa nước ven sông
-for i in range(9):
-    a = i * 2.39996
-    d = np.array([math.cos(a), 0, math.sin(a)])
-    P = [d * r + np.array([0, h, 0]) for r, h in ((.1, -.3), (.5, 1.3), (1.2, 2.5), (2.2, 3.0))]
-    k.ong("#6f9a3c", P, [.07, .05, .035, .015], 3)
-    n = np.cross(d, (0, 1, 0))
-    for j in range(3):
-        for s in (1, -1):
-            k.la("#2f7d3a", P[j + 1] if j < 3 else P[-1], n * s + d * .8, 1.1, .3, "#8fce52", .4, dot=2, phap=(0, 1, 0))
-k.xong(dam=0)
+k = bat_dau("cay-ban")  # bụi dừa nước ven sông: tàu lá mọc thẳng từ gốc dưới bùn
+for i in range(12):
+    a, r = i * 2.39996, .12 + .1 * (i % 3)
+    tau(k, np.array([math.cos(a) * r, -.3, math.sin(a) * r]), a, 3.9 - .5 * (i % 3), 1.36 - .10 * (i % 3), 1.25 + .2 * (i % 3), 26, .72, .075, "#486a2c", "#93a04e", 2, .05, vat=.35)
+for i in range(3):  # buồng quả nâu
+    a = i * 2.1 + .8
+    p = np.array([math.cos(a) * .35, .55 + .15 * i, math.sin(a) * .35])
+    ong(k, "#8a6a3a", [(p[0] * .4, -.2, p[2] * .4), p], [.03, .022], 5, 2, chat="son")
+    for d in huong_cau(9):
+        qua(k, p + d * .11, (.05, .06, .05), "#5c3a22", "son")
+xong(k, ao=.6, xa=420)
 
 # ===== BÃI BIỂN, VỊNH =====
 k = Khoi("hai-dang")
@@ -378,94 +400,44 @@ k.them([(-math.cos(a) * 9, math.sin(a) * 7.4, -7) for a in t], [list(range(13))[
 nhe_xong(k)
 
 # ===== CÂY ÍT MẶT =====
-def tan(k, c, c2, ds, n=90, co=.6):
-    for tam_, r in ds:
-        P, F = _cau_nho()
-        d = P * r * .84 + tam_
-        k.them(d, F, tron(mau(c) * .55, mau(c), (P[:, 1] + 1) / 2), P)
-        for i in range(int(n * r[0] * r[1] / 2)):
-            y = 1 - 2 * rng.random()
-            a, q = rng.uniform(0, TAU), math.sqrt(1 - y * y)
-            u = np.array([math.cos(a) * q, y, math.sin(a) * q])
-            p = np.array(tam_) + u * r * rng.uniform(.9, 1.08)
-            t_ = np.cross(u, rng.normal(0, 1, 3))
-            t_ /= np.linalg.norm(t_) + 1e-6
-            b = np.cross(u, t_)
-            s = co * rng.uniform(.7, 1.3)
-            m = tron(c, c2, np.clip((y + 1) / 2 + rng.uniform(-.2, .3), 0, 1))
-            k.them([p - t_ * s * .5, p + b * s * .4 + u * .1, p + t_ * s * .5, p - b * s * .4 + u * .1], [[0, 1, 2, 3]], m, np.tile(u * .8 + (0, .3, 0), (4, 1)))
-
-
-def _cau_nho():
-    from thu_vien import _cau
-    return _cau(1)
-
-
-k = Khoi("cay-nhe-1")
-k.ong("#6b4a32", [(0, -.1, 0), (0, 1.6, 0), (.1, 2.6, 0)], [.3, .2, .12], 5)
-tan(k, "#2f7a34", "#9bd154", [((0, 3.5, 0), np.array((1.6, 1.3, 1.6))), ((.9, 2.7, .5), np.array((1, .8, 1))), ((-.9, 2.8, -.4), np.array((1.1, .85, 1.1)))])
-k.xong(dam=0)
-k = Khoi("cay-nhe-2")
-k.ong("#7d5f45", [(0, -.1, 0), (.05, 2, 0), (0, 4, 0)], [.26, .18, .1], 5)
-tan(k, "#3b8a3a", "#b4dc5c", [((0, 4.6, 0), np.array((1.3, 1.7, 1.3))), ((.3, 3.2, .2), np.array((1.2, .8, 1.2)))])
-k.xong(dam=0)
-k = Khoi("phuong-nhe")  # phượng đỏ
-k.ong("#7d6a55", [(0, -.1, 0), (0, 1.7, 0), (.2, 2.6, 0)], [.28, .2, .12], 5)
-tan(k, "#3f8a34", "#7fc04a", [((0, 3.2, 0), np.array((2.2, .8, 2.2)))], 60)
-tan(k, "#d9321f", "#ff7a3c", [((0, 3.75, 0), np.array((2.1, .55, 2.1)))], 200, .5)
-k.xong(dam=0)
-k = Khoi("dua-nhe")
-P = [(math.sin(t * 1.3) * .5, t * 5.4, 0) for t in np.linspace(0, 1, 5)]
-k.ong("#9a7f58", P, [.24, .17, .15, .14, .12], 5)
-top = np.array(P[-1])
-for i in range(9):
-    a = i * 2.39996
-    d = np.array([math.cos(a), 0, math.sin(a)])
-    n = np.cross(d, (0, 1, 0))
-    h = .7 - (i / 9) * .9
-    q = [top + d * r + np.array([0, h * r - .26 * r * r, 0]) for r in (0, 1, 2, 2.9)]
-    V = [v for j, p in enumerate(q) for w in ((.1, .55, .5, .05)[j],) for v in (p - n * w - (0, w * .5, 0), p, p + n * w - (0, w * .5, 0))]
-    C = np.array([tron("#2f7d3a", "#9ccf52", j / 3) for j in range(4) for _ in range(3)])
-    k.them(V, [[3 * j + m, 3 * j + m + 1, 3 * j + m + 4, 3 * j + m + 3] for j in range(3) for m in range(2)], C, np.tile(d * .3 + (0, 1, 0), (12, 1)))
-for i in range(4):
-    k.cau("#7fa83c", top[0] + math.cos(i * 1.6) * .22, top[1] - .2, math.sin(i * 1.6) * .22, .15, muc=1)
-k.xong(dam=0)
-k = Khoi("thong")
-k.ong("#6b4a32", [(0, -.1, 0), (0, 2, 0)], [.2, .15], 5)
-for i in range(5):
-    y, r = 1.1 + i * 1.05, 1.7 - i * .3
-    a = np.linspace(0, TAU, 10, endpoint=False)
-    V = [(math.cos(q) * r * (1 + .14 * (j % 2)), y - .12 * (j % 2), math.sin(q) * r * (1 + .14 * (j % 2))) for j, q in enumerate(a)] + [(0, y + 1.7, 0)]
-    k.them(V, [[(j + 1) % 10, j, 10] for j in range(10)], np.array([mau("#24603a")] * 10 + [mau("#5fa857")]), np.array([(math.cos(q), .6, math.sin(q)) for q in a] + [(0, 1, 0)]))
-k.xong(dam=0)
-k = Khoi("tre-nhe")
-for i in range(9):
-    a = i * 2.39996
-    r = .3 + i * .06
-    x, z = math.cos(a) * r, math.sin(a) * r
-    P = [(x, 0, z), (x * 1.3, 2.6, z * 1.3), (x * 2.4, 4.6, z * 2.4), (x * 4.2, 5.6, z * 4.2)]
-    k.ong("#8fae4a", P, [.07, .06, .045, .02], 4)
-    for p in (P[1], P[2], P[3], P[2]):
-        for _ in range(3):
-            q = rng.uniform(0, TAU)
-            k.la("#4f9a3c", np.array(p) + rng.normal(0, .25, 3), (math.cos(q), .1, math.sin(q)), .9, .22, "#b4dc6a", .5, dot=2, phap=(x, 1, z))
-k.xong(dam=0)
-k = Khoi("co-thu")  # cây cổ thụ rễ khổng lồ ôm đá
-k.ong("#7d6a4f", [(0, -.3, 0), (.2, 3, 0), (-.2, 6, .2), (0, 9, 0)], [1.5, 1.0, .85, .5], 8)
-for i in range(9):
-    a = i * TAU / 9
-    k.ong("#6f5c43", [(math.cos(a) * .7, 2.4, math.sin(a) * .7), (math.cos(a) * 1.7, .9, math.sin(a) * 1.7), (math.cos(a + .2) * 3.4, -.3, math.sin(a + .2) * 3.4)], [.4, .34, .12], 5)
-for i in range(7):
-    a = i * 2.4
-    k.ong("#8a7a5c", [(math.cos(a) * 2.4, 8, math.sin(a) * 2.4), (math.cos(a) * 2.5, 3.8, math.sin(a) * 2.5)], .05, 3)
-tan(k, "#2a6a34", "#7fc45a", [((0, 10, 0), np.array((4.2, 2.2, 4.2))), ((2.8, 8.8, 1), np.array((2.6, 1.5, 2.6))), ((-2.8, 9, -1), np.array((2.6, 1.6, 2.6))), ((.4, 8.8, -3), np.array((2.4, 1.4, 2.4)))], 34, 1.1)
-k.xong(dam=0)
-k = Khoi("lua-khom")  # khóm lúa bậc thang, 1 m
-for i in range(14):
-    x, z = rng.uniform(-.5, .5, 2)
-    a = rng.uniform(0, TAU)
-    k.la("#7faa3a", (x, 0, z), (math.cos(a) * .3, 1, math.sin(a) * .3), .75, .09, "#e6d25a", .25, dot=2, phap=(0, 1, 0))
-k.xong(dam=0)
+k = bat_dau("cay-nhe-1")
+cay(k, [(0, -.1, 0), (.08, .8, .04), (-.03, 1.7, 0)], [.24, .18, .15], [((0, 3.6, 0), (1.5, 1.2, 1.45)), ((.95, 2.75, .5), (1, .8, .95)), ((-.95, 2.85, -.4), (1.05, .85, 1.05))], TAN, 100, .95, VO_XAM, ho=.5, canh=8, nhanh=3, sac=("#ccd4b8", "#fff6d0"))
+xong(k, xa=300)
+k = bat_dau("cay-nhe-2")
+cay(k, [(0, -.1, 0), (-.06, 1.2, .04), (.05, 2.5, 0)], [.2, .15, .12], [((0, 5.1, 0), (1.15, 1.35, 1.15)), ((.35, 3.6, .25), (1.05, .8, 1.05)), ((-.4, 4.1, -.3), (.95, .85, 1.0))], LA_KEP, 105, .9, VO, ho=.5, canh=8, nhanh=3, sac=("#ccd8b4", "#fbffd0"))
+xong(k, xa=300)
+k = bat_dau("phuong-nhe")  # phượng đỏ: tán dù rộng, dẹt, cành uốn ngang
+cay(k, [(0, -.1, 0), (.1, .7, .05), (-.02, 1.6, 0)], [.23, .17, .15], [((0, 3.7, 0), (1.35, .62, 1.35)), ((1.2, 3.25, .5), (1.05, .5, 1.05)), ((-1.1, 3.35, .6), (1.1, .5, 1.05)), ((-.1, 3.2, -1.15), (1.15, .5, 1.05))], PHUONG, 130, .66, "#847a6c", ho=.62, canh=8, nhanh=3, sac=("#ffd8d0", "#fff0e0"))
+for t_ in ((.6, 3.05, 1.0), (-.9, 2.95, -.4), (.8, 2.95, -.7)):  # lá xanh lộ ra dưới tán hoa
+    tan(k, t_, (.95, .3, .9), LA_KEP, 22, .8, ("#c8d4a8", "#eef0c0"), (0, 2, 0), 5, xa=False)
+xong(k, xa=340)
+k = bat_dau("dua-nhe")
+dua(k, [(0, -.03, 0), (.1, 1.2, 0), (.34, 3.2, 0), (.5, 5.35, 0)], [.2, .14, .12, .1], 13, 2.95, 24, .7, 1, 5, 7, 8, .085)
+xong(k, xa=300)
+k = bat_dau("thong")
+thong(k, 7, 1.75, .95, 16, moi=(8, 5))
+xong(k, xa=200)
+k = bat_dau("tre-nhe")
+tre(k, 11, .75, 6.3, 2.9, 15, 1.05, 4, 6, .05, 0)
+xong(k, xa=340)
+k = bat_dau("co-thu")  # cây cổ thụ rễ khổng lồ, bạnh vè cao, rễ phụ buông
+P = cay(k, [(0, -.35, 0), (.15, 1.5, .1), (.1, 3.4, -.05), (-.2, 5.6, .15)], [1.15, .95, .85, .62], [((0, 10.2, 0), (3.6, 2.0, 3.5)), ((3.1, 8.9, 1.1), (2.4, 1.5, 2.3)), ((-3.0, 9.0, -1), (2.5, 1.6, 2.4)), ((.5, 8.7, -3.1), (2.4, 1.4, 2.3)), ((-.9, 8.5, 2.3), (2.2, 1.3, 2.0))],
+        NHO, 58, 1.35, "#75695a", "#8a7f6e", re=7, xoe=1.0, ho=.6, canh=14, nhanh=6, sac=("#bccab0", "#f4f4d4"), chum=8)
+re_noi(k, .95, 2.4, 9, "#6c604f", 2.3)
+for i in range(16):
+    a, R = i * 2.39996, 1.3 + 1.9 * cay_that.g.random()
+    x, z, h = math.cos(a) * R, math.sin(a) * R, 7.7 + cay_that.g.random()
+    b = cay_that.g.uniform(0, 1)
+    ong(k, "#7d705c", [(x * .9, h, z * .9), (x + .1, h * .55, z), (x * 1.02, -.1 if i % 3 else h * .3, z)], [.035, .04 + .03 * b, .06 + .06 * b if i % 3 else .008], 5, 4, xa=i % 3 == 1)
+xong(k, ao=1.6, xa=760)
+k = bat_dau("lua-khom")  # khóm lúa bậc thang, 1 m
+g_ = cay_that.g
+a = np.arange(9) * 2.39996
+for x, z in np.stack([np.cos(a), np.sin(a)], 1) * (.40 * np.sqrt(np.arange(9) / 8))[:, None]:
+    n = 11
+    b = g_.uniform(0, TAU, n)
+    co(k, np.stack([x + np.cos(b) * .03, 0 * b, z + np.sin(b) * .03], 1), b, .66 * g_.uniform(.7, 1.05, n), g_.uniform(.05, .3, n), .02, "#6b7f34", "#cdb85c", 3, g_.uniform(.15, .6, n))
+xong(k, ao=.3, xa=300)
 
 # Vật nhặt: chim Lạc vàng, dưa hấu, dừa... dùng cho nhiệm vụ
 k = Khoi("chim-lac")

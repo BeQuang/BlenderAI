@@ -2,7 +2,7 @@
 
 Chạy: python3 kinh_thanh.py  rồi  python3 dong_goi.py
 """
-from nhe import *
+from con_vat import *
 
 don_canh()
 mac_dinh(nau="go-tron", be="dat-nung", xam="da", vang="vang", do="go-tron")
@@ -215,39 +215,16 @@ for s in (-1, 1):
 nhe_xong(k, dam=.4, tia=8)
 
 
-def nguoi_ngua(k, m, bom, yen=True):
-    """Thân ngựa không chân: chân là mô hình riêng để phi nước đại."""
-    k.nan([((0, 1.32, -.5), (.34, .38, .48), 0, m), ((0, 1.3, .1), (.33, .37, .6), 0, m), ((0, 1.36, .6), (.3, .4, .34), 0, m)], .07, 6, .3)
-    k.ong(m, [(0, 1.45, .66), (0, 1.85, .98), (0, 2.12, 1.14)], [.27, .2, .15], 9)
-    k.ong(m, [(0, 2.2, 1.06), (0, 2.12, 1.34), (0, 1.92, 1.68), (0, 1.86, 1.78)], [.14, .16, .11, .09], 8)
-    k.cau("#2a2020", 0, 1.86, 1.8, .085, .07, .06, 1)
-    for s in (-1, 1):
-        k.ong(m, [(s * .09, 2.3, 1.06), (s * .11, 2.5, 1.08)], [.05, .015], 5)
-        k.cau("#17131a", s * .14, 2.14, 1.34, .03, muc=1)
-    for i in range(9):  # bờm
-        t = i / 8
-        k.la(bom, (0, 2.36 - t * .8, 1.06 - t * .5), (0, .1, -1), .34, .2, cong=.9)
-    for i in range(6):  # đuôi
-        k.la(bom, ((i - 2.5) * .03, 1.6, -.93), ((i - 2.5) * .1, .25, -1), .95, .16, cong=1.5)
-    if yen:
-        k.nan([((0, 1.5, .0), (.36, .24, .4), 0, "#c9304b")], .06, 4, .3)
-        k.nan([((0, 1.73, -.02), (.2, .08, .3), 0, GO2)], .05, 4, .3)
-        k.ong(VANG, [(-.13, 1.98, 1.5), (0, 2.06, 1.52), (.13, 1.98, 1.5)], .02, 4)
-        for s in (-1, 1):
-            k.ong(GO2, [(s * .13, 1.98, 1.5), (s * .24, 1.9, .9), (s * .1, 1.95, .35)], .018, 4)
-            k.ong(GO2, [(s * .34, 1.5, .1), (s * .4, 1.0, .12)], .02, 4).vanh(VANG, s * .4, .93, .12, .08, .02, ry=math.pi / 2, rx=math.pi / 2, canh=8, ngang=4)
-
-
-for ten, m, bom in (("ngua", "#8a4f2c", "#2c1c18"), ("ngua-trang", "#efe8dc", "#cfc4b4")):
+# Ngựa: số liệu giải phẫu trong con_vat.py. Chân tách đùi và cẳng để phi nước đại.
+for ten, m, bom, mom, chan_ in (("ngua", "#7b4a2d", "#241a17", "#3a2620", "#2a1f1b"), ("ngua-trang", "#ddd7cc", "#b9b0a3", "#8a7d76", "#a79d92")):
     k = Khoi(ten)
-    nguoi_ngua(k, m, bom)
+    ngua_ta(k, m, bom, mom=mom)
     k.xong(dam=.4, tia=8, dat=False)
     k = Khoi(ten + "-dui")  # khớp háng ở gốc
-    k.tien(m, [(-.52, .075), (-.3, .1), (-.05, .15), (.1, .14), (.16, 0)], 8)
+    dui_ngua(k, m)
     k.xong(dam=.2, tia=6, dat=False)
     k = Khoi(ten + "-cang")  # khớp gối ở gốc
-    k.tien(m, [(-.42, .05), (-.2, .05), (.02, .078), (.05, 0)], 8)
-    k.tien("#2a2020", [(-.56, .085), (-.52, .085), (-.42, .058), (-.41, 0)], 8)
+    cang_ngua(k, m, chan_)
     k.xong(dam=.2, tia=6, dat=False)
 
 k = Khoi("bia-cung")  # bia rơm tròn đường kính 1,5 m, tâm cao 1,5 m, mặt +z
