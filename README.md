@@ -116,23 +116,39 @@ Folder `thuong-hieu/` có 100 hãng tự nghĩ ra, 4 loại xe và 6 loại quá
 | `dan-ngang`, `logo-mau` | Tem nền trong suốt, dán lên xe đã sơn màu hãng |
 | `logo-mot-mau` | Logo một màu, làm mặt nạ hoặc dập nổi (chỉ có `.svg`) |
 
-`danh-sach.json` ghi tên, mã màu và mô hình gốc của từng hãng. `script-blender/gan_thuong_hieu.py` lấy mô hình gốc, sơn màu hãng, gắn biển rồi ghi vào `mo-hinh/thuong-hieu/<loại>/<mã>.glb`. Mô hình gốc không đổi.
-Muốn một hãng dùng mô hình khác thì sửa `mo_hinh_goc` rồi kéo script thả vào `chay-script.bat`. Mô hình gốc phải có tên trong bảng `CHO` của script, nơi ghi vị trí treo biển.
-Script ghi đè file trong `thuong-hieu/` của `file-blender/` và `mo-hinh/`, nên đừng sửa tay các file đó.
+`danh-sach.json` ghi tên, mã màu và mô hình gốc (`mo_hinh_goc`) của từng hãng. Mô hình gốc quyết định hãng đó dùng kiểu xe, kiểu nhà hay kiểu xe đẩy nào.
 
-### Bản làm đẹp (đang thử)
+### Xem cả 100 hãng
 
-Mở `mo-trang-xem.bat` rồi bấm **So sánh mẫu cũ và bản làm đẹp**. Hiện có hai mẫu trong `thuong-hieu/ban-dep/`: ô tô Cánh Diều và quán cà phê Sương Sớm. Bản cũ giữ nguyên.
+Mở `mo-trang-xem.bat` rồi bấm **Bộ sưu tập 100 thương hiệu**. Đổi được góc nhìn, vào bên trong quán, đổi ngày, chiều, tối, và đặt cạnh dáng cũ để so.
+
+### Mô hình gắn hãng gồm hai phần
+
+- **Khuôn** ở `thuong-hieu/khuon/`: hình khối và ảnh đã nướng, nhiều hãng dùng chung. Ví dụ `nha-ngoi`, `ruot-ca-phe`, `xe-o`, `do-banh-mi`.
+- **File của hãng** ở `thuong-hieu/<loại>/<mã>`: chỉ ghi màu, logo và chỗ đặt khuôn, nên rất nhẹ.
+
+**Chú ý:** chép một hãng sang chỗ khác thì phải chép cả folder `khuon/` và folder ảnh `thuong-hieu/`, giữ nguyên cây thư mục.
+
+| Muốn đổi | Làm thế nào |
+|---|---|
+| Màu, logo của hãng | Sửa `danh-sach.json` hoặc ảnh logo, rồi kéo `script-blender/lam-dep/lam.py` thả vào `chay-script.bat`. Lệnh này ghép lại cả 100 hãng. |
+| Hình dáng một khuôn | Sửa script trong bảng dưới, rồi chạy `lam.py` với `-- khuon:nha-ngoi`. Các hãng dùng khuôn đó tự được ghép lại. Thêm `nhanh` trước tên khuôn để dựng bản nháp trong nửa phút. |
+| Hãng nào dùng khuôn nào | `script-blender/lam-dep/bo_mau.py` |
 
 | File trong `script-blender/lam-dep/` | Việc |
 |---|---|
-| `lam.py` | Kéo thả vào `chay-script.bat` để dựng lại. Thêm mã hãng để dựng hãng khác: `-- la-co rang-cui` |
-| `o_to.py`, `quan_ca_phe.py` | Hình dáng xe và quán |
-| `khoi_mem.py` | Dựng mặt cong bằng công thức, cắt khe cửa, bo cạnh |
-| `nuong.py` | Nướng bóng khe, bụi và ánh đèn vào ảnh, xuất file |
-| `anh.py` | Vẽ gạch bông, vữa, bảng menu, tranh, biển số |
+| `dang_xe.py`, `o_to.py` | 8 dáng ô tô |
+| `van_tai.py`, `hai_banh.py` | Xe buýt, xe tải, taxi, xe máy, xe đạp |
+| `nha_lau.py`, `nha_pho.py` | 5 kiểu nhà |
+| `ruot.py` | Bên trong 6 loại quán |
+| `xe_day.py` | 5 kiểu xe đẩy và 14 bộ món bày bán |
+| `do_quan.py`, `khoi_mem.py` | Đồ nghề dựng hình dùng chung |
+| `nuong.py`, `khuon.py` | Nướng bóng khe, bụi, ánh đèn vào ảnh; ghép hãng từ khuôn |
+| `anh.py` | Vẽ bảng thực đơn, nhãn hàng, tranh, biển số |
 
-Mỗi mẫu nặng khoảng 50.000 tam giác, nên chỉ hợp đặt gần người chơi. Muốn rải cả phố thì cần thêm bản nhẹ để nhìn từ xa.
+Script ghi đè file trong `thuong-hieu/` của `file-blender/` và `mo-hinh/`, nên đừng sửa tay các file đó.
+
+Mỗi xe đẩy nặng từ 10.000 tam giác, một nhà hai gian đầy hàng nặng tới 156.000 tam giác, nên các mẫu này hợp đặt gần người chơi. Muốn rải cả phố thì cần thêm bản nhẹ để nhìn từ xa. `dong_goi.py` của game Làng Mùa Hội chưa đọc được các mô hình có ảnh này.
 
 Tên hãng chưa được tra nhãn hiệu chính thức. Hãy tra lại trước khi phát hành game.
 

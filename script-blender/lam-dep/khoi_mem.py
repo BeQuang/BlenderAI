@@ -266,6 +266,14 @@ class Gom:
         P = ep(f, P)
         (self.hai_ben if hai_ben else self.them)(vl, P, T, chuan(huong(f, P)))
 
+    def them_gom(self, b, do=0, dich=(0, 0, 0)):
+        """Chép mọi mảnh của một Gom khác, xoay `do` độ quanh trục đứng rồi dời."""
+        n = dau = 0
+        for P, T, N, uv, C in zip(b.P, b.T, b.N, b.uv, b.C):
+            P2, N2 = nghieng(P, N, do, "z")
+            self.them(b.vl[b.M[dau]], P2 + dich, T - n, N2, uv, C)
+            n, dau = n + len(P), dau + len(T)
+
     def tam_giac(self):
         return sum(map(len, self.T))
 

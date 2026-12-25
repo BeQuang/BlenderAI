@@ -98,6 +98,37 @@ def menu():
     phan(im, 4).save(RA / "bang-dung.png")
 
 
+def bang_gia(ten, dau, mon, nen_, chu, nhan):
+    """Bảng thực đơn hộp đèn, chữ in phẳng."""
+    im = Image.new("RGB", (1024, 512), nen_)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 1024, 100], fill=nhan)
+    d.text((512, 50), dau, fill=nen_, font=phong("PatrickHand", 74), anchor="mm")
+    for i, (t, g) in enumerate(mon):
+        x, y = 50 + i % 2 * 490, 152 + i // 2 * 84
+        d.text((x, y), t, fill=chu, font=phong("PatrickHand", 50), anchor="lm")
+        d.text((x + 432, y), g, fill=nhan, font=phong("PatrickHand", 56), anchor="rm")
+        d.line([(x, y + 38), (x + 432, y + 38)], fill=nhan, width=2)
+    im.save(RA / f"{ten}.png")
+
+
+def bao_bi():
+    """Tám nhãn hàng khô trong một ảnh (4 cột, 2 hàng), dán lên gói và hộp ở kệ."""
+    im = Image.new("RGB", (1024, 512))
+    d = ImageDraw.Draw(im)
+    ds = [("Mì tôm", "#d8402f", "#ffe08a"), ("Trà sen", "#2f6b4f", "#f3e7c4"), ("Gạo mới", "#f0e2bd", "#7a4a22"), ("Đậu đỏ", "#8c2f3a", "#ffd9c0"), ("Muối vừng", "#2e4d86", "#ffffff"), ("Bánh cốm", "#9dbb3c", "#23401b"), ("Mứt gừng", "#f09a2e", "#5a2410"), ("Cá kho", "#3a2a24", "#f2b64c")]
+    for i, (t, a, b) in enumerate(ds):
+        x, y = i % 4 * 256, i // 4 * 256
+        d.rectangle([x, y, x + 255, y + 255], fill=a)
+        d.ellipse([x + 38, y + 24, x + 218, y + 164], fill=b)
+        for k in range(3 + i % 3):
+            r = 20 + 11 * (i % 3)
+            c = (x + 128 + (k - 1.5) * 34, y + 92 + 12 * (-1) ** k)
+            (d.ellipse if i % 2 else d.rounded_rectangle)([c[0] - r, c[1] - r * .7, c[0] + r, c[1] + r * .7], **({} if i % 2 else {"radius": 8}), fill=a, outline=b, width=3)
+        d.text((x + 128, y + 206), t, fill=b, font=phong("PatrickHand", 60), anchor="mm")
+    im.save(RA / "bao-bi.png")
+
+
 def tranh():
     """Ba tranh treo tường trong một ảnh: đồi cà phê, lá, mặt trời sớm."""
     im = Image.new("RGB", (768, 340), "#efe4cf")
@@ -133,4 +164,7 @@ def bien_so():
 
 if __name__ == "__main__":
     RA.mkdir(exist_ok=True)
-    gach_bong(), vua_min(), menu(), tranh(), bien_so()
+    gach_bong(), vua_min(), menu(), tranh(), bien_so(), bao_bi()
+    bang_gia("menu-tra", "Trà ngon mỗi ngày", [("Trà sữa lá", "35"), ("Trà đào sả", "39"), ("Trà sen nhãn", "42"), ("Trà chanh dây", "32"), ("Sữa tươi mật mía", "45"), ("Matcha đậu đỏ", "45"), ("Trân châu thêm", "8"), ("Thạch lá dứa", "8")], "#fff6ec", "#4a2f3a", "#d8486f")
+    bang_gia("menu-do-an", "Ăn gì nào?", [("Gà giòn 2 miếng", "59"), ("Bánh kẹp bò", "65"), ("Cơm gà sốt", "49"), ("Mì cay", "55"), ("Khoai lắc", "29"), ("Xiên que", "25"), ("Trà tắc", "15"), ("Suất cả nhà", "199")], "#fff4d6", "#3a1c12", "#d9361e")
+    bang_gia("menu-pho", "Món nóng trong ngày", [("Phở tái", "50"), ("Phở chín", "50"), ("Bún bò", "55"), ("Bún riêu", "45"), ("Cơm tấm", "49"), ("Lẩu mắm", "250"), ("Quẩy", "5"), ("Trà đá", "5")], "#f6ead0", "#3d2115", "#8f2f1c")

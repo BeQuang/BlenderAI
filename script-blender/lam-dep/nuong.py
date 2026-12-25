@@ -101,7 +101,7 @@ def nuong(vat, ten_uv, bo, tao, co, mau, loai="EMIT", den=(), dat=True, loc=froz
     """Nướng lên ảnh co x co. bo: vật liệu không nướng và không che sáng. tao(tên vật liệu) trả về vật liệu tạm."""
     s = bpy.context.scene
     s.render.engine, s.cycles.samples, s.cycles.device = "CYCLES", mau, "CPU"
-    s.cycles.max_bounces, s.cycles.diffuse_bounces, s.cycles.sample_clamp_indirect = 4, 4, 3
+    s.cycles.max_bounces, s.cycles.diffuse_bounces, s.cycles.sample_clamp_indirect = 3, 3, 3
     im = bpy.data.images.new("nuong", co, co, float_buffer=True)
     im.colorspace_settings.name = "Non-Color"
     tam, vl = [], {}
@@ -276,8 +276,8 @@ def dung_anh_chung(glb, sau, khe=None):
     return struct.pack("<4sII", b"glTF", 2, 28 + len(h) + len(ra)) + struct.pack("<I4s", len(h), b"JSON") + h + struct.pack("<I4s", len(ra), b"BIN\0") + bytes(ra)
 
 
-def xuat(p, khe=None):
-    """khe: (ảnh, {tên: VL}) cho mô hình có bóng khe ở lớp UV thứ hai."""
+def xuat(p, khe=None, xong=None):
+    """khe: (ảnh, {tên: VL}) cho mô hình có bóng khe ở lớp UV thứ hai. xong(): sửa thêm vật liệu trước khi lưu .blend."""
     glb = kho.MO_HINH / f"{p}.glb"
     glb.parent.mkdir(parents=True, exist_ok=True)
     tam = glb.with_name("_dang-xuat.glb")
@@ -288,6 +288,8 @@ def xuat(p, khe=None):
         t = v.nut("SeparateColor")
         v.l.new(v.anh(khe[0], "Nen", False).outputs[0], t.inputs[0])
         v.bong_khe(t.outputs[0])
+    if xong:
+        xong()
     f = kho.BLEND / f"{p}.blend"
     f.parent.mkdir(parents=True, exist_ok=True)
     bpy.data.orphans_purge(do_recursive=True)

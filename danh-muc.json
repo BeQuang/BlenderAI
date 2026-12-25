@@ -133,7 +133,7 @@
     "pho-bun": "Phở, bún, cơm, bánh mì",
     "thoi-trang": "Thời trang cao cấp",
     "sieu-thi": "Siêu thị, tạp hoá",
-    "ban-dep": "Bản làm đẹp (thử)"
+    "khuon": "Khuôn chung, chưa gắn hãng"
    }
   }
  },
@@ -1019,9 +1019,55 @@
    "thuong-hieu/sieu-thi/thung-day",
    "thuong-hieu/sieu-thi/mui-ghe"
   ],
-  "ban-dep": [
-   "thuong-hieu/ban-dep/suong-som-dep",
-   "thuong-hieu/ban-dep/canh-dieu-dep"
+  "khuon": [
+   "thuong-hieu/khuon/xe-con",
+   "thuong-hieu/khuon/xe-sang",
+   "thuong-hieu/khuon/xe-the-thao",
+   "thuong-hieu/khuon/xe-mui-tran",
+   "thuong-hieu/khuon/xe-dia-hinh",
+   "thuong-hieu/khuon/xe-ban-tai",
+   "thuong-hieu/khuon/xe-mui-bat",
+   "thuong-hieu/khuon/xe-nho",
+   "thuong-hieu/khuon/xe-buyt",
+   "thuong-hieu/khuon/xe-tai",
+   "thuong-hieu/khuon/mao-taxi",
+   "thuong-hieu/khuon/tay-ga",
+   "thuong-hieu/khuon/tay-ga-co",
+   "thuong-hieu/khuon/xe-so",
+   "thuong-hieu/khuon/con-tay",
+   "thuong-hieu/khuon/mo-to",
+   "thuong-hieu/khuon/xe-dap",
+   "thuong-hieu/khuon/thung-hang",
+   "thuong-hieu/khuon/nha-lau",
+   "thuong-hieu/khuon/nha-ong",
+   "thuong-hieu/khuon/nha-ngoi",
+   "thuong-hieu/khuon/nha-tret",
+   "thuong-hieu/khuon/nha-lon",
+   "thuong-hieu/khuon/ruot-ca-phe",
+   "thuong-hieu/khuon/ruot-tra-sua",
+   "thuong-hieu/khuon/ruot-an-nhanh",
+   "thuong-hieu/khuon/ruot-pho-bun",
+   "thuong-hieu/khuon/ruot-thoi-trang",
+   "thuong-hieu/khuon/ruot-sieu-thi",
+   "thuong-hieu/khuon/xe-o",
+   "thuong-hieu/khuon/xe-mai",
+   "thuong-hieu/khuon/xe-kinh",
+   "thuong-hieu/khuon/xe-keo",
+   "thuong-hieu/khuon/xe-pho",
+   "thuong-hieu/khuon/do-ga-nuong",
+   "thuong-hieu/khuon/do-xien-nuong",
+   "thuong-hieu/khuon/do-khoai-lac",
+   "thuong-hieu/khuon/do-banh-cuon",
+   "thuong-hieu/khuon/do-banh-xeo",
+   "thuong-hieu/khuon/do-ca-phe",
+   "thuong-hieu/khuon/do-trai-cay",
+   "thuong-hieu/khuon/do-che",
+   "thuong-hieu/khuon/do-da-bao",
+   "thuong-hieu/khuon/do-banh-mi",
+   "thuong-hieu/khuon/do-ga-ran",
+   "thuong-hieu/khuon/do-xuc-xich",
+   "thuong-hieu/khuon/do-ca-vien",
+   "thuong-hieu/khuon/do-kem"
   ]
  }
 }
