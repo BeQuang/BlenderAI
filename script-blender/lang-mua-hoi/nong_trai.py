@@ -5,6 +5,7 @@ Mỗi mô hình cây là sáu gốc trồng sẵn trên một luống 4 x 3 m. C
 from nhe import *
 import cay_that
 from cay_that import *
+from mat_sau import cua_sau, ong_sau, so_sau
 
 don_canh()
 mac_dinh(nau="dat", be="tranh", xam="kim-loai", xanh_la="la-xanh", trang="la-xanh")
@@ -243,7 +244,7 @@ with k.chat("go"):
             van_dung(x0, x1, y0, s * 3.4 + .006 * (i % 2), mau(SON_) * rng_uv.uniform(.68, 1.08))
         for i in range(23):
             z = -3.4 + (i + .5) * .2957
-            k.them(np.array([(s * (4.42 + d), y, z + e) for d in (-.022, .022) for y, e in ((.2, -.144), (.2, .144), (3.8, .144), (3.8, -.144))]), [[0, 1, 2, 3][::s * -1], [4, 5, 6, 7][::s * -1][::-1]], mau(SON_) * rng_uv.uniform(.68, 1.08))
+            k.them(np.array([(s * (4.42 + d), y, z + e) for d in (-.022, .022) for y, e in ((.2, -.144), (.2, .144), (3.8, .144), (3.8, -.144))]), [[0, 1, 2, 3][::s], [4, 5, 6, 7][::-s]], mau(SON_) * rng_uv.uniform(.68, 1.08))
     # hai cánh cửa ván mở ra, nẹp chữ Z
     for s in (-1, 1):
         with k.tai(s * 1.75, 0, 3.5, s * .5):
@@ -296,6 +297,10 @@ with k.chat("tranh"):  # rơm cuộn
 with k.chat("vai"):  # bao thóc
     for i, (x, y, z) in enumerate(((2.6, .2, -.6), (3.4, .2, -.5), (3.0, .2, .3), (3.0, .5, -.4), (-3.6, .2, .4), (-3.5, .5, .3))):
         k.hop("#a8946c", x, y + .06, z, .8, .3, .5, ry=i * 1.3, vat=.12)
+# lưng nhà
+for x in (-2.4, 2.4):
+    so_sau(k, x, 1.9, -3.43, .95, .9, "van", c="#b5a88f", canh="#7a3b2f", nguong="#b5a88f")
+so_sau(k, 0, 4.4, -3.43, 1.2, 1.1, "van", c="#b5a88f", canh="#7a3b2f", nguong="#b5a88f")
 k.xong(ao=1.2, dam=.4, tia=16)
 
 k = Khoi("gieng-nuoc")  # giếng xây có mái ngói, tời quay, gàu gỗ

@@ -211,7 +211,7 @@ k.xong(ao=.3, dam=.4, dat=False)
 for so, (c, v) in enumerate(((VANG, [DO, "#bf3a2c"]), (DO, [VANG, "#dcae50"]))):  # chân người múa: quần tua, giày; gốc ở hông
     k = Khoi(f"lan-chan-{so + 1}")
     with k.chat("vai"):
-        k.tien(c, [(-.76, .085), (-.72, .115), (-.62, .145), (-.4, .155), (-.15, .145), (.02, .13)], 20, nep=.008, so_nep=9)
+        k.tien(c, [(-.76, .085), (-.72, .115), (-.62, .145), (-.4, .155), (-.15, .145), (.02, .14), (.24, .12), (.3, .05)], 20, nep=.008, so_nep=9)  # cạp quần chui hẳn vào trong thân vải
     for j, y in enumerate((-.6, -.38, -.16)):
         for d, cc in ((0, TRANG), (-.045, v)):
             a = np.linspace(0, TAU, 130, endpoint=False)

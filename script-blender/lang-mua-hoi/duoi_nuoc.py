@@ -10,6 +10,7 @@ import con_vat
 from con_vat import *
 from thu_vien import _cau
 from giam_tai import giam
+from mat_sau import cua_sau, ong_sau, so_sau
 
 don_canh()
 mac_dinh(nau="da", be="hat", xam="da", trang="hat", do="dat-nung", tim="dat-nung", vang="dat-nung", xanh_la="la-xanh")
@@ -402,6 +403,10 @@ with k.chat("dat-nung"):
         a = (i - 2) * .5
         k.ong("#c9a24e", [(math.sin(a) * .5, 14.9 + math.cos(a) * .5, 0), (math.sin(a) * .75 + .08, 14.9 + math.cos(a) * .72, 0), (math.sin(a) * .8, 14.9 + math.cos(a) * .95, 0)], [.13, .09, .01], 5)
     k.tien("#c9b98a", [(13.9, .4), (14.3, .3), (14.45, .42), (14.5, .3)], 10)
+# lưng nhà
+for x in (-8, -4, 4, 8):
+    so_sau(k, x, 3.9, -4.3, 1.9, 1.9, "song", c=SON, nguong="#8a9d97")
+cua_sau(k, 0, 1.75, -4.3, 2.2, 3.1, c=SON, canh="#6d2018", so_canh=2, bac=None)
 nhe_xong(k, dam=.45, tia=16)
 
 k = Khoi("cot-rong")  # trụ đá có rồng cuốn, ngọc sáng trên đỉnh, cao 6 m

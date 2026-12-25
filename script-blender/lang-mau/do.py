@@ -242,6 +242,8 @@ def la_the(k, p, n, co, o, sang=1.0, c="#ffffff"):
     """Một thẻ lá: quay ngẫu nhiên, pháp tuyến theo tán để bóng mềm."""
     u = dv(np.cross(n + rng.normal(0, .5, 3), rng.normal(0, 1, 3)))
     v = dv(np.cross(u, n + rng.normal(0, .35, 3)))
+    if np.cross(u, v) @ n < 0:  # mặt phải quay ra ngoài tán, không thì máy lật pháp tuyến làm lá tối đen
+        u = -u
     P = [p + (u * a + v * b) * co / 2 for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     x, y, e = (o % 2) * .5, (o // 2) * .5, .004
     k.luoi("la", P, [[0, 1, 2, 3]], mau(c) * np.clip(sang, 0, 1.3), [n] * 4, [(x + e, y + .5 - e), (x + .5 - e, y + .5 - e), (x + .5 - e, y + e), (x + e, y + e)])
@@ -253,7 +255,9 @@ def tan(k, tam, r, n, co, o, c="#ffffff"):
         d = dv(rng.normal(0, 1, 3))
         q = rng.random() ** .4
         p = tam + d * r * q
-        la_the(k, p, dv(d + [0, .45, 0]), co * rng.uniform(.8, 1.2), o, (.5 + .5 * q) * (.72 + .28 * (d[1] + 1) / 2) * rng.uniform(.88, 1.1), c)
+        sang = (.5 + .5 * q) * (.72 + .28 * (d[1] + 1) / 2)
+        hoa = o == 1  # phượng: hoa hứng nắng trên mặt tán nên sáng, lá xanh lộ ra bên dưới
+        la_the(k, p, dv(d + [0, 1.5 if hoa else .45, 0]), co * rng.uniform(.8, 1.2), 3 if hoa and d[1] < -.3 else o, (1.05 * sang ** .4 if hoa else sang) * rng.uniform(.88, 1.1), c)
 
 
 def cay_tan(ten, cao, r, o, n, goc=.28, xoe=.75, c="#ffffff", re=False):
@@ -333,7 +337,7 @@ def cay_chuoi():
     k = Khoi("bui-chuoi")
     for x, z, s in ((0, 0, 1), (.8, .4, .75), (-.5, .7, .6), (.2, -.8, .85)):
         with k.tai(x, 0, z, s=s, ry=float(rng.uniform(0, 360))):
-            k.duong("nhua", [(0, 0, 0), (.02, 1, 0), (.03, 2.1, 0)], [.15, .12, .08], n=9, c="#a3a55f", c2="#7f9448")
+            k.duong("vo-cay", [(0, 0, 0), (.02, 1, 0), (.03, 2.1, 0)], [.15, .12, .08], n=9, c="#d8c890", c2="#a9bd68")  # bẹ khô nâu ở gốc, xanh dần lên
             for i in range(8):
                 a, dai = i * 2.4, rng.uniform(1.5, 2)
                 h, ng = np.array([np.cos(a), 0, np.sin(a)]), np.array([-np.sin(a), 0, np.cos(a)])
@@ -344,8 +348,8 @@ def cay_chuoi():
                     w = .3 * np.sin(np.pi * (.1 + .88 * (j + .5) / 12)) ** .6
                     for b in (-1, 1):
                         P = [f(t0), f(t1), f(t1) + ng * b * w + [0, -.06 - rng.uniform(0, .1), 0], f(t0) + ng * b * w + [0, -.06, 0]]
-                        k.luoi("nhua", P, [[0, 1, 2, 3], [3, 2, 1, 0]], mau("#7d9a3c") * rng.uniform(.75, 1.15), [dv(np.array([0, 1, 0]) + ng * b * .3)] * 4)
-                k.duong("nhua", [f(t) + [0, .01, 0] for t in np.linspace(0, 1, 6)], np.linspace(.03, .006, 6), n=4, c="#b7bd72", nap=False)
+                        k.luoi("nhua", P, [[0, 1, 2, 3], [3, 2, 1, 0]], mau("#4d7430" if j < 10 else "#7c8038") * rng.uniform(.75, 1.15), [dv(np.array([0, 1, 0]) + ng * b * .3)] * 4)
+                k.duong("nhua", [f(t) + [0, .01, 0] for t in np.linspace(0, 1, 6)], np.linspace(.03, .006, 6), n=4, c="#92a052", nap=False)
     k.va_hop(.1, 0, .6, .6, 0, 2)
     return k
 

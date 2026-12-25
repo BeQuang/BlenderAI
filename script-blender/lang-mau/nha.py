@@ -131,9 +131,12 @@ def doc_mai(k, chat, P, L, cao_doc, nu=1, c="#ffffff"):
         F = [f[::-1] for f in F]
     k.luoi(chat, V, F, np.array(C), uv=U)
     # trần dưới mái
-    D = [P(0, 0) - ph * .05, P(1, 0) - ph * .05, P(1, 1) - ph * .05, P(0, 1) - ph * .05]
-    f = [0, 1, 2, 3] if np.cross(D[1] - D[0], D[2] - D[0]) @ ph < 0 else [3, 2, 1, 0]
-    k.luoi("go" if chat != "ton" else "kim-loai", D, [f], "#5d4630" if chat != "ton" else "#8c9192")
+    m = 6 if nu > 1 else 1  # mái võng thì trần võng theo, trần phẳng sẽ trồi lên trên ngói
+    D = [np.asarray(P(u, t)) - ph * .05 for t in np.linspace(0, 1, m + 1) for u in ss]
+    G = [[a, a + 1, a + nu + 2, a + nu + 1] for i in range(m) for j in range(nu) for a in [i * (nu + 1) + j]]
+    if np.cross(D[1] - D[0], D[nu + 2] - D[0]) @ ph > 0:
+        G = [g[::-1] for g in G]
+    k.luoi("go" if chat != "ton" else "kim-loai", D, G, "#5d4630" if chat != "ton" else "#8c9192")
 
 
 def mai_hai_doc(k, w, d, y, len_, chat="ngoi", dua=.5, hoi=.35, c="#ffffff", tuong="voi", ct="#ffffff", lech=0.0):

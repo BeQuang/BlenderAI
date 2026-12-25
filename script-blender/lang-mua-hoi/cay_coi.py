@@ -281,8 +281,14 @@ for i, ds in enumerate(([(0, 0, 9, 30), (9, 3, 7, 20), (-9, -2, 6, 15)], [(0, 0,
         soc = np.sin(np.arctan2(P[:, 0], P[:, 2]) * 9 + n * 4) * .05 * (1 - np.abs(P[:, 1]))
         V = P * (1 + .16 * n + soc)[:, None] * (r, h, r * .8) + (x, 0, z)
         V[:, 1] = np.maximum(V[:, 1], -2)
-        doc = np.clip(P[:, 1] * 1.3 + n * .5 + rng.uniform(-.12, .12, len(P)), 0, 1)
-        A = tron("#9a988c", "#cfc8b4", np.clip(.5 + n, 0, 1))
-        k.them(V, F, A * (1 - doc[:, None]) + mau("#4f8a45") * doc[:, None])
+        doc = P[:, 1] * 1.3 + n * .5 + rng.uniform(-.12, .12, len(P))
+        # cây bám từng đám trên ngọn và trong khe, vách đứng trơ đá có vệt nước đen chảy dọc
+        dam_ = np.sin(P @ (9, 5, 3) + n * 7) + np.sin(P @ (-4, 7, 11) + 1.7)
+        doc = np.clip((doc - .42 + dam_ * .2 - soc * 3) * 2.6, 0, 1)
+        vet = np.clip(np.sin(np.arctan2(P[:, 0], P[:, 2]) * 23 + n * 6) * 1.6 - .5, 0, 1) * .4
+        A = tron("#8b887c", "#b9b3a2", np.clip(.5 + n, 0, 1)) * (1 - vet[:, None])
+        X = tron("#33502a", "#5a7038", np.clip(.5 + dam_ * .3, 0, 1))
+        with k.chat("da", co=max(r, h * .5) * .9):  # vân đá theo cỡ núi, không lặp lấm tấm
+            k.them(V, F, A * (1 - doc[:, None]) + X * doc[:, None])
     k.xong(ao=8, dam=.6, tia=12, dat=False, goc_nhon=60)
 xuat("cay-coi", 1.15)

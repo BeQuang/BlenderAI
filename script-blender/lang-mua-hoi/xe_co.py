@@ -125,7 +125,7 @@ with k.o("mau"), k.chat("vai"):
     for s in (1, -1):  # hông mui
         P = [(s * .475, y - .05, z) for y, z in MX[:6]] + [(s * .465, .98, .26)]
         F = [[6, i, i + 1] for i in range(5)]
-        k.them(P, F if s < 0 else [f[::-1] for f in F], "#e4e4e0").them([(x - s * .006, y, z) for x, y, z in P], F if s > 0 else [f[::-1] for f in F], "#8d8d88")
+        k.them(P, F if s > 0 else [f[::-1] for f in F], "#e4e4e0").them([(x - s * .006, y, z) for x, y, z in P], F if s < 0 else [f[::-1] for f in F], "#8d8d88")
 with k.chat("thep"):
     for i in (0, 2, 4, 6, 8):
         y, z = MX[i]
@@ -375,7 +375,7 @@ with k.chat("son"):  # vảy vẽ dọc mạn
             z = -4.6 + i * .36
             w, y0, y1 = B(z)
             V = [(s * (B(z + d)[0] + .012 - .05 * (h < -.15)), y1 - .07 + h, z + d) for d, h in ((-.17, 0), (-.13, -.12), (0, -.19), (.13, -.12), (.17, 0))]
-            k.them(V, [[0, 1, 2, 3, 4]] if s > 0 else [[4, 3, 2, 1, 0]], (THEP, "#2e6a5c")[i % 2])
+            k.them(V, [[4, 3, 2, 1, 0]] if s > 0 else [[0, 1, 2, 3, 4]], (THEP, "#2e6a5c")[i % 2])
 
 
 rong(k, [(.72, 5.55, .22), (1.05, 6.0, .26), (1.5, 6.32, .25), (1.95, 6.42, .22), (2.35, 6.62, .20)], SON, "#a93a2a", THEP)
@@ -448,7 +448,7 @@ def canh_quat(k, R, w, c, dau_c, n, y0=.0, xoan=.5, goc=.10):
                     V.append((e * b / 2 * math.cos(g) - d * b * math.sin(g), u * R, e * b / 2 * math.sin(g) + d * b * math.cos(g)))
                     C.append(mau(dau_c if u > .9 else c))
             F = [[6 * a + j, 6 * a + (j + 1) % 6, 6 * a + 6 + (j + 1) % 6, 6 * a + 6 + j] for a in range(6) for j in range(6)] + [[5, 4, 3, 2, 1, 0], [36 + j for j in range(6)]]
-            k.them(V, [f[::-1] for f in F], np.array(C))
+            k.them(V, F, np.array(C))
 
 
 k = Khoi("canh-quat")
@@ -469,7 +469,7 @@ for s in (1, -1):
             V.append((s * u * 4.6, 2.6 - .20 * u + phong * .8, zt + (zs - zt) * q))
             C.append(mau("#ffffff") * (.62 if j == 0 else (1 if q < .7 else .9)))
     F = [[m * i + j, m * i + j + 1, m * i + m + j + 1, m * i + m + j] for i in range(n - 1) for j in range(m - 1)]
-    F = F if s > 0 else [f[::-1] for f in F]
+    F = F if s < 0 else [f[::-1] for f in F]
     with k.o("mau"), k.chat("vai"):
         k.them(V, [f[::-1] for f in F], np.array(C) * .72).them([(a, b + .008, c) for a, b, c in V], F, np.array(C))
     with k.chat("nhua"), k.chi("gan"):

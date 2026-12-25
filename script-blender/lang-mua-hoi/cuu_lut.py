@@ -205,7 +205,7 @@ with k.chi("xa"), k.chat("go-tron"):  # bản xa: cột, tay vịn gộp thành 
 nhe_xong(k, ao=.8, dam=.7, tia=14, dat=False)
 
 k = Khoi("thung-mi")  # thùng mì tiếp tế: bìa các tông, băng keo, nhãn in
-with k.chat("dat-nung"):
+with k.chat("vua-min", co=.35):  # bìa phẳng, chỉ gợn nhẹ
     k.hop("#a5855a", 0, .215, 0, .59, .42, .43, vat=.004)
     for s in (-1, 1):  # hai nắp trên, khe giữa
         k.hop("#ac8c60", 0, .4275, s * .1085, .594, .005, .213, vat=.0015)

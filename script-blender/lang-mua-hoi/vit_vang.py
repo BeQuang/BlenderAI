@@ -128,7 +128,7 @@ with k.chat("long"):
     k.tien(VANG, [(-.175, .2, .205, 0, -.03), (-.16, .222, .228, 0, -.03), (-.1, .232, .243, 0, -.03), (0, .238, .25, 0, -.03), (.12, .222, .232, 0, -.03), (.21, .165, .175, 0, -.03), (.265, .09, .1, 0, -.035), (.29, .02, .02, 0, -.04)], 18)
     for a in (-.5, 0, .5):
         k.ong(VANG2, [(a * .05, .27, -.04), (a * .12, .35, -.06), (a * .22, .39, -.1)], [.03, .024, .004], 6)
-with k.chat("vai"):
+with k.chat("vai", co=.25):
     k.tien(VANG2, [(-.185, .205, .21, 0, -.03), (-.15, .23, .235, 0, -.03)], 18, dau=False)
     for y0, d, rong, c in ((.035, .17, .13, CAM), (.0, .13, .11, "#a34e1e")):  # mỏ vải nhồi
         H = [[(rong * u * (1 - .2 * t) * math.sqrt(max(.02, 1 - max(0, (t - .4) / .6) ** 2)), y0 + .03 * (1 - t) * (1 - u * u) + .02 * t * t, .185 + d * t + .03 * (1 - u * u) * (1 - t)) for u in np.linspace(-1, 1, 7)] for t in np.linspace(0, 1, 6)]
@@ -162,7 +162,7 @@ def mot_bao(x, y, z, w, h, d, c, lac):
             r = 1 + .035 * math.sin(5 * u + 3 * a + lac * 9)
             V.append((x + u * w * .5, y + h * .5 * np.sign(sn) * abs(sn) ** .75 * (.10 + .9 * e ** .6) * r - .02 * abs(u) ** 3, z + d * .5 * np.sign(cs) * abs(cs) ** .8 * (.82 + .18 * e) * r + lac * .02 * u))
     k.them(V, [[i * m + j, (i + 1) * m + j, (i + 1) * m + (j + 1) % m, i * m + (j + 1) % m] for i in range(n - 1) for j in range(m)] + [list(range(m)), list(range((n - 1) * m, n * m))[::-1]], c, lech=.07)
-with k.chat("vai", co=2.0):
+with k.chat("vai", co=.9):
     for h, n in ((0, 5), (1, 5), (2, 4), (3, 3)):
         for i in range(n):
             x = (i - (n - 1) / 2) * (.57 if h == 1 else .615)

@@ -74,15 +74,17 @@ from thu_vien import _cau as bau_
 def than(x, y, z, r):
     P, F = bau_(3)
     P = np.array(P)
-    d = np.full(len(P), 1.25)
-    for _ in range(15):  # chặt phẳng theo thớ vỡ
+    d, mat_ = np.full(len(P), 1.25), np.zeros(len(P), int)
+    sac = rr.uniform(.8, 1.35, 16)
+    for m_ in range(15):  # chặt phẳng theo thớ vỡ
         n = rr.normal(size=3); n /= np.linalg.norm(n)
         t = P @ n
-        d = np.where(t > .05, np.minimum(d, float(rr.uniform(.72, 1.0)) / np.maximum(t, .05)), d)
+        q = np.where(t > .05, float(rr.uniform(.72, 1.0)) / np.maximum(t, .05), 9)
+        mat_, d = np.where(q < d, m_ + 1, mat_), np.minimum(d, q)
     P = P * d[:, None] * (r, r * .84, r) + (x, y, z)
     G = np.concatenate([P[f] for f in F])
-    k.them(G, [[3 * i, 3 * i + 1, 3 * i + 2] for i in range(len(F))], np.repeat([mau("#1b1b1d") * float(rr.uniform(.75, 1.5)) for _ in F], 3, 0))
-with k.chat("son"):
+    k.them(G, [[3 * i, 3 * i + 1, 3 * i + 2] for i in range(len(F))], np.repeat([mau("#1b1b1d") * sac[mat_[f[0]]] for f in F], 3, 0))  # mỗi mặt vỡ một sắc, không lốm đốm từng tam giác
+with k.chat("da", co=.35):
     for x, y, z, r in ((0, .31, 0, .32), (.31, .19, .1, .2), (-.28, .18, .14, .19), (.03, .19, -.27, .2)):
         with k.chi("gan"):
             than(x, y, z, r)

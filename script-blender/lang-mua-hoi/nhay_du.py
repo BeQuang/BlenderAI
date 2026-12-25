@@ -10,10 +10,10 @@ TRANG, DEN, CAM, XANH, VANG, GO = "#dedbd0", "#26282b", "#c0692f", "#33618f", "#
 
 def ba_lo_du(k, c, o="goc", s=1.0):
     """Ba lô dù: khoang chính và khoang dù phụ có nắp gập, dây đùi, tay giật; lưng áp mặt z = 0."""
-    with k.chat("vai"), k.o(o):
+    with k.chat("vai", co=.3), k.o(o):
         k.nan([((0, -.03, -.095), (.165, .17, .085), 0, c), ((0, .13, -.085), (.15, .1, .07), 0, c), ((0, -.14, -.09), (.15, .09, .08), 0, c), ((0, .2, -.06), (.12, .06, .05), 0, c)], luoi=.02, muot=5, giu=.45)
         k.hop(c, 0, .055, -.175, .25, .13, .02, rx=.08, vat=.008).hop(c, 0, -.1, -.182, .25, .16, .02, rx=-.06, vat=.008)  # nắp gập
-    with k.chat("vai"):
+    with k.chat("vai", co=.3):
         for q in (-1, 1):
             k.ong(DEN, [(q * .1, .235, -.05), (q * .125, .22, -.012), (q * .13, .05, -.012), (q * .12, -.15, -.016), (q * .1, -.2, -.05)], .02, 7, det=.25)
             k.hop(DEN, q * .06, -.02, -.187, .02, .36, .008, vat=.002)

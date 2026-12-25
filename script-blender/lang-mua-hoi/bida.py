@@ -3,6 +3,7 @@
 Chạy: python3 bida.py  rồi  python3 dong_goi.py
 """
 from nhe import *
+from mat_sau import cua_sau, ong_sau, so_sau
 
 don_canh()
 mac_dinh(nau="go-tron", xanh_la="vai", trang="voi", xam="be-tong", be="voi")
@@ -155,6 +156,9 @@ with k.chat("nhua"):  # ghế đẩu nhựa thành từng bộ
                     k.ong(c, [(x + a * .12, .55, z + b * .12), (x + a * .165, .15, z + b * .165)], [.026, .02], 4)
                 k.hop(c, x + a * .145, .3, z, .015, .035, .29, vat=.004).hop(c, x, .3, z + a * .145, .29, .035, .015, vat=.004)
 k.mau_san = {"mau": "#2b4a3a"}
+# lưng nhà
+for x in (-2.4, 2.4):
+    so_sau(k, x, 2.0, -3.97, 1.2, .95, "van", c="#6d4a32")
 k.xong(dam=.25, tia=2, dat=False)
 
 xuat("bida", 1.0)

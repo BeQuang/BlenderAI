@@ -4,6 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from pho_that import *
+from mat_sau import cua_sau, ong_sau, so_sau
 
 don_canh()
 mac_dinh(nau="go-tron", be="voi", trang="voi", xam="be-tong")
@@ -119,5 +120,8 @@ with k.chat("son"):
         k.tien("#3d4a44", [(2.86, .15), (2.9, .12), (2.96, .04), (2.99, .02)], 8, tam=(x, .9))
         with k.o("sang"):
             k.cau("#ffe6b4", x, 2.85, .9, .045, .055, .045, 1)
+# lưng nhà
+so_sau(k, -1.4, 2.0, -1.98, 1.1, .9, "kinh", c="#7d6a55")
+cua_sau(k, 1.4, .2, -1.98, .9, 2.0, c="#7d6a55", canh="#5a6d66")
 nhe_xong(k, dam=.4, tia=8)
 xuat("pho-phuong", cach=26)

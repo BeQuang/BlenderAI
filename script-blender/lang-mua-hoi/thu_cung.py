@@ -15,18 +15,18 @@ mac_dinh(tat="long", toi="son")
 
 # ----- Chó Vàng: cao 0,9 m, ngực trắng, tai cụp, vòng cổ đỏ -----
 V, KEM = "#b9803f", "#e9dcc4"
-LONG_CHO = [((0, .35, .1), (.09, .065, .4), KEM, .4), ((0, .45, .31), (.075, .16, .07), KEM, .35), ((0, .69, .53), (.045, .04, .09), KEM, .45), ((0, .6, -.1), (.05, .05, .35), "#8f5c2c", .6)]
+LONG_CHO = [((0, .36, .1), (.045, .06, .4), KEM, .3), ((0, .47, .31), (.055, .15, .08), KEM, .3), ((0, .69, .53), (.045, .04, .09), KEM, .45), ((0, .6, -.1), (.05, .05, .35), "#8f5c2c", .6)]
 k = Khoi("thu-cho-than")
-cho_ta(k, V, LONG_CHO, o="goc", tai_cup=True, duoi=False)
-gian(k, 1.12, y=(.25, .87))
+cho_ta(k, V, LONG_CHO, o="goc", tai_cup=True, duoi=False, vai_z=.15, hong_z=-.27)
+gian(k, 1.1, y=(.265, .85))
 nhe_xong(k, dam=.3, tia=8, dat=False)
 k = Khoi("thu-cho-chan")
 chan_cho(k, V, KEM, o="goc", dai=.358, s=1.05)
-gian(k, 1.25, 1.1)
+gian(k, 1.18, 1.1)
 nhe_xong(k, dam=.2, tia=4, dat=False)
 k = Khoi("thu-cho-duoi")
 with k.chat("long", co=.7):
-    duoi_long(k, [(0, 0, .0), (0, .11, -.09), (0, .22, -.1), (0, .3, -.05), (0, .325, .02)], [.03, .037, .038, .032, .01], c=V, c2=KEM, n=80, dai=.075)
+    duoi_long(k, [(0, 0, .0), (0, .11, -.09), (0, .22, -.1), (0, .3, -.05), (0, .325, .02)], [.03, .037, .038, .032, .01], c=V, c2=KEM, n=80, dai=.055)
 gian(k, .9, .85, (-.02, .36))
 nhe_xong(k, dam=0, dat=False)
 
@@ -36,10 +36,10 @@ k = Khoi("thu-meo-than")
 with k.tai(0, 0, -.02, s=1.24):
     meo_muop(k, M, M2, TR, o="goc", chan_lien=False, duoi=False, tron="#c9a033")
     with k.chat("vai", co=.3):
-        k.vanh("#2f6b4c", 0, .385, .18, .049, .006, rx=.5, canh=22, ngang=6)
+        k.vanh("#2f6b4c", 0, .372, .184, .05, .005, rx=.5, canh=22, ngang=6)
     with k.chat("dong"):
-        k.cau("#c09a45", 0, .357, .227, .011, muc=2)
-gian(k, 1.12, 1.04, (.2, .71))
+        k.cau("#c09a45", 0, .343, .234, .01, muc=2)
+gian(k, 1.12, 1.04, (.2, .67))
 nhe_xong(k, dam=.25, tia=8, dat=False)
 k = Khoi("thu-meo-chan")
 chan_cho(k, M, TR, o="goc", dai=.262, s=.78, tg=560)
@@ -56,12 +56,12 @@ k = Khoi("thu-vit-than")
 with k.tai(0, 0, .0, s=1.22):
     gia_cam(k, "vit", o="goc", duoi=False, y=.232, nen=NGA, toi="#d5ccb8", mo_mau="#d18a2f")
     with k.chat("vai", co=.3):
-        k.vanh("#3f6f94", 0, .405, .178, .041, .0055, rx=.12, canh=20, ngang=6)
+        k.vanh("#3f6f94", 0, .387, .17, .041, .0055, rx=.12, canh=20, ngang=6)
         for s in (1, -1):  # nơ thắt trước cổ
-            V, F = loft([(.0, .400, .222, .006, .008, .008), (s * .018, .401, .226, .008, .014, .013), (s * .043, .402, .222, .007, .021, .02), (s * .047, .402, .221, .003, .017, .016)], 10, 2)
+            V, F = loft([(.0, .382, .214, .006, .008, .008), (s * .018, .383, .218, .008, .014, .013), (s * .043, .384, .214, .007, .021, .02), (s * .047, .384, .213, .003, .017, .016)], 10, 2)
             k.them(V, F, "#3f6f94")
-        k.cau("#335d7e", 0, .4, .225, .009, .01, .008, 2)
-gian(k, 1.02, .93, (.14, .75))
+        k.cau("#335d7e", 0, .382, .217, .009, .01, .008, 2)
+gian(k, 1.02, .93, (.14, .69))
 nhe_xong(k, dam=.25, tia=8, dat=False)
 k = Khoi("thu-vit-chan")
 with k.chat("son"):

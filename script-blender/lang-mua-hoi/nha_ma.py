@@ -445,7 +445,8 @@ with k.chat("kinh"), k.o("den"):
     for i in range(6):
         w = 2.7 / 6
         if i != 3:
-            tam(k, tron("#6d4a22", "#b98a3e", rgb.random()), -1.35 + (i + .5) * w, 3.58, .06, w, .42)
+            ck = tron("#6d4a22", "#b98a3e", rgb.random())
+            tam(k, ck, -1.35 + (i + .5) * w, 3.58, .06, w, .42), tam(k, ck * .8 if not isinstance(ck, str) else ck, -1.35 + (i + .5) * w, 3.58, .055, w, .42, math.pi)
 with k.chat("dong"):
     for s in (-1, 1):
         k.hop(DONG, s * .16, 1.42, .14, .1, .34, .012, vat=.004)

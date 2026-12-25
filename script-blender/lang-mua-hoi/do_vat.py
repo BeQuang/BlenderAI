@@ -802,7 +802,7 @@ hoan_tat(k, .3, .4)
 k = Khoi("vit")  # nổi trên mặt nước: đáy thân ở dưới y = 0
 k.mau_san = {"long": "#b0926a"}
 gia_cam(k, "vit", y=.07)
-gian(k, y=(-.042, .448))
+gian(k, y=(-.042, .412))
 hoan_tat(k, .3, .4, dat=False)
 
 k = Khoi("ga-trong")  # chân rời, khớp ở (+-.07, .27)

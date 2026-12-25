@@ -518,7 +518,7 @@ def rong(k, S, da, vay, vang):
             for s in (1, -1):
                 for a in (.1, .75):
                     k.cau(vay, s * math.cos(a) * r * .93, y + math.sin(a) * tz * r * .93, z - math.sin(a) * ty * r * .93, .025, r * .30, r * .34, 1, xoay_=(math.atan2(-ty, tz), 0, s * a))
-            k.them([(e, y + tz * r * .9 + ty * d * r * .8 + tz * h * r, z - ty * r * .9 + tz * d * r * .8 - ty * h * r) for e, d, h in ((.02, -.5, 0), (-.02, -.5, 0), (0, .6, 0), (0, -.65, .75))], [[0, 2, 3], [2, 1, 3], [1, 0, 3], [0, 1, 2]], "#2e6a5c")
+            k.them([(e, y + tz * r * .9 + ty * d * r * .8 + tz * h * r, z - ty * r * .9 + tz * d * r * .8 - ty * h * r) for e, d, h in ((.02, -.5, 0), (-.02, -.5, 0), (0, .6, 0), (0, -.65, .75))], [[3, 2, 0], [3, 1, 2], [3, 0, 1], [2, 1, 0]], "#2e6a5c")
 
 
 def dau_rong(k, x, y, z, g, da, vang, rx=0.0):

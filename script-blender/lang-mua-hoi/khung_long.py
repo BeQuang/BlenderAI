@@ -7,6 +7,7 @@ Con nào cũng nhìn về +z. Chân, hàm, cổ, cánh tách riêng để game c
 import con_vat
 from con_vat import *
 from giam_tai import giam
+from mat_sau import cua_sau, ong_sau, so_sau
 
 don_canh()
 mac_dinh(tat="da-thu", trang="dat-nung", toi="da-thu", xanh_la="da-thu")
@@ -535,6 +536,10 @@ with k.chat("go-tron", co=1.2):
 with k.chat("go-tron", co=.6):
     for i in range(6):
         k.hop(GO, 0, 5.62 + i * .21, 4.56, 2 * math.sqrt(max(.05, .55 - (i * .21 - .53) ** 2)), .15, .05, rx=.5, vat=.008)
+# lưng nhà
+for x in (-4.2, 4.2):
+    so_sau(k, x, 2.7, -5.1, 1.9, 1.3, "kinh", c=GO, nguong=GO)
+cua_sau(k, 0, .47, -5.19, 1.9, 2.5, c=GO, canh="#5f4a36", so_canh=2, bac=None)
 k.xong(dam=.35, tia=20)
 
 

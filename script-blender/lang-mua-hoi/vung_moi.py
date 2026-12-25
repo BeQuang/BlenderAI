@@ -19,6 +19,7 @@ MAU = ("#e23b3b", "#ffb52e", "#4fae4a", "#2f7fd6", "#8a5fd0", "#ef7fa6")
 GO, GO2, TRANH, TUYET = "#8a5a36", "#6b4028", "#c9a45c", "#f3f8fc"
 
 from xe_that import den_tron, bien_so_xe
+from mat_sau import cua_sau, ong_sau, so_sau
 
 
 def chan_bun(k, x0, x1, y, z, r, a0, a1, rz=None, mep=.045, o="mau", c="#ffffff"):
@@ -272,6 +273,12 @@ with k.chat("thep"):
     with k.chi("gan"):
         for x in (-9.7, 9.7):
             ong_nuoc(k, x, 6.28, .1, 5.9)
+# lưng nhà
+for x in (-6.7, 0, 6.7):
+    so_sau(k, x, 3.2, -6.1, 2.6, .9, "kinh", c="#5f6a6c", chat="ton", kinh="nhua")
+cua_sau(k, 1.9, 0, -6.1, 1.1, 2.15, c="#5f6a6c", chat="ton", canh="#55706e")
+for x in (-9.6, 9.6):
+    ong_sau(k, x, -6.12, .1, 5.7, chat="ton")
 k.xong(dam=.4, tia=6)
 
 k = Khoi("bon-dau")  # bồn chứa dầu: tôn hàn từng vòng, thang xoắn, lan can nóc
@@ -700,6 +707,9 @@ with k.chat("la-xanh"):  # vòng lá thông
         k.la("#2c4a2c", (math.cos(a) * .24, 1.95 + math.sin(a) * .24, 3.2), (math.cos(a + 1.1), math.sin(a + 1.1), .35 * (1 if i % 2 else -.1) + .2), .17, .05, "#4f6f42", .3)
 with k.chat("vai"):
     k.cau("#9c2f26", 0, 1.72, 3.24, .06, muc=1)
+# lưng nhà
+for x in (-1.8, 1.8):
+    so_sau(k, x, 1.95, -3.17, 1.15, .95, "kinh", c="#5f4430", nguong="#5f4430")
 k.xong(dam=.5, tia=8)
 
 k = Khoi("nguoi-tuyet")

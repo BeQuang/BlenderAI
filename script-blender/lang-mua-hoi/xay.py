@@ -137,8 +137,8 @@ with k.chat("go-tron"):
         y1, y0 = cao(t) + .07, np.maximum(cao(t) - .24, -.02)
         z = -1.5 + t * 3
         V = np.concatenate([np.c_[np.full(15, s * .72 + dx), y, z] for dx, y in ((-.028, y0), (.028, y0), (.028, y1), (-.028, y1))])
-        F = [[a * 15 + i, ((a + 1) % 4) * 15 + i, ((a + 1) % 4) * 15 + i + 1, a * 15 + i + 1][::-1] for a in range(4) for i in range(14)]
-        F += [[0, 15, 30, 45], [14, 59, 44, 29]]
+        F = [[a * 15 + i, ((a + 1) % 4) * 15 + i, ((a + 1) % 4) * 15 + i + 1, a * 15 + i + 1] for a in range(4) for i in range(14)]
+        F += [[45, 30, 15, 0], [29, 44, 59, 14]]
         V2 = V[np.concatenate(F)]  # tách đỉnh cho cạnh sắc
         k.them(V2, [[4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3] for i in range(len(F))], GO)
         with k.o("mau"):  # tay vịn bầu dẹt
@@ -249,7 +249,7 @@ with k.o("mau"), k.chat("vai"):  # đệm che lò xo, may từng múi, phồng n
             V.append((r * math.sin(a), y - .010 * (1 - q) - .004 * math.cos(a * 11), r * math.cos(a))); C.append(np.full(3, .62 if q == 0 else .97))
     k.them(V, [[i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j] for i in range(5) for j in range(n)], np.array(C))
 with k.chat("cao-su"):
-    k.tien("#1d1f22", [(.432, .0), (.43, .5), (.436, .93)], 32, dau=False)
+    k.tien("#1d1f22", [(.418, .0), (.417, .5), (.423, .93)], 32, dau=False)  # mặt dưới phải nằm dưới mặt trên
     k.tien("#24272a", [(.436, .955), (.425, .5), (.424, .002)], 32, dau=False)
 with k.chat("son"), k.chi("gan"):  # vòng đích in trên bạt
     k.tien("#c9c6b8", [(.4285, .33), (.4285, .30)], 32, dau=False)

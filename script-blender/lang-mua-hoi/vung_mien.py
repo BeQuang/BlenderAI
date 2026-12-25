@@ -5,8 +5,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nhe import *
 import cay_that
+import con_vat
 from cay_that import *
 from do_vung import *
+from mat_sau import cua_sau, ong_sau, so_sau
 
 don_canh()
 mac_dinh(nau="go", be="voi", trang="voi", xam="be-tong", do="dat-nung", vang="tranh", xanh_la="la-xanh")
@@ -93,6 +95,10 @@ with k.chat("dat-nung"):  # ngô treo hiên thành chùm
                 k.ong("#d19a2c", [(x + math.sin(a) * .03, 3.24, 3.6 + math.cos(a) * .03), (x + math.sin(a) * .06, 3.08, 3.6 + math.cos(a) * .06), (x + math.sin(a) * .05, 2.94 - .03 * q, 3.6 + math.cos(a) * .05)], [.012, .032, .014], 4, lech=.25)
     k.tien("#6d4a35", [(.4, .24), (.65, .36), (1.0, .36), (1.22, .24), (1.26, .28)], 10, tam=(3.4, 3.2))
 k.bam_bui = .5
+# lưng nhà
+for x in (-2.5, 2.5):
+    so_sau(k, x, 2.35, -2.88, .65, .6, "song", c="#4b382a", nguong="#4b382a")
+cua_sau(k, 0, .4, -2.88, .95, 1.9, c="#4b382a", canh="#5d4532", bac=None)
 nhe_xong(k)
 
 k = Khoi("nha-san-nhe")  # nhà sàn dựng nhẹ để đặt nhiều căn
@@ -138,6 +144,9 @@ with k.chat("go-tron"):
     for s in (1, -1):
         k.hop(COT_, 2.6 + s * .68, 1.03, 3.86, .07, .15, 2.35, rx=.96, vat=.01)
 mai_la(k, 10, 8.2, 3.05, 4.2, 4.32, 5, buoc=.33)
+# lưng nhà
+for x in (-1.9, 1.9):
+    so_sau(k, x, 3.45, -3.04, .95, .8, "van", c=COT_, canh="#6d5640", nguong=COT_)
 nhe_xong(k)
 
 k = Khoi("nha-rong")  # nhà rông cao vút
@@ -382,6 +391,10 @@ for x in (-4.4, 0, 4.4):
 mai_ngoi(k, 19.5, 14.5, 2.4, 13, 5, up=1.2, cot=.8, hang=4, c1="#a8492e", o="goc", dau_dao=1, bo="#d9c39a")
 hop_nhe(k, "#9a3a28", 0, 7.5, 0, 10, 1.2, 5)
 mai_ngoi(k, 13, 8, 2.2, 8, 8, up=1, cot=.8, hang=3, c1="#a8492e", o="goc", dau_dao=.9, bo="#d9c39a")
+# lưng nhà
+for x in (-4.4, 0, 4.4):
+    so_sau(k, x, 2.9, -5, 1.9, 1.5, "song", c="#5a2e16", chat="go", nguong="#b9b1a2")
+hop_nhe(k, "#b9b1a2", 0, 1.25, -5.03, 14.1, .5, .1)
 nhe_xong(k, ao=1.8)
 k = Khoi("tuong-phat")
 k.tien("#c9b8a0", [(0, 5.5), (1.2, 5.2), (1.3, 4.4), (2, 4.2)], 16)
@@ -512,11 +525,25 @@ for ten, w, h, t in (("thap-cham-1", 7, 13, 4), ("thap-cham-2", 4.6, 8, 3)):
     thap_cham(k, w, h, t)
     nhe_xong(k)
 k = Khoi("tuong-do")  # tường gạch đổ
-for i in range(9):
-    h = (2.4, 2.9, 2.6, 1.8, 1.2, 1.5, .8, .5, .3)[i]
-    hop_nhe(k, "#a0573a", -3.6 + i * .9, h / 2, 0, .9, h, .9, lech=.12)
-for i in range(7):
-    hop_nhe(k, "#8f4a30", rng.uniform(-3, 4), .18, rng.uniform(.8, 2), .6, .36, .4, ry=rng.uniform(0, 3), lech=.12)
+gv = np.random.default_rng(14)
+with k.chat("gach"):  # tường xây gạch, đầu tường sứt từng bậc
+    H = np.interp(np.arange(18) / 2, range(9), (2.4, 2.9, 2.6, 1.8, 1.2, 1.5, .8, .5, .3)) + gv.uniform(-.16, .16, 18)
+    H[3] = 2.9
+    for i, h in enumerate(H):
+        hop_nhe(k, "#96604a", -3.825 + i * .45, h / 2, 0, .45, h, .42, lech=.08)
+with k.chat("voi"):  # mảng vữa trát còn sót
+    for x, y, w, h in ((-3.3, .75, 1.35, 1.5), (-2.3, .5, .8, 1.0), (-3.55, 1.75, .8, .6), (-.7, .4, 1.3, .8)):
+        for q in (1, -1):
+            hop_nhe(k, "#b9ae98", x, y, q * .215, w, h, .03, rz=gv.uniform(-.05, .05))
+with k.chat("dat-nung"):  # gạch rời trên đầu tường và dưới đất
+    for i in range(1, 17, 2):
+        k.hop("#96543c", -3.825 + i * .45 + gv.uniform(-.1, .1), H[i] + .032, gv.uniform(-.08, .08), .21, .065, .1, ry=gv.uniform(-.5, .5), vat=.005, lech=.15)
+    for i in range(26):
+        k.hop("#8c5039", gv.uniform(-3, 4), .05, .3 + abs(gv.normal(0, .55)), .21, .065, .1, rx=gv.uniform(-.5, .5), ry=gv.uniform(0, 3), rz=gv.uniform(-.4, .4), vat=.005, lech=.2)
+with k.chat("gach"):  # tảng tường vỡ
+    for i in range(3):
+        hop_nhe(k, "#8c5a45", gv.uniform(-2, 3.4), .16, gv.uniform(.9, 1.7), .6, .36, .42, ry=gv.uniform(0, 3), rx=.15, lech=.1)
+[rng.uniform(0, 1) for _ in range(21)]  # giữ nhịp số ngẫu nhiên cho các mẫu sau
 nhe_xong(k, tia=8)
 k = Khoi("tuong-da")  # tượng voi đá canh lối
 D = "#9a9484"
@@ -525,9 +552,25 @@ k.nan([((0, 1.6, -.2), (.7, .7, 1.05), 0, D), ((0, 2.0, 1), (.5, .55, .5), 0, D)
 k.ong(D, [(0, 1.9, 1.4), (0, 1.4, 1.7), (0, .9, 1.7), (0, .8, 1.95)], [.2, .16, .12, .08], 7)
 nhe_xong(k, tia=8)
 k = Khoi("cua-hang")  # cửa hang đá
+gv, ds = np.random.default_rng(8), []
 for i in range(11):
     a = math.pi * i / 10
-    k.cau("#8f8a80", -math.cos(a) * 3.6, math.sin(a) * 4.0, rng.uniform(-.4, .4), rng.uniform(1.2, 1.8), rng.uniform(1.1, 1.6), 1.7, 1, lech=.15)
+    ds.append(((-math.cos(a) * 3.6, math.sin(a) * 4.0, rng.uniform(-.4, .4)), (rng.uniform(1.2, 1.8), rng.uniform(1.1, 1.6), 1.7), gv.uniform(-.8, .8), "#8f8a80"))
+for x, y, z, r in ((-4.3, .6, .5, 1.25), (4.2, .5, .6, 1.3), (-3.1, 3.0, .1, 1.4), (2.6, 3.7, -.2, 1.5), (4.0, 1.9, -.3, 1.35), (.4, 4.6, -.2, 1.35)):  # tảng đá lệch cỡ phá đều
+    ds.append(((x, y, z), (r * gv.uniform(.9, 1.15), r * gv.uniform(.8, 1.1), r), gv.uniform(-1, 1), "#8f8a80"))
+P, F = [], []
+for t, r, q, _ in ds:
+    v, f = con_vat.bau(t, r, (0, 0, q))
+    F += [[b + sum(map(len, P)) for b in m] for m in f]; P.append(v)
+V, F = con_vat._tam(np.concatenate(P), F, ("REMESH", {"mode": "VOXEL", "voxel_size": .16}), ("SMOOTH", {"factor": .5, "iterations": 2}))
+for i in range(5):  # nứt thớ, lồi lõm
+    d_, f_ = gv.normal(0, 1, 3), (1.1, 1.7, 2.6, 3.8, 5)[i]
+    V = V + (V - (0, 1.6, 0)) / np.maximum(np.linalg.norm(V - (0, 1.6, 0), axis=1), .1)[:, None] * (np.abs(np.sin(V @ d_ * f_ / np.linalg.norm(d_) + i)) - .6)[:, None] * .3 / f_ ** .7
+V, F = con_vat._tam(V, F, ("DECIMATE", {"ratio": min(1, 1700 / (len(F) * 2))}))
+n_ = np.sin(V @ (1.3, .7, 2.1)) + np.sin(V @ (-.9, 2.3, .6) + 2)
+reu = np.clip((V[:, 1] - 2.6 + n_ * 1.1) / 3, 0, .55)[:, None]
+with k.chat("da", co=2.2):
+    k.them(V, F, tron("#77736a", "#9c968a", np.clip(.5 + n_ * .3, 0, 1)) * (1 - reu) + mau("#55633a") * reu)
 V = [(-math.cos(a) * 3, math.sin(a) * 3.4, -.5) for a in np.linspace(0, math.pi, 12)]
 k.them(V, [list(range(12))[::-1]], "#0d0c12")
 nhe_xong(k, tia=8)
@@ -589,6 +632,9 @@ for x, z, s in ((3.3, 3.0, 1.0), (2.45, 3.15, .8)):  # lu nước
 with k.chat("tranh"), k.chi("gan"):  # nón lá treo vách
     with k.tai(-.55, 2.3, 2.07, rx=math.pi / 2):
         k.tien("#cdb98a", [(0, .24), (.08, .15), (.17, .01)], 10)
+# lưng nhà
+so_sau(k, -1.7, 1.9, -2.66, 1.1, .85, "van", c="#5f4a37", canh="#8a735a", nguong="#5f4a37")
+cua_sau(k, 1.6, .72, -2.66, .85, 1.75, c="#5f4a37", canh="#7a644c", bac=None)
 nhe_xong(k)
 
 k = Khoi("cau-khi")  # cầu khỉ dài 14 m: thân tre ghép, cọc chéo buộc dây
@@ -834,7 +880,7 @@ for a, b, lo in (((-3.5, .4), (1.5, .4), LO), ((1.5, .4), (1.5, -3.6), LB), ((1.
                 que(k, "#33565c", *dat((u0 + u1) / 2, y, .04), u1 - u0, .014, .008, ry=ry)
     for u0, u1, v0, v1 in lo:
         if v0:
-            cua_so(k, *dat((u0 + u1) / 2, (v0 + v1) / 2), u1 - u0, v1 - v0, ry, c="#d8d2c0", chat="son", nguong=False, song=True, sau=.0, sang=.9)
+            cua_so(k, *dat((u0 + u1) / 2, (v0 + v1) / 2), u1 - u0, v1 - v0, ry, c="#d8d2c0", chat="son", nguong=False, song=True, sau=.0, sang=1)
             with k.chat("go"):
                 for s in (1, -1):
                     with k.tai(*dat((u0 + u1) / 2 + s * (u1 - u0) / 2, (v0 + v1) / 2, .07), ry=ry + s * .25):
@@ -875,6 +921,9 @@ with k.chat("la-xanh"):
         for q in range(12):
             a = q * 2.4
             k.la("#3c5f2c", (-3.9 + i * .5, .62, 4.0), (math.cos(a), 1.5 - q * .06, math.sin(a)), .32, .08, "#7c9a48", .4)
+# lưng nhà
+so_sau(k, -2.4, 1.85, -3.64, 1.0, .85, "van", c="#d8d3c2", canh="#c9c3b0", nguong="#8c7a63")
+cua_sau(k, -.1, .4, -3.64, .85, 1.85, c="#d8d3c2", canh="#8a7258", bac=None)
 nhe_xong(k, tia=10)
 
 # ===== SÂN BAY =====
@@ -884,6 +933,12 @@ luoi_kinh(k, 34, 12, .5, 5.5, 14, 1, 5, w=.9, h=.92, sang=.9)
 t = np.linspace(-1, 1, 13)
 V = [(u * 19, 6.2 + 2.6 * (1 - u * u), z) for u in t for z in (8.5, -7)]
 k.them(V, [[2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1] for i in range(12)], "#ffffff").them([(a, b - .4, c) for a, b, c in V], [[2 * i + 1, 2 * i + 3, 2 * i + 2, 2 * i] for i in range(12)], "#c9d2d8")
+for j, d in ((0, 1), (1, -1)):  # mép dày hai đầu vòm
+    W = [(V[2 * i + j][0], V[2 * i + j][1] - q, V[2 * i + j][2]) for i in range(13) for q in (.4, 0)]
+    k.them(W, [[2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1][::d] for i in range(12)], "#dfe5ea")
+for s in (1, -1):  # bịt khoảng hở giữa đầu tường và vòm mái
+    G = [(-17, 5.95, s * 6)] + [(u * 17, 6.2 + 2.6 * (1 - (u * 17 / 19) ** 2) - .3, s * 6) for u in t] + [(17, 5.95, s * 6)]
+    k.them(G, [[0] + [i + 1, i][::s] for i in range(1, 14)], "#dfe5ea")
 bien_c = "#1f5fa8"
 hop_nhe(k, bien_c, 0, 7.4, 8.2, 14, 1.3, .3, day=True)
 for i in range(9):
@@ -897,14 +952,28 @@ with k.o("den"):
     k.tien("#6f94a8", [(14.4, 3.2), (16.8, 3.7)], 10, dau=False)
 k.tien("#d92b3a", [(16.8, 4), (17.4, 4), (18, .3), (22, .06)], 10)
 nhe_xong(k)
-k = Khoi("nha-chua-may-bay")
-t = np.linspace(0, math.pi, 13)
-V = [(-math.cos(a) * 9, math.sin(a) * 7.4, z) for a in t for z in (7, -7)]
-with k.o("tuong"):
-    k.them(V, [[2 * i + 1, 2 * i + 3, 2 * i + 2, 2 * i] for i in range(12)], "#ffffff")
-k.them([(a * .97, b * .97, c) for a, b, c in V], [[2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1] for i in range(12)], "#5b6770")
-k.them([(-math.cos(a) * 9, math.sin(a) * 7.4, -6.9) for a in t], [list(range(13))], "#8f9aa3")
-k.them([(-math.cos(a) * 9, math.sin(a) * 7.4, -7) for a in t], [list(range(13))[::-1]], "#8f9aa3")
+k = Khoi("nha-chua-may-bay")  # vòm tôn sóng 18 x 14 m: sườn cong, tường hồi sau có cửa
+def vom(r, u):  # điểm trên cung, r: tỉ lệ bán kính
+    a = u * math.pi
+    return -math.cos(a) * 9 * r, math.sin(a) * 7.4 * r
+
+
+CUNG = np.linspace(0, 1, 25)
+with k.o("tuong"), k.chat("ton"):
+    k.them([(*vom(1, u), z) for u in CUNG for z in (7, -7)], [[2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1] for i in range(24)], "#ffffff", uv=[(z, u * 25.8) for u in CUNG for z in (7, -7)])
+with k.chat("ton"):
+    k.them([(*vom(.985, u), z) for u in CUNG for z in (7, -7)], [[2 * i + 1, 2 * i + 3, 2 * i + 2, 2 * i] for i in range(24)], "#7d878c", uv=[(z, u * 25.8) for u in CUNG for z in (7, -7)])
+    for z, d in ((-6.9, 1), (-7.0, -1)):  # tường hồi, hai mặt
+        k.them([(*vom(.99, u), z) for u in CUNG], [list(range(25))[::-d]], "#8f9aa3")
+with k.chat("son"):
+    k.them([(*vom(r, u), 7) for u in CUNG for r in (.985, 1)], [[2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1][::-1] for i in range(24)], "#5b6770")  # mép vòm
+    for z in (-7.0, -3.5, 0, 3.5, 6.9):  # sườn thép trong, đai ngoài
+        k.ong("#5b6770", [(*vom(.965, u), z) for u in CUNG[::2]], .09, 4)
+    for x in (-3, 0, 3):
+        k.hop("#6d777c", x, 3.3, -7.06, .14, 6.6 if x == 0 else 6.4, .1, vat=.01)
+    k.hop("#6d777c", 0, 3.4, -7.05, 15.4, .14, .08, vat=.01)
+so_sau(k, -4.6, 2.2, -7, 1.7, 1.1, "kinh", c="#5b6770", chat="son"), so_sau(k, 4.6, 2.2, -7, 1.7, 1.1, "kinh", c="#5b6770", chat="son")
+cua_sau(k, 1.5, 0, -7, 1.1, 2.15, c="#5b6770", chat="son", canh="#7a3b30", bac=None)
 nhe_xong(k)
 
 # ===== CÂY ÍT MẶT =====

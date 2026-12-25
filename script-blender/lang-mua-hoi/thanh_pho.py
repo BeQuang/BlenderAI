@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kien_truc import bon_nuoc, cua_cuon, cua_di, lan_can, ong_nuoc
 from pho_that import *
 from giam_tai import giam
+from mat_sau import cua_sau, ong_sau, so_sau
 
 don_canh()
 mac_dinh(mau_o={"mau": "#8d2f2a", "tuong": "#d9c49a"}, nau="go-tron", be="voi", trang="voi", xam="be-tong", do="dat-nung", vang="voi", xanh_la="son", xanh="son")
@@ -918,6 +919,11 @@ with k.o("den"), k.chat("kinh"):
     for z in (-.7, 2):
         for x in (-3, 3):
             thanh(k, "#f5efdc", x, 4.5, z, 1.8, .07, .12)
+# lưng nhà
+for x in (-3.6, 3.6):
+    so_sau(k, x, 3.5, -2.65, 1.7, .8, "kinh", c="#6d7577", chat="son")
+cua_sau(k, -.6, .1, -2.65, 1.0, 2.1, c="#6d7577", chat="son", canh="#5b7078", bac=None)
+ong_sau(k, 5.7, -2.65, .15, 4.9, chat="son")
 nhe_xong(k)
 
 # ===== THÁP RÙA, TƯỢNG, ĐÀI PHUN NƯỚC, BÙNG BINH =====
@@ -1392,5 +1398,9 @@ for s in (1, -1):
     t = np.linspace(0, 1, 16)
     k.ong("#e8742a", np.stack([s * (1 + t * 4), 7.7 + .25 * np.sin(t * 12) + .8 * np.clip(t - .75, 0, 1) * 3, 0 * t], 1), .17 * (1.1 - t * .8), 6, c2="#f0c14b")
 k.cau("#f2b72e", 0, 8, 0, .4, muc=2)
+# lưng nhà
+for x in (-4.6, 4.6):
+    so_sau(k, x, 2.8, -5.5, 1.9, 1.5, "song", c="#7a1a12", chat="go", nguong="#a8a093")
+cua_sau(k, 0, .6, -5.5, 1.9, 2.7, c="#7a1a12", chat="go", canh="#6a1f16", so_canh=2, bac="#a8a093")
 nhe_xong(k, ao=1.6)
 xuat("thanh-pho", 1.2)

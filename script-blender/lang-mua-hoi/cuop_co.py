@@ -67,7 +67,7 @@ k = Khoi("cong-te-nuoc")  # cổng hơi rộng 7 m, sọc trắng xanh, giọt n
 A = [(3.4 * math.cos(a), .2 + 4.4 * math.sin(a) ** .8, 0) for a in np.linspace(.02, math.pi - .02, 41)]
 with k.chat("nhua"):
     ong_hoi(k, A, .54, lambda i: (XANH, TRANG)[i % 2], 14, .07, .62)
-    k.tien(XANH, [(6.75, .0), (6.62, .03), (6.3, .16), (5.75, .42), (5.4, .5), (5.05, .36), (4.92, .12), (4.9, 0)], 18)
+    k.tien(XANH, [(6.75, .0), (6.62, .03), (6.3, .16), (5.75, .42), (5.4, .5), (5.05, .36), (4.92, .12), (4.9, 0)][::-1], 18)
     for s in (-1, 1):  # đế bơm nước dằn, van, quạt thổi
         k.tien(XANH2, [(0, .72), (.06, .8), (.2, .8), (.27, .7), (.27, .3)], 18, tam=(s * 3.4, 0))
         with k.chi("gan"):

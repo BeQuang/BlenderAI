@@ -1,8 +1,8 @@
-"""Bản nhẹ cho 100 mô hình thương hiệu, để game vẽ khi đứng xa.
+"""Bản nhẹ cho 100 mô hình thương hiệu và bộ Làng mẫu, để game vẽ khi đứng xa.
 
 Mỗi cửa hàng có 20 tới 100 nghìn tam giác và hơn 40 vật liệu, đứng xa không cần tới. Script này lấy màu của ảnh gắn vào đỉnh,
-bỏ mảnh nhỏ, rút lưới còn vài nghìn tam giác với một hoặc hai vật liệu, rồi ghi vào mo-hinh-xa/thuong-hieu/ cùng tên.
-Biển hiệu chia ô lưới và lấy màu từng ô nên đứng xa vẫn nhận ra. Chạy lại sau khi dựng lại mẫu thương hiệu bằng lam-dep/lam.py.
+bỏ mảnh nhỏ, rút lưới còn vài nghìn tam giác với một hoặc hai vật liệu, rồi ghi vào mo-hinh-xa/ cùng tên.
+Biển hiệu chia ô lưới và lấy màu từng ô nên đứng xa vẫn nhận ra. Chạy lại sau lam-dep/lam.py hoặc lang-mau/dung.py.
 
 Chạy: python3 nhe_hang.py  (chỉ vài mẫu: CHI="ngoc-lan vua-nang")
 """
@@ -57,6 +57,46 @@ def bien_mau(P, UV, anh, so, he):
             C += [(o.reshape(-1, 3).mean(0) if o.size else anh.reshape(-1, 3).mean(0)) * he] * 4
     n = np.cross(V[1] - V[0], V[2] - V[0])
     return np.array(V), F, np.array(C), n, tam
+
+
+def tan_la(P, c):
+    """Thẻ lá cắt nền thành các khối tán phồng: gom tâm thẻ thành cụm, mỗi cụm một quả cầu méo."""
+    tam = P.mean(1)
+    so = int(np.clip(len(tam) / 14, 4, 16))
+    G = tam[np.linspace(0, len(tam) - 1, so).astype(int)]
+    for _ in range(12):
+        gan = ((tam[:, None] - G) ** 2).sum(2).argmin(1)
+        G = np.array([tam[gan == i].mean(0) if (gan == i).any() else G[i] for i in range(so)])
+    V0, F0 = thu_vien._cau(1)
+    the = np.linalg.norm(P - tam[:, None], axis=2).mean()
+    ra, mau_ = [], []
+    for i in range(so):
+        if (gan == i).sum() < 3:
+            continue
+        r = tam[gan == i].std(0) * 1.35 + the * .45
+        V = G[i] + V0 * r * (1 + .12 * np.sin(np.arange(len(V0)) * 2.4)[:, None])
+        sang = .72 + .4 * np.clip((V[:, 2] - tam[:, 2].min()) / max(np.ptp(tam[:, 2]), .1), 0, 1)  # dưới tán tối hơn
+        ra.append(V[np.array(F0)])
+        mau_.append((np.median(c[gan == i].reshape(-1, 3), axis=0) * sang[:, None])[np.array(F0)])
+    return np.concatenate(ra), np.concatenate(mau_)
+
+
+def mau_la(m, UV):
+    """Màu lá của từng thẻ: lấy vài điểm trong mỗi tam giác, bỏ điểm rơi vào nền trong suốt."""
+    x = next((x for x in m.node_tree.nodes if x.type == "TEX_IMAGE" and x.image and x.image.channels == 4), None)
+    if not x:
+        return np.ones((len(UV), 3))
+    w, h = x.image.size
+    q = np.empty(w * h * 4, "f4")
+    x.image.pixels.foreach_get(q)
+    q = q.reshape(h, w, 4)
+    B = np.random.default_rng(1).dirichlet((1, 1, 1), 24)
+    D = np.einsum("bk,tkc->tbc", B, UV) % 1
+    q = q[np.minimum((D[..., 1] * h).astype(int), h - 1), np.minimum((D[..., 0] * w).astype(int), w - 1)]
+    a = (q[..., 3] > .5)[..., None]
+    q = np.where(q[..., :3] <= .04045, q[..., :3] / 12.92, ((q[..., :3] + .055) / 1.055) ** 2.4)
+    tb = (q * a).sum((0, 1)) / max(a.sum(), 1)
+    return np.where(a.any(1), (q * a).sum(1) / np.maximum(a.sum(1), 1), tb)
 
 
 def doc_anh(m):
@@ -121,9 +161,11 @@ def rut(V, F, C, O, han, ten, bo=.05):
 
 def lam(duong):
     loai, ten = duong.split("/")[1:]
+    que = not duong.startswith("thuong-hieu")
     don_canh()
     bpy.ops.import_scene.gltf(filepath=str(kho.MO_HINH / f"{duong}.glb"))
     bpy.context.view_layer.update()
+    noi_nha = duong.startswith("nha-cua")
     phan, bien, goc = {0: [], 1: [], 2: []}, [], 0
     for o in bpy.context.scene.objects:
         if o.type != "MESH":
@@ -150,6 +192,12 @@ def lam(duong):
                     bien.append((V, F if n @ that > 0 else [f[::-1] for f in F], c, that / np.linalg.norm(that)))
                 continue
             trong = o.name.startswith("ruot-")
+            if que and t == "la":
+                a = me.color_attributes[0]
+                q = lay(a.data, "color", 4)[:, :3]
+                V, c = tan_la(P[vi[g]], (q[vi] if a.domain == "POINT" else q)[g] * mau_la(me.materials[i], lay(me.uv_layers[0].data, "uv", 2)[g])[:, None])
+                phan[2].append((V, c, np.full(len(V), "goc")))
+                continue
             c = C[g] * BONG.get(t, 1) * (.4 if trong else 1)  # trong nhà tối hơn ngoài nắng
             if t.startswith("kinh") and loai not in XE:
                 if trong:
@@ -164,7 +212,7 @@ def lam(duong):
             sang = t in ("den-trang", "den-hau", "den", "bang-den")
             phan[2 if t in ("vai-nen", "vai-nhan") and not trong else int(trong)].append((P[vi[g]], c, np.full(len(g), "den" if sang else "goc")))
     ra = {}
-    for k, han in ((0, HAN_NGOAI if loai not in XE else 4500), (1, HAN_TRONG), (2, 1200)):  # vải mái hiên có sọc, rút lưới là nát sọc
+    for k, han in ((0, (3200 if noi_nha else 700) if que else HAN_NGOAI if loai not in XE else 4500), (1, HAN_TRONG), (2, 1200)):  # vải mái hiên có sọc, rút lưới là nát sọc
         if not phan[k]:
             continue
         V = np.concatenate([p[0] for p in phan[k]])
@@ -184,6 +232,7 @@ def lam(duong):
 
 if __name__ == "__main__":
     chi = os.environ.get("CHI", "").split()
-    for f in sorted((kho.MO_HINH / "thuong-hieu").glob("*/*.glb")):
-        if f.parent.name != "khuon" and (not chi or f.stem in chi):
-            lam(f"thuong-hieu/{f.parent.name}/{f.stem}")
+    ds = [f"thuong-hieu/{f.parent.name}/{f.stem}" for f in sorted((kho.MO_HINH / "thuong-hieu").glob("*/*.glb")) if f.parent.name != "khuon"]
+    for p in ds + kho.doc_danh_muc()["bo"]["lang-mau"]:
+        if not chi or p.rsplit("/", 1)[-1] in chi:
+            lam(p)

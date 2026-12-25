@@ -144,7 +144,9 @@ with k.tai(0, 11.4, 0, rz=.5):
     trong = np.where(ho[:, None], trong, ngoai * .985)
     m, b = 20, np.linspace(0, TAU, 20, endpoint=False)  # mặt cắt bầu dục nên trăng tròn đầy, không có gờ
     giua, nua = (ngoai + trong) / 2, (ngoai - trong) / 2
-    day = np.minimum(1.5, np.linalg.norm(nua, axis=1) * .62)
+    gx, gy = giua[:, 0] * math.cos(.5) - giua[:, 1] * math.sin(.5), giua[:, 0] * math.sin(.5) + giua[:, 1] * math.cos(.5) + 11.4
+    xa_ = np.clip((np.hypot(gx, gy - 5.2) - 3.2) / 3, 0, 1)  # chỗ thuỷ đình trăng mỏng lại, không nuốt mất vách và cột
+    day = np.minimum(.72 + .78 * xa_ * xa_ * (3 - 2 * xa_), np.linalg.norm(nua, axis=1) * .62)
     V = np.concatenate([np.stack([giua[i, 0] + nua[i, 0] * np.cos(b), giua[i, 1] + nua[i, 1] * np.cos(b), day[i] * np.sin(b)], 1) for i in range(n)])
     r_ = np.random.default_rng(8)
     T, C = V.copy(), np.tile(mau("#cfc4a4"), (len(V), 1)) * loang(V, 3.2, .16)[:, None]
@@ -157,7 +159,7 @@ with k.tai(0, 11.4, 0, rz=.5):
         T += h / (np.linalg.norm(h, axis=1, keepdims=True) + .3) * sau[:, None]
         C *= np.where(kc < 1, .72 + .2 * kc, 1 + .1 * np.exp(-((kc - 1.12) / .2) ** 2))[:, None]
     with k.o("sang"), k.chat("vua-min", co=2):
-        k.them(T, [[i * m + (j + 1) % m, i * m + j, (i + 1) * m + j, (i + 1) * m + (j + 1) % m] for i in range(n - 1) for j in range(m)], C)
+        k.them(T, [[(i + 1) * m + (j + 1) % m, (i + 1) * m + j, i * m + j, i * m + (j + 1) % m] for i in range(n - 1) for j in range(m)], C)
 r_ = np.random.default_rng(4)
 may = [((math.cos(i * TAU / 13) * r_.uniform(4.2, 6.1), r_.uniform(.3, 1.3), math.sin(i * TAU / 13) * r_.uniform(2.4, 3.3)), (r_.uniform(1.3, 2.1), r_.uniform(.8, 1.2), r_.uniform(1.0, 1.5)), 0, "#e9e8ee") for i in range(13)]
 may += [((r_.uniform(-6, 6), r_.uniform(1.0, 1.9), r_.uniform(-2.6, 2.6)), (r_.uniform(.6, 1.1),) * 3, 0, "#f4f3f5") for _ in range(16)]

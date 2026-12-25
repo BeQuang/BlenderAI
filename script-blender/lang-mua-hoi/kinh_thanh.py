@@ -209,14 +209,27 @@ with k.chat("vai"):
 k.xong(dam=.55, tia=16, dat=False)
 
 k = Khoi("dinh-dong")  # đỉnh đồng cao 2,3 m
-hop_nhe(k, DA, 0, .16, 0, 1.9, .32, 1.9)
-for i in range(3):
+DONG_CU, DONG_X = "#5a5238", "#66705a"  # đồng đúc lâu năm: nâu đen, ten xanh ở chân, gờ
+with k.chat("da"):
+    k.hop("#8f897b", 0, .1, 0, 1.9, .2, 1.9, vat=.02).hop("#9a9484", 0, .26, 0, 1.66, .12, 1.66, vat=.02)
+k.chat_lieu = "dong"
+for i in range(3):  # chân uốn, đùi nở có ngấn, bàn chân loe
     a = i * TAU / 3
-    k.ong(DONG, [(math.sin(a) * .62, .3, math.cos(a) * .62), (math.sin(a) * .52, .6, math.cos(a) * .52), (math.sin(a) * .58, 1, math.cos(a) * .58)], [.13, .1, .15], 7)
-k.tien(DONG, [(.85, 0), (.9, .5), (1.15, .76), (1.55, .8), (1.75, .68), (1.86, .7), (1.92, .8), (1.98, .8), (1.98, .66), (1.7, .55), (1.6, 0)], 18)
-k.vanh("#8f9a6a", 0, 1.36, 0, .8, .05, canh=18, ngang=4)
+    k.ong(DONG_CU, [(math.sin(a) * r, y, math.cos(a) * r) for r, y in ((.64, .32), (.6, .38), (.53, .55), (.53, .72), (.62, .88), (.55, 1.02))], [.14, .11, .085, .1, .15, .1], 10, c2=DONG_CU)
+    for y, r, R in ((.36, .615, .135), (.76, .545, .125)):
+        k.vanh(DONG_X, math.sin(a) * r, y, math.cos(a) * r, R, .018, canh=12, ngang=4)
+k.tien(DONG_CU, [(.85, 0), (.87, .32), (.94, .54), (1.05, .69), (1.18, .765), (1.36, .795), (1.55, .79), (1.67, .74), (1.75, .69), (1.86, .7), (1.92, .8), (1.98, .8), (1.98, .66), (1.7, .6), (1.6, 0)], 26)
+for y, R, r in ((1.1, .735, .016), (1.36, .795, .022), (1.62, .765, .016)):  # ba đường chỉ chia băng hoạ tiết
+    with k.chi("gan"):
+        k.vanh(DONG_X, 0, y, 0, R, r, canh=26, ngang=4)
+with k.chi("gan"):  # hình đúc nổi quanh thân: hoa, núi, sóng nước
+    for y, R, n in ((1.23, .785, 9), (1.49, .8, 9)):
+        for i in range(n):
+            a = (i + .5 * (y > 1.4)) * TAU / n
+            k.cau(DONG_X, math.sin(a) * R, y, math.cos(a) * R, .05, .06, .018, 1, xoay_=(0, a, 0))
 for s in (-1, 1):
-    k.ong(DONG, [(s * .56, 1.95, 0), (s * .62, 2.3, 0), (s * .62, 2.3, .0), (s * .4, 2.32, 0), (s * .42, 1.95, 0)], .07, 5)
+    k.ong(DONG_CU, [(s * .74, 1.9, z) for z in (-.17,)] + [(s * .76, 2.1, -.16), (s * .79, 2.3, -.12), (s * .79, 2.32, .12), (s * .76, 2.1, .16), (s * .74, 1.9, .17)], .05, 8)  # quai đứng trên miệng
+k.chat_lieu = None
 nhe_xong(k, dam=.5, tia=10)
 
 k = Khoi("tuong-quan")  # tượng quan đá chầu, 2,1 m: mũ cánh chuồn, tay áo thụng chắp trước ngực cầm hốt
@@ -266,7 +279,8 @@ for y, R, r, h in ((3.9, 4.9, 2.4, 1.3), (5.7, 3.1, .15, 1.7)):
     for i in range(8):
         a, b = (i - .5) * TAU / 8, (i + .5) * TAU / 8
         P = [(math.sin(a) * R, y + .25, math.cos(a) * R), (math.sin((a + b) / 2) * R * .95, y, math.cos((a + b) / 2) * R * .95), (math.sin(b) * R, y + .25, math.cos(b) * R), (math.sin(b) * r, y + h, math.cos(b) * r), (math.sin(a) * r, y + h, math.cos(a) * r)]
-        hai_mat(k, P, NGOI if i % 2 else "#dc951a")
+        Fm, cm = [[1, 2, 3], [1, 3, 4], [1, 4, 0]], NGOI if i % 2 else "#dc951a"  # chia sẵn tam giác: miếng mái không phẳng, để tự chia thì hai mặt cắt nhau loang lổ
+        k.them(P, Fm, cm).them([(p[0], p[1] - .07, p[2]) for p in P], [f[::-1] for f in Fm], "#8f5a1e")
         k.ong(NGOI_X, [P[2], P[3]], .09, 4)
 k.tru(SON2, 0, 5.35, 0, 2.2, 2.2, .8, 8).cau(VANG, 0, 7.6, 0, .24, .4, .24, 1)
 nhe_xong(k, dam=.5, tia=8)

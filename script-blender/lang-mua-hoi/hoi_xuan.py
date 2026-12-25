@@ -132,7 +132,7 @@ k.xong(dam=.5, tia=12)
 k = Khoi("tui-giai")  # túi giải lụa đỏ thắt miệng, treo ở gốc
 with k.chat("tranh"):
     k.ong(DAY, [(0, 0, 0), (.004, -.12, 0), (0, -.27, 0)], .009, 6)
-with k.chat("vai", co=.6):
+with k.chat("vai", co=.22):
     k.tien(DO, noi_suy([(-.69, .02), (-.68, .09), (-.62, .165), (-.52, .195), (-.42, .175), (-.34, .11), (-.295, .05), (-.27, .045), (-.24, .085), (-.2, .115), (-.195, .1), (-.25, .04)], 2), 28, nep=.011, so_nep=9)
     k.vanh(VANG, 0, -.283, 0, .052, .013, canh=16, ngang=6).vanh(VANG, 0, -.262, 0, .05, .011, canh=16, ngang=6)
     for i in range(4):  # hoa thêu đồng tiền

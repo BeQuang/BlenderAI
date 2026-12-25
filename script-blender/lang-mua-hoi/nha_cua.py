@@ -5,6 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kien_truc import *
 from giam_tai import giam
+from mat_sau import cua_sau, ong_sau, so_sau
 
 
 don_canh()
@@ -298,6 +299,9 @@ for x in (3.0, -2.2):
             for q in range(5):
                 a = q * TAU / 5
                 k.cau(("#c4473a", "#dcae45")[x > 0], x + math.cos(i * 2.4) * .15 + math.cos(a) * .022, 1.0 + i % 3 * .05, 3.05 + math.sin(i * 2.4) * .15 + math.sin(a) * .022, .02, muc=1)
+# lưng nhà
+for x in (-2.2, 2.2):
+    so_sau(k, x, 2.0, -2.81, 1.0, 1.05, "van")
 k.xong(ao=1.4, dam=.85)
 
 # ===== NHÀ SÀN =====
@@ -427,6 +431,9 @@ with k.chat("go-tron"):
 with k.chat("dat-nung"):
     k.tien("#6f4632", [(0, .22), (.25, .34), (.55, .38), (.78, .27), (.82, .25), (.86, .29)], 10, tam=(-2.4, .8))
     k.tien("#7f5a42", [(0, .16), (.2, .25), (.4, .24), (.5, .17), (.53, .19)], 10, tam=(-1.75, .4))
+# lưng nhà
+for x in (-1.9, 1.9):
+    so_sau(k, x, 3.0, -3.12, .95, .8, "van", c=COT, canh=VAN, nguong=COT)
 k.xong(ao=1.4, dam=.8)
 
 # ===== NHÀ ỐNG: tầng trệt, một tầng lầu, mái =====
@@ -631,6 +638,8 @@ for ten in ("tiem-vo-gach", "tiem-vo-go"):
     with k.chat("nhua"), k.chi("gan"):  # ổ điện, công tắc
         for x, y in ((-3.2, .55), (2.6, .55), (3.6, 1.35)):
             k.hop("#d5d1c5", x, y, -D / 2 + .247, .12, .085, .015, vat=.004)
+    for x in (-2.3, 2.3):  # lưng nhà
+        so_sau(k, x, 1.9, -D / 2, 1.2, 1.0, "van", c="#5a4030", canh="#4f6a5c")
     k.xong(ao=1.3, dam=.7)
 
 k = Khoi("tiem-mai")

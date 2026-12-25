@@ -4,6 +4,7 @@ Chạy: python3 pho_bien.py  rồi  python3 dong_goi.py
 """
 from kien_truc import bon_nuoc, cua_cuon
 from pho_that import *
+from mat_sau import cua_sau, ong_sau, so_sau
 
 don_canh()
 mac_dinh(mau_o={"mau": "#cfae94"}, nau="go-tron", be="voi", trang="voi", xam="be-tong", do="voi", xanh="voi", tim="voi", vang="voi", xanh_la="voi")
@@ -515,6 +516,12 @@ with k.chat("son"):
         for j in range(3):
             k.hop(c, s * 5.4, .52, 10.6 + j * .8, .98, .2, .77, vat=.05).hop(c, s * 6.0, 1.0, 10.6 + j * .8, .24, .82, .77, vat=.05)
         k.tru("#8f9092", s * 4.2, .5, 11.4, .04, .05, .6, 6).tru("#c9c2b2", s * 4.2, .82, 11.4, .42, .42, .04, 14).tru("#8f9092", s * 4.2, .22, 11.4, .26, .28, .04, 10)
+# lưng nhà
+cua_sau(k, 1.2, 0, -13.12, 1.9, 2.2, c="#4c5256", chat="son", canh="#6b7478", so_canh=2, bac="#8f8b82")
+for x in (-4, 4.8):
+    so_sau(k, x, 3.3, -13.12, 1.5, .7, "song", c="#7b8488", chat="son", nguong="#7b8488")
+for x in (-6.3, 6.3):
+    ong_sau(k, x, -13.12, .1, 4.4, chat="son")
 nhe_xong(k, tia=8)
 
 k = Khoi("ky-bowling")
@@ -586,6 +593,11 @@ with k.chat("son"):
         thanh(k, SAT, x, 6.9, 5.2, .06, .3, .06)
 chu(k, "GAME THÙNG", 0, 5.78, 5.36, .84, "#ffd98a", 8.6, o="sang", chat="son", day=.08)
 may_mai(k, 3.4, 5.05, -2.6)
+# lưng nhà
+cua_sau(k, 3.4, 0, -5.25, 1.1, 2.15, c="#3b3f44", chat="son", canh="#58606a", bac="#8f8b82")
+for x in (-4.6, -1.2):
+    so_sau(k, x, 2.7, -5.25, 1.3, .8, "song", c="#4c5256", chat="son")
+ong_sau(k, 6.6, -5.25, .1, 4.3, chat="son")
 nhe_xong(k, tia=8)
 
 # ===== TỦ GAME ĐỨNG: màn hình hướng +z ở (0, 1.42, .16) =====

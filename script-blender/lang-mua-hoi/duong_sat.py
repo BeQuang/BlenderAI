@@ -119,7 +119,7 @@ def than(k, z0, z1, cua=True):
     F = [[m * j + i, m * j + m + i, m * j + m + i + 1, m * j + i + 1] for j in range(len(zs) - 1) for i in range(m - 1)]
     L = len(V) - m
     with k.chat("kim-loai"):
-        k.them(V, F + [list(range(m)), [L + i for i in range(m)][::-1]], "#8f9698")
+        k.them(V, [q[::-1] for q in F] + [list(range(m))[::-1], [L + i for i in range(m)]], "#8f9698")
         for zz in zs[::2]:
             k.ong("#858c8e", [(math.copysign(abs(math.cos(a)) ** .7, math.cos(a)) * 1.475, 3.085 + math.sin(a) ** .8 * .42, zz) for a in np.linspace(.0, math.pi, 9)], .016, 4)
         for s in (-1, 1):

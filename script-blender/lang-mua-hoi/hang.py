@@ -264,7 +264,7 @@ k.xong(dam=.55, tia=12)
 
 k = Khoi("thanh-dan")  # một thanh đá: đổi màu, kéo dài được
 k.mau_san = {"mau": "#7a7f7c"}
-with k.o("mau"), k.chat("vua-min", co=.7):  # phiến đá ghè: mép sứt từng mảng, mặt phẳng nhẵn vì gõ
+with k.o("mau"), k.chat("dat-nung", co=.8):  # phiến đá ghè: mép sứt từng mảng, mặt phẳng nhẵn vì gõ
     P, F = bau_tron(4)
     V = np.sign(P) * np.abs(P) ** .5 * (.41, .13, .92)
     r_ = np.random.default_rng(5)

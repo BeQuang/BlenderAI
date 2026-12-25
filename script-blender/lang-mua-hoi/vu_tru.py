@@ -105,7 +105,7 @@ with k.chat("son"):
         for d in (1, -1):
             V = [(c * u, y, s * u) for u, y in P] + [(c * u - s * .08 * d, y, s * u + c * .08 * d) for u, y in giua]
             F = [[j, (j + 1) % 5, 5 + (j + 1) % 5, 5 + j] for j in range(4)] + [[5, 6, 7, 8, 9]]
-            k.them(V, [f[::d] for f in F], DO)
+            k.them(V, [f[::-d] for f in F], DO)
 with k.chat("kim-loai"):
     k.tien("#3b3e40", [(2.72, 0), (2.72, 1.5), (2.95, 1.62)], 28, dau=False)
     for i in range(4):  # loa phụt chuông, có vòng ống làm mát
@@ -524,7 +524,7 @@ with k.tai(rz=TAU / 4):
             a0 = i * TAU / 20
             Q = lambda a, u, e: (math.cos(a) * (.456 + e - .045 * abs(u) ** 2.5), u * .155, math.sin(a) * (.456 + e - .045 * abs(u) ** 2.5))
             V = [Q(a0 + abs(u) * .16 + d, u, e) for e in (0, .012) for d in (0, .1) for u in (-1, 0, 1)]
-            k.them(V, [[6, 9, 10, 7], [7, 10, 11, 8], [0, 6, 7, 1], [1, 7, 8, 2], [4, 10, 9, 3], [5, 11, 10, 4], [3, 9, 6, 0], [2, 8, 11, 5]], "#8a7560")
+            k.them(V, [[7, 10, 9, 6], [8, 11, 10, 7], [1, 7, 6, 0], [2, 8, 7, 1], [3, 9, 10, 4], [4, 10, 11, 5], [0, 6, 9, 3], [5, 11, 8, 2]], "#8a7560")
 k.xong(ao=.2, dam=.6, tia=8, xa=420)
 
 # ===== ĐỒ NHỎ =====
