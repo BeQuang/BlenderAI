@@ -296,7 +296,7 @@ with k.chat("son"):
     for s in (-1, 1):  # tua giấy
         for i in range(3):
             k.ong("#a8472c", [(s * .02 * i, .37 + .0 * i, .1 + i * .03), (s * .03 * i, .3, .1 + i * .03), (s * .025 * i, .22 + i * .02, .11 + i * .03)], .005, 3)
-k.xong(dam=.1, tia=1)
+k.xong(dam=.1, tia=1, xa=950)
 
 # ===== MA Ú OÀ: tấm ra cũ trùm người giơ hai tay, đội nón lá =====
 k = Khoi("nm-ma")
@@ -345,7 +345,7 @@ with k.chat("tranh"):  # nón lá mười sáu vành
 with k.chat("go-tron"):
     for y, r in ((1.402, .503), (1.47, .43), (1.54, .352), (1.61, .273), (1.68, .195), (1.75, .118)):
         k.vanh("#8d7443", 0, y, 0, r, .004 + .004 * (r > .5), canh=20, ngang=3)
-k.xong(dam=.2, tia=1)
+k.xong(dam=.2, tia=1, xa=1400)
 
 # ===== ÔNG KẸ: gã khổng lồ lông lá, lưng gù, vác bao bố =====
 k = Khoi("nm-ke")

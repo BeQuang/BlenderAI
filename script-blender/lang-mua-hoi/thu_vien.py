@@ -157,7 +157,7 @@ class Khoi:
                 return self.them(V, F, c, phap, lech, uv, vong, hinh, nhe)
         self._van(V if hinh is None else np.asarray(hinh, float), F, uv, vong)
         if nhe is not None:
-            nhe = (self.R @ (np.asarray(nhe[0], float) * self.S).T).T + self.T, nhe[1], np.asarray(nhe[2], int)
+            nhe = (self.R @ (np.asarray(nhe[0], float) * self.S).T).T + self.T, nhe[1], np.asarray(nhe[2], int), nhe[3] if len(nhe) > 3 else None
         V = (self.R @ (V * self.S).T).T + self.T
         C = np.broadcast_to(mau(c), V.shape).copy()
         if lech:
@@ -298,7 +298,7 @@ class Khoi:
         uv = np.stack([np.tile(a * (cv or TAU * ban / self.S) / TAU, m), np.repeat(cao, canh)], 1)
         nhe = None
         if kin and dau and canh > 10:
-            nhe = _vong_nhe(V, m, canh, 8 if ban > .3 else 6, dau)
+            nhe = *_vong_nhe(V, m, canh, 8 if ban > .3 else 6, dau), (m, canh, dau)
         return self.them(V, F, c, lech=lech, uv=uv, vong=cv, nhe=nhe)
 
     def tru(self, c, x, y, z, tren, duoi, h, canh=12, lech=0.0):
@@ -319,7 +319,7 @@ class Khoi:
         lay = [int(np.argmax(P @ q)) for q in N1]
         r_ = max(r3)
         uv = np.stack([(np.arctan2(P[:, 0], P[:, 2]) + math.pi) * r_, np.arccos(np.clip(-P[:, 1], -1, 1)) * r_], 1)
-        return self.them(V + (x, y, z), F, c, lech=lech, uv=uv, vong=TAU * r_, nhe=(V1 + (x, y, z), F1, lay))
+        return self.them(V + (x, y, z), F, c, lech=lech, uv=uv, vong=TAU * r_, nhe=(V1 + (x, y, z), F1, lay, True))
 
     def ong(self, c, diem, r, canh=8, c2=None, det=1.0, lech=0.0):
         """Ống uốn theo đường điểm; r là số hoặc danh sách; det < 1 là ống dẹt."""
@@ -344,7 +344,7 @@ class Khoi:
         cv, dai = TAU * float(r.max()), np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
         uv = np.stack([np.tile(a / TAU * cv, n), np.repeat(dai, canh)], 1)
         V = np.concatenate(V)
-        return self.them(V, F, c if c2 is None else tron(c, c2, np.array(T)), lech=lech, uv=uv, vong=cv, nhe=_vong_nhe(V, n, canh, 4 if r.max() * self.S < .12 else 6, True))
+        return self.them(V, F, c if c2 is None else tron(c, c2, np.array(T)), lech=lech, uv=uv, vong=cv, nhe=(*_vong_nhe(V, n, canh, 4 if r.max() * self.S < .12 else 6, True), None))
 
     def vanh(self, c, x, y, z, R, r, rx=0, ry=0, rz=0, canh=18, ngang=6):
         """Vành tròn (bánh xe, vòng tre), mặc định nằm ngang."""
@@ -357,7 +357,7 @@ class Khoi:
         i1 = [round(q * canh / k1) % canh * ngang + round(w * ngang / 3) % ngang for q in range(k1) for w in range(3)]
         F1 = [[i * 3 + j, (i + 1) % k1 * 3 + j, (i + 1) % k1 * 3 + (j + 1) % 3, i * 3 + (j + 1) % 3] for i in range(k1) for j in range(3)]
         V = (M @ V.T).T + (x, y, z)
-        return self.them(V, F, c, nhe=(V[i1], F1, i1))
+        return self.them(V, F, c, nhe=(V[i1], F1, i1, True))
 
     def la(self, c, goc, huong, dai, rong, c2=None, cong=.3, len_=(0, 1, 0), dot=4, phap=None):
         """Một chiếc lá thuôn, cong xuống. `phap`: pháp tuyến chung, bỏ trống thì hướng lên."""
@@ -439,7 +439,7 @@ class Khoi:
                         g.add([int(so[bat + i])], float(gt[i]), "REPLACE")
         tg = sum(len(f) - 2 for f in F)
         co = np.ptp(B[nut], axis=0)
-        han = xa or int(np.clip(260 * max(co) ** .9 + 120, 160, 3500))
+        han = xa or int(np.clip(260 * max(co) ** .9 + 120, 220, 3500))
         ob["ban_xa"], xa_tg = self._ban_xa(B, C, n, han, max(co)), 0
         if ob["ban_xa"]:
             xa_tg = sum(len(p.vertices) - 2 for p in bpy.data.meshes[ob["ban_xa"]].polygons)
@@ -549,10 +549,17 @@ class Khoi:
             if la:
                 continue
             V, F, c = B[bat:bat + so_v], [[i - bat for i in f] for f in self.F[f0:f0 + so_f]], C[bat:bat + so_v]
+            if nhe and nhe[3] and np.sort(np.ptp(V, axis=0))[1] > .3 * co:  # khối tròn chiếm phần lớn mô hình: rút từ hình thật, kẻo quả bóng thành khối hộp
+                if nhe[3] is True:
+                    V, F, c = _rut_khoi(V, F, c, max(200, 2 * sum(len(f) - 2 for f in nhe[1])))
+                else:
+                    V, F, lay = _vong_nhe(V, nhe[3][0], nhe[3][1], min(14, nhe[3][1]), nhe[3][2], .05)
+                    c = c[lay]
+                nhe = None
             if nhe:
                 V, F, c = np.stack([nhe[0][:, 0], -nhe[0][:, 2], nhe[0][:, 1]], 1), [list(f) for f in nhe[1]], c[nhe[2]]
             kich = np.sort(np.ptp(V, axis=0))
-            manh.append((V, F, c, self.O[f0:f0 + so_f] if not nhe else [self.O[f0]] * len(F), math.sqrt(kich[2] * kich[1]), noi))
+            manh.append((V, F, c, self.O[f0:f0 + so_f] if len(F) == so_f else [self.O[f0]] * len(F), math.sqrt(kich[2] * kich[1]), noi))
         # ngưỡng bỏ mảnh tăng dần tới khi vừa hạn mức; mảnh nhỏ hơn 1,2% mô hình ở xa chỉ còn dưới một điểm ảnh
         nguong = co * .012
         so_tg = lambda ds: sum(len(f) - 2 for m in ds for f in m[1])
@@ -593,7 +600,31 @@ class Khoi:
         return me.name
 
 
-def _vong_nhe(V, m, canh, k, dau):
+def _rut_khoi(V, F, c, so):
+    """Rút một khối còn khoảng `so` tam giác, giữ màu đỉnh."""
+    tg = sum(len(f) - 2 for f in F)
+    if tg <= so:
+        return V, F, c
+    me = bpy.data.meshes.new("rut")
+    me.from_pydata(V.tolist(), [], F)
+    a = me.color_attributes.new("Mau", "FLOAT_COLOR", "POINT")
+    a.data.foreach_set("color", np.c_[c, np.ones(len(c))].astype("f4").ravel())
+    o = bpy.data.objects.new("rut", me)
+    bpy.context.scene.collection.objects.link(o)
+    m = o.modifiers.new("a", "DECIMATE")
+    m.ratio, m.use_collapse_triangulate = so / tg, True
+    m2 = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    V, c = np.empty(len(m2.vertices) * 3, "f4"), np.empty(len(m2.vertices) * 4, "f4")
+    m2.vertices.foreach_get("co", V)
+    m2.color_attributes["Mau"].data.foreach_get("color", c)
+    F = [list(p.vertices) for p in m2.polygons]
+    bpy.data.objects.remove(o)
+    bpy.data.meshes.remove(me)
+    bpy.data.meshes.remove(m2)
+    return V.reshape(-1, 3).astype(float), F, c.reshape(-1, 4)[:, :3].astype(float)
+
+
+def _vong_nhe(V, m, canh, k, dau, sai=.12):
     """Bản ít cạnh của hình gồm m vòng, mỗi vòng `canh` đỉnh: giữ k đỉnh mỗi vòng, bỏ bớt vòng gần thẳng hàng."""
     V = np.asarray(V, float)
     tam = V.reshape(m, canh, 3).mean(1)
@@ -602,7 +633,7 @@ def _vong_nhe(V, m, canh, k, dau):
     for i in range(1, m - 1):
         a, b = H[giu[-1]], H[i + 1]
         t = np.linalg.norm(tam[i] - a[:3]) / (np.linalg.norm(tam[i] - a[:3]) + np.linalg.norm(b[:3] - tam[i]) + 1e-9)
-        if np.linalg.norm(a + (b - a) * t - H[i]) > .12 * max(ban.max(), 1e-6):
+        if np.linalg.norm(a + (b - a) * t - H[i]) > sai * max(ban.max(), 1e-6):
             giu.append(i)
     if m > 1:
         giu.append(m - 1)

@@ -323,11 +323,12 @@ with k.chat("la-xanh"), k.chi("gan"):
         for s in (1, -1):
             ct.bong(k, (-2.4 + i * .8, .7 + .55 * ((i + (s > 0)) % 3), .53 * s), (0, .3, s), .07, 5, ("#e6ddd0", HONG, VANG)[i % 3], "#f0e8d8")
 with k.chi("xa"):
-    hop_nhe(k, "#4c6630", 0, 1.22, 0, 5.62, 2.24, .88)
-    for i in range(6):
-        hop_nhe(k, ("#4c6630", "#476030")[i % 2], -2.3 + i * .92, 1.28, 0, .7, 2.2, .98)
+    hop_nhe(k, "#48602e", 0, 1.1, 0, 5.4, 1.9, .55)
+    for i in range(22):  # tán lá phồng thay cho thẻ lá
+        x, y, z = -2.45 + (i % 11) * .49, .75 + i // 11 * 1.0 + .16 * (i % 2), .12 * (i % 3 - 1)
+        k.cau(("#526e34", "#435a2b", "#4b6530")[i % 3], x, y, z, .46, .66, .52, 1)
 vua_bao(k, (-2.85, 0, -0.54), (2.85, 2.42, 0.54))
-k.xong(ao=.8, dam=.5, tia=10, goc_nhon=82, xa=300)
+k.xong(ao=.8, dam=.5, tia=10, goc_nhon=82, xa=700)
 
 k = Khoi("dinh-nguyet")  # dinh thự Bà Nguyệt 24 x 10 m, mặt tiền +z có cửa tròn như trăng
 giam(k)
