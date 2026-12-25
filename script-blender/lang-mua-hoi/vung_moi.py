@@ -620,12 +620,8 @@ k.xong(dam=.6, tia=12)
 
 # ===== ĐỈNH TUYẾT =====
 k = bat_dau("thong-tuyet")
-thong(k, 7, 1.75, .95, 14, moi=(8, 5), tuyet=True, sac=("#a8bcb4", "#d4e0d4"))
-for bat_, so_v, _, _, _, noi in k.D:  # bản xa: nón lá kim xanh sẫm, tuyết chỉ trắng ở đầu cành như bản gần
-    if noi == "xa" and so_v == 13:
-        i_ = [o for o, v_ in enumerate(np.cumsum([0] + [len(q) for q in k.V])) if v_ == bat_][0]
-        k.C[i_] = np.array([mau("#a9bdb0") if j % 2 else mau("#17401f") for j in range(12)] + [mau("#1d4a26")])
-xong(k, xa=200)
+thong(k, 7, 1.75, .95, 16, moi=(8, 6), tuyet=True, sac=("#a8bcb4", "#d4e0d4"))
+xong(k, xa=320)
 
 k = Khoi("nha-go-tuyet")  # nhà gỗ tròn mái phủ tuyết 8 x 6 m
 with k.chat("da"):
@@ -750,7 +746,7 @@ with k.chat("vai"):  # khăn len
 k.xong(dam=.3, tia=8)
 
 k = bat_dau("cay-noel")  # cây thông Noel 14 m, đèn màu và ngôi sao
-Q = thong(k, 13.6, 4.35, 1.5, 15, 1.6, .36, moi=(10, 5), tru=.1)
+Q = thong(k, 13.6, 4.35, 1.5, 15, 1.6, .36, moi=(10, 7), tru=.1)
 for i, (p, h, ng, l) in enumerate(Q):  # quả châu treo dưới đầu cành, bóng đèn bám lưng cành
     e = p + h * l * .86
     if i % 3 == 0:

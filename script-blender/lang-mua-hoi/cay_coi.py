@@ -289,6 +289,10 @@ for i, ds in enumerate(([(0, 0, 9, 30), (9, 3, 7, 20), (-9, -2, 6, 15)], [(0, 0,
         A = tron("#8b887c", "#b9b3a2", np.clip(.5 + n, 0, 1)) * (1 - vet[:, None])
         X = tron("#33502a", "#5a7038", np.clip(.5 + dam_ * .3, 0, 1))
         with k.chat("da", co=max(r, h * .5) * .9):  # vân đá theo cỡ núi, không lặp lấm tấm
-            k.them(V, F, A * (1 - doc[:, None]) + X * doc[:, None])
-    k.xong(ao=8, dam=.6, tia=12, dat=False, goc_nhon=60)
+            C = A * (1 - doc[:, None]) + X * doc[:, None]
+            with k.chi("gan"):
+                k.them(V, F, C)
+            with k.chi("xa"):  # không có ảnh đá nên hạ màu cho khớp bản gần
+                k.them(V, F, C * .74)
+    k.xong(ao=8, dam=.6, tia=12, dat=False, goc_nhon=60, xa=630)
 xuat("cay-coi", 1.15)

@@ -3,6 +3,7 @@
 Mặt đứng của mọi bậc nằm ở y = 0. Chạy: python3 duong_may.py  rồi  python3 dong_goi.py
 """
 from nhe import *
+import con_vat
 from thu_vien import _cau as khoi_cau
 
 don_canh()
@@ -11,19 +12,18 @@ SEN, SEN2, HONG, NON, NON2, TRE, TRE2, DO, VANG, KEM = "#4f9a4a", "#2f7038", "#f
 rng2 = np.random.default_rng(5)
 
 
-def may(k, r, day, c="#ffffff", c2="#dfe9f5", n=9, y=0.0):
-    """Đám mây dẹt: mặt trên phẳng ở y, bụng phồng xuống dưới."""
-    def cum(m, *q):  # bản xa giữ cầu 80 mặt, không thì mây thành cụm gai
-        with k.chi("gan"):
-            k.cau(m, *q, 2)
-        P, F = khoi_cau(2)
-        with k.chi("xa"):
-            k.them(P * q[3:] + q[:3], F, m)
-    cum(c, 0, y - day * .5, 0, r * .92, day * .5, r * .92)
+def may(k, r, day, n=9, tg=4800, tg_xa=700, san=None):
+    """Đám mây đỡ mặt đứng ở y = 0: trong bán kính san thì phẳng, ngoài đó búp mây trồi lên ôm mép; đáy phẳng ngả xám."""
+    thuy = [((0, -day * .5, 0), (r * .8, day * .5, r * .8))]
     for i in range(n):
-        a = i * TAU / n + rng2.random() * .3
-        s = r * (.34 + rng2.random() * .12)
-        cum(c if i % 2 else c2, r * .72 * math.cos(a), y - day * .55 - .04, r * .72 * math.sin(a), s, day * .5, s)
+        a, s = i * TAU / n + rng2.random() * .3, r * (.30 + rng2.random() * .11)
+        thuy.append(((r * .74 * math.cos(a), -day * (.42 + .16 * rng2.random()), r * .74 * math.sin(a)), (s, day * (.34 + .16 * rng2.random()), s)))
+
+    def ep(V):
+        tran = -.03 if san is None else -.1 + np.clip((np.hypot(V[:, 0], V[:, 2]) - san) / (r * .1), 0, 1) * (.1 + day * .16)
+        du = np.maximum(V[:, 1] - (tran - .05), 0)
+        return np.where(du > 0, tran - .05 + .05 * np.tanh(du / .25), V[:, 1])
+    con_vat.may_bong(k, thuy, tg, tg_xa, r * .021, -day * .8, None, n, 13, ep)
 
 
 def bong_sen(k, x, y, z, s=1.0, c="#c98a9c", ng="#9c4a66"):
@@ -94,8 +94,8 @@ with k.chi("xa"):
 k.xong(dam=.2, tia=16, dat=False)
 
 k = Khoi("bac-may")  # mây tan, r = 1,6
-may(k, 1.6, .9)
-k.xong(dam=.15, tia=1, dat=False)
+may(k, 1.47, 1.22, tg=2600, tg_xa=600)
+con_vat.may_sach(k, k.xong(ao=.4, dam=.15, tia=1, dat=False, xa=600))
 
 k = Khoi("bac-trong")  # trống bật, r = 1,35: tang gỗ mít ghép, mặt da trâu, đinh tre
 with k.chat("go-tron"):
@@ -206,7 +206,7 @@ with k.chat("vai"):
 k.xong(dam=.1, tia=16, dat=False)
 
 k = Khoi("tram-may")  # trạm nghỉ 5 m: mây lớn, sàn đá lát, hai cọc đèn lồng
-may(k, 3.0, 1.5, n=12)
+may(k, 2.76, 2.0, n=11, san=2.42)
 with k.chat("da"):
     k.tien("#a39d90", [(-.1, 2.3), (-.02, 2.3), (.0, 2.27), (.0, .62)], 28, dau=False)
     k.tien("#8d877a", [(.002, .6), (.003, .001)], 28, dau=False)
@@ -233,10 +233,10 @@ for sx in (-1, 1):  # đèn lồng vải lụa có nan
                 k.ong("#8a3a28", [(sx * 1.6 + r * math.sin(a), y, r * math.cos(a)) for y, r in ((2.0, .133), (2.06, .223), (2.17, .288), (2.3, .303), (2.43, .288), (2.54, .223), (2.6, .133))], .005, 4)
     with k.chat("vai"):
         k.tien("#b08a3e", [(1.7, .035), (1.88, .022), (1.92, .03), (1.96, .015)], 8, tam=(sx * 1.6, 0))
-k.xong(dam=.2, tia=16, dat=False)
+con_vat.may_sach(k, k.xong(dam=.2, tia=16, dat=False, xa=1300))
 
 k = Khoi("dinh-may")  # đảo mây trên đỉnh, r = 9: thảm cỏ, sân đá, bụi hoa
-may(k, 9.4, 4.2, n=16)
+may(k, 9.4, 5.5, n=14, san=8.3)
 with k.chat("co"):
     k.tien("#6f8a48", [(-.3, 8.15), (-.05, 8.2), (.01, 8.0), (.02, 4.7)], 40, dau=False)
 with k.chat("gach-san"):
@@ -261,8 +261,8 @@ for i in range(9):
     with k.chi("xa"), k.chat("son"):
         k.cau("#5a7a40", x, .3, z, .62, .42, .62, 1)
         for j in range(4):
-            k.cau("#b8607c" if i % 2 else "#d2a8b0", x + .35 * math.cos(j * 1.57), .58, z + .35 * math.sin(j * 1.57), .16, .1, .16, 1)
-k.xong(dam=.2, tia=16, dat=False)
+            k.cau("#b8607c" if i % 2 else "#d2a8b0", x + .35 * math.cos(j * 1.57), .58, z + .35 * math.sin(j * 1.57), .16, .1, .16, 0)
+con_vat.may_sach(k, k.xong(dam=.2, tia=16, dat=False, xa=2200))
 
 k = Khoi("can-dau-van")  # Cân Đẩu Vân: mây vàng cưỡi được, mũi hướng +z
 with k.o("mau"):

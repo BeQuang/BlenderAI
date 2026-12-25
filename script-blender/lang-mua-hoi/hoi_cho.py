@@ -3,6 +3,7 @@
 Chạy: python3 hoi_cho.py  rồi  python3 dong_goi.py
 """
 from nhe import *
+import con_vat
 from xe_co_khuon import *
 
 don_canh()
@@ -216,16 +217,19 @@ with k.chat("kim-loai"):
 k.xong(dam=.15, tia=1, dat=False)
 k = Khoi("dia-thung")  # mặt đứng của cột: hai đĩa đỏ cho hai người múa
 for z in (-.52, .52):
-    with k.chat("kim-loai"):
+    with k.chat("kim-loai"), k.chi("gan"):
         k.tien("#7d2a28", [(-.085, .0), (-.08, .27), (-.06, .295), (-.012, .3), (-.0, .29)], 18, tam=(0, z), dau=False)
         k.vanh(VANG, 0, -.03, z, .298, .01, canh=18, ngang=4)
         k.ong(SAT, [(0, -.1, z), (0, -.2, z * .85), (0, -.24, 0)], .025, 6)
-    with k.chat("cao-su"):  # mặt cao su chống trượt có vành
+    with k.chat("cao-su"), k.chi("gan"):  # mặt cao su chống trượt có vành
         k.tien("#7b2a26", [(-.01, .292), (.012, .28), (.012, .2), (.016, .19), (.016, .1), (.012, .09), (.012, 0)], 18, tam=(0, z), dau=False)
+    with k.chi("xa"), k.chat("kim-loai"):
+        con_vat.tien_tho(k, ["#7d2a28"] * 3 + [VANG] * 2 + ["#7b2a26"] * 3, [(-.085, 0), (-.08, .27), (-.041, .297), (-.04, .306), (-.022, .306), (-.021, .297), (.012, .283), (.014, 0)], 20, (0, z))
+        hop_nhe(k, SAT, 0, -.17, z * .8, .05, .16, .05)
 with k.chat("kim-loai"):
     k.ong(SAT, [(0, -.13, -.62), (0, -.13, .62)], .045, 8)
     k.tru("#5a6165", 0, -.11, 0, .12, .12, .16, 12)
-k.xong(dam=.1, tia=1, dat=False)
+k.xong(dam=.1, tia=1, dat=False, xa=700)
 k = Khoi("loc-do")  # cây nêu treo lộc cuối hàng cột
 with k.chat("go-tron", huong="y"):  # thân tre có mắt
     P = [(0, 0, 0), (0, 1.7, 0), (.02, 3.4, 0), (.2, 4.35, 0), (.62, 5.0, 0), (1.3, 5.4, 0)]

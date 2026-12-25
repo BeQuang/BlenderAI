@@ -573,7 +573,7 @@ with k.chat("da", co=2.2):
     k.them(V, F, tron("#77736a", "#9c968a", np.clip(.5 + n_ * .3, 0, 1)) * (1 - reu) + mau("#55633a") * reu)
 V = [(-math.cos(a) * 3, math.sin(a) * 3.4, -.5) for a in np.linspace(0, math.pi, 12)]
 k.them(V, [list(range(12))[::-1]], "#0d0c12")
-nhe_xong(k, tia=8)
+nhe_xong(k, tia=8, xa=620)
 
 # ===== MIỀN TÂY =====
 k = Khoi("nha-la")  # nhà lá Nam Bộ ven kênh: vách lá dừa nước, nửa đất nửa sàn
@@ -992,8 +992,8 @@ k = bat_dau("dua-nhe")
 dua(k, [(0, -.03, 0), (.1, 1.2, 0), (.34, 3.2, 0), (.5, 5.35, 0)], [.2, .14, .12, .1], 13, 2.95, 24, .7, 1, 5, 7, 8, .085)
 xong(k, xa=300)
 k = bat_dau("thong")
-thong(k, 7, 1.75, .95, 16, moi=(8, 5))
-xong(k, xa=200)
+thong(k, 7, 1.75, .95, 18, moi=(9, 6))
+xong(k, xa=320)
 k = bat_dau("tre-nhe")
 tre(k, 11, .75, 6.3, 2.9, 15, 1.05, 4, 6, .05, 0)
 xong(k, xa=340)

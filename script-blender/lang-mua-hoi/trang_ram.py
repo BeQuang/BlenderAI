@@ -136,7 +136,8 @@ def cua_buc_ban(k, x, y, z, w, h, canh=4, ry=0.0, c="#5a3a2a"):
 k = Khoi("cung-trang")  # trăng khuyết cao 20 m dựng trên mây, trong lòng trăng có thuỷ đình
 R, n = 9.0, 72
 with k.tai(0, 11.4, 0, rz=.5):
-    a = np.linspace(-.42 * math.pi, 1.42 * math.pi, n)
+    mui_ = math.acos((R * R + 3.6 ** 2 - 7.1 ** 2) / (7.2 * R))  # góc hai mũi trăng, nơi vòng trong cắt vòng ngoài: chạy đúng từ mũi này sang mũi kia
+    a = np.linspace(mui_ + .002, TAU - mui_ - .002, n)
     ngoai = np.stack([np.sin(a) * R, np.cos(a) * R], 1)
     d = ngoai - (0, 3.6)
     trong = d / np.linalg.norm(d, axis=1, keepdims=True) * 7.1 + (0, 3.6)
@@ -161,10 +162,8 @@ with k.tai(0, 11.4, 0, rz=.5):
     with k.o("sang"), k.chat("vua-min", co=2):
         k.them(T, [[(i + 1) * m + (j + 1) % m, (i + 1) * m + j, i * m + j, i * m + (j + 1) % m] for i in range(n - 1) for j in range(m)], C)
 r_ = np.random.default_rng(4)
-may = [((math.cos(i * TAU / 13) * r_.uniform(4.2, 6.1), r_.uniform(.3, 1.3), math.sin(i * TAU / 13) * r_.uniform(2.4, 3.3)), (r_.uniform(1.3, 2.1), r_.uniform(.8, 1.2), r_.uniform(1.0, 1.5)), 0, "#e9e8ee") for i in range(13)]
-may += [((r_.uniform(-6, 6), r_.uniform(1.0, 1.9), r_.uniform(-2.6, 2.6)), (r_.uniform(.6, 1.1),) * 3, 0, "#f4f3f5") for _ in range(16)]
-with k.chat("phang"):
-    k.nan([*may, ((0, .8, 0), (5.4, 1.2, 3.2), 0, "#dddde6")], .28, 3, .4)
+thuy = [((0, .9, 0), (4.6, 1.1, 2.6))] + [((math.cos(i * TAU / 11) * r_.uniform(4.0, 5.6), r_.uniform(.6, 1.3), math.sin(i * TAU / 11) * r_.uniform(2.2, 3.0)), (r_.uniform(1.4, 2.1), r_.uniform(.8, 1.4), r_.uniform(1.1, 1.5))) for i in range(11)]
+may_bong(k, thuy, 4600, 800, .15, .1, ((-6.38, -0.64, -4.54), (7.29, 2.86, 4.1)), 4, 13, con=2)
 with k.tai(.2, 4.2, 0):  # thuỷ đình ngồi trong lòng trăng
     with k.chat("da"):
         k.hop("#a8a294", 0, -.1, 0, 5.6, .5, 3.8).hop("#b5afa2", 0, .2, 0, 5.2, .22, 3.4)
@@ -182,8 +181,7 @@ with k.tai(.2, 4.2, 0):  # thuỷ đình ngồi trong lòng trăng
         k.hop("#6a4634", 0, 4.05, 0, 2.6, .8, 1.7)
     mai_ngoi(k, 5.9, 4.3, 1.15, 2.6, 2.9, up=.45, cot=.36, hang=5, c1="#5d5570", o="goc", bo="#8a8494")
     mai_ngoi(k, 3.6, 2.8, .95, 1.9, 4.4, up=.35, cot=.36, hang=4, c1="#5d5570", o="goc", bo="#8a8494", dau_dao=.25)
-nhe_xong(k, dam=.4, xa=2600)
-
+may_sach(k, nhe_xong(k, dam=.4, xa=2600))
 k = ct.bat_dau("cay-da-cuoi")  # cây đa cao 22 m của chú Cuội, rễ phụ buông thành rèm
 dang = [((math.cos(i * TAU / 8 + .3) * (6.6 + 1.5 * (i % 3)), 12.2 + 1.5 * (i % 3), math.sin(i * TAU / 8 + .3) * (6.6 + 1.5 * (i % 3))), (4.6, 3.0, 4.6)) for i in range(8)]
 dang = [((0, 17.2, 0), (5.6, 4.4, 5.6))] + dang + [((3.4, 18, 2.4), (4, 3.2, 4)), ((-3.6, 18.2, -1.8), (4.2, 3.2, 4.2))]
@@ -305,7 +303,7 @@ with k.chat("gach-via"):
     k.hop("#8f897e", 0, .07, .46, 5.7, .18, .1).hop("#8f897e", 0, .07, -.46, 5.7, .18, .1)
 with k.chat("dat"):
     hop_nhe(k, "#4a3c2e", 0, .07, 0, 5.66, .14, .86)
-with k.chat("co", co=.7), k.o("goc"):
+with k.chat("co", co=.7), k.o("goc"), k.chi("gan"):
     hop_nhe(k, "#2b3d20", 0, 1.18, 0, 5.5, 2.1, .66)  # lõi tối sau lớp lá
 r_ = np.random.default_rng(6)
 P, N = [], []
@@ -325,12 +323,15 @@ with k.chat("la-xanh"), k.chi("gan"):
         for s in (1, -1):
             ct.bong(k, (-2.4 + i * .8, .7 + .55 * ((i + (s > 0)) % 3), .53 * s), (0, .3, s), .07, 5, ("#e6ddd0", HONG, VANG)[i % 3], "#f0e8d8")
 with k.chi("xa"):
-    hop_nhe(k, "#48602e", 0, 1.1, 0, 5.4, 1.9, .55)
-    for i in range(22):  # tán lá phồng thay cho thẻ lá
-        x, y, z = -2.45 + (i % 11) * .49, .75 + i // 11 * 1.0 + .16 * (i % 2), .12 * (i % 3 - 1)
-        k.cau(("#526e34", "#435a2b", "#4b6530")[i % 3], x, y, z, .46, .66, .52, 1)
+    # một vỏ kín cắt phẳng, mặt gợn nhẹ, mảng lá sáng tối loang
+    m_ = [(.12, .40), (.65, .44), (1.2, .45), (1.75, .44), (2.2, .40), (2.34, .2), (2.34, -.2), (2.2, -.40), (1.75, -.44), (1.2, -.45), (.65, -.44), (.12, -.40)]
+    n, m = 20, len(m_)
+    V = np.array([(-2.7 + 5.4 * i / (n - 1), y + r_.normal(0, .035) * (y > .2), z + r_.normal(0, .035)) for i in range(n) for y, z in m_])
+    C = np.array([tron("#2a421c", "#6d8d44", float(np.clip(.42 + r_.normal(0, .26) + .13 * (y - 1.2), 0, 1))) for i in range(n) for y, z in m_])
+    F = [[i * m + j, (i + 1) * m + j, (i + 1) * m + j + 1, i * m + j + 1] for i in range(n - 1) for j in range(m - 1)]
+    k.them(V, F + [list(range(m)), list(range((n - 1) * m, n * m))[::-1]], C)
 vua_bao(k, (-2.85, 0, -0.54), (2.85, 2.42, 0.54))
-k.xong(ao=.8, dam=.5, tia=10, goc_nhon=82, xa=700)
+k.xong(ao=.8, dam=.5, tia=10, goc_nhon=82, xa=620)
 
 k = Khoi("dinh-nguyet")  # dinh thự Bà Nguyệt 24 x 10 m, mặt tiền +z có cửa tròn như trăng
 giam(k)

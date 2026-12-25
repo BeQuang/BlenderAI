@@ -3,6 +3,7 @@
 Chạy: python3 vit_vang.py  rồi  python3 dong_goi.py
 """
 from nhe import *
+import con_vat
 
 don_canh()
 mac_dinh(nau="go-tron", be="tranh", xam="kim-loai", vang="nhua")
@@ -229,24 +230,29 @@ with k.chat("nhua"):
 k.mau_san = {"mau": "#dcae2c"}
 nhe_xong(k, dam=.25, tia=4)
 k = Khoi("xo-nuoc")
-with k.chat("nhua"):
+with k.chat("nhua"), k.chi("gan"):
     k.tien("#35708f", [(-.16, 0), (-.16, .122), (-.15, .13), (-.145, .131), (.05, .172), (.055, .177), (.075, .179), (.08, .176), (.14, .188), (.145, .2), (.168, .203), (.175, .197), (.165, .187), (.1, .175)], 22)
     for s in (-1, 1):
         k.hop("#35708f", s * .198, .145, 0, .03, .06, .05, vat=.008)
-with k.chat("nuoc"):
+with k.chat("nuoc"), k.chi("gan"):
     k.tru("#6d9aa8", 0, .1, 0, .176, .176, .006, 22)
 with k.chat("thep"):
     k.ong("#8d9295", [(.205 * math.cos(a), .15 + .205 * math.sin(a), 0) for a in np.linspace(0, math.pi, 13)], .0045, 5)
 with k.chat("nhua"):
     k.ong("#d8d5c8", [(-.045, .35, 0), (0, .356, 0), (.045, .35, 0)], .014, 7)
-k.xong(dam=.2, tia=1, dat=False, xa=420)
+with k.chi("xa"), k.chat("nhua"):
+    con_vat.tien_tho(k, "#35708f", [(-.16, 0), (-.16, .126), (.05, .172), (.075, .181), (.14, .19), (.165, .203), (.172, .198), (.166, .187), (.1, .175)], 20)
+    con_vat.tien_tho(k, "#6d9aa8", [(.103, .176), (.103, 0)], 20)
+k.xong(dam=.2, tia=1, dat=False, xa=560)
 
 k = Khoi("bong-nuoc")
-with k.o("mau"), k.chat("nhua"):  # bóng cao su đựng nước: đáy trĩu, cổ thắt, miệng loe
+with k.o("mau"), k.chat("nhua"), k.chi("gan"):  # bóng cao su đựng nước: đáy trĩu, cổ thắt, miệng loe
     k.tien("#ffffff", [(-1.05, 0), (-1.03, .22), (-.95, .48), (-.75, .77), (-.45, .96), (-.12, 1.0), (.25, .93), (.55, .75), (.8, .48), (.95, .24), (1.02, .11), (1.06, .085), (1.1, .1), (1.17, .19), (1.18, .17)], 22)
     k.vanh("#ffffff", 0, 1.05, 0, .09, .035, canh=14, ngang=5)
+with k.o("mau"), k.chat("nhua"), k.chi("xa"):
+    con_vat.tien_tho(k, "#ffffff", [(-1.05, 0), (-.95, .48), (-.75, .77), (-.45, .96), (-.12, 1.0), (.25, .93), (.55, .75), (.8, .48), (1.02, .115), (1.17, .19), (1.12, 0)], 22)
 k.mau_san = {"mau": "#33739a"}
-k.xong(dam=0, tia=1, dat=False)
+k.xong(dam=0, tia=1, dat=False, xa=460)
 k = Khoi("thuyen-vit")  # Thuyền đạp vịt: vịt trắng to, khoang hở hai ghế, mái che sọc
 def vanh_than(y, rx, rz, vu=2.4, n=40):
     return [(np.sign(math.sin(a)) * abs(math.sin(a)) ** (2 / vu) * rx, y, -.1 + np.sign(math.cos(a)) * abs(math.cos(a)) ** (2 / vu) * rz) for a in np.linspace(0, TAU, n, endpoint=False)]

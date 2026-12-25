@@ -7,6 +7,7 @@ Chú ý: script ghi đè các file cùng tên trong  file-blender/  và  mo-hinh
 Hình thân người lấy từ lang-mua-hoi/nhan_vat.py, hình thú lấy từ con_vat.py; ở đây chỉ ghép, gắn xương và diễn hoạt.
 Hình viết theo trục của thu_vien (x ngang, y lên, z ra trước mặt); xương và động tác theo trục Blender (mặt hướng -Y).
 """
+import copy
 import json
 import math
 import os
@@ -175,6 +176,7 @@ VAI, KHUYU, LONG_TAY = (.207, 0, 1.285), (.2185, 0, 1.045), (.200, 0, .707)
 HANG, GOI, CO_CHAN = (.10, 0, .82), (.10, 0, .45), (.10, 0, .10)
 CO_DAU = 1.455  # đầu thu nhỏ quanh cao độ cằm này
 HINH_DAU = np.ones(3)  # trẻ con: mặt ngắn và tròn hơn
+CAO_MAT = [1.622]      # trẻ con: mắt nằm thấp hơn, trán cao
 BE = [1.0]      # bề ngang của người đang dựng
 NAM = set()     # bên tay đang nắm (0 phải, 1 trái)
 
@@ -207,6 +209,55 @@ def nam_tay(k, i, s):
         k.ong("#fff6f2", P, [.0125, .0125, .0105, .0095, .0040], 6, c2="#ffdccf")
 
 
+def mat_tre(V):
+    """Mặt trẻ chừng 9 tuổi: trán cao, má bầu, sống mũi thấp và ngắn, miệng nhỏ, hàm ngắn, cằm lùi."""
+    x, y, tr = np.abs(V[:, 0]), V[:, 1].copy(), np.clip((V[:, 2] - .02) / .05, 0, 1)
+    g = lambda x0, y0, sx, sy: tr * np.exp(-((x - x0) / sx) ** 2 - ((y - y0) / sy) ** 2)
+    V[:, 2] += -.0125 * g(0, 1.588, .015, .032) - .003 * g(0, 1.563, .022, .012) - .006 * g(0, 1.482, .032, .020) + .006 * g(.050, 1.548, .026, .028) + .005 * g(0, 1.71, .06, .04) - .004 * g(.050, 1.655, .03, .012)
+    V[:, 0] *= 1 + .13 * np.exp(-((y - 1.548) / .040) ** 2) - .20 * g(0, 1.529, .040, .013) - .10 * g(.016, 1.566, .014, .012) + .03 * np.exp(-((y - 1.72) / .05) ** 2)
+    V[:, 1] = np.interp(y, [1.30, CO_DAU, 1.622, 1.80], [1.30, CO_DAU, CAO_MAT[0], 1.80])
+
+
+def toc_ba_chom():
+    """Đầu cạo còn chân tóc, chừa chỏm trước trán và hai trái đào trên tai."""
+    nn = nap_nguoi()
+    k = nn.Khoi("toc-ba-chom")
+    with k.theo("dau"):
+        with nn.toc(k):
+            for h in range(2):
+                for i in range(9 - 2 * h):  # chỏm trước: từ thóp toả xuống trán
+                    u = (i - 4 + h) / 4
+                    P = nn.cong_([(u * .016, 1.775, .030 - .012 * abs(u)), (u * .036, 1.768, .066), (u * .050, 1.735, .096), (u * .050 + .003 * (i % 2), 1.700 + .006 * (i % 3) + .010 * abs(u), .106)], 7)
+                    nn.lon(k, nn.ep(P, np.array([.004, .011, .014, .013, .011, .009, .006]) + .005 * h), .0115)
+            for s in (1, -1):
+                for i in range(8):  # trái đào: túm tóc tròn trên tai, ngọn chụm xuống
+                    a = (i - 3.5) / 3.5
+                    P = nn.cong_([(s * .088, 1.722, -.012 + a * .012), (s * .104, 1.700, -.012 + a * .034), (s * .106, 1.668, -.012 + a * .034), (s * .104, 1.640 + .005 * (i % 2), -.012 + a * .020)], 6)
+                    nn.lon(k, nn.ep(P, [.004, .013, .017, .016, .012, .007]), .0115)
+    nn.xong(k)
+    # chân tóc lún phún: nhuộm mờ dần ngay trên da đầu
+    d = MANH["dau-be"] = copy.deepcopy(MANH["dau"])
+    d.ten = "dau"
+    V = (d.V[0] - nn.MOC_MAT) / nn.PHONG_DAU + nn.MOC_MAT
+    goc = np.abs(np.degrees(np.arctan2(V[:, 0], V[:, 2] + .012)))
+    w = .75 * len_xuong(-.004, .016, V[:, 1] - np.interp(goc, *nn.CHAN_TOC))[:, None]
+    d.C[0] = d.C[0] * (1 - w + w * np.array((.42, .40, .42)))
+
+
+def mat_be():
+    """Mắt trẻ con: lông mày ngắn, thưa, không nhíu; tròng mắt nhám để nắng khỏi loá trắng."""
+    nap_nguoi().mat("mat-be", .55)
+    k = MANH["mat-be"]
+    for V, C, (_, dai, f0, so_f, _, _) in zip(k.V, k.C, k.D):
+        if dai == 24:
+            s = np.sign(V[:, 0].mean())
+            V[:, 1] += .0045 * len_xuong(.050, .016, np.abs(V[:, 0])) - .003
+            V[:, 0] = s * .0445 + (V[:, 0] - s * .0445) * .74
+            C[:] = C * .6 + .06
+        elif k.H[f0] == "nhua":
+            k.H[f0:f0 + so_f] = ["vai-nhuom" if dai == 15 else "da-nguoi"] * so_f
+
+
 def manh_nguoi(nv, M, ten, dau=.80, dat_chan=False, bo=(), giu={}, mat=1.0):
     """Ghép các mảnh nhan_vat vào nhân vật. dau: cỡ đầu so với mảnh gốc. dat_chan: chân trần, hạ bàn chân xuống đất. giu: {mảnh: tỉ lệ tam giác giữ lại}. mat: phóng mắt (trẻ con mắt to hơn)."""
     doi = {"lung": "nguc", "mat": lambda V: {"mat_T": (V[:, 0] > 0) * 1.0, "mat_P": (V[:, 0] <= 0) * 1.0}, "toc": "dau"}
@@ -216,7 +267,7 @@ def manh_nguoi(nv, M, ten, dau=.80, dat_chan=False, bo=(), giu={}, mat=1.0):
         doi["toc"] = chuoi([("toc_1", None), ("toc_2", lambda V: len_xuong(1.24, 1.06, V[:, 1]))])
     for t in ten:
         k = MANH[t]
-        la_dau = t in ("dau", "rau", "non", "phu-quai-non") or t.startswith(("mat-", "toc-"))
+        la_dau = t in ("dau", "dau-be", "rau", "non", "phu-quai-non") or t.startswith(("mat-", "toc-"))
 
         def sua(V, w, i):
             if la_dau and i not in getattr(k, "than_minh", ()):
@@ -225,10 +276,8 @@ def manh_nguoi(nv, M, ten, dau=.80, dat_chan=False, bo=(), giu={}, mat=1.0):
                     s = np.sign(V[:, :1].mean() or 1)
                     V[:, :2] = (V[:, :2] - g * (s, 1)) * mat + g * (s, 1)
                     V[:, 2] += .0012
-                if mat != 1:  # mặt trẻ: má bầu, mũi ngắn và thấp, cằm lùi
-                    x, y, tr = np.abs(V[:, 0]), V[:, 1], V[:, 2] > .03
-                    V[:, 2] -= tr * (.0115 * np.exp(-(x / .017) ** 2 - ((y - 1.572) / .030) ** 2) + .006 * np.exp(-(x / .03) ** 2 - ((y - 1.485) / .02) ** 2))
-                    V[:, 0] *= 1 + .10 * np.exp(-((y - 1.545) / .045) ** 2)
+                if mat != 1:
+                    mat_tre(V)
                 V[:] = (V - (0, CO_DAU, 0)) * HINH_DAU * dau + (0, CO_DAU, 0)
                 return V
             if dat_chan and any(b.startswith("chan_") for b in w) and len(w) == 1:
@@ -254,7 +303,7 @@ def xuong_nguoi(dau=.80):
         x[f"dui_{n}"] = (ben(s, HANG), ben(s, GOI), "hong")
         x[f"cang_chan_{n}"] = (ben(s, GOI), ben(s, CO_CHAN), f"dui_{n}")
         x[f"ban_chan_{n}"] = (ben(s, CO_CHAN), (s * .10 * BE[0], -.13, .03), f"cang_chan_{n}")
-        x[f"mat_{n}"] = ((s * .0435 * dau, -.090 * dau, y(1.622)), (s * .0435 * dau, -.090 * dau, y(1.66)), "dau")
+        x[f"mat_{n}"] = ((s * .0435 * dau, -.090 * dau, y(CAO_MAT[0])), (s * .0435 * dau, -.090 * dau, y(CAO_MAT[0] + .038)), "dau")
     return x
 
 
@@ -363,7 +412,7 @@ def bac_nong_dan():
     M, D = MAU_BAC, .80
     nn = nap_nguoi()
     BE[0] = 1.0
-    HINH_DAU[:] = 1
+    HINH_DAU[:], CAO_MAT[0] = 1, 1.622
     NAM.clear(), NAM.add(0), NAM.add(1)
     nn.tay("tay-bac", [(1.2, .055), (1.12, .057), (1.05, .060), (.985, .064)], da_tu=1.02)
     nn.quan("quan-bac", [(.31, .080), (.38, .083), (.45, .082), (.52, .082), (.65, .088), (.80, .095)])
@@ -450,7 +499,7 @@ def co_gai_ganh_hang():
     M, D = MAU_CO, .80
     nn = nap_nguoi()
     BE[0] = .93
-    HINH_DAU[:] = 1
+    HINH_DAU[:], CAO_MAT[0] = 1, 1.622
     NAM.clear(), NAM.add(0)
     nn.tay("tay-co", [(1.2, .052), (1.12, .049), (1.045, .046), (.985, .048), (.91, .047), (.845, .049)])
     non_la(M, 1.745)
@@ -570,14 +619,17 @@ def co_gai_ganh_hang():
 def cau_be_chan_trau():
     M, D = MAU_BE, 1.17
     HINH_DAU[:] = (1.05, .90, 1.0)
+    CAO_MAT[0] = 1.602
     nn = nap_nguoi()
+    mat_be()
+    toc_ba_chom()
     BE[0] = .88
     NAM.clear(), NAM.add(0), NAM.add(1)
     nn.tay("tay-be", [(1.2, .055), (1.14, .058), (1.085, .062)], da_tu=1.2)
     nv = NhanVatThat("Cau be chan trau", "dan-lang-que/cau-be-chan-trau", .70)
     SAO = (-.6, 0, .5)
     nv.xuong = {**xuong_nguoi(D), "sao": (SAO, (-.45, 0, .5), "goc")}
-    manh_nguoi(nv, M, ["dau", "mat-nam", "toc-nam", "ao-thun", "tay-be", "quan-dui"], D, True, ("cao-su",), {"toc-nam": .8}, 1.22)
+    manh_nguoi(nv, M, ["dau-be", "mat-be", "toc-ba-chom", "ao-thun", "tay-be", "quan-dui"], D, True, ("cao-su",), {"dau-be": .85, "ao-thun": .85}, 1.27)
     # Sáo trúc: lúc nghỉ nằm ngang bên phải
     k = Khoi("sao")
     with k.theo("sao"), k.chat("go-tron", co=.3, huong="x"):
@@ -599,7 +651,7 @@ def cau_be_chan_trau():
         h = sin(tau * t)
         if dau:
             p.xoay("dau", .06 + .03 * sin(2 * tau * t), .07 * h, -.12 + .07 * h)
-        mieng = p.bien("dau") @ Vector((0, -.143, 1.523))
+        mieng = p.bien("dau") @ Vector((0, -.140, 1.514))
         truc = (p.bien("dau").to_3x3() @ Vector((1, .12, .10))).normalized()
         m = nam_que(mieng, truc, (0, -.5, 1), SAO, (1, 0, 0), (0, 0, 1))
         p.dat("sao", m)

@@ -1032,3 +1032,108 @@ def duoi_long_con(k, o_="#6f7f4c", toi="#46552f", bung="#cfc39a"):
             y = np.interp(-z, [0, .06, .18, .31, .41], [.085, .055, .008, -.01, .02])
             h = .05 - i * .0045
             k.ong("#5b5136", [(0, y - .012, z), (0, y + h, z - h * .6)], [.017 - i * .0012, .002], 6, c2="#a08d5e", det=.6)
+
+
+# ===== MÂY, KHỐI TIỆN BẢN XA =====
+def may_bong(k, thuy, tg, tg_xa, voxel, day, hop=None, hat_=1, bup=22, san=None, con=4):
+    """Mây tích: các thuỳ lớn [(tâm, bán kính)] đội búp súp lơ nhỏ dần, đáy phẳng ở y = day, trên trắng ấm dưới xám xanh.
+
+    hop: (thấp nhất, cao nhất) để nắn đúng cỡ cũ. san: hàm nhận V trả về y mới, dùng khi mặt mây là chỗ đứng."""
+    from mathutils.kdtree import KDTree
+    r_ = np.random.default_rng(hat_)
+    T0, R0 = np.array([c for c, _ in thuy], float), np.array([r for _, r in thuy], float)
+    ds = [(c, r) for c, r in zip(T0, R0)]
+    to_ = list(ds)  # bản xa chỉ có thuỳ và búp vừa, là mịn hơn: rút từ bản đủ búp con thì thành cụm gai
+    for i, (c, r) in enumerate(zip(T0, R0)):
+        for q in range(bup):  # búp vừa: càng lên cao càng nhỏ và dày
+            u = -.25 + 1.22 * (q + .5) / bup
+            b, e = q * 2.39996 + i, math.asin(min(u, .99))
+            d = np.array((math.cos(b) * math.cos(e), math.sin(e), math.sin(b) * math.cos(e)))
+            p = c + d * r * .9
+            if any(j != i and (((p - T0[j]) / R0[j]) ** 2).sum() < .62 for j in range(len(T0))):
+                continue  # chìm trong thuỳ khác
+            g = r.min() * r_.uniform(.34, .56) * (1.12 - .35 * max(u, 0))
+            ds.append((p, np.full(3, g)))
+            to_.append(ds[-1])
+            for w in range(con):  # búp con quanh mặt ngoài
+                n = d * .9 + r_.normal(0, .6, 3)
+                n /= np.linalg.norm(n)
+                ds.append((p + n * g * .85, np.full(3, g * r_.uniform(.36, .58))))
+    khung = None
+    for noi, khoi, o_, la_, so in (("gan", ds, voxel, 1, tg), ("xa", to_, voxel * 1.6, 6, tg_xa)):
+        P, F, dem = [], [], 0
+        for c, r in khoi:
+            v, f = bau(c, r, muc=2)
+            P.append(v); F += [[b + dem for b in m] for m in f]; dem += len(v)
+        V, F = _tam(np.concatenate(P), F, ("REMESH", {"mode": "VOXEL", "voxel_size": o_}), ("SMOOTH", {"factor": .5, "iterations": la_}))
+        V[:, 1] = np.where(V[:, 1] < day, day + (V[:, 1] - day) * .12, V[:, 1])
+        if san:
+            V[:, 1] = san(V)
+        # khe giữa các búp tính trên lưới mịn: càng nằm sâu dưới mặt của lưới đã là phẳng thì càng tối
+        N = phap_tuyen(V, F)
+        A = np.array([(f[a], f[(a + 1) % len(f)]) for f in F for a in range(len(f))])
+        dem_ = np.maximum(np.bincount(A[:, 0], minlength=len(V)), 1)[:, None]
+        W, Nm = V, N
+        for _ in range(14):
+            T = np.zeros_like(V); np.add.at(T, A[:, 0], W[A[:, 1]]); W = T / dem_
+            T = np.zeros_like(V); np.add.at(T, A[:, 0], Nm[A[:, 1]]); Nm = T / dem_
+        lom = ((W - V) * N).sum(1)
+        lom = np.clip(lom / (np.percentile(np.abs(lom), 90) + 1e-9), -1, 1)
+        cao = np.clip((V[:, 1] - V[:, 1].min()) / np.ptp(V[:, 1]), 0, 1)
+        s = np.clip(.52 * cao + .34 * (Nm[:, 1] * .5 + .5) + .10 * N[:, 0] + .10 - .24 * lom, 0, 1)
+        s = s * s * (3 - 2 * s)
+        C = np.where(s[:, None] < .5, tron("#4d5f78", "#a3adbb", s * 2), tron("#a3adbb", "#e9e6e0", s * 2 - 1))
+        cay = KDTree(len(V))
+        for q, v in enumerate(V):
+            cay.insert(v, q)
+        cay.balance()
+        V, F = _tam(V, F, ("DECIMATE", {"ratio": min(1, so / sum(len(f) - 2 for f in F)), "use_collapse_triangulate": True}))
+        F = list({tuple(sorted(f)): f for f in F}.values())  # rút lưới đôi khi để lại hai mặt trùng đỉnh
+        gan_ = [cay.find(v)[1] for v in V]
+        if noi == "xa":  # là lại sau khi rút cho hết gai
+            V, _ = _tam(V, F, ("SMOOTH", {"factor": .5, "iterations": 2}))
+        C, N2 = C[gan_], phap_tuyen(V, F) * .6 + Nm[gan_] * .4 + np.array((0, .1, 0))  # pháp tuyến ngả theo khối lớn: bóng đổ mềm
+        khung = khung or (V.min(0), V.max(0))
+        if hop is not None:
+            lo, hi = khung
+            V = np.array(hop[0], float) + (V - lo) / (hi - lo) * (np.array(hop[1], float) - hop[0])
+        with k.chat("phang"), k.chi(noi):
+            k.them(V, F, C, N2 / np.linalg.norm(N2, axis=1, keepdims=True))
+    k.may_xa = V, C, voxel * 1.6
+    return k
+
+
+def may_sach(k, ob):
+    """Gọi sau k.xong: bản xa của mây nằm lọt trong bản gần nên bị tính bóng khe thành nâu; trả lại màu gốc."""
+    from mathutils.kdtree import KDTree
+    V, C, tam_ = k.may_xa
+    cay = KDTree(len(V))
+    for q, v in enumerate(V):
+        cay.insert((v[0], -v[2], v[1]), q)
+    cay.balance()
+    me = bpy.data.meshes[ob["ban_xa"]]
+    mau_ = me.color_attributes["Mau"].data
+    for i, v in enumerate(me.vertices):
+        _, q, xa_ = cay.find(v.co)
+        if xa_ < tam_:
+            mau_[i].color = (*C[q], 1)
+
+
+def tien_tho(k, c, vong, n=20, tam=(0, 0)):
+    """Tiện tròn dựng thẳng bằng lưới, để bản xa giữ nguyên số cạnh (k.tien thì bị rút cạnh, đĩa thành khối vuông).
+
+    vong = [(y, r)] từ dưới lên hoặc từ ngoài vào; c một màu hay danh sách màu từng vòng."""
+    m, a = len(vong), np.arange(n) * TAU / n
+    V = np.concatenate([np.c_[tam[0] + np.sin(a) * r, 0 * a + y, tam[1] + np.cos(a) * r] for y, r in vong])
+    C = np.repeat(np.array([mau(q) for q in (c if isinstance(c, (list, tuple)) else [c] * m)]), n, 0)
+    F = []
+    for i in range(m - 1):
+        for j in range(n):
+            p, q = i * n + j, i * n + (j + 1) % n
+            f = [p, q, q + n, p + n]
+            if vong[i][1] < 1e-4:
+                f = [p, q + n, p + n]
+            elif vong[i + 1][1] < 1e-4:
+                f = [p, q, p + n]
+            F.append(f)
+    return k.them(V, F, C)

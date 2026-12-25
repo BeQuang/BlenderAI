@@ -1,6 +1,7 @@
 """Đồ vật, cây cối, xe và người của Làng mẫu."""
 import numpy as np
 
+import nguoi_that
 from khoi import Khoi, dv, mau, rng
 from nha import GO, HANG, INOX, ban_ghe, bien, chau, doc_mai, ghe, la_dai, mat
 
@@ -442,47 +443,54 @@ def xe_dap():
 
 
 # ---------- người ----------
+def non_la(k):
+    """Nón lá đội hơi ngửa cho thấy mắt: hai mặt lá, vành tre chằm nổi, chóp buộc chỉ."""
+    with k.tai(0, 1.632, -.014, rx=-7):
+        k.tien("tranh", [(.217, 0), (.150, .058), (.075, .117), (.0, .168)], 30, "#e8d8ae"), k.tien("tranh", [(.0, .160), (.215, -.004)], 30, "#a58f66")
+        for y, r in ((.001, .217), (.040, .172), (.080, .124)):
+            k.duong("tranh", [(np.sin(a) * r, y, np.cos(a) * r) for a in np.linspace(0, 2 * np.pi, 21)], [.0032 if y < .01 else .0015] * 21, 3, "#b08d55" if y < .01 else "#cdb98a", False)
+    k.duong("vai", [(-.066, 1.655, .004), (-.064, 1.585, .012), (-.046, 1.512, .036), (0, 1.478, .052), (.046, 1.512, .036), (.064, 1.585, .012), (.066, 1.655, .004)], [.0035] * 7, 5, "#a3445a")
+
+
+def khan_quang(k):
+    """Khăn quàng đỏ: vòng quanh cổ áo, nút thắt và hai đuôi trước ngực."""
+    do_ = mau("#c02a24")
+    q = [(.074 * np.sin(a), 1.442 - .020 * np.cos(a) - .004, .074 * np.cos(a) - .006) for a in np.linspace(.04, 2 * np.pi - .04, 15)]
+    k.duong("da-nguoi", q, [.010] + [.015] * 13 + [.010], 6, do_, det=(1, .7))
+    k.cau("da-nguoi", 0, 1.408, .094, .016, .014, .012, 8, do_)
+    for s in (1, -1):
+        P = [(s * .006, 1.408, .097), (s * .022, 1.35, .121), (s * .040, 1.27, .133), (s * .058, 1.205, .132)]
+        k.duong("da-nguoi", P, [.009, .021, .029, .004], 8, do_ * (1 if s > 0 else .85), det=(1, .16))
+
+
+# Mỗi người một khuôn mặt, dáng, tóc và bộ đồ. giu: số tam giác giữ lại của từng mảnh.
+NHE = {"dau": 1950, "toc-nam": 1250, "toc-dai": 1150, "toc-bui": 1200, "toc-duoi-ngua": 1450, "ao-thun": 1150, "ao-ba-ba": 1100, "tay-cut": 1450, "tay-dai": 1400, "quan-gon": 1500, "quan-rong": 1400, "rau": 160, "mu-luoi-trai": 650, "phu-khan-ran": 420}
+NGUOI = {
+    "co-ban-rau": dict(manh=["dau", "mat-nu", "toc-dai", "ao-ba-ba", "tay-dai", "quan-rong"], da="#c79470", phu="#5f3860", che=1.71,
+                       net_=dict(rong=.97, ham=-.05, ma=.035, mui=-.004, canh_mui=.05, moi=.002)),
+    "chu-xe-om": dict(manh=["dau", "mat-gia", "toc-nam", "mu-luoi-trai", "rau", "ao-thun", "tay-cut", "quan-gon"], da="#a8714c", goc_mu="#5d6146", phu="#2f4a3a", che=1.71, bung=.030,
+                      bo={"toc-nam": lambda i: 0 < i < 18, "rau": lambda i: i < 11}, net_=dict(rong=1.05, ham=.09, ma=.03, canh_mui=.16, mui=.001, gia=.55, rau=.35)),
+    "ba-ban-qua": dict(manh=["dau", "mat-gia", "toc-bui", "phu-khan-ran", "ao-ba-ba", "tay-dai", "quan-rong"], da="#b5805c", phu="#4c3324", che=1.71, lung=.020,
+                       net_=dict(rong=.96, ham=-.02, ma=.05, canh_mui=.12, mui=-.002, cam=.004, gia=1.0)),
+    "anh-tho": dict(manh=["dau", "mat-nam", "toc-nam", "ao-thun", "tay-cut", "quan-gon"], da="#b57e58", phu="#8a8474", che=1.765,
+                    net_=dict(rong=.98, ham=.05, ma=-.02, mui=.002, cam=.004, rau=.55)),
+    "hoc-sinh": dict(manh=["dau", "mat-nu", "toc-duoi-ngua", "ao-thun", "tay-cut", "quan-gon"], da="#d2a07c", phu="#f1f0ea", che=1.765, dau=.755, ngang=.80,
+                     net_=dict(rong=1.0, ham=-.05, ma=.075, tre=1.5, mat=1.18)),
+}
+
+
 def nguoi(ten, ao, quan, toc="#17120f", non=False, nu=False, cao=1.0, ao_dai_tay=True):
     """Người làng dáng thật, tay chân là phần riêng để trang map cho đi lại. Nhìn về +z."""
-    k = Khoi(ten)
-    da = "#c08a64" if rng.random() < .5 else "#b27c57"
-    v, e = (.155, .128) if nu else (.178, .142)
+    k, t = Khoi(ten), dict(NGUOI[ten])
+    mau_ = {"da": t.pop("da"), "phu": t.pop("phu"), "ao": ao, "quan": quan, "toc": toc}
+    if "goc_mu" in t:  # mũ vải lấy màu này thay cho trắng
+        mau_["mu"] = t.pop("goc_mu")
     with k.tai(s=cao):
-        L = lambda ch, q, b, c, det=(1, 1), n=14: k.duong(ch, q, b, n, c, det=det)
-        L("vai", [(0, .8, 0), (0, .9, 0), (0, 1.05, 0), (0, 1.22, .01), (0, 1.34, 0), (0, 1.405, -.005), (0, 1.43, -.005)], [.19, .182, e + .022, v * .99, v * .97, v * .74, .062], ao, (1.05, .68))
-        k.duong("vai", [(0, .72, 0), (0, .82, 0)], [.196, .19], 14, ao, False, det=(1.05, .72))
-        for y in (.95, 1.05, 1.15, 1.25):
-            k.cau("nhua", 0, y, .107 + (.006 if y > 1.1 else 0), .007, n=6, c="#efe6d2")
-        L("da-nguoi", [(0, 1.38, -.005), (0, 1.44, 0), (0, 1.5, .012)], [.062, .05, .052], da)
-        # đầu: cằm, má, trán
-        L("da-nguoi", [(0, 1.44, .045), (0, 1.462, .036), (0, 1.5, .022), (0, 1.555, .012), (0, 1.61, .004), (0, 1.655, -.006), (0, 1.685, -.012), (0, 1.697, -.012)], [.012, .042, .062, .075, .079, .068, .04, .01], da, (.92, 1.12), 18)
-        k.duong("da-nguoi", [(0, 1.59, .088), (0, 1.565, .1), (0, 1.545, .107), (0, 1.537, .092)], [.008, .011, .016, .008], 8, da)
-        for s in (-1, 1):
-            k.cau("nhua", s * .029, 1.585, .077, .0135, .0085, .009, 10, "#efeae2"), k.cau("nhua", s * .028, 1.585, .083, .0065, .0072, .004, 8, "#1c120c")
-            k.duong("nhua", [(s * .012, 1.603, .088), (s * .03, 1.609, .084), (s * .047, 1.602, .07)], [.003, .0045, .002], 5, toc), k.cau("da-nguoi", s * .073, 1.565, .0, .01, .026, .017, 8, da)
-            k.duong("da-nguoi", [(s * .014, 1.596, .084), (s * .03, 1.5975, .082), (s * .044, 1.592, .071)], [.003, .0045, .002], 5, mau(da) * .85)
-        k.duong("da-nguoi", [(-.022, 1.51, .081), (0, 1.511, .091), (.022, 1.51, .081)], [.003, .0065, .003], 6, "#a4584a" if nu else "#96594a")
-        # tóc
-        H = [(0, 1.565, -.035), (0, 1.61, -.022), (0, 1.66, -.016), (0, 1.695, -.016), (0, 1.712, -.016)]
-        k.duong("nhua", H, [.074, .086, .077, .05, .008], 16, toc, det=(.98, 1.05))
-        if nu:
-            k.duong("nhua", [(0, 1.62, -.09), (0, 1.5, -.1), (0, 1.3, -.125), (0, 1.12, -.12)], [.05, .042, .03, .012], 9, toc)
+        nguoi_that.ghep(k, t.pop("manh"), mau_, .155 if nu else .178, giu=NHE, **{"ngang": .84 if nu else .92} | t)
         if non:
-            k.tien("tranh", [(.215, 1.605), (.0, 1.795)], 28, "#e8d8ae"), k.tien("tranh", [(.0, 1.785), (.213, 1.6)], 28, "#b59f73"), k.duong("vai", [(-.075, 1.62, .02), (-.05, 1.47, .055), (0, 1.435, .06), (.05, 1.47, .055), (.075, 1.62, .02)], [.004] * 5, 5, "#a3445a")
-        for s, t in ((1, "tay-trai"), (-1, "tay-phai")):
-            with k.bo_phan(t, (s * v * 1.0, 1.36, 0)):
-                x = s * v
-                L("vai", [(x * .8, 1.372, 0), (x * 1.02, 1.335, 0), (x * 1.14, 1.2, 0)] + ([(x * 1.24, 1.08, .01), (x * 1.26, .9, .035)] if ao_dai_tay else [(x * 1.18, 1.12, 0)]), [.036, .053, .047] + ([.041, .043] if ao_dai_tay else [.05]), ao, n=11)
-                L("da-nguoi", [(x * 1.22, 1.16, 0), (x * 1.24, 1.07, .01), (x * 1.26, .86, .045)], [.036, .034, .023], da, n=9)
-                L("da-nguoi", [(x * 1.26, .87, .044), (x * 1.265, .83, .052), (x * 1.265, .78, .06), (x * 1.25, .735, .064)], [.022, .034, .033, .014], da, (.5, 1), 9)
-                k.duong("da-nguoi", [(x * 1.22, .845, .075), (x * 1.18, .8, .09)], [.012, .008], 6, da)
-        for s, t in ((1, "chan-trai"), (-1, "chan-phai")):
-            with k.bo_phan(t, (s * .085, .84, 0)):
-                x = s * .085
-                L("vai", [(x * .85, .88, 0), (x, .74, 0), (x * 1.05, .46, .01), (x * 1.05, .28, 0), (x * 1.05, .1, -.005)], [.078, .088, .068, .068, .072], quan, n=11)
-                L("da-nguoi", [(x * 1.05, .16, 0), (x * 1.05, .06, -.01)], [.034, .036], da, n=8)
-                L("da-nguoi", [(x * 1.05, .042, -.05), (x * 1.05, .046, .0), (x * 1.1, .036, .09), (x * 1.12, .024, .15)], [.028, .038, .036, .014], da, (1, .62), 9)
-                k.duong("nhua", [(x * 1.05, .008, -.075), (x * 1.05, .008, 0), (x * 1.1, .008, .1), (x * 1.12, .008, .16)], [.034, .042, .046, .02], 9, "#3b2f28", det=(1, .2))
+            non_la(k)
+        if ten == "hoc-sinh":
+            khan_quang(k)
     return k
 
 

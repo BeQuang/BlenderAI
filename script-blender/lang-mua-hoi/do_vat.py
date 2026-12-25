@@ -826,37 +826,12 @@ for ten, s in (("co-canh-p", -1), ("co-canh-t", 1)):
     k.xong(dam=0, dat=False)
 
 # ===== MÂY =====
-for i in range(2):  # mây tích: nhiều cụm bông nhỏ dần chồng lên nhau, chân mây mỏng ngả xanh, đỉnh sáng
+for i, (thuy, hop) in enumerate((
+    ([((-.3, .75, 0), (1.35, 1.25, 1.15)), ((1.15, .55, .25), (1.1, .9, 1.0)), ((-1.7, .45, .2), (1.0, .75, .95)), ((2.45, .3, -.1), (.9, .55, .8)), ((-2.75, .25, -.1), (.75, .45, .7)), ((.4, .35, 1.15), (1.0, .55, .8)), ((-.7, .35, -1.15), (1.1, .6, .8)), ((3.35, .15, .1), (.6, .3, .5))],
+     ((-3.61, -.10, -2.35), (4.50, 1.95, 2.49))),
+    ([((.9, .75, -.1), (1.2, 1.2, 1.1)), ((-.7, .5, .2), (1.15, .85, 1.05)), ((-1.95, .3, 0), (.9, .55, .85)), ((2.2, .35, .3), (.95, .65, .9)), ((0, .3, 1.2), (.95, .5, .75)), ((.7, .35, -1.25), (1.05, .6, .75)), ((3.0, .15, 0), (.6, .35, .6))],
+     ((-3.20, -.25, -2.29), (3.68, 1.82, 2.51))))):  # mây tích: đáy phẳng, tháp súp lơ lệch tâm
     k = Khoi(f"may-{i + 1}")
-    ds, r_ = [], np.random.default_rng(20 + i)
-    for j in range(9):
-        a = j * 2.39996
-        R = .95 * math.sqrt(j)
-        h = 1.35 - R * .28
-        p = np.array((math.cos(a) * R * (1.5, 1.2)[i], h * .42, math.sin(a) * R * .8))
-        ds.append((tuple(p), (h * .95, h * (.62, .7)[i], h * .8), 0, "#ffffff"))
-        for q in range(15):  # búi vừa phủ lưng, mỗi búi đội vài búi con
-            b, e = q * 2.4 + j, -.05 + 1.4 * (q + .5) / 15
-            d = np.array((math.cos(b) * math.cos(e) * h * .92, math.sin(e) * h * .66, math.sin(b) * math.cos(e) * h * .76))
-            g = h * r_.uniform(.24, .4)
-            ds.append((tuple(p + d), (g, g * .85, g), 0, "#ffffff"))
-            for _ in range(2):
-                n = d / np.linalg.norm(d) + r_.normal(0, .55, 3)
-                n = n / np.linalg.norm(n) * g * .75
-                ds.append((tuple(p + d + (n[0], abs(n[1]) * .9, n[2])), (g * .55, g * .5, g * .55), 0, "#ffffff"))
-    with k.chat("phang"):
-        k.nan(ds, .085, 2, .23)
-    V, bat0 = k.V[-1], sum(len(v) for v in k.V[:-1])
-    V[:, 1] = np.where(V[:, 1] < .05, .05 + (V[:, 1] - .05) * (.55, .8)[i], V[:, 1])
-    F = [[q - bat0 for q in f] for f in k.F]
-    A = np.array([(f[a], f[(a + 1) % len(f)]) for f in F for a in range(len(f))])
-    so = np.maximum(np.bincount(A[:, 0], minlength=len(V)), 1)[:, None]
-    for _ in range(2):  # là phẳng gai do rút lưới, cho búi mây tròn mềm
-        T = np.zeros_like(V); np.add.at(T, A[:, 0], V[A[:, 1]]); V += (T / so - V) * .6
-    N = phap_tuyen(V, F)
-    # nắng xiên từ trên: mặt ngửa trắng ấm, mặt úp và chân mây xanh nhạt; khoảng chuyển rộng cho mềm
-    sang = np.clip(.5 + .42 * N[:, 1] + .16 * N[:, 0] + .1 * N[:, 2], 0, 1) * .6 + np.clip((V[:, 1] + .15) / 1.5, 0, 1) * .4
-    sang = (sang * sang * (3 - 2 * sang))[:, None]
-    k.C[-1] = mau("#7c9fcb") * (1 - sang) + mau("#f3f5f7") * sang
-    k.xong(ao=.35, dam=0, dat=False)
+    may_bong(k, thuy, 4800, 850, .05, 0, hop, 20 + i)
+    may_sach(k, k.xong(ao=.5, dam=0, dat=False, xa=850))
 xuat("do-vat", 1.15)
