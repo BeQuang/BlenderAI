@@ -2,7 +2,7 @@
 
 Cách chạy: kéo file này thả vào  chay-script.bat.
 Muốn dựng riêng vài tướng thì điền tên vào CHON bên dưới, ví dụ  CHON = ["bong-chanh"].
-Chú ý: script ghi đè các file cùng tên trong  file-blender/tuong-co/  và  mo-hinh/tuong-co/.
+Chú ý: script ghi đè các file cùng tên trong  file-blender/nhan-vat/tuong-co/  và  mo-hinh/nhan-vat/tuong-co/.
 """
 import sys
 from pathlib import Path
@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy
 import bmesh  # phải nạp sau bpy
-from bo_dung_hinh import GOC, HAI_BEN, Bau, Dang, Euler, Matrix, NhanVat, Que, Vector, cong, cos, ma_mau, muot, np, pi, sin, tau
+from bo_dung_hinh import HAI_BEN, Bau, Dang, Euler, Matrix, NhanVat, Que, Vector, cong, cos, ma_mau, muot, np, pi, sin, tau
 
 CHON = []       # để trống là dựng tất cả
 CO_DE = True    # đế lục giác dưới chân; đổi thành False nếu game đã có ô cờ riêng
@@ -850,8 +850,6 @@ def ong_tra():
 TAT_CA = {"dong-co": dong_co, "dang-vy": dang_vy, "bong-chanh": bong_chanh, "da-nga": da_nga, "ong-tra": ong_tra}
 
 if __name__ == "__main__":
-    for thu_muc in ("file-blender", "mo-hinh"):
-        (GOC / thu_muc / "tuong-co").mkdir(parents=True, exist_ok=True)
     chon = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else CHON
     for ten in chon or TAT_CA:
         TAT_CA[ten]()

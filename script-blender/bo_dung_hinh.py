@@ -5,6 +5,7 @@ Quy ước: đơn vị mét, mặt nhân vật hướng về -Y, đuôi T là b�
 """
 import math
 import os
+import sys
 from pathlib import Path
 
 import bpy
@@ -12,7 +13,9 @@ import numpy as np
 from mathutils import Euler, Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
-GOC = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import kho  # noqa: E402
+
 sin, cos, pi, tau = math.sin, math.cos, math.pi, 2 * math.pi
 HAI_BEN = ((1, "T"), (-1, "P"))
 
@@ -155,6 +158,7 @@ class Dang:
 # ===== NHÂN VẬT =====
 class NhanVat:
     def __init__(self, ten, file, ti_le=1.0):
+        """file: "<bộ>/<tên>", chỗ lưu thì tra trong danh-muc.json."""
         don_canh()
         self.ten, self.file, self.ti_le = ten, file, ti_le
         self.phan, self.xuong, self.nghi, self.dong_tac = [], {}, {}, []
@@ -414,14 +418,16 @@ class NhanVat:
         mq.rotation_euler = (Vector((0, 0, cao * .5)) - mq.location).to_track_quat("-Z", "Y").to_euler()
         c.collection.objects.link(mq)
         c.camera = mq
-        for thu_muc in ("file-blender", "mo-hinh"):
-            os.makedirs(GOC / thu_muc, exist_ok=True)
-        bpy.ops.wm.save_as_mainfile(filepath=str(GOC / "file-blender" / f"{self.file}.blend"))
+        cho = kho.duong(*self.file.split("/"))
+        blend, dich = kho.BLEND / f"{cho}.blend", kho.MO_HINH / f"{cho}.glb"
+        for f in (blend, dich):
+            f.parent.mkdir(parents=True, exist_ok=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(blend))
         bpy.ops.object.select_all(action="DESELECT")
         self.rig.select_set(True)
         self.mesh.select_set(True)
         # Ghi ra file tạm rồi đổi tên, để trang xem không đọc trúng file dở dang.
-        tam, dich = GOC / "mo-hinh" / "_dang-xuat.glb", GOC / "mo-hinh" / f"{self.file}.glb"
+        tam = dich.with_name("_dang-xuat.glb")
         bpy.ops.export_scene.gltf(filepath=str(tam), export_format="GLB", use_selection=True,
                                   export_animations=True, export_animation_mode="ACTIONS")
         os.replace(tam, dich)

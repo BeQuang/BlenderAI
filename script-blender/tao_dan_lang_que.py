@@ -2,7 +2,7 @@
 
 Cách chạy: kéo file này thả vào  chay-script.bat.
 Muốn dựng riêng vài nhân vật thì điền tên vào CHON bên dưới, ví dụ  CHON = ["trau", "vit"].
-Chú ý: script ghi đè các file cùng tên trong  file-blender/  và  mo-hinh/.
+Chú ý: script ghi đè các file cùng tên trong  file-blender/  và  mo-hinh/  (nhan-vat/lang-que, dong-vat/lang-que).
 """
 import sys
 from pathlib import Path
@@ -230,7 +230,7 @@ def nam_que(diem, doc, phu, goc=(0, 0, 0), doc0=(0, 0, 1), phu0=(0, 1, 0)):
 # ----- Bác nông dân -----
 def bac_nong_dan():
     M = MAU_BAC
-    nv = NhanVat("Bac nong dan", "bac-nong-dan", 1.08)
+    nv = NhanVat("Bac nong dan", "dan-lang-que/bac-nong-dan", 1.08)
     d = dau_nguoi(nv, M, .012, .045)
     nv.hoa([Bau((0, .040, 1.245), (.250, .222, .240), "dau", M["toc"]), Bau((0, .13, 1.12), (.195, .125, .12), "dau", M["toc"])], .015, 4, .35, vl="vai")
     for s in (1, -1):  # ria mép và chòm râu
@@ -314,7 +314,7 @@ def bac_nong_dan():
 # ----- Cô gái gánh hàng -----
 def co_gai_ganh_hang():
     M = MAU_CO
-    nv = NhanVat("Co gai ganh hang", "co-gai-ganh-hang", 1.04)
+    nv = NhanVat("Co gai ganh hang", "dan-lang-que/co-gai-ganh-hang", 1.04)
     d = dau_nguoi(nv, M, .006, .036, mi=True)
     nv.dan(d, (0, -1, 1.046), (.018, .009, .006), "dau", "#d8495a", vl="da", chi_tiet=2)
     # Tóc: chỏm, mái rẽ hai bên, tóc dài sau lưng
@@ -424,7 +424,7 @@ def co_gai_ganh_hang():
 # ----- Cậu bé chăn trâu -----
 def cau_be_chan_trau():
     M = MAU_BE
-    nv = NhanVat("Cau be chan trau", "cau-be-chan-trau", .84)
+    nv = NhanVat("Cau be chan trau", "dan-lang-que/cau-be-chan-trau", .84)
     d = dau_nguoi(nv, M, .009, .056)
     # Tóc trái đào: chỏm trước và hai lọn hai bên trên đầu cạo
     nv.hoa([Bau((0, -.070, 1.425), (.120, .115, .055), "dau", M["toc"]), Bau((0, -.155, 1.385), (.108, .060, .052), "dau", M["toc"])]
@@ -541,7 +541,7 @@ def mat_thu(nv, o, x, z, r, ben_, huong=(0, 1, 0), tu_y=-3, trang=True):
 # ----- Con trâu -----
 def trau():
     M = MAU_TRAU
-    nv = NhanVat("Con trau", "trau", 1.15)
+    nv = NhanVat("Con trau", "dan-lang-que/trau", 1.15)
     L, B = M["long"], M["bung"]
     CT = [(.205, -.17, .66), (.215, -.19, .36), (.215, -.20, .10)]
     CS = [(.205, .62, .66), (.215, .66, .36), (.215, .64, .10)]
@@ -670,7 +670,7 @@ def long_vu(nv, d, rong, day, xuong, mau, ngang, n=9, vl="vai"):
 
 def ga_trong():
     M = MAU_GA
-    nv = NhanVat("Ga trong", "ga-trong", 1.0)
+    nv = NhanVat("Ga trong", "dan-lang-que/ga-trong", 1.0)
     than = nv.hoa([
         Bau((0, .02, .290), (.128, .165, .125), "hong", M["than"], (-.25, 0, 0)), Bau((0, -.075, .300), (.112, .110, .120), "hong", M["yem"]),
         Bau((0, .13, .345), (.080, .090, .080), "hong", M["than"]), Que((0, -.085, .37), (0, -.135, .52), .082, .056, "co", M["co1"]),
@@ -794,7 +794,7 @@ def ga_trong():
 # ----- Con vịt -----
 def vit():
     M = MAU_VIT
-    nv = NhanVat("Con vit", "vit")
+    nv = NhanVat("Con vit", "dan-lang-que/vit")
     nv.hoa([
         Bau((0, .03, .205), (.120, .185, .110), "hong", M["long"], (-.10, 0, 0)), Bau((0, -.085, .215), (.105, .105, .108), "hong", M["long"]),
         Bau((0, .185, .265), (.062, .085, .042), "duoi", M["long2"], (-.55, 0, 0)), Que((0, -.120, .28), (0, -.150, .43), .062, .046, "co", M["long"]),
@@ -891,7 +891,7 @@ def vit():
 # ----- Chó cỏ -----
 def cho_co():
     M = MAU_CHO
-    nv = NhanVat("Cho co", "cho-co")
+    nv = NhanVat("Cho co", "dan-lang-que/cho-co")
     L, B = M["long"], M["bung"]
     CT = [(.075, -.115, .285), (.082, -.110, .160), (.082, -.120, .045)]
     CS = [(.078, .175, .290), (.088, .175, .165), (.086, .205, .045)]

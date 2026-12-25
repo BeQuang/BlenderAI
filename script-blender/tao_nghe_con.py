@@ -15,6 +15,7 @@ from mathutils import Matrix, Vector
 GOC = Path(__file__).resolve().parent.parent if "__file__" in globals() else Path(r"D:\BlenderAI")
 if not (GOC / "mo-hinh").exists():
     GOC = Path(r"D:\BlenderAI")
+LOAI = "dong-vat/linh-vat"  # folder con trong file-blender/ và mo-hinh/; dời nghê con bằng kho.py thì sửa cả ở đây
 
 # ===== BẢNG MÀU: đổi ở đây để ra skin khác =====
 MAU = {
@@ -429,13 +430,14 @@ scene.collection.objects.link(mq)
 scene.camera = mq
 
 # ===== LƯU VÀ XUẤT =====
-os.makedirs(GOC / "file-blender", exist_ok=True)
-os.makedirs(GOC / "mo-hinh", exist_ok=True)
-bpy.ops.wm.save_as_mainfile(filepath=str(GOC / "file-blender" / "nghe-con.blend"))
+BLEND, DICH = GOC / "file-blender" / LOAI, GOC / "mo-hinh" / LOAI
+os.makedirs(BLEND, exist_ok=True)
+os.makedirs(DICH, exist_ok=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(BLEND / "nghe-con.blend"))
 bpy.ops.object.select_all(action="DESELECT")
 rig.select_set(True)
 nghe.select_set(True)
-tam = GOC / "mo-hinh" / "_dang-xuat.glb"
+tam = DICH / "_dang-xuat.glb"
 bpy.ops.export_scene.gltf(filepath=str(tam), export_format="GLB", use_selection=True, export_animations=True, export_animation_mode="ACTIONS")
-os.replace(tam, GOC / "mo-hinh" / "nghe-con.glb")
-print("XONG:", GOC / "mo-hinh" / "nghe-con.glb", "| so tam giac:", sum(len(p.vertices) - 2 for p in me.polygons))
+os.replace(tam, DICH / "nghe-con.glb")
+print("XONG:", DICH / "nghe-con.glb", "| so tam giac:", sum(len(p.vertices) - 2 for p in me.polygons))

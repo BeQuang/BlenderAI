@@ -1,7 +1,7 @@
 // Máy chủ nhỏ cho trang xem, chỉ chạy trên máy này. Không cần cài thêm gói nào.
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
-import { mkdir, readdir, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
@@ -14,7 +14,7 @@ const CONG = Number(process.env.CONG) || 5180;
 const DIA_CHI = `http://localhost:${CONG}`;
 const KIEU = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.glb': 'model/gltf-binary', '.png': 'image/png' };
 
-// Mô hình nằm ngay trong mo-hinh/, hoặc trong một folder con: mỗi folder con là một nhóm trên trang xem.
+// Mô hình xếp theo mo-hinh/<loại>/<kiểu>/<tên>.glb, trang xem hiện đúng các cấp đó.
 async function danhSach() {
   const ds = [];
   for (const f of await readdir(MO_HINH, { recursive: true })) {
@@ -55,6 +55,11 @@ const may = createServer(async (req, res) => {
     if (duong === '/api/mo-hinh') {
       res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
       return res.end(JSON.stringify(await danhSach()));
+    }
+    if (duong === '/api/danh-muc') {
+      const { loai } = JSON.parse(await readFile(join(GOC, 'danh-muc.json'), 'utf8').catch(() => '{"loai":{}}'));
+      res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
+      return res.end(JSON.stringify(loai));
     }
     if (duong === '/api/theo-doi') {
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store' });

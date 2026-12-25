@@ -6,6 +6,8 @@ Mỗi mặt có một "ô màu": ô `goc` giữ nguyên màu, các ô khác (tuo
 rồi game nhân màu vào, nhờ vậy một mô hình dùng được cho nhiều nhà, nhiều bộ áo.
 """
 import math
+import sys
+import tempfile
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -14,8 +16,9 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-GOC = Path(__file__).resolve().parents[2]
-RA = GOC / "mo-hinh" / "lang-mua-hoi"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import kho  # noqa: E402
+
 TAU = 2 * math.pi
 rng = np.random.default_rng(7)
 
@@ -348,21 +351,33 @@ def don_canh():
 
 
 def xuat(ten, cach=0.0, blend=True):
-    """Xếp các mô hình thành hàng cho dễ xem rồi xuất <ten>.glb và <ten>.blend."""
+    """Xuất từng mô hình trong cảnh thành file riêng, vào đúng loại ghi ở danh-muc.json. `ten` là tên bộ.
+
+    Bộ có xương (nhan-vat) giữ chung một file. `cach`: xếp hàng các mô hình cho dễ xem khi mở cảnh trong Blender.
+    """
     x = 0
+    vat = [o for o in bpy.context.scene.objects if not o.parent]
+    co_xuong = any(o.type == "ARMATURE" for o in vat)
     for o in bpy.context.scene.objects:
         if o.type == "MESH" and cach:
             r = max(o.dimensions.x, .3) * cach
             o.location.x = x + r / 2
             x += r
-    RA.mkdir(parents=True, exist_ok=True)
-    bpy.ops.export_scene.gltf(filepath=str(RA / f"{ten}.glb"), export_format="GLB", export_apply=True, export_animations=False,
-                              export_vertex_color="ACTIVE", export_all_vertex_colors=False, export_texcoords=False)
-    if blend:
-        d = GOC / "file-blender" / "lang-mua-hoi"
-        d.mkdir(parents=True, exist_ok=True)
-        bpy.ops.wm.save_as_mainfile(filepath=str(d / f"{ten}.blend"), compress=True)
-    print("XONG", ten, (RA / f"{ten}.glb").stat().st_size // 1024, "KB")
+    with tempfile.TemporaryDirectory() as tam:
+        f = Path(tam) / "bo.glb"
+        bpy.ops.export_scene.gltf(filepath=str(f), export_format="GLB", export_apply=True, export_animations=False,
+                                  export_vertex_color="ACTIVE", export_all_vertex_colors=False, export_texcoords=False)
+        manh = {ten: f.read_bytes()} if co_xuong else kho.tach_glb(f.read_bytes())
+    cho_luu = {t: kho.duong(ten, t) for t in manh}
+    for t, d in manh.items():
+        kho.ghi_file(kho.MO_HINH / f"{cho_luu[t]}.glb", d)
+    if blend and co_xuong:
+        f = kho.BLEND / f"{cho_luu[ten]}.blend"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(f), compress=True)
+    elif blend:
+        kho.tach_blend(cho_luu)
+    print("XONG", ten, len(manh), "mô hình,", sum(map(len, manh.values())) // 1024, "KB")
 
 
 def mai_ngoi(k, w, d, h, ridge, y, up=0.0, cot=.3, hang=9, c1="#ffffff", o="mai", vong=1.35, day=.13, dau_dao=0.0, bo=None):

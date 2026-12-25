@@ -1,4 +1,4 @@
-"""Gói các file .glb thành một file nhỏ cho game: lang-mua-hoi.bin (chạy được bằng Python thường, cần numpy).
+"""Gói các mô hình Làng Mùa Hội thành một file nhỏ cho game: lang-mua-hoi.bin (chạy được bằng Python thường, cần numpy).
 
 Trong file: dãy nén gzip gồm 4 byte độ dài, phần mục lục JSON, rồi các mảng số.
 Toạ độ rút còn 16 bit, pháp tuyến và màu 8 bit; mắt thường không thấy khác mà nhẹ hơn khoảng 5 lần.
@@ -11,8 +11,9 @@ from pathlib import Path
 
 import numpy as np
 
-GOC = Path(__file__).resolve().parents[2]
-RA = GOC / "mo-hinh" / "lang-mua-hoi"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import kho  # noqa: E402
+
 KIEU = {5120: "i1", 5121: "u1", 5122: "<i2", 5123: "<u2", 5125: "<u4", 5126: "<f4"}
 SO = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 
@@ -26,10 +27,10 @@ def ghi(a):
     dai += len(b)
 
 
-for ten in ("nha-cua", "cay-coi", "do-vat", "nhan-vat", "le-hoi", "thanh-pho", "vung-mien", "xe-co", "vui-choi", "the-thao", "vung-moi", "tro-choi", "trang-ram", "duoi-nuoc", "thu-cung", "vu-tru", "pho-phuong", "phim-truong", "truyen-bon", "duong-sat", "pho-vui", "cuu-lut", "phi-vu", "kinh-thanh", "bong-xe", "nong-trai", "vit-vang", "bao-tang", "noel", "duong-may", "su-kien", "gon", "bida", "dia-bay", "hang", "hoi-cho", "xay", "cuop-co", "tau-luon", "ghe-ngo", "nha-ma", "dien-thoai-ban", "pho-bien", "mui-tran", "hoi-xuan", "khung-long", "dao-the-thao", "nhay-du", "truot-tuyet"):
-    d = (RA / f"{ten}.glb").read_bytes()
-    n = struct.unpack_from("<I", d, 12)[0]
-    J, B = json.loads(d[20:20 + n]), d[28 + n:]
+BO = ("nha-cua", "cay-coi", "do-vat", "nhan-vat", "le-hoi", "thanh-pho", "vung-mien", "xe-co", "vui-choi", "the-thao", "vung-moi", "tro-choi", "trang-ram", "duoi-nuoc", "thu-cung", "vu-tru", "pho-phuong", "phim-truong", "truyen-bon", "duong-sat", "pho-vui", "cuu-lut", "phi-vu", "kinh-thanh", "bong-xe", "nong-trai", "vit-vang", "bao-tang", "noel", "duong-may", "su-kien", "gon", "bida", "dia-bay", "hang", "hoi-cho", "xay", "cuop-co", "tau-luon", "ghe-ngo", "nha-ma", "dien-thoai-ban", "pho-bien", "mui-tran", "hoi-xuan", "khung-long", "dao-the-thao", "nhay-du", "truot-tuyet")
+DM = kho.doc_danh_muc()["bo"]
+for cho in (p for bo in BO for p in DM[bo]):
+    J, B = kho.doc_glb((kho.MO_HINH / f"{cho}.glb").read_bytes())
 
     def doc(i):
         a = J["accessors"][i]
@@ -84,6 +85,6 @@ for ten in ("nha-cua", "cay-coi", "do-vat", "nhan-vat", "le-hoi", "thanh-pho", "
             manh.append(e)
         muc["mau"][q["name"]] = manh
 h = json.dumps(muc, separators=(",", ":")).encode()
-ra = Path(sys.argv[1]) if len(sys.argv) > 1 else RA / "lang-mua-hoi.bin"
+ra = Path(sys.argv[1]) if len(sys.argv) > 1 else kho.GOC / "lang-mua-hoi.bin"
 ra.write_bytes(gzip.compress(struct.pack("<I", len(h)) + h + b"".join(khoi), 9, mtime=0))
 print("XONG", ra, ra.stat().st_size // 1024, "KB |", len(muc["mau"]), "mô hình,", sum(e["i"] for m in muc["mau"].values() for e in m) // 3, "tam giác")
