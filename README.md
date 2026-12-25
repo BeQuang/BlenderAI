@@ -26,7 +26,7 @@ Muốn dựng các tướng cờ thì thả `script-blender/tao_tuong_co.py`. Đ
 
 ## Kho mô hình xếp theo loại
 
-Mỗi mô hình là một file riêng, nằm ở `<loại>/<kiểu>/<tên>`. Hai folder `file-blender/` và `mo-hinh/` có cùng cây thư mục: `file-blender/xe-co/o-to/xe-con.blend` xuất ra `mo-hinh/xe-co/o-to/xe-con.glb`.
+Mỗi mô hình là một file riêng, nằm ở `<loại>/<kiểu>/<tên>`. Hai folder `file-blender/` và `mo-hinh/` có cùng cây thư mục: `file-blender/xe-co/xe-dich-vu/xe-cong-an.blend` xuất ra `mo-hinh/xe-co/xe-dich-vu/xe-cong-an.glb`.
 
 | Loại | Tên | Các kiểu |
 |---|---|---|
@@ -46,7 +46,7 @@ Mỗi mô hình là một file riêng, nằm ở `<loại>/<kiểu>/<tên>`. Hai
 
 ### Thêm mô hình mới, ví dụ xe bán tải
 
-1. Trong Blender, dựng xe rồi lưu vào đúng kiểu: `file-blender/xe-co/o-to/xe-ban-tai.blend`. Muốn nhanh thì mở `xe-con.blend` rồi **Save As**.
+1. Trong Blender, dựng xe rồi lưu vào đúng kiểu: `file-blender/xe-co/o-to/xe-ban-tai.blend`. Muốn nhanh thì mở một xe có sẵn trong `thuong-hieu/` rồi **Save As**.
 2. Nhấn **Ctrl+S**. Add-on tự xuất sang `mo-hinh/xe-co/o-to/`, trang xem hiện ngay trong nhóm **Xe cộ > Ô tô**.
 
 Cần kiểu mới thì tạo thêm folder ở bước 1, rồi thêm tên tiếng Việt vào mục `loai` của `danh-muc.json`.
@@ -57,7 +57,7 @@ Mô hình mới dựng bằng script của Làng Mùa Hội sẽ vào `chua-phan
 Dùng lệnh này thay vì kéo file bằng tay, để script và game vẫn tìm thấy:
 
 ```
-python script-blender/kho.py chuyen xe-co/o-to/xe-jeep xe-co/xe-dac-biet
+python script-blender/kho.py chuyen xe-co/xe-dich-vu/xe-cong-an xe-co/xe-dac-biet
 python script-blender/kho.py kiem-tra
 ```
 
@@ -100,7 +100,19 @@ Folder `script-blender/lang-mua-hoi/` dựng các bộ mô hình cho [game Làng
 | `nhan_vat.py` | Thân người có xương, tóc, mũ nón, áo tứ thân, áo dài, ngũ thân, bà ba |
 | `le_hoi.py` | Con lân, cá chép, rồng |
 | `thu_vien.py` | Hàm dùng chung: khối, ống, lá, mái ngói, tính bóng khe |
+| `chat.py` | Bảng chất liệu: vôi, gạch, ngói, gỗ, tôn, vải, da... và cách ghi file `.glb` |
+| `chat_lieu_them.py` | Vẽ các ảnh chất liệu trong `chat-lieu/` |
+| `kien_truc.py`, `con_vat.py`, `cay_that.py`, `xe_that.py`, `pho_that.py` | Bộ phận dùng lại: tường, cửa, lan can; thân thú và chim; cây; vỏ xe; biển hiệu |
+| `xe_hang.py` | Rút gọn xe thương hiệu thành xe trong game, thay 13 mẫu xe cũ |
 | `dong_goi.py` | Gói mọi mô hình của game thành một file: `python script-blender/lang-mua-hoi/dong_goi.py ../game-mua-le-hoi/src/assets/lang-mua-hoi.bin` |
+
+### Chất liệu và bản nhẹ
+
+- Mọi mô hình của bộ này dùng chung các ảnh trong `chat-lieu/`, nên máy chỉ tải mỗi ảnh một lần. Đừng dời riêng file `.glb` ra khỏi kho, vì nó tìm ảnh theo đường dẫn tương đối.
+- Vật liệu đặt tên theo kiểu `<ô màu>.<chất liệu>`, ví dụ `tuong.voi`. Phần trước dấu chấm là chỗ game tô màu, phần sau là ảnh vân.
+- `mo-hinh-xa/` có bản nhẹ của từng mô hình, cùng cây thư mục, không dùng ảnh. Game dùng bản này cho vật ở xa. Script tự sinh ra nó mỗi lần dựng.
+- 13 mẫu xe đời đầu đã được thay bằng xe thương hiệu. Mục `thay_the` trong `danh-muc.json` ghi tên cũ nào ứng với xe nào. Game vẫn gọi tên cũ.
+- Đặt biến môi trường `CHI="ten-1 ten-2"` trước khi chạy script để chỉ dựng vài mô hình.
 
 Vật liệu tên `goc` giữ nguyên màu; các tên khác (`tuong`, `mai`, `ao`, `quan`, `toc`, `da`...) là chỗ game tự tô màu. Đừng đổi tên mô hình và vật liệu, vì game tìm theo tên.
 
@@ -180,6 +192,8 @@ Nhân vật dựng theo người thật chỉ để trên máy, git bỏ qua fol
 | Folder | Nội dung |
 |---|---|
 | `mo-hinh/` | File `.glb` mà trang web hiển thị, xếp theo loại |
+| `mo-hinh-xa/` | Bản nhẹ của từng mô hình, để game vẽ vật ở xa |
+| `chat-lieu/` | Ảnh chất liệu dùng chung |
 | `file-blender/` | File gốc `.blend` để sửa, cùng cây thư mục |
 | `thuong-hieu/` | Logo, biển hiệu và danh sách 100 thương hiệu hư cấu |
 | `script-blender/` | Script dựng mô hình, add-on xuất, `kho.py` quản lý kho |
