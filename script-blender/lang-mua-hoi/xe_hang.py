@@ -26,41 +26,56 @@ def o_mau(vl):
     return "mau" if vl in ("son-nen", "son-chinh") else "goc"
 
 
-def mau_goc(me):
-    """Màu từng góc mặt: hệ số màu nhân với ảnh nướng tại đúng chỗ đó."""
+def mau_goc(me, vao=0):
+    """Màu từng góc mặt: hệ số màu nhân với ảnh nướng tại đúng chỗ đó. `vao`: nhích điểm lấy màu vào giữa mặt, tránh vệt tối ở mép tường."""
     n = len(me.loops)
     mi = np.empty(len(me.polygons), "i4")
     me.polygons.foreach_get("material_index", mi)
     sl = np.empty(len(me.polygons), "i4")
     me.polygons.foreach_get("loop_total", sl)
     mi, C = np.repeat(mi, sl), np.ones((n, 3))
+    dt = np.empty(len(me.polygons), "f4")
+    me.polygons.foreach_get("area", dt)
+    rong = np.repeat(dt > .25, sl)  # tam giác to mà lấy bóng khe ở đỉnh thì thành vệt chéo trên tường
     for i, m in enumerate(me.materials):
         g = np.nonzero(mi == i)[0]
         b = next(x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED").inputs["Base Color"]
         if not len(g):
             continue
-        c, cho = np.ones((len(g), 3)), [b]
+        c, cho, khe = np.ones((len(g), 3)), [b], set()
+        if vao:  # bóng khe nướng sẵn nằm ở nhóm "Occlusion" do bộ nhập glTF tạo
+            khe = {l.from_node for x in m.node_tree.nodes if x.type == "GROUP" and "Occlusion" in x.inputs for l in x.inputs["Occlusion"].links}
+            khe = {l.from_node if l.from_node.type == "TEX_IMAGE" else l.from_node.inputs[0].links[0].from_node for x in khe for l in [x.outputs[0].links[0] if x.type == "TEX_IMAGE" else x.inputs[0].links[0]]}
+        cho += list(khe)
         while cho:
             s = cho.pop()
-            if not s.is_linked:
+            if s in khe:
+                x = s
+            elif not s.is_linked:
                 c = c * np.array(s.default_value)[:3]
                 continue
-            x = s.links[0].from_node
+            else:
+                x = s.links[0].from_node
             if x.type == "TEX_IMAGE" and x.image:
                 w, h = x.image.size
                 q = np.empty(w * h * x.image.channels, "f4")
                 x.image.pixels.foreach_get(q)
                 q = q.reshape(h, w, -1)[..., :3]
-                q = np.where(q <= .04045, q / 12.92, ((q + .055) / 1.055) ** 2.4)
+                q = np.repeat(q[..., :1], 3, axis=2) if x in khe else np.where(q <= .04045, q / 12.92, ((q + .055) / 1.055) ** 2.4)
                 lop = x.inputs[0].links[0].from_node.uv_map if x.inputs[0].is_linked and x.inputs[0].links[0].from_node.type == "UVMAP" else me.uv_layers[0].name
                 uv = np.empty(n * 2, "f4")
                 me.uv_layers[lop].data.foreach_get("uv", uv)
-                uv = uv.reshape(-1, 2)[g] % 1
-                c = c * q[np.minimum((uv[:, 1] * h).astype(int), h - 1), np.minimum((uv[:, 0] * w).astype(int), w - 1)]
+                uv = uv.reshape(-1, 2)
+                if vao:
+                    dau = np.cumsum(sl) - sl
+                    uv = uv * (1 - vao) + np.repeat(np.add.reduceat(uv, dau) / sl[:, None], sl, axis=0) * vao
+                uv = uv[g] % 1
+                q = q[np.minimum((uv[:, 1] * h).astype(int), h - 1), np.minimum((uv[:, 0] * w).astype(int), w - 1)]
+                c = c * (np.where(rong[g][:, None], 1, q) if x in khe else q)
             elif x.type == "MIX":
                 cho += [x.inputs[6], x.inputs[7]]
-            elif x.type == "VERTEX_COLOR" and me.color_attributes:
-                a = me.color_attributes[x.layer_name or 0]
+            elif x.type in ("VERTEX_COLOR", "ATTRIBUTE") and me.color_attributes:
+                a = me.color_attributes[(x.layer_name if x.type == "VERTEX_COLOR" else x.attribute_name) or 0]
                 q = np.empty(len(a.data) * 4, "f4")
                 a.data.foreach_get("color", q)
                 q = q.reshape(-1, 4)[:, :3]
