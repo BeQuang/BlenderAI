@@ -14,6 +14,7 @@ from pathlib import Path
 
 GOC = Path(__file__).resolve().parents[1]
 MO_HINH, BLEND, DANH_MUC = GOC / "mo-hinh", GOC / "file-blender", GOC / "danh-muc.json"
+XA = GOC / "mo-hinh-xa"  # bản nhẹ để vẽ ở xa, cùng đường dẫn với mo-hinh/
 CHUA_XEP = "chua-phan-loai"
 
 
@@ -141,8 +142,11 @@ def tach_blend(cho_luu):
             f.parent.mkdir(parents=True, exist_ok=True)
             bpy.ops.wm.open_mainfile(filepath=str(Path(tam) / f"{ten}.blend"), load_ui=False)
             bpy.context.scene.name = "Scene"
+            for im in bpy.data.images:  # ảnh dùng chung thì trỏ tương đối, để chép cả kho sang máy khác vẫn thấy
+                if im.source == "FILE" and "chat-lieu" in im.filepath.replace("\\", "/"):
+                    im.filepath = "//" + "../" * len(p.split("/")) + "chat-lieu/" + im.filepath.replace("\\", "/").rsplit("/", 1)[-1]
             bpy.context.preferences.filepaths.save_version = 0
-            bpy.ops.wm.save_as_mainfile(filepath=str(f), compress=True)
+            bpy.ops.wm.save_as_mainfile(filepath=str(f), compress=True, relative_remap=False)
 
 
 # ----- lệnh -----
@@ -174,7 +178,7 @@ def chuyen(tu, den):
     loai, _, kieu = den.partition("/")
     if kieu not in d["loai"].get(loai, {}).get("kieu", {}):
         raise SystemExit(f"Chưa có {den} trong danh-muc.json. Hãy thêm vào mục \"loai\" trước.")
-    cap = [(g / f"{tu}{duoi}", g / f"{moi}{duoi}") for g, duoi in ((MO_HINH, ".glb"), (BLEND, ".blend"))]
+    cap = [(g / f"{tu}{duoi}", g / f"{moi}{duoi}") for g, duoi in ((MO_HINH, ".glb"), (XA, ".glb"), (BLEND, ".blend"))]
     cap = [(a, b) for a, b in cap if a.exists()]
     if not cap:
         raise SystemExit(f"Không thấy mô hình {tu}")

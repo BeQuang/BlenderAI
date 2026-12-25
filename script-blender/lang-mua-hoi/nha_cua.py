@@ -3,7 +3,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from thu_vien import *
+from kien_truc import *
+
 
 don_canh()
 GO, GO_SAM, GO_SANG = "#7a3f1d", "#5a2e16", "#a8713d"
@@ -43,7 +44,7 @@ def canh_cua(k, x, y, z, w, h, c="#8f4a22", so=4, kinh=None):
         k.hop(GO_SANG if c != "#8f2318" else "#b5402c", cx, y - h * .27, z + .085, b - .16, h * .32, .025)
 
 
-def cua_so(k, x, y, z, w=1.3, h=1.2, c="#2f7f79"):
+def cua_so_cu(k, x, y, z, w=1.3, h=1.2, c="#2f7f79"):
     """Cửa sổ hai cánh mở ra; ô kính do game vẽ để sáng đèn ban đêm."""
     k.hop("#e9dcb8", x, y, z - .02, w + .22, h + .22, .1)
     k.hop("#3b5a66", x, y, z + .03, w, h, .04)
@@ -121,40 +122,57 @@ k.xong(ao=1.8, dam=.85)
 
 # ===== NHÀ BA GIAN =====
 k = Khoi("nha-ba-gian")
-bac_da(k, 9, .4, 7)
-gach_op(k, 9, 7, .12, .2)
-k.hop(DA, 0, .1, 3.85, 2.6, .2, .6, vat=.04)
-for i in range(6):
-    k.hop("#b5684a", -3.65 + i * 1.46, .405, 2.55, 1.42, .03, 1.7, vat=.01, lech=.08)
-with k.o("tuong"):
-    k.hop("#ffffff", 0, 1.8, -.4, 8, 2.9, 4.6, vat=.03, chia=.55)
-k.hop("#8a7f6d", 0, .62, -.4, 8.1, .46, 4.7, chia=.8)
-for x in (-3.6, -1.3, 1.3, 3.6):
-    cot(k, x, 2.9, .4, 2.85, .14)
-k.hop(GO, 0, 3.12, 2.9, 8.2, .2, .18, chia=1)
-for x in np.linspace(-3.9, 3.9, 14):
-    k.hop(GO_SAM, x, 3.2, 3.2, .09, .1, 1.5)
-canh_cua(k, 0, 1.55, 1.92, 1.9, 2.25, so=4)
-for x in (-2.6, 2.6):
-    cua_so(k, x, 1.9, 1.93)
-for s in (1, -1):  # cửa sổ hông
-    with k.tai(s * 4.0, 1.95, -.6, ry=s * math.pi / 2):
-        k.hop("#e9dcb8", 0, 0, 0, 1.2, 1.1, .08).hop("#3b5a66", 0, 0, .04, 1, .9, .03)
-        for j in range(5):
-            k.hop(GO, -.4 + j * .2, 0, .07, .05, .9, .04)
-with k.o("goc"):
-    y = mai_ngoi(k, 10.2, 8.4, 2.6, 6.6, 3.28, up=.22, cot=.44, hang=6, c1="#c2502f", o="goc", bo="#8c3420")
-for s in (1, -1):
-    k.ong("#8c3420", [(s * 3.2, y + .1, 0), (s * 3.5, y + .28, 0), (s * 3.62, y + .55, 0)], [.14, .12, .04], 7)
-# chum nước, chổi, chậu hoa trước hiên
-k.tien("#9c5a35", [(.42, .2), (.6, .3), (.85, .33), (1.05, .24), (1.1, .27)], 14, tam=(-4.0, 3.0))
-for x in (3.0, -2.2):
-    k.tien("#b5563a", [(.42, .13), (.66, .2), (.7, .21)], 12, tam=(x, 3.05))
+k.mau_san = {"tuong": "#d9c08a"}
+with k.chat("be-tong"):
+    bac_da(k, 9, .4, 7)
+with k.chat("da"):
+    gach_op(k, 9, 7, .12, .24)
+    k.hop(DA, 0, .1, 3.85, 2.6, .2, .6, vat=.03)
+with k.chat("gach-san"):
+    k.hop("#a5604a", 0, .41, 2.55, 8.86, .03, 1.86, vat=.008)
+tuong(k, (-4, 1.9), (4, 1.9), 2.9, .22, .36, lo=[(.78, 2.02, 1.0, 2.2), (3.0, 5.0, 0, 2.35), (5.98, 7.22, 1.0, 2.2)], o="tuong")
+for a, b, lo in (((4, 1.9), (4, -2.7), [(2.0, 3.1, 1.1, 2.1)]), ((4, -2.7), (-4, -2.7), []), ((-4, -2.7), (-4, 1.9), [(1.5, 2.6, 1.1, 2.1)])):
+    dat, ry = tuong(k, a, b, 2.9, .22, .36, lo=lo, o="tuong")
+    for u0, u1, v0, v1 in lo:
+        cua_so(k, *dat((u0 + u1) / 2, (v0 + v1) / 2), u1 - u0, v1 - v0, ry=ry, c=GO_CU, chat="go", song=True)
+with k.chat("be-tong"):  # chân tường trát xi măng
+    for x in (-2.52, 2.52):
+        k.hop("#8f8878", x, .62, 1.98, 2.94, .5, .12, vat=.015)
+    for x in (-4.08, 4.08):
+        k.hop("#8f8878", x, .62, -.4, .1, .5, 4.8, vat=.015)
+with k.chat("go-tron"):
+    for x in (-3.6, -1.3, 1.3, 3.6):
+        cot(k, x, 2.9, .4, 2.85, .13, "#5f3d27")
+    k.hop("#5a3a25", 0, 3.12, 2.9, 8.2, .2, .16)
+    for x in (-3.6, -1.3, 1.3, 3.6):  # kẻ hiên nối cột với tường
+        k.hop("#5a3a25", x, 3.02, 2.4, .11, .2, 1.1, vat=.02)
+    for x in np.linspace(-3.9, 3.9, 14):
+        k.hop(GO_NAU, x, 3.2, 3.2, .08, .1, 1.5)
+cua_di(k, 0, .4, 1.9, 1.96, 2.3, canh=4, c="#6d432a", kinh=.0)
+with k.chat("go-tron"), k.chi("gan"):  # con tiện nửa trên của cửa bức bàn
     for i in range(16):
-        a = i * 2.4
-        k.la("#3f8433", (x, .7, 3.05), (math.cos(a), 1.2, math.sin(a)), .36, .1, "#7fc04a", .3)
-    for i in range(5):
-        k.cau(("#f2553d", "#ffcf3f")[x > 0], x + math.cos(i * 2.4) * .16, 1.02 + i % 2 * .07, 3.05 + math.sin(i * 2.4) * .16, .055, muc=1)
+        x = -.84 + i * .112
+        k.ong("#8a5a38", [(x, 1.55, 1.9), (x, 2.5, 1.9)], .014, 6)
+for x in (-2.6, 2.6):
+    cua_so(k, x, 1.96, 1.9, 1.24, 1.2, c="#5f4a36", chat="go", chop="#4c6a63", song=True)
+y = mai_ngoi(k, 10.2, 8.4, 2.6, 6.6, 3.28, up=.22, cot=.34, hang=11, c1="#a5563a", o="goc", bo="#7d5442")
+with k.chat("dat-nung"):
+    for s in (1, -1):
+        k.ong("#7d5442", [(s * 3.2, y + .1, 0), (s * 3.5, y + .28, 0), (s * 3.62, y + .55, 0)], [.14, .12, .04], 7)
+    # chum nước, chậu hoa trước hiên
+    k.tien("#7c4a31", [(.42, .2), (.6, .3), (.85, .33), (1.05, .24), (1.1, .27)], 14, tam=(-4.0, 3.0))
+    for x in (3.0, -2.2):
+        k.tien("#96583f", [(.42, .13), (.66, .2), (.7, .21)], 12, tam=(x, 3.05))
+for x in (3.0, -2.2):
+    with k.chat("la-xanh"):
+        for i in range(34):
+            a, e = i * 2.4, 1.5 - i * .03
+            k.la("#35572a", (x + math.cos(a) * .05, .7, 3.05 + math.sin(a) * .05), (math.cos(a), e, math.sin(a)), .34, .085, "#6d8f42", .45)
+    with k.chat("nhua"), k.chi("gan"):
+        for i in range(7):
+            for q in range(5):
+                a = q * TAU / 5
+                k.cau(("#c4473a", "#dcae45")[x > 0], x + math.cos(i * 2.4) * .15 + math.cos(a) * .022, 1.0 + i % 3 * .05, 3.05 + math.sin(i * 2.4) * .15 + math.sin(a) * .022, .02, muc=1)
 k.xong(ao=1.4, dam=.85)
 
 # ===== NHÀ SÀN =====
