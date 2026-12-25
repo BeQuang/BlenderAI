@@ -68,3 +68,4 @@ h2 { font-size: 21px; line-height: 1.2; overflow-wrap: anywhere; }
   #phim { left: 8px; right: 8px; bottom: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+#lang { display: block; padding: 9px 14px; border-radius: 6px; background: var(--gach); color: #fff; font-weight: 500; text-decoration: none; }
