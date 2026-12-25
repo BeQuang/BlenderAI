@@ -152,9 +152,13 @@ async function mo(file, url, nang_, luc) {
     dinh += p.count; tg += (o.geometry.index?.count ?? p.count) / 3;
     for (const m of [o.material].flat()) { vl.add(m); for (const v of Object.values(m)) if (v?.isTexture) anh.add(v.source); }
   });
+  dat.position.y = 0; // bỏ độ nâng của mô hình trước, nếu không phép đo dưới đây bị lệch
+  dat.updateMatrixWorld(true);
   const hop = new T.Box3().setFromObject(g.scene, true), kt = hop.getSize(new T.Vector3());
   if (hop.isEmpty()) kt.set(1, 1, 1);
   if (!lai) {
+    const [l, k] = nhanh(file);
+    if (file.includes('/')) { moRa.add(l); moRa.add(`${l}/${k}`); }
     tt.cao = kt.y || 1;
     tt.co = Math.max(kt.x, kt.y, kt.z, 0.01);
     const r = Math.max(kt.x, kt.z, kt.y * 0.75) * 0.95;
@@ -190,7 +194,7 @@ async function mo(file, url, nang_, luc) {
     ['Dung lượng', cNang(nang_), nang_ > 5e6, 'File hơi nặng: nên dưới 5 MB.'],
     ['C × R × D (m)', `${so(kt.y, 2)}×${so(kt.x, 2)}×${so(kt.z, 2)}`, kt.y > 20 || kt.y < 0.05, 'Kích thước lạ: kiểm tra tỉ lệ, đơn vị là mét.'],
   ];
-  $('ten').textContent = file.replace(/\.glb$/i, '');
+  $('ten').textContent = tenGon(file);
   $('chi-so').replaceChildren(...hang.map(([t, v, qua]) => { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = t; b.textContent = v; d.append(a, b); if (qua) d.className = 'qua'; return d; }));
   $('goi-y').textContent = hang.filter((h) => h[2]).map((h) => h[3]).join(' ') || 'Đủ nhẹ để đưa vào game.';
   $('trong').hidden = true;
@@ -226,22 +230,59 @@ function datCheDo() {
 }
 
 /* ----- Danh sách, tự cập nhật ----- */
-function veDs() {
-  $('ds').replaceChildren(...tt.ds.map((m) => {
-    const li = document.createElement('li'), b = document.createElement('button'), t = document.createElement('b'), g = document.createElement('small');
-    t.textContent = m.file.replace(/\.glb$/i, '');
-    g.textContent = new Date(m.luc).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-    b.append(t, g); b.setAttribute('aria-current', m.file === tt.ten);
-    b.onclick = () => moTuDs(m);
-    li.append(b); return li;
-  }));
+let danhMuc = {}; // loại và kiểu, tên tiếng Việt, đọc từ danh-muc.json
+const moRa = new Set(); // các nhánh đang mở
+const tenGon = (f) => f.split('/').pop().replace(/\.glb$/i, '');
+const boDau = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/-/g, ' ');
+/** Nhánh của một file: [mã loại, mã kiểu]. File nằm ngoài loại nào thì vào "Chưa phân loại". */
+function nhanh(f) {
+  const p = f.split('/').slice(0, -1);
+  return [p[0] ?? 'chua-phan-loai', p.slice(1).join('/')];
 }
+const tenLoai = (l) => danhMuc[l]?.ten ?? (l === 'chua-phan-loai' ? 'Chưa phân loại' : l);
+const tenKieu = (l, k) => danhMuc[l]?.kieu[k] ?? k;
+function veDs() {
+  const tim = boDau($('tim').value.trim()), cay = new Map();
+  for (const m of tt.ds) {
+    const [l, k] = nhanh(m.file);
+    if (tim && !boDau(`${tenGon(m.file)} ${tenLoai(l)} ${tenKieu(l, k)}`).includes(tim)) continue;
+    if (!cay.has(l)) cay.set(l, new Map());
+    if (!cay.get(l).has(k)) cay.get(l).set(k, []);
+    cay.get(l).get(k).push(m);
+  }
+  const thuTu = (co, ds) => [...co.keys()].sort((a, b) => (ds.indexOf(a) + 1 || 1e3) - (ds.indexOf(b) + 1 || 1e3) || a.localeCompare(b));
+  const hop = (khoa, chu, dem, con) => {
+    const d = document.createElement('details'), t = document.createElement('summary'), s = document.createElement('small');
+    d.open = !!tim || moRa.has(khoa);
+    s.textContent = dem; t.append(chu, s); d.append(t, ...con);
+    t.onclick = () => { if (!$('tim').value.trim()) d.open ? moRa.delete(khoa) : moRa.add(khoa); };
+    return d;
+  };
+  const nut = (m) => {
+    const b = document.createElement('button');
+    b.textContent = tenGon(m.file); b.title = `mo-hinh/${m.file}`;
+    b.setAttribute('aria-current', m.file === tt.ten);
+    b.onclick = () => moTuDs(m);
+    return b;
+  };
+  $('ds').replaceChildren(...thuTu(cay, Object.keys(danhMuc)).map((l) => {
+    const kieu = cay.get(l);
+    const con = thuTu(kieu, Object.keys(danhMuc[l]?.kieu ?? {})).flatMap((k) => {
+      const muc = kieu.get(k).sort((a, b) => a.file.localeCompare(b.file, 'vi', { numeric: true })).map(nut);
+      return k ? [hop(`${l}/${k}`, tenKieu(l, k), muc.length, muc)] : muc;
+    });
+    return hop(l, tenLoai(l), [...kieu.values()].reduce((t, x) => t + x.length, 0), con);
+  }));
+  if (tim && !cay.size) $('ds').textContent = 'Không có mô hình nào khớp.';
+}
+$('tim').oninput = veDs;
 const moTuDs = (m) => mo(m.file, `/mo-hinh/${encodeURIComponent(m.file)}?v=${m.luc}`, m.nang, m.luc);
 let lanDau = true;
 const nguon = new EventSource('/api/theo-doi');
 nguon.onopen = () => { $('noi').textContent = 'Tự cập nhật khi Blender xuất'; $('noi').className = ''; };
 nguon.onerror = () => { $('noi').textContent = 'Mất kết nối. Mở lại mo-trang-xem.bat.'; $('noi').className = 'mat'; };
-nguon.onmessage = (e) => {
+nguon.onmessage = async (e) => {
+  danhMuc = await fetch('/api/danh-muc').then((r) => r.json()).catch(() => danhMuc);
   const cu = new Map(tt.ds.map((m) => [m.file, m.luc]));
   tt.ds = JSON.parse(e.data);
   veDs();

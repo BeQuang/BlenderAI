@@ -12,20 +12,103 @@ Trang chỉ chạy trên máy này, người khác không truy cập được.
 3. Chọn `script-blender/xuat_sang_trang_xem.py`, rồi đánh dấu bật add-on nếu nó chưa bật.
 4. Trong khung 3D nhấn **N**, mở thẻ **BlenderAI**.
 
+Nếu đã cài add-on từ trước thì cài lại một lần, vì bản cũ chỉ hiểu một cấp folder.
+
 Từ đó, mỗi lần nhấn **Ctrl+S** hoặc bấm **Xuất sang trang xem** là trang web tự đổi theo, giữ nguyên góc nhìn và động tác.
 
 ## Dựng mô hình bằng script
 
 Mở `chay-script.bat` để dựng lại nghê con, hoặc kéo một script khác thả vào file đó. Không cần mở Blender.
 Đổi màu trong bảng `MAU` ở đầu `script-blender/tao_nghe_con.py` rồi chạy lại là ra màu mới.
-**Chú ý:** script ghi đè `file-blender/nghe-con.blend` và `mo-hinh/nghe-con.glb`. Nếu bạn đã sửa tay trong Blender, hãy lưu bằng tên khác trước.
+Muốn dựng dân làng quê (3 người, 4 con vật) thì kéo `script-blender/tao_dan_lang_que.py` thả vào `chay-script.bat`. Bảng màu từng nhân vật cũng nằm ở đầu file đó.
+Muốn dựng các tướng cờ thì thả `script-blender/tao_tuong_co.py`. Đặt `CO_DE = False` ở đầu file nếu không cần đế lục giác.
+**Chú ý:** script ghi đè file cùng tên trong `file-blender/` và `mo-hinh/`. Nếu bạn đã sửa tay trong Blender, hãy lưu bằng tên khác trước.
+
+## Kho mô hình xếp theo loại
+
+Mỗi mô hình là một file riêng, nằm ở `<loại>/<kiểu>/<tên>`. Hai folder `file-blender/` và `mo-hinh/` có cùng cây thư mục: `file-blender/xe-co/o-to/xe-con.blend` xuất ra `mo-hinh/xe-co/o-to/xe-con.glb`.
+
+| Loại | Tên | Các kiểu |
+|---|---|---|
+| `xe-co/` | Xe cộ | `o-to`, `xe-may-xe-dap`, `xe-dich-vu`, `xe-ban-hang`, `xe-dac-biet`, `duong-ray`, `phu-tung` |
+| `tau-thuyen/` | Tàu thuyền | `ghe-thuyen`, `tau-lon`, `ca-no-cuu-ho` |
+| `may-bay/` | Bay lượn | `may-bay`, `luon-va-khi-cau`, `vu-tru` |
+| `nhan-vat/` | Nhân vật | `lang-que`, `tuong-co`, `nguoi-ghep`, `nhan-vat-la` |
+| `dong-vat/` | Động vật | `lang-que`, `vat-nuoi`, `hoang-da`, `duoi-nuoc`, `khung-long`, `thu-cung`, `linh-vat` |
+| `nha-cua/` | Nhà cửa | `nha-o`, `nha-vung-mien`, `cao-oc`, `cua-hang`, `cong-cong`, `dinh-chua`, `cung-dinh`, `nha-may-ben-cang`, `khoa-hoc-vu-tru`, `cong-chao`, `choi-leu`, `lap-ghep` |
+| `cay-coi/` | Cây cối | `cay-lon`, `tre-dua-chuoi`, `hoa-canh`, `bui-co`, `nong-san` |
+| `thien-nhien/` | Thiên nhiên | `nui-da`, `hang-dong`, `day-bien`, `may`, `go-roi` |
+| `do-vat/` | Đồ vật | `noi-that`, `den`, `duong-pho`, `cho-que`, `nong-cu`, `mon-an-tet`, `qua-kho-bau`, `am-nhac-san-khau`, `tuong-trung-bay`, `co`, `phim-truong`, `cong-trinh-do`, `deo-tren-nguoi`, `hieu-ung` |
+| `vui-choi/` | Vui chơi, thể thao | `bong`, `bong-xe`, `truot-van`, `gon-bida-bowling`, `cong-vien`, `te-nuoc`, `nhay-may`, `dan-gian`, `hoi-cho`, `dua-thuyen` |
+
+`danh-muc.json` ghi tên tiếng Việt của loại và kiểu, và mô hình nào do bộ nào dựng.
+
+### Thêm mô hình mới, ví dụ xe bán tải
+
+1. Trong Blender, dựng xe rồi lưu vào đúng kiểu: `file-blender/xe-co/o-to/xe-ban-tai.blend`. Muốn nhanh thì mở `xe-con.blend` rồi **Save As**.
+2. Nhấn **Ctrl+S**. Add-on tự xuất sang `mo-hinh/xe-co/o-to/`, trang xem hiện ngay trong nhóm **Xe cộ > Ô tô**.
+
+Cần kiểu mới thì tạo thêm folder ở bước 1, rồi thêm tên tiếng Việt vào mục `loai` của `danh-muc.json`.
+Mô hình mới dựng bằng script của Làng Mùa Hội sẽ vào `chua-phan-loai/` cho tới khi bạn dời nó.
+
+### Dời mô hình sang kiểu khác
+
+Dùng lệnh này thay vì kéo file bằng tay, để script và game vẫn tìm thấy:
+
+```
+python script-blender/kho.py chuyen xe-co/o-to/xe-jeep xe-co/xe-dac-biet
+python script-blender/kho.py kiem-tra
+```
+
+## Các nhân vật có sẵn
+
+Người ở `nhan-vat/lang-que/`, con vật ở `dong-vat/lang-que/`, nghê con ở `dong-vat/linh-vat/`.
+
+| File | Nhân vật | Động tác |
+|---|---|---|
+| `nghe-con` | Nghê con | Đứng thở, chạy, ăn mừng |
+| `bac-nong-dan` | Bác nông dân vác cuốc, quấn khăn rằn | Đứng thở, đi bộ, cuốc đất |
+| `co-gai-ganh-hang` | Cô gái áo bà ba, quang gánh | Đứng thở, gánh hàng, vẫy tay |
+| `cau-be-chan-trau` | Cậu bé tóc trái đào, sáo trúc | Đứng thở, đi bộ, thổi sáo, cưỡi trâu thổi sáo |
+| `trau` | Con trâu | Đứng thở, đi, gặm cỏ |
+| `ga-trong` | Gà trống | Đứng thở, đi, gáy |
+| `vit` | Con vịt | Đứng thở, đi lạch bạch, vẫy cánh |
+| `cho-co` | Chó cỏ | Đứng thở, chạy, sủa mừng |
+
+## Tướng cờ (trong `nhan-vat/tuong-co/`)
+
+Năm tướng chibi thiết kế gốc. Động tác: Đứng thở, Di chuyển, Đánh thường, Tung chiêu.
+
+| File | Tướng | Vai trò | Chiêu |
+|---|---|---|---|
+| `dong-co` | Đồng Cổ, lực sĩ khiên trống đồng | Đỡ đòn | Nhảy lên dậm đất, sóng âm lan ra |
+| `dang-vy` | Đăng Vy, váy đèn lồng, gậy đèn ông sao | Pháp sư | Bay lên, gọi ngôi sao lớn sau lưng |
+| `bong-chanh` | Bồng Chanh, mũ chim bói cá, nỏ lông vũ | Xạ thủ | Nhảy lên bắn ba mũi tên |
+| `da-nga` | Dạ Nga, cánh ngài đêm, cặp liềm trăng | Sát thủ | Xoay người chém một vòng |
+| `ong-tra` | Ông Trà, cụ rùa mang ấm trà | Hỗ trợ | Rót trà, vòng lá chữa thương |
+
+## Bộ mô hình Làng Mùa Hội
+
+Folder `script-blender/lang-mua-hoi/` dựng các bộ mô hình cho [game Làng Mùa Hội](https://github.com/BeQuang/game-mua-le-hoi). Mỗi script là một bộ, dựng xong thì từng mô hình tự vào đúng loại. Muốn sửa thì kéo script thả vào `chay-script.bat`. Tìm script dựng một mô hình: mở `danh-muc.json`, tìm tên mô hình, xem nó thuộc bộ nào. Bảng dưới là vài script chính.
+
+| Script | Dựng gì |
+|---|---|
+| `nha_cua.py` | Đình, cổng làng, nhà ba gian, nhà sàn, nhà ống, cửa hàng |
+| `cay_coi.py` | Đa, dừa, tre, chuối, đào, mai, sen, lúa, cỏ, núi |
+| `do_vat.py` | Đồ ngoài phố, đồ Tết, xe, thuyền, con vật, mây |
+| `nhan_vat.py` | Thân người có xương, tóc, mũ nón, áo tứ thân, áo dài, ngũ thân, bà ba |
+| `le_hoi.py` | Con lân, cá chép, rồng |
+| `thu_vien.py` | Hàm dùng chung: khối, ống, lá, mái ngói, tính bóng khe |
+| `dong_goi.py` | Gói mọi mô hình của game thành một file: `python script-blender/lang-mua-hoi/dong_goi.py ../game-mua-le-hoi/src/assets/lang-mua-hoi.bin` |
+
+Vật liệu tên `goc` giữ nguyên màu; các tên khác (`tuong`, `mai`, `ao`, `quan`, `toc`, `da`...) là chỗ game tự tô màu. Đừng đổi tên mô hình và vật liệu, vì game tìm theo tên.
 
 ## Các folder
 
 | Folder | Nội dung |
 |---|---|
-| `mo-hinh/` | File `.glb` mà trang web hiển thị |
-| `file-blender/` | File gốc `.blend` để sửa |
-| `script-blender/` | Script dựng mô hình và add-on xuất |
+| `mo-hinh/` | File `.glb` mà trang web hiển thị, xếp theo loại |
+| `file-blender/` | File gốc `.blend` để sửa, cùng cây thư mục |
+| `script-blender/` | Script dựng mô hình, add-on xuất, `kho.py` quản lý kho |
 | `anh-chup/` | Ảnh chụp từ nút "Chụp ảnh" |
 | `trang-xem/` | Mã của trang web; `thu-vien/` là Three.js 0.188.0 (giấy phép MIT) |

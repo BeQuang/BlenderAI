@@ -6,3 +6,5 @@ __pycache__/
 # File đang xuất dở và ảnh chụp
 mo-hinh/_*
 anh-chup/*.png
+# Gói cho game, chép sang repo game chứ không lưu ở đây
+/lang-mua-hoi.bin
