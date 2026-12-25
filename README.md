@@ -120,6 +120,20 @@ Folder `thuong-hieu/` có 100 hãng tự nghĩ ra, 4 loại xe và 6 loại quá
 Muốn một hãng dùng mô hình khác thì sửa `mo_hinh_goc` rồi kéo script thả vào `chay-script.bat`. Mô hình gốc phải có tên trong bảng `CHO` của script, nơi ghi vị trí treo biển.
 Script ghi đè file trong `thuong-hieu/` của `file-blender/` và `mo-hinh/`, nên đừng sửa tay các file đó.
 
+### Bản làm đẹp (đang thử)
+
+Mở `mo-trang-xem.bat` rồi bấm **So sánh mẫu cũ và bản làm đẹp**. Hiện có hai mẫu trong `thuong-hieu/ban-dep/`: ô tô Cánh Diều và quán cà phê Sương Sớm. Bản cũ giữ nguyên.
+
+| File trong `script-blender/lam-dep/` | Việc |
+|---|---|
+| `lam.py` | Kéo thả vào `chay-script.bat` để dựng lại. Thêm mã hãng để dựng hãng khác: `-- la-co rang-cui` |
+| `o_to.py`, `quan_ca_phe.py` | Hình dáng xe và quán |
+| `khoi_mem.py` | Dựng mặt cong bằng công thức, cắt khe cửa, bo cạnh |
+| `nuong.py` | Nướng bóng khe, bụi và ánh đèn vào ảnh, xuất file |
+| `anh.py` | Vẽ gạch bông, vữa, bảng menu, tranh, biển số |
+
+Mỗi mẫu nặng khoảng 50.000 tam giác, nên chỉ hợp đặt gần người chơi. Muốn rải cả phố thì cần thêm bản nhẹ để nhìn từ xa.
+
 Tên hãng chưa được tra nhãn hiệu chính thức. Hãy tra lại trước khi phát hành game.
 
 ## Làng mẫu: nơi câu chuyện bắt đầu

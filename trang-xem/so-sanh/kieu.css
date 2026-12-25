@@ -1,0 +1,26 @@
+:root { --men: #f7faf9; --cham: #1b3a8c; --cham-dam: #0f2458; --gach: #c8501f; color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #a9c4dc; color: var(--cham-dam); font: 500 16px/1.4 Signika, "Segoe UI", sans-serif; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline-offset: -3px; }
+:focus-visible { outline: 3px solid var(--gach); outline-offset: 2px; }
+header, footer { position: fixed; left: 16px; right: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; pointer-events: none; }
+header { top: 14px; justify-content: space-between; }
+footer { bottom: 14px; }
+header > *, footer > * { pointer-events: auto; }
+h1 { margin: 0; font-size: 34px; line-height: 1.05; font-weight: 700; color: #fff; text-shadow: 0 1px 8px #0f2458b0; }
+[role=group] { display: flex; border-radius: 8px; overflow: hidden; background: var(--men); }
+[role=group]:empty { display: none; }
+button { min-height: 44px; padding: 8px 15px; border: 0; background: none; color: var(--cham); font: inherit; cursor: pointer; }
+button:hover { background: #e3ebfa; }
+button[aria-pressed=true] { background: var(--cham); color: #fff; }
+button:focus-visible { outline-offset: -4px; }
+#hang button { width: 44px; padding: 8px; }
+#hang i { display: block; width: 28px; height: 28px; border-radius: 50%; border: 1px solid #0003; }
+#so { margin: 0; padding: 10px 14px; border-radius: 8px; background: var(--cham-dam); color: #fff; font-weight: 400; font-size: 15px; }
+.nhan { position: fixed; left: 0; top: 0; padding: 5px 13px; border-radius: 6px; background: var(--men); color: var(--cham); pointer-events: none; will-change: transform; }
+#nhan-moi { background: var(--gach); color: #fff; }
+#cho { position: fixed; inset: 0; display: grid; place-content: center; gap: 12px; background: #a9c4dc; font-size: 20px; }
+#cho p { margin: 0; }
+#cho progress { width: min(320px, 70vw); accent-color: var(--gach); }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { h1 { font-size: 26px; } button { padding: 8px 11px; } footer { gap: 8px; } #so { font-size: 14px; padding: 7px 11px; } }

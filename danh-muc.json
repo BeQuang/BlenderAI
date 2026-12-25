@@ -132,7 +132,8 @@
     "an-nhanh": "Gà rán, đồ ăn nhanh",
     "pho-bun": "Phở, bún, cơm, bánh mì",
     "thoi-trang": "Thời trang cao cấp",
-    "sieu-thi": "Siêu thị, tạp hoá"
+    "sieu-thi": "Siêu thị, tạp hoá",
+    "ban-dep": "Bản làm đẹp (thử)"
    }
   }
  },
@@ -1017,6 +1018,10 @@
    "thuong-hieu/sieu-thi/goc-pho",
    "thuong-hieu/sieu-thi/thung-day",
    "thuong-hieu/sieu-thi/mui-ghe"
+  ],
+  "ban-dep": [
+   "thuong-hieu/ban-dep/suong-som-dep",
+   "thuong-hieu/ban-dep/canh-dieu-dep"
   ]
  }
 }
