@@ -5,6 +5,7 @@ Chạy: python3 su_kien.py  rồi  python3 dong_goi.py
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go-tron", xam="kim-loai", xanh_la="la-xanh")
 TRANG, HONG, HONG2, VANG, LA, DO, XAM = "#fffaf0", "#f08fb0", "#e2577f", "#ffc93a", "#4f9a4a", "#c8262c", "#aeb8c6"
 
 k = Khoi("dia-bay")  # rộng 9 m, bụng ở y = 0

@@ -5,6 +5,7 @@ Mỗi mô hình cây là sáu gốc trồng sẵn trên một luống 4 x 3 m. C
 from nhe import *
 
 don_canh()
+mac_dinh(nau="dat", be="tranh", xam="kim-loai", xanh_la="la-xanh", trang="la-xanh")
 DAT, DAT2, XANH, XANH2, LA2, DO, VANG, GO_, GO2, BAC = "#7a4a2a", "#5f3820", "#5fae3a", "#3f8a34", "#a8d85a", "#e23b2e", "#ffd23f", "#9a6236", "#6f4325", "#c9d2d8"
 GOC = [(x, z) for z in (-.72, .72) for x in (-1.25, 0, 1.25)]
 

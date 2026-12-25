@@ -7,6 +7,7 @@ from kien_truc import *
 
 
 don_canh()
+mac_dinh(nau="go-tron", be="voi", trang="voi", xam="be-tong", xanh_la="la-xanh")
 GO, GO_SAM, GO_SANG = "#7a3f1d", "#5a2e16", "#a8713d"
 DA, DA_SAM = "#b9b1a2", "#978e7e"
 

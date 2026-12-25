@@ -5,6 +5,7 @@ Chạy: python3 gon.py  rồi  python3 dong_goi.py
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go-tron", xam="thep", trang="voi", xanh_la="co", be="hat")
 GO, GO2, LA, TRANG, DO, BAC, DEN, KEM, NGOI = "#9a6a3c", "#6e4626", "#c9a45c", "#fffaf0", "#d8302f", "#c9ced6", "#26262e", "#f1e4c4", "#b5482f"
 
 k = Khoi("co-gon")  # cờ cao 2,6 m, gốc ở miệng lỗ; nhuộm màu lá cờ

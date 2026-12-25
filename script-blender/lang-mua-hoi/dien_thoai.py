@@ -5,6 +5,7 @@ Chạy: python3 dien_thoai.py  rồi  python3 dong_goi.py
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go-tron", vang="dong")
 DO, DO2, KEM, DEN, VANG = "#c8362f", "#9c2622", "#f6ead0", "#2a2530", "#f2b53a"
 
 k = Khoi("dien-thoai-ban")

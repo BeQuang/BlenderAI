@@ -10,6 +10,7 @@ from nhe import *
 from xe_co_khuon import *
 
 don_canh()
+mac_dinh(nau="go", be="voi", trang="kim-loai", xam="be-tong", xanh_la="la-xanh")
 MAU = ("#e23b3b", "#ffb52e", "#4fae4a", "#2f7fd6", "#8a5fd0", "#ef7fa6")
 GO, GO2, TRANH, TUYET = "#8a5a36", "#6b4028", "#c9a45c", "#f3f8fc"
 

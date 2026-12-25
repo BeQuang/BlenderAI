@@ -10,6 +10,7 @@ from nhe import *
 from thu_vien import _cau as bau
 
 don_canh()
+mac_dinh(nau="vo-cay", be="vai", do="vai", vang="vai", trang="long", xanh_la="la-xanh", xam="da")
 DO, VANG, TIM, XANH, HONG, GO, GO2, KEM = "#e8302a", "#ffd23f", "#7a3f9a", "#39a0c4", "#e6478f", "#6b4028", "#8a5a34", "#fbf3e2"
 SAC = (DO, VANG, "#7fc04a", XANH, HONG, "#ff8a3d")
 

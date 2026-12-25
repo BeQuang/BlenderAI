@@ -10,6 +10,7 @@ from nhe import *
 from xe_co_khuon import hai_mat, hoan
 
 don_canh()
+mac_dinh(nau="go-tron", xam="be-tong", trang="son", be="go-tron")
 MAU = ("#e23b3b", "#ffb52e", "#4fae4a", "#2f7fd6", "#8a5fd0", "#ef7fa6")
 
 k = Khoi("cau-mon")  # khung thành 7,3 x 2,4 m, lưới mắt cáo; mặt trước hướng +z

@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go-tron", xam="kim-loai", be="voi", trang="voi", do="kim-loai", xanh_la="kim-loai", toi="kim-loai")
 KEM, DO, VANG, XAM, TOI, KINH, GO, NGOI = "#f6f0e2", "#d9402f", "#ffcf3a", "#9aa3ad", "#3a404a", "#2f4f6f", "#b9834f", "#c25a3a"
 RONG, DAI = 1.38, 5.6  # nửa bề ngang, nửa chiều dài toa
 

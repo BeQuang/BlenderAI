@@ -5,6 +5,7 @@ Chạy: python3 vit_vang.py  rồi  python3 dong_goi.py
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go-tron", be="tranh", xam="kim-loai", vang="nhua")
 VANG, VANG2, CAM, DEN, TRANG, GO_, CAT, CAT2 = "#ffd21f", "#f2b60c", "#ff7a1f", "#1b1b22", "#ffffff", "#8a5a34", "#cdb27e", "#b89a62"
 
 

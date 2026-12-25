@@ -5,6 +5,7 @@ Chạy: python3 bida.py  rồi  python3 dong_goi.py
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go-tron", xanh_la="vai", trang="voi", xam="be-tong", be="voi")
 GO, GO2, NI, NI2, DEN, KEM, TON = "#7a3f22", "#5a2c18", "#2fae74", "#23905d", "#101014", "#f3e6c8", "#3f7f9a"
 D, R = 1.27, .635
 

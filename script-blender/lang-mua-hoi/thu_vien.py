@@ -51,6 +51,46 @@ def xoay(rx=0, ry=0, rz=0):
     return Y @ X @ Z
 
 
+_doan, MAU_XEM = {}, {}
+MAC_DINH = {"toi": "son", "trang": "son", "xam": "son", "nau": "go-tron", "be": "son", "vang": "son", "xanh-la": "son", "xanh": "son", "tim": "son", "do": "son"}
+O_CHAT = {"tuong": "voi", "mai": "dat-nung", "ao": "vai", "quan": "vai", "dai": "vai", "mu": "tranh", "toc": "long", "da": "da-nguoi", "den": "nhua", "sang": "nhua"}
+
+
+def mac_dinh(tat=None, mau_o=None, **theo_mau):
+    """mau_o: màu nhuộm sẵn của các ô khi xem riêng, cho mọi mô hình của script.
+    Chất liệu cho các hình không ghi `k.chat`, chọn theo nhóm màu: toi, trang, xam, nau, be, vang, xanh_la, xanh, tim, do. tat: mọi nhóm còn lại."""
+    _doan.clear()
+    MAU_XEM.clear()
+    MAU_XEM.update(mau_o or {})
+    _doan.update({k: tat or v for k, v in MAC_DINH.items()} | {k.replace("_", "-"): v for k, v in theo_mau.items()})
+
+
+def nhom_mau(c):
+    """Nhóm màu của một màu tuyến tính."""
+    import colorsys
+    h, s, v = colorsys.rgb_to_hsv(*(float(x) ** (1 / 2.2) for x in np.clip(c, 0, 1)))
+    h *= 360
+    if v < .24:
+        return "toi"
+    if s < .17:
+        return "trang" if v > .8 else "xam"
+    if 14 <= h < 46:
+        return "nau" if v < .74 else "be"
+    return "vang" if 46 <= h < 66 else "xanh-la" if 66 <= h < 165 else "xanh" if 165 <= h < 262 else "tim" if 262 <= h < 338 else "do"
+
+
+def doan_chat(c, o="goc"):
+    """Chất liệu đoán theo màu, và màu đã bớt gắt cho gần với vật thật."""
+    m = mau(c)
+    if o != "goc":
+        return O_CHAT.get(o, "son"), c
+    if not _doan:
+        mac_dinh()
+    ch = _doan[nhom_mau(m.reshape(-1, 3).mean(0))]
+    xam = (m * (.3, .59, .11)).sum(-1, keepdims=True)
+    return ch, (xam + (m - xam) * .8) * .9
+
+
 class Khoi:
     """Gom nhiều hình nhỏ thành một mô hình."""
 
@@ -59,9 +99,9 @@ class Khoi:
         self.R, self.T, self.S = np.eye(3), np.zeros(3), 1.0
         self.o_mau, self.xuong = "goc", None
         self.H, self.U, self.D = [], [], []  # chất liệu từng mặt, UV từng góc mặt, và các mảnh (để rút gọn cho bản xa)
-        self.chat_lieu, self.co_van, self.huong_van, self.noi_ve = "son", 1.0, None, "ca-hai"
+        self.chat_lieu, self.co_van, self.huong_van, self.noi_ve = None, 1.0, None, "ca-hai"  # None: đoán theo màu
         self.bam_bui = .6  # 0: sạch tinh
-        self.mau_san = {}  # màu nhuộm sẵn của các ô khi xem riêng, ví dụ {"tuong": "#d8b27a"}
+        self.mau_san = dict(MAU_XEM)  # màu nhuộm sẵn của các ô khi xem riêng, ví dụ {"tuong": "#d8b27a"}
 
     # ----- khung toạ độ và ô màu -----
     @contextmanager
@@ -109,6 +149,10 @@ class Khoi:
         hinh: toạ độ trước khi xoay, để vân đi theo hình. nhe: (V, F, số thứ tự đỉnh gốc để lấy màu) thay cho hình này ở bản xa."""
         V = np.asarray(V, float)
         F = [list(map(int, f)) for f in F]
+        if self.chat_lieu is None:
+            ch, c = doan_chat(c, self.o_mau)
+            with self.chat(ch):
+                return self.them(V, F, c, phap, lech, uv, vong, hinh, nhe)
         self._van(V if hinh is None else np.asarray(hinh, float), F, uv, vong)
         if nhe is not None:
             nhe = (self.R @ (np.asarray(nhe[0], float) * self.S).T).T + self.T, nhe[1], np.asarray(nhe[2], int)

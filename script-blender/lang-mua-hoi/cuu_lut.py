@@ -5,6 +5,7 @@ Chạy: python3 cuu_lut.py  rồi  python3 dong_goi.py
 from xe_co_khuon import *
 
 don_canh()
+mac_dinh(nau="go", be="vai", xam="kim-loai")
 CAM, VANG, GO, GO2, TRANG, DO = "#f2701d", "#ffcf3f", "#a8713d", "#6f4526", "#f7f4ea", "#d9382e"
 
 k = Khoi("xuong-cuu-ho")  # xuồng hơi có máy, mũi hướng +z, dài 5 m, mặt sàn cao 0,35 m

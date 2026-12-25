@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go-tron", be="tranh", xam="vay", do="son", trang="dat-nung")
 DEN, TRE, TRE2, DO, VANG = "#1b1b22", "#d9b45f", "#b98f3f", "#d92b3a", "#ffd23f"
 
 

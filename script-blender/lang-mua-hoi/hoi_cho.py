@@ -6,6 +6,7 @@ from nhe import *
 from xe_co_khuon import *
 
 don_canh()
+mac_dinh(nau="go-tron", be="go-tron", do="vai", trang="vai", xam="kim-loai")
 DO, DO2, VANG, KEM, GO, GO2, SAT, XANH, HONG = "#c8262c", "#8f1a20", "#ffc93a", "#fff3d9", "#8a5a34", "#b07a48", "#5b6474", "#2f8fb8", "#ef7fa6"
 DEN_XE = "#22242c"
 DEN = ("#e8a01f", "#d8362f", "#2f8fd0", "#3f9f4a", "#b04fc0")

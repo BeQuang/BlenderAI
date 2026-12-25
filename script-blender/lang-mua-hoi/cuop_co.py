@@ -5,6 +5,7 @@ Chạy: python3 cuop_co.py  rồi  python3 dong_goi.py
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go-tron", be="vai", trang="vai", xam="kim-loai")
 TRANG, XANH, XANH2, VANG, HONG, CAM, SAT, LA, LA2, DO = "#f7fbff", "#2fb8d6", "#1b7fa8", "#ffd23f", "#ff7fb4", "#ff8a3d", "#66727c", "#3f9f4a", "#1f6a35", "#e8443a"
 
 k = Khoi("cong-te-nuoc")  # cổng hơi rộng 7 m, sọc trắng xanh, giọt nước trên đỉnh

@@ -7,6 +7,7 @@ Con nào cũng nhìn về +z. Chân, hàm, cổ, cánh tách riêng để game c
 from nhe import *
 
 don_canh()
+mac_dinh(tat="da-thu", trang="dat-nung", toi="da-thu", xanh_la="da-thu")
 DA, DA2, KEM, DEN = "#6f8a4a", "#8a5a3a", "#e9dcb4", "#1b1b22"
 GO, GO2, XUONG, DAT = "#7a4f2c", "#5c3a20", "#efe6cd", "#b98a58"
 

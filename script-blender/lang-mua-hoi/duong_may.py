@@ -5,6 +5,7 @@ Mặt đứng của mọi bậc nằm ở y = 0. Chạy: python3 duong_may.py  r
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go-tron", trang="hat", be="hat", xanh_la="la-xanh")
 SEN, SEN2, HONG, NON, NON2, TRE, TRE2, DO, VANG, KEM = "#4f9a4a", "#2f7038", "#f08fb0", "#efdca6", "#c9a765", "#b9a24a", "#8f7a30", "#c0282c", "#f2b92e", "#fff6e4"
 rng2 = np.random.default_rng(5)
 

@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from nhe import *
 
 don_canh()
+mac_dinh(xam="kim-loai", trang="kim-loai", nau="dat-nung")
 TRANG, DO, VANG, XAM, XAM2, KINH = "#f4f2ec", "#d9303a", "#ffcf3a", "#9aa3ad", "#5b636e", "#2f5f8f"
 
 k = Khoi("ten-lua")  # tên lửa ba tầng cao 27 m, gốc toạ độ ở chân

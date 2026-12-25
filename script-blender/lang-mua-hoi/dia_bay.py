@@ -5,6 +5,7 @@ Chạy: python3 dia_bay.py  rồi  python3 dong_goi.py
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go-tron", xam="thep", trang="kim-loai")
 XAM, XAM2, XAM3, NGOC, VANG, HONG, XANH = "#c3ccd8", "#8d98a9", "#5b6474", "#8ff0d8", "#ffd23f", "#ff6fae", "#6fd0ff"
 
 k = Khoi("dia-bay-nho")  # đĩa bay một người lái: rộng 5 m, bụng cao .55 m, buồng lái hở phía trên

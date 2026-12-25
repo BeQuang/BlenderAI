@@ -6,6 +6,7 @@ from nhe import *
 from thu_vien import _cau as bau
 
 don_canh()
+mac_dinh(nau="go-tron", be="dat-nung", xam="da", trang="dat-nung", xanh_la="la-xanh", toi="da")
 DA, DA2, DA3, KEM, REU, GO, GO2, SAT, VANG = "#8c8478", "#a89f8f", "#6a6459", "#d8ccb2", "#6f9a55", "#8a5a34", "#b07a48", "#5b6474", "#ffc933"
 
 

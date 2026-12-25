@@ -10,6 +10,7 @@ from nhe import *
 from xe_co_khuon import *
 
 don_canh()
+mac_dinh(nau="go-tron", xam="kim-loai", trang="kim-loai")
 DONG, DONG2, GO = "#b8863a", "#7f6a33", "#8a4a26"
 
 # ----- Cốt truyện -----

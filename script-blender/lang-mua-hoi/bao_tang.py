@@ -5,6 +5,7 @@ Chạy: python3 bao_tang.py  rồi  python3 dong_goi.py
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go-tron", xam="be-tong", trang="voi", be="gach-bong", vang="vang")
 VOI, NGOI, NGOI2, GO, GO2, DA, DA2, VANG = "#f3e2b8", "#b8502e", "#9c4126", "#7a4526", "#5c3119", "#cfc4ae", "#b7aa91", "#e8b93a"
 W, D, CAO = 15.0, 10.0, 6.4  # nửa rộng, nửa sâu, chiều cao tường
 SAN = .5

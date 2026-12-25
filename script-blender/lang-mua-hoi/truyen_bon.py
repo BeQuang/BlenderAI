@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from nhe import *
 
 don_canh()
+mac_dinh(nau="vo-cay", xam="da", trang="la-xanh", xanh_la="la-xanh")
 VANG, SANG, VO, VO2, LA, LA2, DAT, GOM = "#ffcf3a", "#fff2a8", "#7a6a58", "#5c4e42", "#4fe0a8", "#a8ffd8", "#5a4030", "#c0633a"
 rd = random.Random(4)
 

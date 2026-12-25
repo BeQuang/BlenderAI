@@ -6,6 +6,7 @@ from nhe import *
 import random
 
 don_canh()
+mac_dinh(nau="go-tron", xam="be-tong", vang="vang")
 random.seed(7)
 XANH, DEN, GO, GO2, DO, GIAY = "#2f6f7f", "#23272e", "#a8713d", "#6f4526", "#e0382e", "#f4ecd6"
 

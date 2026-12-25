@@ -5,6 +5,7 @@ Chạy: python3 noel.py  rồi  python3 dong_goi.py
 from nhe import *
 
 don_canh()
+mac_dinh(nau="long", do="vai", trang="vai", xanh_la="vai")
 DO, DO2, KEM, VANG, NAU, NAU2, THAN = "#d92b3a", "#a81c2a", "#fff6e4", "#f2b92e", "#8a5a34", "#6b4226", "#2a2a32"
 
 

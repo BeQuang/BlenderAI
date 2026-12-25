@@ -5,6 +5,7 @@ Chạy: python3 hoi_xuan.py  rồi  python3 dong_goi.py
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go-tron", be="go-tron", vang="vai", do="vai", xanh_la="la-xanh")
 TRE, TRE2, DAY, DO, VANG, KEM = "#b9b04e", "#8f9a3f", "#e6cf9a", "#d8322c", "#ffc93a", "#fff3d9"
 MAU5 = ("#d8322c", "#ffc93a", "#3f9f5a", "#2f8fd6", "#fff3d9")
 

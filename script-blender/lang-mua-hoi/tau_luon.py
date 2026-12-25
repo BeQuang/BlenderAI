@@ -5,6 +5,7 @@ Chạy: python3 tau_luon.py  rồi  python3 dong_goi.py
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go-tron", xam="kim-loai", trang="kim-loai", be="voi")
 DO, DO2, VANG, CAM, KEM, SAT, DEN, XANH, GO = "#e02f2a", "#9c1a1c", "#ffc93a", "#ff8a3d", "#fff3d9", "#66727c", "#22242c", "#2fa88a", "#8a5a34"
 
 

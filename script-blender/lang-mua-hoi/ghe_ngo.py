@@ -5,6 +5,7 @@ Chạy: python3 ghe_ngo.py  rồi  python3 dong_goi.py
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go-tron", be="go-tron", do="son")
 DEN, VANG, DO, KEM, GO, XANH, DA, TOC, SAT = "#2a1c18", "#ffc93a", "#d8322c", "#fff3d9", "#9a6638", "#2f8fb8", "#e9b48a", "#231a18", "#66727c"
 
 def than_ghe(ten, dai, ban, dau):

@@ -5,6 +5,7 @@ Chạy: python3 nhay_du.py  rồi  python3 dong_goi.py
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go-tron", do="vai", vang="vai", xanh="vai", trang="vai")
 TRANG, DEN, CAM, XANH, VANG, GO = "#fbf7ee", "#22242c", "#ff8a2e", "#2f7fd6", "#ffd23f", "#b9854a"
 
 k = Khoi("nd-quay")  # chòi 5 x 4 m, mặt trước +z, cánh dù cũ làm mái

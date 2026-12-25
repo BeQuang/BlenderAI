@@ -10,6 +10,7 @@ from nhe import *
 from xe_co_khuon import *
 
 don_canh()
+mac_dinh(nau="go-tron", xam="kim-loai", be="go-tron")
 
 # than: (z, nửa rộng, đáy, mặt trên). kinh: khoang kính.
 xe("xe-con", [(-2.1, .72, .42, .86), (-1.9, .86, .34, .98), (-.9, .92, .3, 1.0), (.8, .92, .3, .98), (1.75, .86, .32, .84), (2.1, .7, .4, .7)],

@@ -5,6 +5,7 @@ Chạy: python3 truot_tuyet.py  rồi  python3 dong_goi.py
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go", trang="hat", xam="kim-loai")
 TUYET, GO, DO, VANG, XANH, DEN = "#f4f8fc", "#8a5a36", "#e8425a", "#ffd23f", "#2f7fd6", "#22242c"
 
 k = Khoi("ts-coc")  # một cọc cờ cao 1,9 m, cờ hướng +x

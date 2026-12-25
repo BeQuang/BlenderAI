@@ -5,6 +5,7 @@ Chạy: python3 bong_xe.py  rồi  python3 dong_goi.py
 from nhe import *
 
 don_canh()
+mac_dinh(xam="kim-loai", trang="kim-loai", xanh_la="co")
 CO, CO2, TRANG, XAM, DEN, CAM, XANH, VANG = "#4f9f4a", "#46923f", "#f6f4ec", "#8d97a2", "#262a33", "#ff7a2e", "#2f8fe8", "#ffd23f"
 
 k = Khoi("mat-san-xe")  # sân 80 x 48 m, vạch trắng

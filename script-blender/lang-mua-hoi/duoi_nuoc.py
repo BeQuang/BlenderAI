@@ -10,6 +10,7 @@ from nhe import *
 from thu_vien import _cau as bau
 
 don_canh()
+mac_dinh(nau="da", be="hat", xam="da", trang="hat", do="dat-nung", tim="dat-nung", vang="dat-nung", xanh_la="la-xanh")
 VANG, NGOC, SON, DA = "#e8b83a", "#2fae9a", "#c9304b", "#8fa3a8"
 
 

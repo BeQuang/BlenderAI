@@ -6,7 +6,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from thu_vien import Khoi, TAU, don_canh, xuat  # noqa: E402
+from thu_vien import *
 
 DO, VANG, TRANG, DEN, LUC, LAM, HONG = "#e0262c", "#ffc332", "#fff6e2", "#17131a", "#23a05a", "#35b3dc", "#ff9db0"
 
@@ -19,6 +19,7 @@ def long_tua(k, c, goc, huong, dai, day=.045, cong=.25):
 
 
 don_canh()
+mac_dinh(nau="go-tron", trang="long", do="vai", vang="vai", xanh="vai", xanh_la="vai")
 
 # ===== CON LÂN: gốc của đầu ở cổ, mặt nhìn về +z =====
 k = Khoi("lan-dau")

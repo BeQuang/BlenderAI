@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go", be="voi", trang="voi", xam="be-tong", do="dat-nung", vang="tranh", xanh_la="la-xanh")
 GO, GO_SAM, TRANH, TRANH2 = "#8b5e38", "#5a3620", "#b8964f", "#8f7238"
 TR = "#f7f2e6"
 

@@ -5,6 +5,7 @@ Chạy: python3 pho_bien.py  rồi  python3 dong_goi.py
 from nhe import *
 
 don_canh()
+mac_dinh(mau_o={"mau": "#d8b48f"}, nau="go-tron", be="voi", trang="voi", xam="be-tong", do="voi", xanh="voi", tim="voi", vang="voi", xanh_la="voi")
 TRANG, XAM, GO, GO2, DEN, HONG, XANH, VANG, TIM = "#fbf4e8", "#b8b3bd", "#b98352", "#8a5a34", "#22202b", "#ff5fa8", "#38d6e8", "#ffd23f", "#a06bff"
 
 

@@ -6,6 +6,7 @@ Chạy: python3 xay.py  rồi  python3 dong_goi.py
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go", be="go", trang="voi", xam="be-tong", do="gach")
 GO, GO2, KEM, SAT, KINH = "#8a5a34", "#b07a48", "#fff3d9", "#5b6474", "#bfe3ee"
 D = .18
 

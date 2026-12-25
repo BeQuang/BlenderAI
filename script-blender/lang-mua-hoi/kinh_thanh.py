@@ -5,6 +5,7 @@ Chạy: python3 kinh_thanh.py  rồi  python3 dong_goi.py
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go-tron", be="dat-nung", xam="da", vang="vang", do="go-tron")
 GACH, GACH2, DA, DA2, SON, SON2, VANG, NGOI, NGOI_X, DONG, GO, GO2, TRANG = "#a8553c", "#8c4431", "#cfc6b4", "#aba291", "#b3261e", "#7c1a16", "#f0b429", "#e8a21c", "#2f7f5f", "#6f7f5c", "#9a6a3e", "#5f3b22", "#f6f0e2"
 
 

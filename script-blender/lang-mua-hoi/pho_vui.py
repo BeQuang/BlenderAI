@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go-tron", be="voi", trang="voi", xam="be-tong", tim="voi")
 DA, DA2, GO, GO2, DO, TOI, TRANG, VANG, INOX, NGOI = "#b8b4aa", "#9c988e", "#b9834f", "#8a5a34", "#d9303a", "#2b2f3a", "#f6f0e2", "#ffcf3a", "#c5ccd2", "#c25a3a"
 
 k = Khoi("ban-co")  # bàn đá cao 0,78 m, hai ghế đá đối nhau theo trục z

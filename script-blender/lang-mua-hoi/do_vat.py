@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from thu_vien import *
 
 don_canh()
+mac_dinh(nau="go-tron", be="tranh", xam="da", xanh_la="la-xanh")
 GO, GO_SAM, GO_SANG, DEN = "#8b5e38", "#5a3620", "#a8713d", "#22252b"
 
 

@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from nhe import *
 
 don_canh()
+mac_dinh(tat="long", toi="son")
 DEN, HONG = "#17171d", "#ff9fb0"
 
 

@@ -6,6 +6,7 @@ Chạy: python3 dao_the_thao.py  rồi  python3 dong_goi.py
 from nhe import *
 
 don_canh()
+mac_dinh(nau="go-tron", be="hat", xam="be-tong", xanh_la="vua-min", xanh="vua-min")
 TRANG, DEN, CAM, XANH, LUC, DO, VANG, THEP = "#fbf7ee", "#22242c", "#ff8a2e", "#2f7fd6", "#2fa36b", "#e8425a", "#ffd23f", "#aab2bd"
 
 
