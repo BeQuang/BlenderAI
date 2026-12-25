@@ -7,8 +7,10 @@ rồi game nhân màu vào, nhờ vậy một mô hình dùng được cho nhi�
 Mỗi mặt cũng có một chất liệu, đặt bằng `with k.chat("go"):`, tên lấy trong chat.py. UV tự tính theo mét.
 Mỗi mô hình ra hai file: bản đầy đủ ở mo-hinh/, bản nhẹ để vẽ ở xa ở mo-hinh-xa/ (hình rút gọn, chỉ màu đỉnh).
 """
+import json
 import math
 import os
+import struct
 import sys
 import tempfile
 from contextlib import contextmanager
@@ -748,11 +750,42 @@ def xuat(ten, cach=0.0, blend=True):
 
 
 def _xuat_xuong(ten, blend):
+    """Bộ có xương: để Blender ghi lưới, xương, trọng số; rồi thay phần vật liệu cho trỏ tới ảnh dùng chung như các mẫu khác.
+
+    Chất liệu tên "<x>-nhuom" chỉ lấy vân nổi và độ nhám của <x>, vì game nhân thẳng màu nhuộm vào màu đỉnh."""
     with tempfile.TemporaryDirectory() as tam:
         f = Path(tam) / "bo.glb"
-        bpy.ops.export_scene.gltf(filepath=str(f), export_format="GLB", export_apply=True, export_animations=False,
-                                  export_vertex_color="ACTIVE", export_all_vertex_colors=False, export_texcoords=False)
-        d = f.read_bytes()
+        bpy.ops.export_scene.gltf(filepath=str(f), export_format="GLB", export_apply=True, export_animations=False, export_image_format="NONE",
+                                  export_vertex_color="ACTIVE", export_all_vertex_colors=False, export_texcoords=True)
+        J, B = kho.doc_glb(f.read_bytes())
+    cap, anh = "../" * len(kho.duong(ten, ten).split("/")), {}
+    J["samplers"], J["images"], J["textures"] = [{"magFilter": 9729, "minFilter": 9987, "wrapS": 10497, "wrapT": 10497}], [], []
+
+    def tro(a):
+        if a not in anh:
+            anh[a] = len(J["images"])
+            J["images"].append({"uri": cap + "chat-lieu/" + a})
+            J["textures"].append({"source": anh[a], "sampler": 0})
+        return {"index": anh[a]}
+    for m in J["materials"]:
+        o, _, ch = m["name"].partition(".")
+        goc, bang, nhuom = ch.removesuffix("-nhuom"), bang_chat.CO_ANH, ch.endswith("-nhuom")
+        r = {"baseColorFactor": [round(float(x), 4) for x in bang_chat.tuyen_tinh(bang_chat.MAU_O.get(o, "#ffffff"))] + [1]}
+        r["roughnessFactor"], r["metallicFactor"] = bang[goc][2:4] if goc in bang else bang_chat.CO_TRON.get(ch, (.75, 0))
+        moi = {"name": m["name"], "doubleSided": True, "pbrMetallicRoughness": r}
+        if goc in bang:
+            if not nhuom:
+                r["baseColorTexture"] = tro(f"{goc}-mau.jpg")
+            r["metallicRoughnessTexture"] = tro(f"{goc}-nham.jpg")
+            moi["normalTexture"] = tro(f"{goc}-noi.jpg") | {"scale": bang[goc][4]}
+        m.clear()
+        m.update(moi)
+    if not anh:
+        del J["samplers"], J["images"], J["textures"]
+    h = json.dumps(J, ensure_ascii=False, separators=(",", ":")).encode()
+    h += b" " * (-len(h) % 4)
+    B = bytes(B) + b"\0" * (-len(B) % 4)
+    d = struct.pack("<4sII", b"glTF", 2, 28 + len(h) + len(B)) + struct.pack("<I4s", len(h), b"JSON") + h + struct.pack("<I4s", len(B), b"BIN\0") + B
     p = kho.duong(ten, ten)
     kho.ghi_file(kho.MO_HINH / f"{p}.glb", d)
     if blend:
