@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Làng mẫu</title>
+<meta name="claude:search" content="Bản đồ 3D một làng quê Việt Nam để đi dạo trong trình duyệt, góc nhìn thứ ba. Có nhà ở, chợ, phố cửa hàng, trường học, trạm xá, bưu điện, đình làng, cầu qua kênh, và ba thời điểm sáng, chiều, đêm.">
+<link rel="stylesheet" href="lang-mau/kieu.css">
+<script type="importmap">{"imports":{"three":"./thu-vien/three.module.js","three/addons/":"./thu-vien/addons/"}}</script>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Làng mẫu 3D. Dùng phím WASD để đi, kéo chuột để nhìn quanh"></canvas>
+<div id="cho" role="status"><h1>Làng mẫu</h1><p id="cho-chu">Đang tải làng…</p><progress id="cho-thanh" max="1" value="0"></progress></div>
+<p id="day" aria-live="polite"></p>
+<div id="ten-nguoi"></div>
+<nav id="noi" aria-label="Các nơi trong làng">
+  <button id="mo-noi" aria-expanded="true">Đi tới</button>
+  <div id="ds-noi"></div>
+</nav>
+<canvas id="ban-do" width="220" height="190" aria-label="Bản đồ làng"></canvas>
+<div id="chinh">
+  <div id="gio" role="group" aria-label="Giờ trong ngày"><button data-gio="sang">Sáng</button><button data-gio="chieu">Chiều</button><button data-gio="dem">Đêm</button></div>
+  <div id="net" role="group" aria-label="Đồ hoạ"><button data-net="0">Nhẹ</button><button data-net="1">Vừa</button><button data-net="2">Đẹp</button></div>
+  <output id="fps"></output>
+</div>
+<p id="phim"><b>WASD</b> đi · <b>Shift</b> chạy · <b>Space</b> nhảy · kéo chuột để nhìn · lăn để gần, xa</p>
+<div id="can" aria-hidden="true"><i></i></div>
+<script type="module" src="lang-mau/lang.js"></script>
+</body>
+</html>

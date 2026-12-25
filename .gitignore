@@ -8,3 +8,8 @@ mo-hinh/_*
 anh-chup/*.png
 # Gói cho game, chép sang repo game chứ không lưu ở đây
 /lang-mua-hoi.bin
+# Người thật: chỉ giữ trên máy, vì repo công khai
+mo-hinh/nhan-vat/nguoi-that/
+file-blender/nhan-vat/nguoi-that/
+hinh-2d/
+tham-chieu/

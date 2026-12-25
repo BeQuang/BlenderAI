@@ -12,7 +12,7 @@ const MO_HINH = join(GOC, 'mo-hinh');
 const ANH = join(GOC, 'anh-chup');
 const CONG = Number(process.env.CONG) || 5180;
 const DIA_CHI = `http://localhost:${CONG}`;
-const KIEU = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.glb': 'model/gltf-binary', '.png': 'image/png' };
+const KIEU = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.glb': 'model/gltf-binary', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json' };
 
 // Mô hình xếp theo mo-hinh/<loại>/<kiểu>/<tên>.glb, trang xem hiện đúng các cấp đó.
 async function danhSach() {
@@ -80,7 +80,7 @@ const may = createServer(async (req, res) => {
       return res.end(file);
     }
     if (req.method !== 'GET') return res.writeHead(405).end();
-    if (duong.startsWith('/mo-hinh/')) return guiFile(res, MO_HINH, duong.slice(9));
+    for (const d of ['mo-hinh', 'chat-lieu', 'thuong-hieu']) if (duong.startsWith(`/${d}/`)) return guiFile(res, join(GOC, d), duong.slice(d.length + 2));
     return guiFile(res, WEB, duong === '/' ? 'index.html' : duong.slice(1));
   } catch (e) {
     console.error(e);

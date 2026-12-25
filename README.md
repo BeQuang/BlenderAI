@@ -122,6 +122,29 @@ Script ghi đè file trong `thuong-hieu/` của `file-blender/` và `mo-hinh/`, 
 
 Tên hãng chưa được tra nhãn hiệu chính thức. Hãy tra lại trước khi phát hành game.
 
+## Làng mẫu: nơi câu chuyện bắt đầu
+
+Mở `mo-trang-xem.bat` rồi bấm **Đi dạo trong Làng mẫu** (hoặc vào `http://localhost:5180/lang-mau.html`).
+Đi bằng **WASD**, giữ **Shift** để chạy, **Space** để nhảy, kéo chuột để nhìn, lăn chuột để gần hoặc xa. Điện thoại có cần điều khiển trên màn hình.
+
+| Muốn đổi | Sửa ở đâu |
+|---|---|
+| Vị trí nhà, chợ, cây, đường, người đi lại | `trang-xem/lang-mau/mat-bang.js` (đơn vị mét, lưu rồi tải lại trang) |
+| Hình dáng nhà | `script-blender/lang-mau/nha.py` |
+| Hình dáng sạp, cây, xe, người làng | `script-blender/lang-mau/do.py` |
+| Bề mặt (vôi, ngói, gạch, gỗ…) | `script-blender/lang-mau/chat_lieu.py`, ảnh ra ở `chat-lieu/` |
+
+Dựng lại bằng Python có `bpy`, `numpy` và `pillow`: `python script-blender/lang-mau/dung.py`, thêm tên mô hình để chỉ dựng cái đó. Script ghi đè file cùng tên trong `file-blender/` và `mo-hinh/`.
+Mô hình của Làng mẫu dùng chung ảnh trong `chat-lieu/`, nên khi chép file `.glb` đi nơi khác phải chép cả folder đó.
+
+Nhân vật dựng theo người thật chỉ để trên máy, git bỏ qua folder `nhan-vat/nguoi-that/`. File `mo-hinh/nhan-vat/nguoi-that/cho-dung.json` cho biết ai đứng ở chỗ nào:
+
+```json
+{ "ten-file-glb": { "ten": "Tên hiện trên đầu", "vai": "nguoi-choi" } }
+```
+
+`vai` là `nguoi-choi`, `ban-1`, `ban-2` hoặc `ban-3`. Chỗ nào không có người thì người làng đứng thay.
+
 ## Các folder
 
 | Folder | Nội dung |
