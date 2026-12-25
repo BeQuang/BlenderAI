@@ -39,6 +39,7 @@ Mỗi mô hình là một file riêng, nằm ở `<loại>/<kiểu>/<tên>`. Hai
 | `cay-coi/` | Cây cối | `cay-lon`, `tre-dua-chuoi`, `hoa-canh`, `bui-co`, `nong-san` |
 | `thien-nhien/` | Thiên nhiên | `nui-da`, `hang-dong`, `day-bien`, `may`, `go-roi` |
 | `do-vat/` | Đồ vật | `noi-that`, `den`, `duong-pho`, `cho-que`, `nong-cu`, `mon-an-tet`, `qua-kho-bau`, `am-nhac-san-khau`, `tuong-trung-bay`, `co`, `phim-truong`, `cong-trinh-do`, `deo-tren-nguoi`, `hieu-ung` |
+| `thuong-hieu/` | Xe và cửa hàng đã gắn thương hiệu | `o-to-sang`, `o-to-pho-thong`, `xe-may`, `van-tai`, `ca-phe`, `tra-sua`, `an-nhanh`, `pho-bun`, `thoi-trang`, `sieu-thi` |
 | `vui-choi/` | Vui chơi, thể thao | `bong`, `bong-xe`, `truot-van`, `gon-bida-bowling`, `cong-vien`, `te-nuoc`, `nhay-may`, `dan-gian`, `hoi-cho`, `dua-thuyen` |
 
 `danh-muc.json` ghi tên tiếng Việt của loại và kiểu, và mô hình nào do bộ nào dựng.
@@ -103,12 +104,31 @@ Folder `script-blender/lang-mua-hoi/` dựng các bộ mô hình cho [game Làng
 
 Vật liệu tên `goc` giữ nguyên màu; các tên khác (`tuong`, `mai`, `ao`, `quan`, `toc`, `da`...) là chỗ game tự tô màu. Đừng đổi tên mô hình và vật liệu, vì game tìm theo tên.
 
+## Thương hiệu hư cấu
+
+Folder `thuong-hieu/` có 100 hãng tự nghĩ ra, 4 loại xe và 6 loại quán, mỗi loại 10 hãng. Mỗi hãng một folder `<loại>/<mã>/`:
+
+| File | Dùng cho |
+|---|---|
+| `bien-ngang` | Biển mặt tiền, tỉ lệ 4:1 |
+| `bien-vuong` | Biển vẫy, hộp đèn, thùng hàng |
+| `huy-hieu` | Huy hiệu tròn trước mũi xe |
+| `dan-ngang`, `logo-mau` | Tem nền trong suốt, dán lên xe đã sơn màu hãng |
+| `logo-mot-mau` | Logo một màu, làm mặt nạ hoặc dập nổi (chỉ có `.svg`) |
+
+`danh-sach.json` ghi tên, mã màu và mô hình gốc của từng hãng. `script-blender/gan_thuong_hieu.py` lấy mô hình gốc, sơn màu hãng, gắn biển rồi ghi vào `mo-hinh/thuong-hieu/<loại>/<mã>.glb`. Mô hình gốc không đổi.
+Muốn một hãng dùng mô hình khác thì sửa `mo_hinh_goc` rồi kéo script thả vào `chay-script.bat`. Mô hình gốc phải có tên trong bảng `CHO` của script, nơi ghi vị trí treo biển.
+Script ghi đè file trong `thuong-hieu/` của `file-blender/` và `mo-hinh/`, nên đừng sửa tay các file đó.
+
+Tên hãng chưa được tra nhãn hiệu chính thức. Hãy tra lại trước khi phát hành game.
+
 ## Các folder
 
 | Folder | Nội dung |
 |---|---|
 | `mo-hinh/` | File `.glb` mà trang web hiển thị, xếp theo loại |
 | `file-blender/` | File gốc `.blend` để sửa, cùng cây thư mục |
+| `thuong-hieu/` | Logo, biển hiệu và danh sách 100 thương hiệu hư cấu |
 | `script-blender/` | Script dựng mô hình, add-on xuất, `kho.py` quản lý kho |
 | `anh-chup/` | Ảnh chụp từ nút "Chụp ảnh" |
 | `trang-xem/` | Mã của trang web; `thu-vien/` là Three.js 0.188.0 (giấy phép MIT) |

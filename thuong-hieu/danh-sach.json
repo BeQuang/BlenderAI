@@ -1,0 +1,1302 @@
+[
+ {
+  "loai": "o-to-sang",
+  "ma": "cuu-dinh",
+  "ten": "Cửu Đỉnh",
+  "mat_hang": "Ô tô thượng hạng",
+  "mau": {
+   "nen": "#1d1a17",
+   "chinh": "#d9b46a",
+   "nhan": "#8f2f22"
+  },
+  "mo_ta_logo": "Đỉnh đồng ba chân, chín hạt nạm quanh thân",
+  "mo_hinh_goc": "xe-co/o-to/xe-con"
+ },
+ {
+  "loai": "o-to-sang",
+  "ma": "bach-hac",
+  "ten": "Bạch Hạc",
+  "mat_hang": "Xe sang cổ điển",
+  "mau": {
+   "nen": "#e9edf0",
+   "chinh": "#1f3a52",
+   "nhan": "#c8402f"
+  },
+  "mo_ta_logo": "Chim hạc sải cánh nhìn thẳng, đỉnh đầu đỏ",
+  "mo_hinh_goc": "xe-co/o-to/xe-mui-tran"
+ },
+ {
+  "loai": "o-to-sang",
+  "ma": "ngoc-lan",
+  "ten": "Ngọc Lân",
+  "mat_hang": "Xe chủ tịch",
+  "mau": {
+   "nen": "#0f3d3a",
+   "chinh": "#e8dcc0",
+   "nhan": "#e0a63a"
+  },
+  "mo_ta_logo": "Vảy kỳ lân xếp thành ngọn lửa ôm viên ngọc",
+  "mo_hinh_goc": "xe-co/o-to/xe-con"
+ },
+ {
+  "loai": "o-to-sang",
+  "ma": "kim-quy",
+  "ten": "Kim Quy",
+  "mat_hang": "Xe bọc thép và hộ tống",
+  "mau": {
+   "nen": "#3b2f12",
+   "chinh": "#f0c95a",
+   "nhan": "#f7efe0"
+  },
+  "mo_ta_logo": "Mai rùa lục giác nhìn từ trên xuống",
+  "mo_hinh_goc": "xe-co/o-to/xe-jeep"
+ },
+ {
+  "loai": "o-to-sang",
+  "ma": "nguyet-anh",
+  "ten": "Nguyệt Ảnh",
+  "mat_hang": "Xe điện hạng sang",
+  "mau": {
+   "nen": "#141c3a",
+   "chinh": "#e6e9f5",
+   "nhan": "#8fb4ff"
+  },
+  "mo_ta_logo": "Trăng khuyết soi bóng xuống mặt nước",
+  "mo_hinh_goc": "xe-co/o-to/xe-the-thao"
+ },
+ {
+  "loai": "o-to-sang",
+  "ma": "tran-vu",
+  "ten": "Trấn Vũ",
+  "mat_hang": "Xe hiệu suất cao",
+  "mau": {
+   "nen": "#7a1420",
+   "chinh": "#f4ece2",
+   "nhan": "#f2b441"
+  },
+  "mo_ta_logo": "Thanh kiếm dựng giữa hai vòng mây",
+  "mo_hinh_goc": "xe-co/o-to/xe-the-thao"
+ },
+ {
+  "loai": "o-to-sang",
+  "ma": "huyen-phong",
+  "ten": "Huyền Phong",
+  "mat_hang": "Xe thể thao",
+  "mau": {
+   "nen": "#16181c",
+   "chinh": "#f2f3f5",
+   "nhan": "#ff5a2b"
+  },
+  "mo_ta_logo": "Ba luồng gió đen cuộn về phía trước",
+  "mo_hinh_goc": "xe-co/o-to/xe-the-thao"
+ },
+ {
+  "loai": "o-to-sang",
+  "ma": "en-bac",
+  "ten": "Én Bạc",
+  "mat_hang": "Xe du lịch đường dài",
+  "mau": {
+   "nen": "#51606e",
+   "chinh": "#f3f6f8",
+   "nhan": "#f7c9a8"
+  },
+  "mo_ta_logo": "Chim én đuôi chẻ chao xuống",
+  "mo_hinh_goc": "xe-co/o-to/xe-mui-tran"
+ },
+ {
+  "loai": "o-to-sang",
+  "ma": "kinh-duong",
+  "ten": "Kinh Dương",
+  "mat_hang": "Xe sang gia đình",
+  "mau": {
+   "nen": "#f3ead7",
+   "chinh": "#1b4f6b",
+   "nhan": "#d9482b"
+  },
+  "mo_ta_logo": "Mặt trời mọc trên hai lớp sóng",
+  "mo_hinh_goc": "xe-co/o-to/xe-con"
+ },
+ {
+  "loai": "o-to-sang",
+  "ma": "lac-cam",
+  "ten": "Lạc Cầm",
+  "mat_hang": "Xe concept",
+  "mau": {
+   "nen": "#0c4a4e",
+   "chinh": "#e9b872",
+   "nhan": "#fff3dc"
+  },
+  "mo_ta_logo": "Chim lạc mỏ dài cách điệu từ hoa văn trống đồng",
+  "mo_hinh_goc": "xe-co/o-to/xe-the-thao"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "ma": "son-duong",
+  "ten": "Sơn Dương",
+  "mat_hang": "Xe leo núi",
+  "mau": {
+   "nen": "#35452b",
+   "chinh": "#f1ead6",
+   "nhan": "#e39a2d"
+  },
+  "mo_ta_logo": "Đầu sơn dương sừng thẳng đứng",
+  "mo_hinh_goc": "xe-co/o-to/xe-jeep"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "ma": "trau-vang",
+  "ten": "Trâu Vàng",
+  "mat_hang": "Xe bán tải",
+  "mau": {
+   "nen": "#f2b01e",
+   "chinh": "#2a1d12",
+   "nhan": "#ffffff"
+  },
+  "mo_ta_logo": "Sừng trâu cong rộng, khoen mũi tròn",
+  "mo_hinh_goc": "xe-co/o-to/xe-jeep"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "ma": "deo-gio",
+  "ten": "Đèo Gió",
+  "mat_hang": "Xe đường trường",
+  "mau": {
+   "nen": "#dbe7ee",
+   "chinh": "#23435c",
+   "nhan": "#e8562a"
+  },
+  "mo_ta_logo": "Con đường ngoằn ngoèo vượt đèo",
+  "mo_hinh_goc": "xe-co/o-to/xe-jeep"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "ma": "canh-dieu",
+  "ten": "Cánh Diều",
+  "mat_hang": "Xe gia đình nhỏ",
+  "mau": {
+   "nen": "#2f7fd1",
+   "chinh": "#ffffff",
+   "nhan": "#ffd23f"
+  },
+  "mo_ta_logo": "Con diều bốn mảnh và đuôi bay",
+  "mo_hinh_goc": "xe-co/o-to/xe-con"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "ma": "hat-thoc",
+  "ten": "Hạt Thóc",
+  "mat_hang": "Xe điện cỡ nhỏ",
+  "mau": {
+   "nen": "#fff4cf",
+   "chinh": "#b3710f",
+   "nhan": "#3f8f3a"
+  },
+  "mo_ta_logo": "Hạt thóc tách đôi, nửa vỏ nửa mầm xanh",
+  "mo_hinh_goc": "xe-co/xe-dich-vu/xe-dien"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "ma": "ca-com",
+  "ten": "Cá Cơm",
+  "mat_hang": "Xe mini trong phố",
+  "mau": {
+   "nen": "#ff7d5c",
+   "chinh": "#fff6ec",
+   "nhan": "#17405a"
+  },
+  "mo_ta_logo": "Chú cá nhỏ bơi thẳng về phía trước",
+  "mo_hinh_goc": "xe-co/o-to/xe-con"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "ma": "chau-chau",
+  "ten": "Châu Chấu",
+  "mat_hang": "Xe mui bạt",
+  "mau": {
+   "nen": "#cfe05a",
+   "chinh": "#1f3d1c",
+   "nhan": "#e2472b"
+  },
+  "mo_ta_logo": "Châu chấu gập càng sắp bật nhảy",
+  "mo_hinh_goc": "xe-co/o-to/xe-jeep"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "ma": "la-co",
+  "ten": "Lá Cọ",
+  "mat_hang": "Xe hybrid",
+  "mau": {
+   "nen": "#0f5c46",
+   "chinh": "#dff2c8",
+   "nhan": "#f3b23c"
+  },
+  "mo_ta_logo": "Tán lá cọ xoè tròn",
+  "mo_hinh_goc": "xe-co/o-to/xe-con"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "ma": "song-ca",
+  "ten": "Sóng Cả",
+  "mat_hang": "SUV bảy chỗ",
+  "mau": {
+   "nen": "#0b3f73",
+   "chinh": "#ffffff",
+   "nhan": "#37c2c8"
+  },
+  "mo_ta_logo": "Con sóng lớn cuộn đầu",
+  "mo_hinh_goc": "xe-co/o-to/xe-jeep"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "ma": "nep-nha",
+  "ten": "Nếp Nhà",
+  "mat_hang": "Xe đa dụng gia đình",
+  "mau": {
+   "nen": "#f7f2ea",
+   "chinh": "#a03a24",
+   "nhan": "#2e4a3f"
+  },
+  "mo_ta_logo": "Mái nhà cong che bốn cột",
+  "mo_hinh_goc": "xe-co/o-to/xe-con"
+ },
+ {
+  "loai": "xe-may",
+  "ma": "chuon-kim",
+  "ten": "Chuồn Kim",
+  "mat_hang": "Xe tay ga",
+  "mau": {
+   "nen": "#c8f0ea",
+   "chinh": "#0d5b66",
+   "nhan": "#ef5d60"
+  },
+  "mo_ta_logo": "Chuồn chuồn kim bốn cánh mảnh",
+  "mo_hinh_goc": "xe-co/xe-may-xe-dap/xe-tay-ga"
+ },
+ {
+  "loai": "xe-may",
+  "ma": "ve-sau",
+  "ten": "Ve Sầu",
+  "mat_hang": "Xe côn tay",
+  "mau": {
+   "nen": "#f4c430",
+   "chinh": "#3a2412",
+   "nhan": "#d43d1a"
+  },
+  "mo_ta_logo": "Ve sầu xếp cánh nhìn từ lưng",
+  "mo_hinh_goc": "xe-co/xe-may-xe-dap/xe-may"
+ },
+ {
+  "loai": "xe-may",
+  "ma": "se-nau",
+  "ten": "Sẻ Nâu",
+  "mat_hang": "Xe số quốc dân",
+  "mau": {
+   "nen": "#f3e4cf",
+   "chinh": "#7b4a2b",
+   "nhan": "#e98a2e"
+  },
+  "mo_ta_logo": "Chim sẻ tròn, cánh khép",
+  "mo_hinh_goc": "xe-co/xe-may-xe-dap/xe-may"
+ },
+ {
+  "loai": "xe-may",
+  "ma": "dom-dom",
+  "ten": "Đom Đóm",
+  "mat_hang": "Xe máy điện",
+  "mau": {
+   "nen": "#0e1f1a",
+   "chinh": "#d8efe2",
+   "nhan": "#d9ff45"
+  },
+  "mo_ta_logo": "Đom đóm bật sáng phần đuôi",
+  "mo_hinh_goc": "xe-co/xe-may-xe-dap/xe-tay-ga"
+ },
+ {
+  "loai": "xe-may",
+  "ma": "ngua-go",
+  "ten": "Ngựa Gỗ",
+  "mat_hang": "Xe cổ phục chế",
+  "mau": {
+   "nen": "#b8452f",
+   "chinh": "#fbe9cf",
+   "nhan": "#2c1a12"
+  },
+  "mo_ta_logo": "Ngựa gỗ bập bênh",
+  "mo_hinh_goc": "xe-co/xe-may-xe-dap/xe-may"
+ },
+ {
+  "loai": "xe-may",
+  "ma": "gio-nom",
+  "ten": "Gió Nồm",
+  "mat_hang": "Xe ga cao cấp",
+  "mau": {
+   "nen": "#e7f1f6",
+   "chinh": "#2c6e8f",
+   "nhan": "#f39a7b"
+  },
+  "mo_ta_logo": "Chong chóng bốn cánh",
+  "mo_hinh_goc": "xe-co/xe-may-xe-dap/xe-tay-ga"
+ },
+ {
+  "loai": "xe-may",
+  "ma": "chop-be",
+  "ten": "Chớp Bể",
+  "mat_hang": "Mô tô thể thao",
+  "mau": {
+   "nen": "#1b1f5e",
+   "chinh": "#ffffff",
+   "nhan": "#ffde2e"
+  },
+  "mo_ta_logo": "Tia chớp đánh xuống mặt biển",
+  "mo_hinh_goc": "xe-co/xe-may-xe-dap/xe-may"
+ },
+ {
+  "loai": "xe-may",
+  "ma": "guoc-moc",
+  "ten": "Guốc Mộc",
+  "mat_hang": "Xe tay ga cổ điển",
+  "mau": {
+   "nen": "#ffd9c9",
+   "chinh": "#6b2d2a",
+   "nhan": "#e0563f"
+  },
+  "mo_ta_logo": "Đôi guốc gỗ quai cong",
+  "mo_hinh_goc": "xe-co/xe-may-xe-dap/xe-tay-ga"
+ },
+ {
+  "loai": "xe-may",
+  "ma": "de-men",
+  "ten": "Dế Mèn",
+  "mat_hang": "Xe cub",
+  "mau": {
+   "nen": "#6bbf59",
+   "chinh": "#2b1c12",
+   "nhan": "#fff1b8"
+  },
+  "mo_ta_logo": "Mặt dế mèn râu dài",
+  "mo_hinh_goc": "xe-co/xe-may-xe-dap/xe-may"
+ },
+ {
+  "loai": "xe-may",
+  "ma": "thoi-dua",
+  "ten": "Thoi Đưa",
+  "mat_hang": "Xe đạp và xích lô",
+  "mau": {
+   "nen": "#efe7f7",
+   "chinh": "#4d2f7a",
+   "nhan": "#e2529a"
+  },
+  "mo_ta_logo": "Con thoi dệt vải đang kéo chỉ",
+  "mo_hinh_goc": "xe-co/xe-may-xe-dap/xe-dap"
+ },
+ {
+  "loai": "van-tai",
+  "ma": "chim-sao",
+  "ten": "Chim Sáo",
+  "mat_hang": "Taxi",
+  "mau": {
+   "nen": "#ffcf33",
+   "chinh": "#1c1c1c",
+   "nhan": "#e4581f"
+  },
+  "mo_ta_logo": "Đầu chim sáo mào dựng, mỏ cam",
+  "mo_hinh_goc": "xe-co/o-to/xe-con"
+ },
+ {
+  "loai": "van-tai",
+  "ma": "hoa-gao",
+  "ten": "Hoa Gạo",
+  "mat_hang": "Taxi điện",
+  "mau": {
+   "nen": "#fdf0ea",
+   "chinh": "#d42a24",
+   "nhan": "#f7a823"
+  },
+  "mo_ta_logo": "Bông gạo đỏ năm cánh dày",
+  "mo_hinh_goc": "xe-co/o-to/xe-con"
+ },
+ {
+  "loai": "van-tai",
+  "ma": "do-ngang",
+  "ten": "Đò Ngang",
+  "mat_hang": "Xe khách liên tỉnh",
+  "mau": {
+   "nen": "#12586b",
+   "chinh": "#fdf6e3",
+   "nhan": "#f2a541"
+  },
+  "mo_ta_logo": "Người lái đò nón lá chèo ngang sông",
+  "mo_hinh_goc": "xe-co/xe-dich-vu/xe-buyt"
+ },
+ {
+  "loai": "van-tai",
+  "ma": "dam-dai",
+  "ten": "Dặm Dài",
+  "mat_hang": "Xe giường nằm",
+  "mau": {
+   "nen": "#2b2350",
+   "chinh": "#f6f1ff",
+   "nhan": "#ff8f3d"
+  },
+  "mo_ta_logo": "Con đường chạy tới chân trời",
+  "mo_hinh_goc": "xe-co/xe-dich-vu/xe-buyt"
+ },
+ {
+  "loai": "van-tai",
+  "ma": "ong-tho",
+  "ten": "Ong Thợ",
+  "mat_hang": "Giao hàng",
+  "mau": {
+   "nen": "#fff0b3",
+   "chinh": "#2a2118",
+   "nhan": "#f5a800"
+  },
+  "mo_ta_logo": "Ong thợ ôm thùng hàng",
+  "mo_hinh_goc": "xe-co/xe-may-xe-dap/xe-may"
+ },
+ {
+  "loai": "van-tai",
+  "ma": "oc-sen-bay",
+  "ten": "Ốc Sên Bay",
+  "mat_hang": "Chuyển phát thong thả",
+  "mau": {
+   "nen": "#7ed0c0",
+   "chinh": "#1d3b3a",
+   "nhan": "#fff7e0"
+  },
+  "mo_ta_logo": "Ốc sên mọc cánh, càng chậm càng chắc",
+  "mo_hinh_goc": "xe-co/xe-dich-vu/xe-tai"
+ },
+ {
+  "loai": "van-tai",
+  "ma": "vanh-non",
+  "ten": "Vành Nón",
+  "mat_hang": "Xe buýt thành phố",
+  "mau": {
+   "nen": "#1f8f5f",
+   "chinh": "#ffffff",
+   "nhan": "#ffd98a"
+  },
+  "mo_ta_logo": "Đầu xe buýt đội nón lá",
+  "mo_hinh_goc": "xe-co/xe-dich-vu/xe-buyt"
+ },
+ {
+  "loai": "van-tai",
+  "ma": "voi-con",
+  "ten": "Voi Con",
+  "mat_hang": "Taxi tải, chuyển nhà",
+  "mau": {
+   "nen": "#8fb7e8",
+   "chinh": "#22365c",
+   "nhan": "#ffffff"
+  },
+  "mo_ta_logo": "Voi con vểnh vòi",
+  "mo_hinh_goc": "xe-co/xe-dich-vu/xe-tai"
+ },
+ {
+  "loai": "van-tai",
+  "ma": "oi",
+  "ten": "Ới",
+  "mat_hang": "Xe ôm gọi là tới",
+  "mau": {
+   "nen": "#ff4f6d",
+   "chinh": "#ffffff",
+   "nhan": "#ffe14d"
+  },
+  "mo_ta_logo": "Bong bóng thoại há miệng gọi xe",
+  "mo_hinh_goc": "xe-co/xe-may-xe-dap/xe-may"
+ },
+ {
+  "loai": "van-tai",
+  "ma": "cuu-van",
+  "ten": "Cửu Vạn",
+  "mat_hang": "Bốc xếp, chở vật liệu",
+  "mau": {
+   "nen": "#e7ddc9",
+   "chinh": "#33302b",
+   "nhan": "#d2561e"
+  },
+  "mo_ta_logo": "Người vác thùng hàng trên vai",
+  "mo_hinh_goc": "xe-co/xe-dich-vu/xe-tai"
+ },
+ {
+  "loai": "ca-phe",
+  "ma": "suong-som",
+  "ten": "Sương Sớm",
+  "mat_hang": "Cà phê",
+  "mau": {
+   "nen": "#4a2c1d",
+   "chinh": "#e9b44c",
+   "nhan": "#fbf1dc"
+  },
+  "mo_ta_logo": "Giọt sương đọng trên lá cà phê",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-d"
+ },
+ {
+  "loai": "ca-phe",
+  "ma": "gac-mai",
+  "ten": "Gác Mái",
+  "mat_hang": "Cà phê sách",
+  "mau": {
+   "nen": "#d8c3a5",
+   "chinh": "#4b3527",
+   "nhan": "#c8553d"
+  },
+  "mo_ta_logo": "Cửa sổ tròn dưới mái áp mái",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-e"
+ },
+ {
+  "loai": "ca-phe",
+  "ma": "giot-dang",
+  "ten": "Giọt Đắng",
+  "mat_hang": "Cà phê phin",
+  "mau": {
+   "nen": "#1b1412",
+   "chinh": "#f5efe6",
+   "nhan": "#c26a2e"
+  },
+  "mo_ta_logo": "Phin nhôm nhỏ một giọt",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/quay-via-he"
+ },
+ {
+  "loai": "ca-phe",
+  "ma": "hien-mua",
+  "ten": "Hiên Mưa",
+  "mat_hang": "Cà phê",
+  "mau": {
+   "nen": "#5f7f8c",
+   "chinh": "#f4f1e8",
+   "nhan": "#bfe3ee"
+  },
+  "mo_ta_logo": "Mái hiên sọc và hàng mưa xiên",
+  "mo_hinh_goc": "nha-cua/nha-o/nha-ong-tret"
+ },
+ {
+  "loai": "ca-phe",
+  "ma": "ghe-coc",
+  "ten": "Ghế Cóc",
+  "mat_hang": "Cà phê vỉa hè",
+  "mau": {
+   "nen": "#d8352a",
+   "chinh": "#ffffff",
+   "nhan": "#ffc93c"
+  },
+  "mo_ta_logo": "Ghế nhựa thấp đặt ly cà phê",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/quay-via-he"
+ },
+ {
+  "loai": "ca-phe",
+  "ma": "vot-khuya",
+  "ten": "Vợt Khuya",
+  "mat_hang": "Cà phê kho đêm",
+  "mau": {
+   "nen": "#222a44",
+   "chinh": "#f0d9a8",
+   "nhan": "#ff9e57"
+  },
+  "mo_ta_logo": "Vợt vải pha cà phê dưới trăng",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/quay-via-he"
+ },
+ {
+  "loai": "ca-phe",
+  "ma": "meo-ngu-trua",
+  "ten": "Mèo Ngủ Trưa",
+  "mat_hang": "Cà phê mèo",
+  "mau": {
+   "nen": "#ffd7a8",
+   "chinh": "#4a3a4f",
+   "nhan": "#f2785c"
+  },
+  "mo_ta_logo": "Mèo cuộn tròn ngủ",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-d"
+ },
+ {
+  "loai": "ca-phe",
+  "ma": "radio-cu",
+  "ten": "Radio Cũ",
+  "mat_hang": "Cà phê nhạc xưa",
+  "mau": {
+   "nen": "#1f6f6b",
+   "chinh": "#fbe7c6",
+   "nhan": "#e76f3c"
+  },
+  "mo_ta_logo": "Radio nan gỗ kéo ăng ten",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-a"
+ },
+ {
+  "loai": "ca-phe",
+  "ma": "ben-doi",
+  "ten": "Bến Đợi",
+  "mat_hang": "Cà phê",
+  "mau": {
+   "nen": "#e9e2d0",
+   "chinh": "#2d4654",
+   "nhan": "#e0a030"
+  },
+  "mo_ta_logo": "Đèn và băng ghế ở bến",
+  "mo_hinh_goc": "nha-cua/nha-o/nha-ong-tret"
+ },
+ {
+  "loai": "ca-phe",
+  "ma": "rang-cui",
+  "ten": "Rang Củi",
+  "mat_hang": "Cà phê rang mộc",
+  "mau": {
+   "nen": "#f0e3cf",
+   "chinh": "#a8321b",
+   "nhan": "#2b1a12"
+  },
+  "mo_ta_logo": "Hạt cà phê trong ngọn lửa",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-a"
+ },
+ {
+  "loai": "tra-sua",
+  "ma": "tran-chau-nhay",
+  "ten": "Trân Châu Nhảy",
+  "mat_hang": "Trà sữa",
+  "mau": {
+   "nen": "#f6c9b0",
+   "chinh": "#4a2316",
+   "nhan": "#ffffff"
+  },
+  "mo_ta_logo": "Trân châu bật khỏi ly",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-a"
+ },
+ {
+  "loai": "tra-sua",
+  "ma": "may-tim",
+  "ten": "Mây Tím",
+  "mat_hang": "Trà hoa",
+  "mau": {
+   "nen": "#cdb4f0",
+   "chinh": "#4b2a7b",
+   "nhan": "#ffffff"
+  },
+  "mo_ta_logo": "Đám mây cắm ống hút",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-d"
+ },
+ {
+  "loai": "tra-sua",
+  "ma": "kem-canh-cut",
+  "ten": "Kem Cánh Cụt",
+  "mat_hang": "Kem ốc quế",
+  "mau": {
+   "nen": "#bfe6fb",
+   "chinh": "#1d2f4d",
+   "nhan": "#ff9c3a"
+  },
+  "mo_ta_logo": "Cánh cụt ngồi trong ốc quế",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/xe-keo-bong"
+ },
+ {
+  "loai": "tra-sua",
+  "ma": "ma-lum",
+  "ten": "Má Lúm",
+  "mat_hang": "Trà sữa tươi",
+  "mau": {
+   "nen": "#ffe066",
+   "chinh": "#d63c6b",
+   "nhan": "#ffffff"
+  },
+  "mo_ta_logo": "Mặt cười lúm đồng tiền",
+  "mo_hinh_goc": "nha-cua/nha-o/nha-pho-bien"
+ },
+ {
+  "loai": "tra-sua",
+  "ma": "la-dua",
+  "ten": "Lá Dứa",
+  "mat_hang": "Chè và sữa đậu",
+  "mau": {
+   "nen": "#e6f5c9",
+   "chinh": "#2f7d32",
+   "nhan": "#f2c14e"
+  },
+  "mo_ta_logo": "Bó lá dứa thắt lạt",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/quay-via-he"
+ },
+ {
+  "loai": "tra-sua",
+  "ma": "da-bao-co-ut",
+  "ten": "Đá Bào Cô Út",
+  "mat_hang": "Đá bào si rô",
+  "mau": {
+   "nen": "#19a7b8",
+   "chinh": "#ffffff",
+   "nhan": "#ff5c7a"
+  },
+  "mo_ta_logo": "Núi đá bào chan si rô",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/quay-via-he"
+ },
+ {
+  "loai": "tra-sua",
+  "ma": "be-sen",
+  "ten": "Bè Sen",
+  "mat_hang": "Trà sen",
+  "mau": {
+   "nen": "#fbe6ec",
+   "chinh": "#c23a74",
+   "nhan": "#3f8c7a"
+  },
+  "mo_ta_logo": "Búp sen trôi trên mặt nước",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-d"
+ },
+ {
+  "loai": "tra-sua",
+  "ma": "vai-chin",
+  "ten": "Vải Chín",
+  "mat_hang": "Trà trái cây",
+  "mau": {
+   "nen": "#ffe9e3",
+   "chinh": "#d1273f",
+   "nhan": "#2f7a44"
+  },
+  "mo_ta_logo": "Quả vải bóc dở vỏ",
+  "mo_hinh_goc": "nha-cua/nha-o/nha-ong-tret"
+ },
+ {
+  "loai": "tra-sua",
+  "ma": "che-ba-tang",
+  "ten": "Chè Ba Tầng",
+  "mat_hang": "Chè ly",
+  "mau": {
+   "nen": "#fff3dc",
+   "chinh": "#7a2f1d",
+   "nhan": "#e9a820"
+  },
+  "mo_ta_logo": "Ly chè ba tầng màu",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/quay-via-he"
+ },
+ {
+  "loai": "tra-sua",
+  "ma": "ech-xanh",
+  "ten": "Ếch Xanh",
+  "mat_hang": "Trà chanh",
+  "mau": {
+   "nen": "#f4f28a",
+   "chinh": "#2c8a3d",
+   "nhan": "#ffffff"
+  },
+  "mo_ta_logo": "Mặt ếch cười rộng",
+  "mo_hinh_goc": "nha-cua/nha-o/nha-ong-tret"
+ },
+ {
+  "loai": "an-nhanh",
+  "ma": "ga-gion-co-ba",
+  "ten": "Gà Giòn Cô Ba",
+  "mat_hang": "Gà rán",
+  "mau": {
+   "nen": "#f07a1c",
+   "chinh": "#fff6e2",
+   "nhan": "#1f5c3a"
+  },
+  "mo_ta_logo": "Nón lá úp trên đùi gà",
+  "mo_hinh_goc": "nha-cua/nha-o/nha-pho-bien"
+ },
+ {
+  "loai": "an-nhanh",
+  "ma": "trong-choai",
+  "ten": "Trống Choai",
+  "mat_hang": "Gà rán cay",
+  "mau": {
+   "nen": "#ffe9c7",
+   "chinh": "#33211a",
+   "nhan": "#e23b22"
+  },
+  "mo_ta_logo": "Gà trống choai quay đầu gáy",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/xe-banh-mi"
+ },
+ {
+  "loai": "an-nhanh",
+  "ma": "lua-rom",
+  "ten": "Lửa Rơm",
+  "mat_hang": "Gà nướng rơm",
+  "mau": {
+   "nen": "#f3d27a",
+   "chinh": "#5a3411",
+   "nhan": "#d9431e"
+  },
+  "mo_ta_logo": "Bó rơm đang bén lửa",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/quay-via-he"
+ },
+ {
+  "loai": "an-nhanh",
+  "ma": "tron-vo",
+  "ten": "Tròn Vo",
+  "mat_hang": "Burger",
+  "mau": {
+   "nen": "#7c2d8a",
+   "chinh": "#ffc861",
+   "nhan": "#8ce06a"
+  },
+  "mo_ta_logo": "Chiếc burger tròn như quả bóng",
+  "mo_hinh_goc": "nha-cua/nha-o/nha-pho-bien"
+ },
+ {
+  "loai": "an-nhanh",
+  "ma": "met-tre",
+  "ten": "Mẹt Tre",
+  "mat_hang": "Pizza kiểu Việt",
+  "mau": {
+   "nen": "#2f4b2f",
+   "chinh": "#f0cf8e",
+   "nhan": "#e2552f"
+  },
+  "mo_ta_logo": "Pizza bày trên mẹt tre",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-e"
+ },
+ {
+  "loai": "an-nhanh",
+  "ma": "bo-de",
+  "ten": "Bờ Đê",
+  "mat_hang": "Khoai lắc",
+  "mau": {
+   "nen": "#d9ecf7",
+   "chinh": "#b3261e",
+   "nhan": "#f4b400"
+  },
+  "mo_ta_logo": "Hộp khoai đựng cả triền đê",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/quay-via-he"
+ },
+ {
+  "loai": "an-nhanh",
+  "ma": "ong-tao",
+  "ten": "Ông Táo",
+  "mat_hang": "Mì cay bảy cấp",
+  "mau": {
+   "nen": "#b5121b",
+   "chinh": "#ffe3b0",
+   "nhan": "#1a1212"
+  },
+  "mo_ta_logo": "Mũ cánh chuồn trên tô mì bốc lửa",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-d"
+ },
+ {
+  "loai": "an-nhanh",
+  "ma": "than-hong",
+  "ten": "Than Hồng",
+  "mat_hang": "Xiên nướng",
+  "mau": {
+   "nen": "#26211f",
+   "chinh": "#f6e6cf",
+   "nhan": "#ff5a1f"
+  },
+  "mo_ta_logo": "Xiên thịt trên than đỏ",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/quay-via-he"
+ },
+ {
+  "loai": "an-nhanh",
+  "ma": "phi-thuyen",
+  "ten": "Phi Thuyền",
+  "mat_hang": "Xúc xích kẹp",
+  "mau": {
+   "nen": "#1a2a6c",
+   "chinh": "#ffd08a",
+   "nhan": "#ff4d4d"
+  },
+  "mo_ta_logo": "Xúc xích kẹp bánh bay như tên lửa",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/xe-banh-mi"
+ },
+ {
+  "loai": "an-nhanh",
+  "ma": "bong-bong",
+  "ten": "Bong Bóng",
+  "mat_hang": "Cá viên chiên",
+  "mau": {
+   "nen": "#ffb3c7",
+   "chinh": "#8a1f4d",
+   "nhan": "#fff5d6"
+  },
+  "mo_ta_logo": "Ba viên cá xiên que nổi bong bóng",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/xe-keo-bong"
+ },
+ {
+  "loai": "pho-bun",
+  "ma": "pho-khoi-som",
+  "ten": "Phở Khói Sớm",
+  "mat_hang": "Phở bò",
+  "mau": {
+   "nen": "#f5ecd9",
+   "chinh": "#8c1c13",
+   "nhan": "#3d6b4f"
+  },
+  "mo_ta_logo": "Tô phở toả ba làn khói",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/xe-pho"
+ },
+ {
+  "loai": "pho-bun",
+  "ma": "pho-muoi-dong",
+  "ten": "Phở Muôi Đồng",
+  "mat_hang": "Phở gia truyền",
+  "mau": {
+   "nen": "#22372b",
+   "chinh": "#e2a45c",
+   "nhan": "#f6ead2"
+  },
+  "mo_ta_logo": "Chiếc muôi đồng và cánh hồi",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-d"
+ },
+ {
+  "loai": "pho-bun",
+  "ma": "bun-bo-cau-ngoi",
+  "ten": "Bún Bò Cầu Ngói",
+  "mat_hang": "Bún bò",
+  "mau": {
+   "nen": "#e8c9a1",
+   "chinh": "#5b1f4a",
+   "nhan": "#d8432b"
+  },
+  "mo_ta_logo": "Cầu ngói cong qua dòng nước",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-e"
+ },
+ {
+  "loai": "pho-bun",
+  "ma": "banh-mi-chuong-xe",
+  "ten": "Bánh Mì Chuông Xe",
+  "mat_hang": "Bánh mì rong",
+  "mau": {
+   "nen": "#f6c453",
+   "chinh": "#6b3410",
+   "nhan": "#c22b1e"
+  },
+  "mo_ta_logo": "Chuông xe đạp có vỏ bánh mì",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/xe-banh-mi"
+ },
+ {
+  "loai": "pho-bun",
+  "ma": "mo-nhon",
+  "ten": "Mỏ Nhọn",
+  "mat_hang": "Bánh mì chảo",
+  "mau": {
+   "nen": "#2a5d84",
+   "chinh": "#f7d9a0",
+   "nhan": "#f4f4ee"
+  },
+  "mo_ta_logo": "Ổ bánh mì hai đầu nhọn",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/xe-banh-mi"
+ },
+ {
+  "loai": "pho-bun",
+  "ma": "san-gach",
+  "ten": "Sân Gạch",
+  "mat_hang": "Cơm tấm",
+  "mau": {
+   "nen": "#f1e4d3",
+   "chinh": "#1f5f63",
+   "nhan": "#d9822b"
+  },
+  "mo_ta_logo": "Viên gạch bông lát sân",
+  "mo_hinh_goc": "nha-cua/nha-o/nha-ong-tret"
+ },
+ {
+  "loai": "pho-bun",
+  "ma": "go-nhip",
+  "ten": "Gõ Nhịp",
+  "mat_hang": "Hủ tiếu gõ",
+  "mau": {
+   "nen": "#ef5b3a",
+   "chinh": "#fff2d8",
+   "nhan": "#2b1b17"
+  },
+  "mo_ta_logo": "Hai thanh gỗ gõ vào nhau",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/xe-pho"
+ },
+ {
+  "loai": "pho-bun",
+  "ma": "lua-mong",
+  "ten": "Lụa Mỏng",
+  "mat_hang": "Bánh cuốn",
+  "mau": {
+   "nen": "#dfe9e2",
+   "chinh": "#2e5a50",
+   "nhan": "#e08a3c"
+  },
+  "mo_ta_logo": "Ba cuốn bánh xếp chồng",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/quay-via-he"
+ },
+ {
+  "loai": "pho-bun",
+  "ma": "chao-gang",
+  "ten": "Chảo Gang",
+  "mat_hang": "Bánh xèo",
+  "mau": {
+   "nen": "#f7b733",
+   "chinh": "#241f1c",
+   "nhan": "#ffffff"
+  },
+  "mo_ta_logo": "Bánh xèo gập nửa trong chảo gang",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/quay-via-he"
+ },
+ {
+  "loai": "pho-bun",
+  "ma": "xuong-con",
+  "ten": "Xuồng Con",
+  "mat_hang": "Lẩu mắm",
+  "mau": {
+   "nen": "#0f4c5c",
+   "chinh": "#f6e7cb",
+   "nhan": "#ff7b3a"
+  },
+  "mo_ta_logo": "Nồi lẩu đặt giữa chiếc xuồng",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-a"
+ },
+ {
+  "loai": "thoi-trang",
+  "ma": "lua-ha",
+  "ten": "Lụa Hạ",
+  "mat_hang": "Lụa tơ tằm",
+  "mau": {
+   "nen": "#f6e9e4",
+   "chinh": "#8c3b4a",
+   "nhan": "#c99a4b"
+  },
+  "mo_ta_logo": "Bông sen vẽ bằng một dải lụa",
+  "mo_hinh_goc": "nha-cua/nha-o/nha-pho-bien"
+ },
+ {
+  "loai": "thoi-trang",
+  "ma": "yem-dao",
+  "ten": "Yếm Đào",
+  "mat_hang": "Váy áo cách tân",
+  "mau": {
+   "nen": "#e85d75",
+   "chinh": "#fff4ec",
+   "nhan": "#5a1230"
+  },
+  "mo_ta_logo": "Chiếc yếm thắt dây",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-d"
+ },
+ {
+  "loai": "thoi-trang",
+  "ma": "nut-that",
+  "ten": "Nút Thắt",
+  "mat_hang": "Phụ kiện da",
+  "mau": {
+   "nen": "#2f2a28",
+   "chinh": "#e6d3b3",
+   "nhan": "#b5523b"
+  },
+  "mo_ta_logo": "Hai vòng dây đan nhau",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-a"
+ },
+ {
+  "loai": "thoi-trang",
+  "ma": "cham-khuya",
+  "ten": "Chàm Khuya",
+  "mat_hang": "Vải nhuộm chàm",
+  "mau": {
+   "nen": "#1c2b5a",
+   "chinh": "#e8ecf7",
+   "nhan": "#7fa3e0"
+  },
+  "mo_ta_logo": "Hình thoi hoa văn vẽ sáp ong",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-e"
+ },
+ {
+  "loai": "thoi-trang",
+  "ma": "khuy-ngoc",
+  "ten": "Khuy Ngọc",
+  "mat_hang": "Áo dài may đo",
+  "mau": {
+   "nen": "#dfeee6",
+   "chinh": "#1d5a48",
+   "nhan": "#5fbf9a"
+  },
+  "mo_ta_logo": "Khuy tết ôm hạt ngọc",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-d"
+ },
+ {
+  "loai": "thoi-trang",
+  "ma": "quat-giay",
+  "ten": "Quạt Giấy",
+  "mat_hang": "Lễ phục",
+  "mau": {
+   "nen": "#f4efe3",
+   "chinh": "#1f1f24",
+   "nhan": "#c9302c"
+  },
+  "mo_ta_logo": "Quạt giấy xoè bảy nan",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-e"
+ },
+ {
+  "loai": "thoi-trang",
+  "ma": "tram-bac",
+  "ten": "Trâm Bạc",
+  "mat_hang": "Trang sức",
+  "mau": {
+   "nen": "#3c3550",
+   "chinh": "#e9e6f2",
+   "nhan": "#e7a7c4"
+  },
+  "mo_ta_logo": "Trâm cài tóc hoa và tua",
+  "mo_hinh_goc": "nha-cua/nha-o/nha-pho-bien"
+ },
+ {
+  "loai": "thoi-trang",
+  "ma": "hai-theu",
+  "ten": "Hài Thêu",
+  "mat_hang": "Giày thủ công",
+  "mau": {
+   "nen": "#7d1d3f",
+   "chinh": "#f8dfa9",
+   "nhan": "#ff8a7a"
+  },
+  "mo_ta_logo": "Chiếc hài mũi cong thêu hoa",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-d"
+ },
+ {
+  "loai": "thoi-trang",
+  "ma": "vo-trai",
+  "ten": "Vỏ Trai",
+  "mat_hang": "Khảm xà cừ",
+  "mau": {
+   "nen": "#dbe4ea",
+   "chinh": "#34495e",
+   "nhan": "#d98fa6"
+  },
+  "mo_ta_logo": "Con trai hé miệng ngậm ngọc",
+  "mo_hinh_goc": "nha-cua/nha-o/nha-pho-bien"
+ },
+ {
+  "loai": "thoi-trang",
+  "ma": "vai-may",
+  "ten": "Vải Mây",
+  "mat_hang": "Túi đan",
+  "mau": {
+   "nen": "#e9dcc3",
+   "chinh": "#6e4a24",
+   "nhan": "#3f6f62"
+  },
+  "mo_ta_logo": "Nan mây đan lóng mốt",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-a"
+ },
+ {
+  "loai": "sieu-thi",
+  "ma": "gio-coi",
+  "ten": "Giỏ Cói",
+  "mat_hang": "Siêu thị xanh",
+  "mau": {
+   "nen": "#e4efcf",
+   "chinh": "#3f6b2a",
+   "nhan": "#d98e2b"
+  },
+  "mo_ta_logo": "Giỏ cói quai tròn",
+  "mo_hinh_goc": "nha-cua/nha-o/nha-pho-bien"
+ },
+ {
+  "loai": "sieu-thi",
+  "ma": "ba-nam",
+  "ten": "Bà Năm",
+  "mat_hang": "Tạp hoá",
+  "mau": {
+   "nen": "#fbe3d6",
+   "chinh": "#b23a48",
+   "nhan": "#2f7f86"
+  },
+  "mo_ta_logo": "Hũ kẹo thuỷ tinh ở quầy",
+  "mo_hinh_goc": "nha-cua/nha-o/nha-ong-tret"
+ },
+ {
+  "loai": "sieu-thi",
+  "ma": "den-khuya",
+  "ten": "Đèn Khuya",
+  "mat_hang": "Cửa hàng thâu đêm",
+  "mau": {
+   "nen": "#17233f",
+   "chinh": "#f1f4ff",
+   "nhan": "#ffcf4a"
+  },
+  "mo_ta_logo": "Đèn đường rọi sáng góc phố",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-a"
+ },
+ {
+  "loai": "sieu-thi",
+  "ma": "vua-nang",
+  "ten": "Vựa Nắng",
+  "mat_hang": "Nông sản",
+  "mau": {
+   "nen": "#ffb733",
+   "chinh": "#6a2c12",
+   "nhan": "#fff8e3"
+  },
+  "mo_ta_logo": "Mặt trời mọc trong thùng gỗ",
+  "mo_hinh_goc": "nha-cua/nha-o/nha-pho-bien"
+ },
+ {
+  "loai": "sieu-thi",
+  "ma": "quang-ganh",
+  "ten": "Quang Gánh",
+  "mat_hang": "Chợ giao tận nhà",
+  "mau": {
+   "nen": "#cfe8ef",
+   "chinh": "#7a3b1d",
+   "nhan": "#e5533d"
+  },
+  "mo_ta_logo": "Đòn gánh hai thúng đầy",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/quay-via-he"
+ },
+ {
+  "loai": "sieu-thi",
+  "ma": "can-du",
+  "ten": "Cân Đủ",
+  "mat_hang": "Siêu thị giá sỉ",
+  "mau": {
+   "nen": "#e63b2e",
+   "chinh": "#ffffff",
+   "nhan": "#ffd447"
+  },
+  "mo_ta_logo": "Cân đĩa thăng bằng",
+  "mo_hinh_goc": "nha-cua/nha-o/nha-pho-bien"
+ },
+ {
+  "loai": "sieu-thi",
+  "ma": "hu-gao",
+  "ten": "Hũ Gạo",
+  "mat_hang": "Gạo và đồ khô",
+  "mau": {
+   "nen": "#c9d8c5",
+   "chinh": "#4a2c1a",
+   "nhan": "#cf2e2e"
+  },
+  "mo_ta_logo": "Hũ sành dán giấy đỏ",
+  "mo_hinh_goc": "nha-cua/nha-o/nha-ong-tret"
+ },
+ {
+  "loai": "sieu-thi",
+  "ma": "goc-pho",
+  "ten": "Góc Phố",
+  "mat_hang": "Cửa hàng tiện lợi",
+  "mau": {
+   "nen": "#fdf7ec",
+   "chinh": "#24507a",
+   "nhan": "#f0673c"
+  },
+  "mo_ta_logo": "Căn nhà nằm ngay góc đường",
+  "mo_hinh_goc": "nha-cua/nha-o/pho-d"
+ },
+ {
+  "loai": "sieu-thi",
+  "ma": "thung-day",
+  "ten": "Thúng Đầy",
+  "mat_hang": "Chợ trái cây",
+  "mau": {
+   "nen": "#5a9e3f",
+   "chinh": "#fff3d1",
+   "nhan": "#ff8a34"
+  },
+  "mo_ta_logo": "Thúng tre đầy ắp trái cây",
+  "mo_hinh_goc": "xe-co/xe-ban-hang/quay-via-he"
+ },
+ {
+  "loai": "sieu-thi",
+  "ma": "mui-ghe",
+  "ten": "Mũi Ghe",
+  "mat_hang": "Chợ nổi",
+  "mau": {
+   "nen": "#c9302c",
+   "chinh": "#fbf3df",
+   "nhan": "#1b1b1b"
+  },
+  "mo_ta_logo": "Mũi ghe vẽ đôi mắt rẽ sóng",
+  "mo_hinh_goc": "nha-cua/nha-o/nha-pho-bien"
+ }
+]
