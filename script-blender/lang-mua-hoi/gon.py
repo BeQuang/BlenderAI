@@ -4,6 +4,7 @@ Chạy: python3 gon.py  rồi  python3 dong_goi.py
 """
 from nhe import *
 from kien_truc import tuong, cua_so, cua_di, may_lanh
+from giam_tai import giam
 
 don_canh()
 mac_dinh(nau="go-tron", xam="thep", trang="voi", xanh_la="co", be="hat")
@@ -167,6 +168,7 @@ k.mau_san = {"mau": "#33513f"}
 k.xong(dam=.2, tia=1, dat=False)
 
 k = Khoi("nha-gon")  # nhà câu lạc bộ 12 x 7 m, hiên trước hướng +z
+giam(k)
 with k.chat("be-tong"):
     k.hop("#928e85", 0, .19, 0, 13, .38, 9.4, vat=.015)
     for i in range(3):

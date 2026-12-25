@@ -614,6 +614,10 @@ k.xong(dam=.6, tia=12)
 # ===== ĐỈNH TUYẾT =====
 k = bat_dau("thong-tuyet")
 thong(k, 7, 1.75, .95, 14, moi=(8, 5), tuyet=True, sac=("#a8bcb4", "#d4e0d4"))
+for bat_, so_v, _, _, _, noi in k.D:  # bản xa: nón lá kim xanh sẫm, tuyết chỉ trắng ở đầu cành như bản gần
+    if noi == "xa" and so_v == 13:
+        i_ = [o for o, v_ in enumerate(np.cumsum([0] + [len(q) for q in k.V])) if v_ == bat_][0]
+        k.C[i_] = np.array([mau("#a9bdb0") if j % 2 else mau("#17401f") for j in range(12)] + [mau("#1d4a26")])
 xong(k, xa=200)
 
 k = Khoi("nha-go-tuyet")  # nhà gỗ tròn mái phủ tuyết 8 x 6 m

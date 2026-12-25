@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from nhe import *
 from xe_that import Xe, Vo, vo_xe, bo_goc, dg_hop, khe, den_tron, gat_mua, KINH_XE, NHUA_DEN
 from pho_that import chu
+from giam_tai import giam
 
 don_canh()
 mac_dinh(nau="go-tron", xam="kim-loai", be="voi", trang="voi", do="kim-loai", xanh_la="kim-loai", toi="kim-loai")
@@ -190,6 +191,7 @@ def cot_go(k, x, z, y0, y1, r=.12):
 
 
 k = Khoi("san-ga")  # sân ga dài 34 m, mặt sân cao 1 m so với ray, mép sân cách tim ray 1,55 m
+giam(k)
 with k.chat("be-tong"):
     k.hop("#b5ada0", 4.1, .78, 0, 4.94, .40, 34, vat=.02).hop("#9c9488", 4.1, .4, 0, 4.4, .38, 33)
     for i in range(12):

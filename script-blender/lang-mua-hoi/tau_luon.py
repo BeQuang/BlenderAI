@@ -3,6 +3,7 @@
 Chạy: python3 tau_luon.py  rồi  python3 dong_goi.py
 """
 from con_vat import *
+from giam_tai import giam
 
 don_canh()
 mac_dinh(nau="go-tron", xam="kim-loai", trang="kim-loai", be="voi")
@@ -139,6 +140,7 @@ with k.chat("nhua"):
 k.xong(dam=.55, tia=12, ao=.7, xa=1600)
 
 k = Khoi("tl-ga")  # nhà ga 7 x 20 m dọc trục z; tàu chạy giữa, hai bên là sân đứng cao 3,3 m
+giam(k)
 for s in (-1, 1):
     with k.chat("go"):
         for i in range(40):

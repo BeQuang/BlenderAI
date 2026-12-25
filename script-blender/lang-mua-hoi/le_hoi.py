@@ -5,6 +5,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from con_vat import *
 from thu_vien import *
+from giam_tai import giam
 
 DO, VANG, TRANG, LUC = "#a5201d", "#c98f2a", "#e9e1d0", "#2c6b45"
 KEM = "#d9c9a4"
@@ -90,6 +91,7 @@ mac_dinh(nau="go-tron", trang="long", do="vai", vang="vai", xanh="vai", xanh_la=
 
 # ===== CON LÂN: sọ tre bồi giấy vẽ sơn, viền lông cừu; gốc của đầu ở cổ, mặt nhìn về +z =====
 k = Khoi("lan-dau")
+giam(k, sai=.004, be=.02)
 so_ = loft([(.13, -.5, .4, .34, .34), (.16, -.28, .51, .47, .43), (.2, -.02, .54, .53, .42), (.2, .22, .47, .47, .34), (.13, .42, .41, .33, .24), (.05, .57, .42, .17, .15), (.01, .7, .42, .1, .12), (-.02, .8, .35, .06, .08)], 24)
 
 
@@ -102,7 +104,7 @@ def ve_mat(V):
 
 with k.chat("son"):
     V, _ = hoa(k, [so_, *doi(bau((.27, .2, .4), (.225, .225, .16))), *doi(bau((.4, .02, .4), (.15, .13, .2))), bau((0, .1, .74), (.12, .085, .1)), *doi(bau((.115, .07, .755), (.075, .06, .065)))],
-        .018, 5200, [(.13, -.5), (.2, 0), (0, .8)], to=ve_mat, muot=4, tao=[((.12, .06, .83), .03, -.03), ((.2, -.02, .8), (.1, .012, .1), -.012)])
+        .018, 3300, [(.13, -.5), (.2, 0), (0, .8)], to=ve_mat, muot=4, tao=[((.12, .06, .83), .03, -.03), ((.2, -.02, .8), (.1, .012, .1), -.012)])
     Q = np.r_[V, V * (-1, 1, 1)]
     for s in (1, -1):  # dây kim tuyến uốn hình ngọn lửa trên má và trán
         for (x0, y0, z0), (x1, y1, z1), c in (((.5, .02, .3), (.5, .5, -.3), VANG), ((.52, -.1, .15), (.54, .3, -.42), "#d9cdb4"), ((.1, .6, .4), (.2, .68, -.35), "#d9cdb4"), ((.24, .5, .4), (.36, .6, -.35), VANG)):
@@ -116,7 +118,7 @@ with k.tai(0, .47, .56, rx=1.02):  # gương trừ tà
     with k.chat("dong"):
         k.tien(VANG, [(-.02, .13), (.02, .135), (.03, .12), (.022, .1)], 24)
     with k.chat("thep"):
-        k.tru("#d5dde0", 0, .015, 0, .102, .102, .02, 24)
+        k.tru("#98a3a8", 0, .015, 0, .102, .102, .02, 24)
 with k.chat("son"):  # sừng lục có ngấn
     P = noi_suy([(0, .6, .13, .125), (0, .82, .1, .092), (0, 1.0, -.01, .058), (0, 1.09, -.17, .014)], 5)
     P[:, 3] *= 1 + .06 * np.cos(np.arange(len(P)) * math.pi)
@@ -132,34 +134,35 @@ for s in (1, -1):
     A = np.linspace(-.35, 2.6, 7)
     vong = [((.28 + .185 * math.cos(a)) * s, .22 + .19 * math.sin(a), .53 - .03 * abs(math.cos(a))) for a in A]
     huong = [(math.cos(a) * .6 * s, math.sin(a) * .8 + .1, .5) for a in A]
-    vien_long(k, vong, huong, 150, .095, .016, TRANG, hat_=3, tam_=(.28 * s, .1, .2))
-    vien_long(k, [(x * 1.02, y + .03, z - .05) for x, y, z in vong], huong, 90, .14, .018, [VANG, "#e0b860"], hat_=4, tam_=(.28 * s, .1, .2))
+    with k.chi("gan"):  # bản xa để dành tam giác cho nét mặt
+        vien_long(k, vong, huong, 100, .095, .022, TRANG, hat_=3, tam_=(.28 * s, .1, .2))
+        vien_long(k, [(x * 1.02, y + .03, z - .05) for x, y, z in vong], huong, 60, .14, .025, [VANG, "#e0b860"], hat_=4, tam_=(.28 * s, .1, .2))
     # Tai lá có lông viền.
     with k.chat("vai"):
         tai(k, (.47 * s, .38, 0), (.79 * s, .36, .03), .2, sau=.3, huong=(0, .1, 1), c=DO, c2="#c77a72")
-    vien_long(k, [(.47 * s, .46, 0), (.62 * s, .47, .01), (.75 * s, .39, .03)], [(.1 * s, 1, .1), (.3 * s, 1, .1), (1 * s, .4, .1)], 60, .08, .014, TRANG, hat_=5, tam_=(.6 * s, .2, -.3))
+    vien_long(k, [(.47 * s, .46, 0), (.62 * s, .47, .01), (.75 * s, .39, .03)], [(.1 * s, 1, .1), (.3 * s, 1, .1), (1 * s, .4, .1)], 40, .08, .02, TRANG, hat_=5, tam_=(.6 * s, .2, -.3))
     # Bông len trên cần lò xo thép.
     with k.chat("thep"):
         u = np.linspace(0, 1, 22)
         k.ong("#9a9a94", np.c_[(.2 + .19 * u) * s + .008 * np.cos(u * 60), .66 + .34 * u ** .8, .05 + .05 * u + .008 * np.sin(u * 60)], .0035, 4)
     r_ = np.random.default_rng(6)
-    H = r_.normal(0, 1, (120, 3)); H /= np.linalg.norm(H, axis=1, keepdims=True)
+    H = r_.normal(0, 1, (76, 3)); H /= np.linalg.norm(H, axis=1, keepdims=True)
     k.cau("#22608a", .39 * s, 1.04, .1, .05, muc=1)
-    long_xu(k, np.array([.39 * s, 1.04, .1]) + H * .035, H, .055, .02, ["#2c78a8", "#3f93bd"], toe=.1, ru=0)
+    long_xu(k, np.array([.39 * s, 1.04, .1]) + H * .035, H, .055, .026, ["#2c78a8", "#3f93bd"], toe=.1, ru=0)
     with k.chat("vai"):
         k.ong(VANG, [(.4 * s, .0, .66), (.52 * s, .06, .68), (.6 * s, .19, .62)], [.028, .022, .004], 6)
     k.cau("#a8322a", .48 * s, .05, .42, .045, muc=1)
-    long_xu(k, np.array([.48 * s, .05, .42]) + H[:70] * .03, H[:70], .05, .02, [VANG, "#dcae50"], toe=.1, ru=0)
+    long_xu(k, np.array([.48 * s, .05, .42]) + H[:44] * .03, H[:44], .05, .026, [VANG, "#dcae50"], toe=.1, ru=0)
 vien_long(k, [(-.42, -.03, .56), (-.36, -.03, .74), (-.18, -.05, .81), (0, -.05, .83), (.18, -.05, .81), (.36, -.03, .74), (.42, -.03, .56)],
-          [(-1, .3, .3), (-.6, .3, .8), (-.2, .3, 1), (0, .3, 1), (.2, .3, 1), (.6, .3, .8), (1, .3, .3)], 170, .06, .014, TRANG, ru=.5, hat_=7, tam_=(0, -.1, .4))
-vien_long(k, [(-.2, .36, .56), (-.1, .32, .63), (0, .31, .66), (.1, .32, .63), (.2, .36, .56)], [(-.4, .3, 1), (-.2, .1, 1), (0, 0, 1), (.2, .1, 1), (.4, .3, 1)], 60, .07, .014, TRANG, hat_=8, tam_=(0, .2, .3))
-for vong, (c, n, z, R, dai) in enumerate(((TRANG, 330, -.12, .5, .17), ([VANG, "#dcae50"], 300, -.2, .5, .19), ([DO, "#bf3a2c"], 280, -.28, .48, .21), (TRANG, 300, -.35, .43, .23))):  # bờm quanh cổ
+          [(-1, .3, .3), (-.6, .3, .8), (-.2, .3, 1), (0, .3, 1), (.2, .3, 1), (.6, .3, .8), (1, .3, .3)], 115, .06, .02, TRANG, ru=.5, hat_=7, tam_=(0, -.1, .4))
+vien_long(k, [(-.2, .36, .56), (-.1, .32, .63), (0, .31, .66), (.1, .32, .63), (.2, .36, .56)], [(-.4, .3, 1), (-.2, .1, 1), (0, 0, 1), (.2, .1, 1), (.4, .3, 1)], 40, .07, .02, TRANG, hat_=8, tam_=(0, .2, .3))
+for vong, (c, n, z, R, dai) in enumerate(((TRANG, 220, -.12, .5, .17), ([VANG, "#dcae50"], 200, -.2, .5, .19), ([DO, "#bf3a2c"], 190, -.28, .48, .21), (TRANG, 200, -.35, .43, .23))):  # bờm quanh cổ
     a = np.linspace(-2.6, 2.6, n)
-    long_xu(k, np.stack([np.sin(a) * R, .15 + np.cos(a) * R * .93, 0 * a + z], 1), np.stack([np.sin(a), np.cos(a) * .92, 0 * a - .6 - vong * .16], 1), dai, .024, c, toe=.12, ru=.25, hat_=10 + vong, tam_=None if vong % 2 else (0, .1, -.45))
+    long_xu(k, np.stack([np.sin(a) * R, .15 + np.cos(a) * R * .93, 0 * a + z], 1), np.stack([np.sin(a), np.cos(a) * .92, 0 * a - .6 - vong * .16], 1), dai, .034, c, toe=.12, ru=.25, hat_=10 + vong, tam_=None if vong % 2 else (0, .1, -.45))
 with k.chi("xa"):  # mắt cho bản nhẹ, vì mắt thật bị rút gọn mất
     for s in (1, -1):
         k.cau("#e8e0ce", .3 * s, .21, .59, .13, .13, .09, 1).cau("#0d0a09", .32 * s, .21, .67, .06, .06, .04, 1)
-k.xong(ao=.5, dam=.55, dat=False, xa=1500)
+k.xong(ao=.5, dam=.55, dat=False, xa=2100)
 
 k = Khoi("lan-ham")  # hàm dưới, bản lề ở phía sau
 with k.chat("son"):

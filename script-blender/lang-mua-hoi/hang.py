@@ -5,6 +5,7 @@ Chạy: python3 hang.py  rồi  python3 dong_goi.py
 from con_vat import *
 import cay_that as ct
 import con_vat
+from giam_tai import giam
 from thu_vien import _cau as bau
 
 def vua_bao(k, lo, hi):
@@ -155,7 +156,7 @@ gian(k, 1, 1, (0, 10))
 k.xong(dam=.55, tia=12, dat=False)
 
 # Rồng đá cuộn quanh viên ngọc, cao 11 m: đá xanh tạc, rêu phủ mặt trên.
-k = Khoi("rong-da")
+k = giam(Khoi("rong-da"), sai=.01, be=.05, khuat=0)
 RD, RD2, REU2 = "#7f7b70", "#a39d8e", "#59663c"
 
 
@@ -174,8 +175,8 @@ for i in range(46):
     y = 1.0 + 1.5 * math.sin(t * TAU * 1.75 * 1.5) * (1 - t) * .5 + t ** 2.2 * 6.4
     than.append((r * math.cos(a), y, r * math.sin(a)))
     day.append(.25 + 1.0 * math.sin(min(1, t * 1.5 + .06) * math.pi / 2) - (.25 * max(0, t - .7) / .3))
-B = noi_suy(np.c_[np.array(than), np.array(day)], 4)
-P, R_, m = B[:, :3], B[:, 3], 22
+B = noi_suy(np.c_[np.array(than), np.array(day)], 3)
+P, R_, m = B[:, :3], B[:, 3], 20
 tt = np.gradient(P, axis=0); tt /= np.linalg.norm(tt, axis=1, keepdims=True)
 E = np.cross(tt, (0, 1.0, 0)); E /= np.linalg.norm(E, axis=1, keepdims=True)
 U = np.cross(E, tt)
@@ -193,7 +194,7 @@ C = mau_da(V, F)
 k_ = np.tile(np.arange(m), n) + np.repeat(np.arange(n), m)
 with k.chat("da", co=1.6):
     k.them(V, F, C * np.where(k_ % 2, 1.08, .8)[:, None], uv=np.stack([np.tile(q, n), np.repeat(np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))], m)], 1), vong=TAU)
-    for i in range(6, n - 6, 5):  # vây lưng tạc dày, ngả về đuôi
+    for i in range(5, n - 5, 4):  # vây lưng tạc dày, ngả về đuôi
         g = P[i] + U[i] * R_[i] * .9
         k.ong(RD, [g, g + U[i] * R_[i] * .45 - tt[i] * .2, g + U[i] * R_[i] * .85 - tt[i] * .62], [.34 * R_[i], .22 * R_[i], .02], 6, c2=RD2, det=.45)
 dau = np.array(than[-1])
@@ -203,7 +204,7 @@ with k.tai(*dau, ry=goc):
         ds = [loft([(.1, -.9, 1.0, 1.0, 1.0), (.2, -.1, 1.02, .9, .8), (.3, .8, .82, .72, .5), (.25, 1.5, .62, .42, .34), (.22, 2.2, .57, .32, .28), (.18, 2.75, .46, .24, .22), (.1, 3.0, .24, .12, .14)], 26),
               *doi(bau((.56, .8, .85), (.38, .28, .55))), *doi(bau((.78, .0, .3), (.38, .5, .65))), *doi(bau((.3, .46, 2.65), (.22, .2, .28))),
               loft([(-.35, -.2, .6, .3, .3), (-.62, .9, .56, .16, .22), (-.86, 1.9, .42, .14, .2), (-.95, 2.4, .25, .1, .14)], 18)]
-        hoa(k, ds, .07, 5200, [(.1, -.9), (.3, .8), (.1, 3)], muot=3, to=lambda V: to_mau(V, RD2, [((0, 1.0, .3), (.8, .35, 1.6), REU2, .7), ((0, -.4, 1.2), (.8, .2, 1.4), "#5c584e", .6)], co=.9, bien=.16),
+        hoa(k, ds, .07, 4300, [(.1, -.9), (.3, .8), (.1, 3)], muot=3, to=lambda V: to_mau(V, RD2, [((0, 1.0, .3), (.8, .35, 1.6), REU2, .7), ((0, -.4, 1.2), (.8, .2, 1.4), "#5c584e", .6)], co=.9, bien=.16),
             tao=[((.72, .66, 1.18), (.22, .2, .22), -.14), ((.38, .5, 2.95), .1, -.12), ((.5, .3, 1.7), (.2, .1, .5), -.07), ((.0, .6, 2.0), (.1, .1, .7), .06)])
         for s in (-1, 1):
             for Q, rr in (([(s * .4, .9, .1), (s * .8, 1.7, -.8), (s * 1.2, 2.2, -2.0), (s * 1.1, 2.7, -3.0)], [.22, .17, .12, .03]), ([(s * .8, 1.7, -.8), (s * 1.3, 2.4, -.8), (s * 1.4, 3.0, -.6)], [.13, .09, .02])):
@@ -226,7 +227,7 @@ with k.tai(*dau, ry=goc):
             k.cau("#2f9a86", s * .74, .66, 1.16, .17, .17, .17, 2)
 for i in range(9):
     a = i * TAU / 9
-    ct.da(k, (1.3, .8, 1.1), (7.4 * math.cos(a), .3, 7.4 * math.sin(a)), muc=3, c=("#5f5a50", "#958e7f"), muc_reu=.45)
+    ct.da(k, (1.3, .8, 1.1), (7.4 * math.cos(a), .3, 7.4 * math.sin(a)), muc=2, c=("#5f5a50", "#958e7f"), muc_reu=.45)
 with k.chat("da"):  # đài sen đỡ ngọc
     k.tien(RD, [(0, 2.2), (.12, 2.22), (.2, 2.05), (.5, 1.7), (.75, 1.35), (.95, 1.2), (1.1, 1.3)], 28)
     for lop, (y, R0, h) in enumerate(((.95, 1.22, .62), (1.05, 1.02, .75))):

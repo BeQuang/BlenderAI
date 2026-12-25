@@ -253,8 +253,8 @@ def tan_la(k, x, y, z, rx, ry, rz, n, dai=.2, c="#34502a", c2="#688a42", hoa=Non
 def doc_ngoi(k, x0, x1, duoi, tren, cot=.26, hang=12, c="#8a5a42", o="goc", go=.06, reu=.45, vien="#8d8474", chat="dat-nung", mep="#6b4a34"):
     """Một dốc mái lợp ngói âm dương. duoi, tren: (y, z) của giọt nước và nóc. Hàng ngói so le, mỗi viên một sắc, khe đọng rêu."""
     n = max(3, round((x1 - x0) / cot))
-    us = np.concatenate([[(i + f) / n for f in (0, .28, .5, .72)] for i in range(n)] + [[1.0]])
-    g = np.concatenate([[0, .7, 1, .7]] * n + [[0]])
+    us = np.concatenate([[(i + f) / n for f in (0, .3, .7)] for i in range(n)] + [[1.0]])
+    g = np.concatenate([[0, 1, 1]] * n + [[0]])  # mỗi viên ba mặt cong
     s = 1 if duoi[1] > tren[1] else -1
     us = us if s > 0 else 1 - us
     d = np.array([tren[0] - duoi[0], tren[1] - duoi[1]], float)
@@ -262,19 +262,24 @@ def doc_ngoi(k, x0, x1, duoi, tren, cot=.26, hang=12, c="#8a5a42", o="goc", go=.
     V, C = [], []
     for i, t in enumerate(np.linspace(0, 1, hang + 1)):
         for b in ((0, 1) if 0 < i < hang else (0,)):
-            V.append(P(t, g * go + (.03 if b or i == 0 else 0)))
-            vien_ = np.append(np.repeat(rgb.uniform(.72, 1.15, n), 4), 1)[:, None]
+            V.append(P(t, g * (go + (.03 if b or i == 0 else 0))))
+            vien_ = np.append(np.repeat(rgb.uniform(.72, 1.15, n), 3), 1)[:, None]
             r = np.clip(reu * (1 - g * .7) * rgb.uniform(.2, 1, len(us)) * (1.15 - .5 * t), 0, 1)[:, None]
             C.append(np.outer(.6 + .4 * g, mau(c)) * vien_ * (1 - r) + r * mau("#4b4a36"))
     m, L = len(V), len(us)
-    F = [[a * L + j, a * L + j + 1, (a + 1) * L + j + 1, (a + 1) * L + j] for a in range(m - 1) for j in range(L - 1)]
+    # hàng chẵn là mặt ngói; đầu mỗi viên chỉ bịt một miếng hình thang, phần thấp hơn đã bị viên dưới che
+    F = [[a * L + j, a * L + j + 1, (a + 1) * L + j + 1, (a + 1) * L + j] for a in range(0, m - 1, 2) for j in range(L - 1)]
+    dau = [a * L + j + q for a in range(2, m, 2) for j in range(0, L - 1, 3) for q in range(4)]
+    F += [[m * L + i, m * L + i + 3, m * L + i + 2, m * L + i + 1] for i in range(0, len(dau), 4)]
+    V, C = np.concatenate(V), np.concatenate(C)
+    V, C = np.concatenate([V, V[dau]]), np.concatenate([C, C[dau] * .62])
     lay = [r * L + int(j) for r in (0, m // 2, m - 1) for j in np.linspace(2, L - 3, 5).round()]
     Vx = np.concatenate([P(t, g * 0 + go * .8)[np.linspace(0, L - 1, 5).astype(int)] for t in (0, .5, 1)])
     with k.chat(chat), k.o(o):
-        k.them(np.concatenate(V), F, np.concatenate(C), nhe=(Vx, [[a * 5 + j, a * 5 + j + 1, a * 5 + j + 6, a * 5 + j + 5] for a in range(2) for j in range(4)], lay))
+        k.them(V, F, C, nhe=(Vx, [[a * 5 + j, a * 5 + j + 1, a * 5 + j + 6, a * 5 + j + 5] for a in range(2) for j in range(4)], lay))
         with k.chi("gan"):
-            A, B = P(0, g * go + .03), P(0, g * 0 - .05)
-            k.them(np.concatenate([A, B]), [[j + L, j + L + 1, j + 1, j] for j in range(L - 1)], mau(c) * .5)
+            A, B = P(0, g * (go + .03)), P(0, g * 0 - .05)[::3]
+            k.them(np.concatenate([A, B]), [[L + j, L + j + 1, 3 * j + 3, 3 * j] for j in range(n)] + [[3 * j, 3 * j + 3, 3 * j + 2, 3 * j + 1] for j in range(n)], mau(c) * .5)
         for x in (x0, x1):  # bờ chảy hai đầu hồi
             k.ong(vien, [(x, duoi[0] + .06, duoi[1]), (x, tren[0] + .06, tren[1])], .08, 6)
     with k.chat("go-tron" if chat == "dat-nung" else "son"):

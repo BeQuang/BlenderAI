@@ -5,6 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kien_truc import bon_nuoc, cua_cuon, cua_di, lan_can, ong_nuoc
 from pho_that import *
+from giam_tai import giam
 
 don_canh()
 mac_dinh(mau_o={"mau": "#8d2f2a", "tuong": "#d9c49a"}, nau="go-tron", be="voi", trang="voi", xam="be-tong", do="dat-nung", vang="voi", xanh_la="son", xanh="son")
@@ -22,7 +23,7 @@ def bien_hieu(k, x, y, z, w, h, c, c2="#fff6dc", ry=0, chu=5):
 # ===== NHÀ ỐNG THÀNH PHỐ: 5,6 m mặt tiền, sâu 9 m =====
 def nha_ong(ten, tang, mai, tret, lau, chu_bien, mau_bien, xem, doc=None, khung=NHOM_TRANG, bat=("#2f5d74", "#d8d2c0"), rao="sat", go="#4d3527"):
     """Nhà ống. tret: mo (tiệm mở cửa), kinh, cuon, go. lau: kiểu mặt tiền từng lầu: ban-cong, lo-gia, cua-so, phap."""
-    k = Nha(ten)
+    k = giam(Nha(ten))
     k.mau_san = {"tuong": xem}
     k.doi = Nha.doi | {"voi": "vua-min", "vua-min": "vua-min"}  # nhà mới quét sơn nước, không tróc như vôi
     W, D, T = 5.6, 9, 3.1
@@ -232,6 +233,7 @@ nha_ong("pho-e", 3, "ngoi", "cuon", ("lo-gia", "cua-so"), "CƠM TẤM", "#a8382c
 # ===== CHUNG CƯ =====
 # Khu tập thể, chung cư kiểu thật: ban công xen lô gia, chuồng cọp cơi nới, đồ phơi, cục nóng, tường ố dọc ống nước
 k = Nha("chung-cu")
+giam(k, sai=.014, be=.16, chia=4)
 k.mau_san = {"tuong": "#cdb98f"}
 k.doi = Nha.doi | {"voi": "vua-min", "vua-min": "vua-min"}
 W, D, H = 26, 11, 33
@@ -260,8 +262,8 @@ for m in (1, -1):
                         for v in ((.72, .96) if not chuong else (.96, 1.6, 2.5)):
                             thanh(k, cs, x, y + v, z + 1.33, 2.7, .04, .04)
                         if chuong:
-                            for q in range(9):
-                                thanh(k, cs, x - 1.3 + q * .325, y + 1.55, z + 1.33, .022, 1.9, .022)
+                            for q in range(5):
+                                thanh(k, cs, x - 1.3 + q * .65, y + 1.55, z + 1.33, .022, 1.9, .022)
                             for s in (1, -1):
                                 thanh(k, cs, x + s * 1.32, y + 2.5, z + .68, .04, .04, 1.3)
                                 thanh(k, cs, x + s * 1.32, y + 1.6, z + .68, .03, .03, 1.3)
@@ -276,7 +278,7 @@ for m in (1, -1):
                                 C.append([c * .8, c * .7, c, c])
                                 u += w + rgb.uniform(.02, .3)
                             lat(k, Q, C)
-                    if rgb.random() < .4:
+                    if rgb.random() < .16:
                         chau_cay(k, x + rgb.uniform(-1, 1), y + .62, z + 1.33, .5, 7)
                 else:  # cửa sổ, cục nóng
                     lo.append((x - .85 + W / 2, x + .85 + W / 2, y + .85, y + 2.25))
@@ -291,11 +293,11 @@ for m in (1, -1):
             if i % 2 == 0:
                 with k.chat("son"):
                     thanh(k, "#9a9a90", -W / 2 + i * B - .1, H / 2 + 1.5, z + .09, .11, H - 3, .11)
-        vach(k, (-W / 2, z), (W / 2, z), H - 3.2, 3.2, [(a, b, c - 3.2, d - 3.2) for a, b, c, d in lo], oc=1.9, ban=.55)
+        vach(k, (-W / 2, z), (W / 2, z), H - 3.2, 3.2, [(a, b, c - 3.2, d - 3.2) for a, b, c, d in lo], oc=2.8, ban=.55)
 for s in (1, -1):
     a, b = ((W / 2, D / 2), (W / 2, -D / 2)) if s > 0 else ((-W / 2, -D / 2), (-W / 2, D / 2))
     lo = [(q - .55, q + .55, t * 3 - 2.1 , t * 3 - .7) for t in range(1, 11) for q in (2.5, 5.5, 8.5)]
-    dat, ry = vach(k, a, b, H - 3.2, 3.2, lo, oc=1.5, ban=.7)
+    dat, ry = vach(k, a, b, H - 3.2, 3.2, lo, oc=2.4, ban=.7)
     for u0, u1, v0, v1 in lo:
         o_cua(k, *dat((u0 + u1) / 2, (v0 + v1) / 2), 1.1, 1.4, ry, cot=2 if u0 < 4 or u0 > 6 else 1, sau=.16, sang=.12, rem=.4, gon=True)
 # tầng trệt: hàng quán
@@ -486,6 +488,7 @@ bien(k, "NGÂN HÀNG PHƯƠNG NAM", 0, 4.0, D / 2 + 1.0, 8.6, .7, "#27415a")
 nhe_xong(k, ao=2.4, xa=4500)
 
 k = Nha("khach-san")
+giam(k, sai=.009, be=.12, chia=3)
 k.doi = Nha.doi | {"vua-min": "vua-min"}
 W, D, H = 24, 13, 34
 sanh_kinh(k, W + 2, D + 2, "#8c7258", 8, 5)
@@ -1234,7 +1237,7 @@ def den_long(k, x, y, z, r, c, o="goc"):
 
 
 for ten, tang, W, chu_bien, c_cua, vang in (("co-a", 1, 7, "TIỆM TRÀ", "#5b3a26", "#d3a24c"), ("co-b", 2, 7, "HIỆU VẢI", "#50614f", "#cf9a45"), ("co-c", 2, 9, "NHÀ CỔ PHÚC AN", "#4a3020", "#d8ac5a")):
-    k = Nha(ten)
+    k = giam(Nha(ten))
     k.mau_san = {"tuong": vang}
     D, T = 9, 3.2
     H, z = T * tang, D / 2

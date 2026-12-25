@@ -4,6 +4,7 @@ nhà câu lạc bộ, đài đuốc, cổng ba quả bóng, xe nước mía.
 Chạy: python3 dao_the_thao.py  rồi  python3 dong_goi.py
 """
 from nhe import *
+from giam_tai import giam
 from kien_truc import tuong, cua_so, cua_di, may_lanh
 
 don_canh()
@@ -56,7 +57,21 @@ def cau_deu(k, c, R):
     """Quả cầu giữ được độ tròn ở bản xa, để đường chỉ và lỗ không bay khỏi mặt bóng."""
     from thu_vien import _cau
     with k.chi("gan"):
-        k.cau(c, 0, 0, 0, R, muc=3)
+        n = 8  # lập phương phồng tròn: 768 tam giác mà chu vi vẫn 32 cạnh
+        t = np.tan(np.linspace(-1, 1, n + 1) * math.pi / 4)
+        V, F = [], []
+        for a in range(3):
+            for s in (1, -1):
+                o = len(V)
+                for i in t:
+                    for j in t:
+                        p = [0, 0, 0]
+                        p[a], p[(a + 1) % 3], p[(a + 2) % 3] = s, i, j
+                        V.append(p)
+                F += [[o + i * (n + 1) + j, o + (i + 1) * (n + 1) + j, o + (i + 1) * (n + 1) + j + 1, o + i * (n + 1) + j + 1][::s] for i in range(n) for j in range(n)]
+        V = np.array(V, float)
+        V /= np.linalg.norm(V, axis=1, keepdims=True)
+        k.them(V * R, F, c, V)
     with k.chi("xa"):
         P, F = _cau(2)
         k.them(np.array(P) * R, F, c)
@@ -116,7 +131,7 @@ with k.chi("gan"):
     chu(k, "PRO", 0, .3, .0088, .035, "#2a2d30", day=.0006)
 k.mau_san = {"mau": "#335a80"}
 k.xong(dam=0, tia=1, dat=False)
-k = Khoi("pk-bong")  # bóng nhựa cứng đục lỗ, có gờ hàn giữa
+k = giam(Khoi("pk-bong"), sai=.0006, khuat=0)  # bóng nhựa cứng đục lỗ, có gờ hàn giữa
 with k.chat("nhua"):
     cau_deu(k, "#c9d24a", .075)
     k.vanh("#b9c244", 0, 0, 0, .0747, .0008, canh=28, ngang=3)
@@ -124,7 +139,7 @@ with k.chat("nhua"):
         a = i * 2.4; y = 1 - (i + .5) / 13; r = math.sqrt(max(0, 1 - y * y))
         n = np.array((math.cos(a) * r, y, math.sin(a) * r)); u = np.cross(n, (.2, 1, .1)); u /= np.linalg.norm(u); v = np.cross(n, u)
         for rr, h, c in ((.0105, .0757, "#a3ab3a"), (.0085, .0761, "#33360f")):
-            k.them([n * h] + [n * h + (u * math.cos(q) + v * math.sin(q)) * rr for q in np.arange(9) * TAU / 9], [[0, j + 1, (j + 1) % 9 + 1] for j in range(9)], c)
+            k.them([n * h] + [n * h + (u * math.cos(q) + v * math.sin(q)) * rr for q in np.arange(6) * TAU / 6], [[0, j + 1, (j + 1) % 6 + 1] for j in range(6)], c)
 k.xong(dam=0, tia=1, dat=False, xa=420)
 
 k = Khoi("br-san")  # nửa sân bóng rổ 15 x 13 m, bảng rổ ở phía -z (z = -5,6)
@@ -186,15 +201,17 @@ k = Khoi("br-bong")  # rãnh cong đúng kiểu bóng rổ, da sần
 with k.o("mau"), k.chat("nhua"):
     cau_deu(k, "#ffffff", .12)
 with k.chat("cao-su"):
-    A = np.linspace(0, TAU, 41)
+    A = np.linspace(0, TAU, 29)
     for f in (lambda a: (math.cos(a), math.sin(a), 0), lambda a: (0, math.cos(a), math.sin(a)), lambda a: (.62 + .16 * math.cos(2 * a), math.cos(a), math.sin(a)), lambda a: (-.62 - .16 * math.cos(2 * a), math.cos(a), math.sin(a))):
         P = np.array([f(a) for a in A], float)
         for p in P:
             if p[0] and abs(p[0]) > .3 and f(0)[1] == 1 and f(0)[0]:
                 p[1:] *= math.sqrt(1 - p[0] ** 2)
-        k.ong("#1d1b1a", (P / np.linalg.norm(P, axis=1)[:, None] * .1185).tolist(), .0027, 4)
+        for noi, buoc, r in (("gan", 1, .0027), ("xa", 2, .0035)):
+            with k.chi(noi):
+                k.ong("#1d1b1a", (P[::buoc] / np.linalg.norm(P[::buoc], axis=1)[:, None] * .1185).tolist(), r, 3)
 k.mau_san = {"mau": "#b5622e"}
-k.xong(dam=0, tia=1, dat=False, xa=520)
+k.xong(dam=0, tia=1, dat=False, xa=640)
 k = Khoi("br-gia")  # giá đựng bóng
 with k.chat("kim-loai"):
     for s in (1, -1):

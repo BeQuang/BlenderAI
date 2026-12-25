@@ -3,6 +3,7 @@
 Chạy: python3 nha_ma.py  rồi  python3 dong_goi.py
 """
 from pho_that import *
+from giam_tai import giam
 
 don_canh()
 mac_dinh(mau_o={"mau": "#8d8676"}, nau="go-tron", be="voi", xam="voi", tim="vai", do="vai", toi="go-tron")
@@ -456,6 +457,7 @@ k.xong(dam=.3, tia=2)
 
 # ===== BIỆT THỰ BỎ HOANG: rộng 15 m, mặt tiền +z =====
 k = Nha("nm-nha")
+giam(k, sai=.008, be=.12, chia=2.5)
 k.doi = {"go": "go-tron", "voi": "go-tron", "be-tong": "da", "son": "go-tron", "kim-loai": "go-tron", "vua-min": "go-tron"}
 SON, MOC = "#a29c86", "#6a6256"  # sơn trắng ngà đã bạc, gỗ mốc
 

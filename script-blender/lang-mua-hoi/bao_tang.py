@@ -4,6 +4,7 @@ Chạy: python3 bao_tang.py  rồi  python3 dong_goi.py
 """
 from nhe import *
 from kien_truc import tuong
+from giam_tai import giam
 
 don_canh()
 mac_dinh(nau="go-tron", xam="be-tong", trang="voi", be="be-tong")
@@ -37,6 +38,7 @@ def vai2(k, c, f, n, m):
 
 
 k = Khoi("bao-tang")
+giam(k, sai=.009, be=.12, chia=2.5, khuat=0)
 # Nền đá sâu xuống đất, sân gạch và bậc thềm
 with k.chat("be-tong"):
     k.hop(DA2, 0, SAN / 2 - 1.03, 0, 2 * W + 1.5, SAN + 1.94, 2 * D + 1.5, vat=.03)
@@ -123,19 +125,20 @@ def doc_mai(A, B, o_ngoi, vong_, vut):
         L, doc = np.linalg.norm(a1 - a0), np.linalg.norm((b0 + b1 - a0 - a1) / 2)
         diem = lambda u, t, len_=0: (a0 + (a1 - a0) * u) * (1 - t) + (b0 + (b1 - b0) * u) * t + (0, len_ - vong_ * math.sin(t * math.pi) + vut * abs(2 * u - 1) ** 7 * (1 - t) ** 2, 0)
         n, m = max(2, round(L / o_ngoi)), 2
-        song = [(0, 0), (.42, 0), (.5, .07), (.71, .11), (.92, .07)]  # lòng máng rồi viên ống
+        song = [(0, 0), (.46, 0), (.58, .1), (.86, .1)]  # lòng máng rồi viên ống
         U = [((j + q) / n, h) for j in range(n) for q, h in song] + [(1, 0)]
         q, V, M = len(U), [], []
-        lech = np.repeat(rng.uniform(.84, 1.1, n + 1), 5)[:q]
+        lech = np.repeat(rng.uniform(.84, 1.1, n + 1), 4)[:q]
         # mỗi hàng ngói gối lên hàng dưới một nấc nhỏ
         H = [v for r in range(m) for v in ((r / m, .035), ((r + 1) / m, 0))]
         for r, (t, g) in enumerate(H):
             for c, (u, h) in enumerate(U):
-                V.append(diem(u, t, h + g))
-                M.append(mau("#a4573a") * lech[c] * (1 if h else .72) * (.86 + .14 * ((r // 2 * 7 + c // 5 * 3) % 5) / 4))
-        F = [[r * q + c, r * q + c + 1, (r + 1) * q + c + 1, (r + 1) * q + c] for r in range(len(H) - 1) for c in range(q - 1)]
+                V.append(diem(u, t, h + g * (h > 0)))
+                M.append(mau("#a4573a") * lech[c] * (1 if h else .72) * (.86 + .14 * ((r // 2 * 7 + c // 4 * 3) % 5) / 4))
+        F = [[r * q + c, r * q + c + 1, (r + 1) * q + c + 1, (r + 1) * q + c] for r in range(0, len(H), 2) for c in range(q - 1)]
+        F += [[r * q + c + 1, r * q + min(c + 4, q - 1), r * q + c + 3, r * q + c + 2] for r in range(2, len(H), 2) for c in range(0, q - 1, 4)]  # bịt đầu viên ống, máng thì liền
         P = [diem(u, t, .06) for t in (0, .5, 1) for u in np.linspace(0, 1, 9)]
-        nhe = (P, [[r * 9 + c, r * 9 + c + 1, r * 9 + c + 10, r * 9 + c + 9] for r in range(2) for c in range(8)], [min(len(H) - 1, r + r // 2) * q + min(q - 3, round(c / 8 * n) * 5 + 3) for r in range(3) for c in range(9)])
+        nhe = (P, [[r * 9 + c, r * 9 + c + 1, r * 9 + c + 10, r * 9 + c + 9] for r in range(2) for c in range(8)], [min(len(H) - 1, r + r // 2) * q + min(q - 3, round(c / 8 * n) * 4 + 2) for r in range(3) for c in range(9)])
         with k.chat("dat-nung"):
             k.them(V, F, np.array(M), nhe=nhe)
         with k.chat("go"):
@@ -146,7 +149,7 @@ def doc_mai(A, B, o_ngoi, vong_, vut):
             with k.chi("gan"):  # rui dưới mái
                 for j in range(1, int(L / .9)):
                     u = j / int(L / .9)
-                    k.ong("#5a3b28", [diem(u, .02, -.16), diem(u, .5, -.16), diem(u, .98, -.16)], .05, 4)
+                    k.ong("#5a3b28", [diem(u, .02, -.16), diem(u, .98, -.16)], .05, 4)
 
 doc_mai(NG, NO, .55, .28, .38)
 doc_mai(TR[::-1], NO[::-1], .55, .1, 0)

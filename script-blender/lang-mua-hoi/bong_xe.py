@@ -3,6 +3,7 @@
 Chạy: python3 bong_xe.py  rồi  python3 dong_goi.py
 """
 from nhe import *
+from giam_tai import giam
 
 don_canh()
 mac_dinh(xam="kim-loai", trang="kim-loai", xanh_la="co")
@@ -187,6 +188,7 @@ k.mau_san = {"mau": "#b5602f"}
 nhe_xong(k, dam=0, tia=4)
 
 k = Khoi("khan-dai-xe")  # khán đài 16 m theo x, bốn bậc, mặt hướng +z, có khán giả vẫy tay
+giam(k)
 MAU = (CAM, XANH, VANG, "#93405a", TRANG, "#5d8a56", "#5b5570", "#2f3a48")
 for i in range(4):
     y, z = .9 + i * 1.0, -i * 1.4

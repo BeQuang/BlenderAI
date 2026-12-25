@@ -5,6 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from nhe import *
 from kien_truc import tuong, cua_so, cua_di, may_lanh, ong_nuoc, mang_dien
+from giam_tai import giam
 
 don_canh()
 mac_dinh(nau="go-tron", xam="be-tong", be="go-tron", trang="voi")
@@ -59,6 +60,7 @@ def vach_ton(k, c, L, H, buoc=.4, go=.035, lech=.05):
 
 # ===== TRƯỜNG QUAY =====
 k = Khoi("truong-quay")  # nhà trường quay 26 x 18 x 11 m, mặt tiền +z: chân tường xây, vách và mái tôn, cửa trượt lớn
+giam(k)
 k.mau_san = {"tuong": "#c4bda9"}
 MAI = "#7f8a8e"
 for (x, z, L, ry, lo) in ((0, 9, 26, 0, 1), (13, 0, 18, TAU / 4, 0), (0, -9, 26, TAU / 2, 0), (-13, 0, 18, -TAU / 4, 0)):
@@ -155,6 +157,7 @@ k.xong(ao=1.5, dam=.7, tia=10)
 
 # ===== PHỐ DỰNG CẢNH =====
 k = Khoi("phong-nen-pho")  # phố xưa: chỉ có mặt tiền, sau lưng là khung gỗ chống; 16 m
+giam(k)
 CUA = ("#3f5b4c", "#5c3b27", "#4b6470", "#6b4a30")
 for i, (c, h, bien) in enumerate((("#c7a862", 6.4, "TIỆM MAY"), ("#a9614a", 7.4, "HIỆU ẢNH"), ("#93a898", 6.0, "TRÀ QUÁN"), ("#c3a196", 7.0, "NHÀ SÁCH"))):
     x = -6 + i * 4
@@ -201,6 +204,7 @@ k.xong(ao=1.2, dam=.75, tia=8)
 
 # ===== CỔNG CUNG DỰNG CẢNH =====
 k = Khoi("phong-nen-cung")  # cổng cung đình dựng cảnh 16 m
+giam(k)
 SON, SON2 = "#8e3426", "#5c2219"
 tuong(k, (-8, 0), (8, 0), 5.2, .5, lo=[(3 + a - 1.35, 3 + a + 1.35, 0, 3.5) for a in (0, 5, 10)], c="#a34a38", noi=False)
 with k.chat("be-tong"):

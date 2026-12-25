@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from con_vat import *
 import cay_that as ct
+from giam_tai import giam
 
 def vua_bao(k, lo, hi):
     """Nắn từng phía quanh gốc cho vừa hộp bao mà game đang dùng (chỉ xê dịch vài phần trăm)."""
@@ -184,7 +185,7 @@ nhe_xong(k, dam=.4, xa=2600)
 k = ct.bat_dau("cay-da-cuoi")  # cây đa cao 22 m của chú Cuội, rễ phụ buông thành rèm
 dang = [((math.cos(i * TAU / 8 + .3) * (6.6 + 1.5 * (i % 3)), 12.2 + 1.5 * (i % 3), math.sin(i * TAU / 8 + .3) * (6.6 + 1.5 * (i % 3))), (4.6, 3.0, 4.6)) for i in range(8)]
 dang = [((0, 17.2, 0), (5.6, 4.4, 5.6))] + dang + [((3.4, 18, 2.4), (4, 3.2, 4)), ((-3.6, 18.2, -1.8), (4.2, 3.2, 4.2))]
-ct.cay(k, [(0, -.5, 0), (.25, 3, .1), (0, 6.2, .1), (0, 8.2, 0)], [2.0, 1.55, 1.35, 1.2], dang, n=60, co=3.7, vo="#7d7264", vo2="#8f8474", re=9, xoe=1.1, canh=22, sac=("#d8e2bc", "#fffbd8"), nhanh=3, chum=6, sang=1.9)
+ct.cay(k, [(0, -.5, 0), (.25, 3, .1), (0, 6.2, .1), (0, 8.2, 0)], [2.0, 1.55, 1.35, 1.2], dang, n=14, co=5.6, vo="#7d7264", vo2="#8f8474", re=9, xoe=1.1, canh=22, sac=("#d8e2bc", "#fffbd8"), nhanh=3, chum=6, sang=1.9)
 ct.re_noi(k, 1.9, 3.6, 9, "#7d7264", 1.3)
 r_ = np.random.default_rng(3)
 for i in range(16):  # rễ phụ: rễ già chạm đất to như thân, bện nhiều sợi; rễ non lơ lửng
@@ -193,11 +194,11 @@ for i in range(16):  # rễ phụ: rễ già chạm đất to như thân, bện 
     cham = i % 2 == 0
     for j in range(2 if cham else 1):
         dx, dz = r_.normal(0, .16, 2)
-        ct.ong(k, "#85796a", [(x + dx, 11.4, z + dz), (x * 1.01 - dz, 7, z - dx), (x + dz * 1.3, 3, z + dx), (x * .98 + dx * 2.6, -.3 if cham else 1.8 + i * .2, z + dz * 2.6)], [.12, .09, .1, .2] if cham else [.07, .05, .03, .01], 5, 5, xa=cham and j == 0)
+        ct.ong(k, "#85796a", [(x + dx, 11.4, z + dz), (x * 1.01 - dz, 7, z - dx), (x + dz * 1.3, 3, z + dx), (x * .98 + dx * 2.6, -.3 if cham else 1.8 + i * .2, z + dz * 2.6)], [.12, .09, .1, .2] if cham else [.07, .05, .03, .01], 5 if cham else 4, 4, xa=cham and j == 0)
     if not cham:
         for j in range(3):
             q = r_.normal(0, .7, 2)
-            ct.ong(k, "#6f6253", [(x + q[0], 11, z + q[1]), (x + q[0] * 1.1, 7, z + q[1]), (x + q[0], r_.uniform(2.5, 6), z + q[1])], [.035, .025, .006], 4, 3, xa=False)
+            ct.ong(k, "#6f6253", [(x + q[0], 11, z + q[1]), (x + q[0] * 1.1, 7, z + q[1]), (x + q[0], r_.uniform(2.5, 6), z + q[1])], [.035, .025, .006], 3, 3, xa=False)
 vua_bao(k, (-13.48, -0.52, -11.66), (14.61, 22.32, 16.01))
 k.xong(ao=3, dam=.7, tia=10, goc_nhon=82, xa=2600)
 
@@ -329,6 +330,7 @@ vua_bao(k, (-2.85, 0, -0.54), (2.85, 2.42, 0.54))
 k.xong(ao=.8, dam=.5, tia=10, goc_nhon=82, xa=300)
 
 k = Khoi("dinh-nguyet")  # dinh thự Bà Nguyệt 24 x 10 m, mặt tiền +z có cửa tròn như trăng
+giam(k)
 with k.chat("da"):
     k.hop("#9d978b", 0, .25, 0, 25, .5, 12, vat=.03).hop("#b0aa9c", 0, .54, 0, 24.7, .12, 11.7, vat=.02)
     for i in range(3):
@@ -390,6 +392,7 @@ with k.chat("da"):
 nhe_xong(k, dam=.5, xa=3500)
 
 k = Khoi("mam-co")  # mâm cỗ trông trăng dài 5 m
+giam(k, sai=.0032, be=.06)
 with k.chat("go"):
     for i in range(5):
         k.hop(GO2, 0, .745, -.68 + i * .34, 5, .05, .33, lech=.08)
@@ -418,7 +421,7 @@ for i in range(3):  # tháp bánh nướng: thành bánh khía cánh hoa, mặt 
         a = j * TAU / (5, 3, 1)[i] + i * .5
         x, z, y = -1.35 + math.cos(a) * (.31, .19, 0)[i], .2 + math.sin(a) * (.31, .19, 0)[i], .81 + i * .115
         with k.chat("dat-nung", co=.5):
-            k.tien("#b0692c", [(y, .15), (y + .02, .165), (y + .085, .168), (y + .11, .155), (y + .112, .13), (y + .104, .12), (y + .104, .001)], 12, tam=(x, z), nep=.006, so_nep=10, dau=False)
+            k.tien("#b0692c", [(y, .15), (y + .02, .165), (y + .085, .168), (y + .11, .155), (y + .104, .125), (y + .104, .001)], 12, tam=(x, z), nep=.006, so_nep=8, dau=False)
             for q in range(6 if (i == 2 or j < 2) else 0):
                 k.cau("#8f4f20", x + math.cos(q * TAU / 6) * .065, y + .105, z + math.sin(q * TAU / 6) * .065, .03, .008, .018, 0, xoay_=(0, -q * TAU / 6, 0))
 dia(0, 0, .42); dia(1.08, .08, .4); dia(-.45, -.42, .36)
@@ -444,7 +447,19 @@ with k.chat("go-tron"):
     k.ong(TRE, [(-2.1, .78, -.3), (-2.1, 1.1, -.3)], .012, 6)
     k.tien(GO, [(.775, .12), (.8, .12), (.82, .03)], 14, tam=(-2.1, -.3))
 with k.tai(1.8, .775, .1, ry=-.6, s=.42):  # thỏ bột nặn: thỏ ngồi thật thu nhỏ
-    tho_ngoi(k)
+    tho_ngoi(k, tg=1900)
+with k.chi("xa"):  # đồ trên mâm bé nên bản xa bỏ mất, dựng khối thay để đứng xa vẫn thấy mâm đầy
+    with k.chat("son"):
+        for x in (-2.2, 2.2):
+            for z in (-.65, .65):
+                k.hop(GO, x, .36, z, .11, .72, .11)
+        for i in range(3):
+            k.tien("#b0692c", [(.81 + i * .115, (.47, .35, .16)[i]), (.92 + i * .115, (.46, .34, .15)[i])], 10, tam=(-1.35, .2))
+        for x, y, z, r, c in ((.2, .985, -.16, .16, "#a8a850"), (.92, .92, .05, .12, "#c4561e"), (1.16, .91, -.08, .115, "#b8401c"), (1.2, .92, .2, .12, "#c4561e"), (1.0, .91, .27, .11, "#b8401c"), (1.08, 1.08, .1, .11, "#c96a22")):
+            k.cau(c, x, y, z, r, r, r, 1)
+        k.cau("#c9a838", -.45, .9, -.46, .18, .1, .2, 1)
+        k.cau("#efece6", 1.82, .92, .06, .09, .14, .13, 1).cau("#efece6", 1.75, 1.08, .16, .05, .09, .06, 1)
+        k.tien(DO, [(1.08, .02), (1.35, .3), (1.62, .02)], 5, tam=(-2.1, -.3))
 nhe_xong(k, dam=.4, tia=10, xa=2600)
 
 k = Khoi("tho-ngoc")  # thỏ ngọc cao 1 m, mặt nhìn +z

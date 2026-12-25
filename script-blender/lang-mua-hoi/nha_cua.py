@@ -4,6 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kien_truc import *
+from giam_tai import giam
 
 
 don_canh()
@@ -57,7 +58,7 @@ def buc_ban(k, x, y0, z, w, h, so=4, c="#6d3524", khung="#4a2318", song=.42, ry=
             for yy, t in ((h * .3 / 2 + .1, h * .3 - .34), ((h * .3 + h - hs) / 2, h - hs - h * .3 - .24)):  # ô pano nổi
                 k.hop(mau(c) * 1.12, cx, yy, .002, b - .24, t, .03, vat=.012)
             with k.chi("gan"):
-                n = max(3, round((b - .16) / .062))
+                n = max(3, round((b - .16) / .11))
                 for q in range(n):
                     que(k, mau(c) * .95, cx - (b - .16) / 2 + (q + .5) * (b - .16) / n, h - hs / 2 - .03, 0, .022, hs - .12, .022)
 
@@ -135,6 +136,7 @@ def gach_lo(k, x, y, z, w, h, ry=0.0, hat=0):
 # ===== ĐÌNH LÀNG =====
 # Đình cổ Bắc Bộ: nền đá, khung gỗ sơn son đã sậm, tường hồi quét vôi, hai tầng mái ngói rêu
 k = Khoi("dinh")
+giam(k, sai=.011, be=.2)
 SON_SAM, SON_TOI, THEP_VANG, VUA = "#6e2a1f", "#46201a", "#a5813c", "#8b8374"
 with k.chat("da"):
     bac_da(k, 17, .7, 10, chia=1.6)
@@ -180,8 +182,8 @@ with k.chat("go-tron"):
     k.hop(SON_TOI, 0, 4.12, 3.5, 13.4, .28, .2, vat=.02, chia=2)
     k.hop(SON_TOI, 0, 4.2, -4.4, 13.4, .24, .2, vat=.02, chia=2)
     for s in (1, -1):  # rui
-        for i in range(34):
-            x = -8.5 + i * 17 / 33
+        for i in range(24):
+            x = -8.5 + i * 17 / 23
             que(k, "#54301f", x, 4.42, s * 4.55, .09, .1, 2.6, rx=s * .3)
         for i in range(17):
             que(k, "#54301f", s * 7.8, 4.46, -4 + i * .5, 2.4, .1, .09, rz=-s * .3)
@@ -193,8 +195,8 @@ with k.chat("vang"), k.chi("gan"):  # cửa võng chạm rồng mây, thếp và
             u = (i + .5) / n
             x, sau_, d = a + .22 + (b - a - .44) * u, abs(u - .5) * 2, 1 if u < .5 else -1
             h = .12 + .3 * sau_ ** 2
-            t = np.linspace(0, 1, 9)
-            k.ong(mau(THEP_VANG) * rng_uv.uniform(.75, 1.1), np.stack([x + d * .13 * np.cos(t * 7) * (1 - t * .7), 3.92 - h * .55 + h * .5 * np.sin(t * 7) * (1 - t * .7), np.full(9, 3.5)], 1), np.linspace(.03, .014, 9), 4)
+            t = np.linspace(0, 1, 6)
+            k.ong(mau(THEP_VANG) * rng_uv.uniform(.75, 1.1), np.stack([x + d * .13 * np.cos(t * 7) * (1 - t * .7), 3.92 - h * .55 + h * .5 * np.sin(t * 7) * (1 - t * .7), np.full(6, 3.5)], 1), np.linspace(.03, .014, 6), 4)
 with k.chat("go-tron"):  # hoành phi
     k.hop(SON_TOI, 0, 3.72, 3.8, 4.2, .82, .09, vat=.02, chia=9)
 with k.chat("vang"):
@@ -205,7 +207,7 @@ with k.chat("vang"):
         for dx, dy, w, h, r in ((0, .15, .36, .035, .06), (0, .01, .28, .03, .04), (0, 0, .035, .36, 0), (-.1, -.12, .03, .17, -.5), (.1, -.12, .035, .17, .5), ((-1) ** i * .13, .08, .03, .12, .2)):
             que(k, THEP_VANG, x + dx, 3.72 + dy, 3.85, w, h, .02, rz=r)
 MAI = "#8e4a35"
-y1 = mai_ngoi(k, 19, 12, 2.5, 12.5, 4.15, up=1.15, cot=.5, hang=6, c1=MAI, o="goc", dau_dao=.95, bo=VUA)
+y1 = mai_ngoi(k, 19, 12, 2.5, 12.5, 4.15, up=1.15, cot=.66, hang=6, c1=MAI, o="goc", dau_dao=.95, bo=VUA)
 with k.chat("go-tron"):  # cổ diêm giữa hai tầng mái
     k.hop(SON_TOI, 0, 6.35, 0, 12.2, .8, 5.2, vat=.02, chia=2)
     for s in (1, -1):
@@ -213,7 +215,7 @@ with k.chat("go-tron"):  # cổ diêm giữa hai tầng mái
             k.hop(SON_SAM, -5.75 + i * .5, 6.42, s * 2.62, .4, .42, .05, vat=.012)
         for i in range(10):
             k.hop(SON_SAM, s * 6.12, 6.42, -2.25 + i * .5, .05, .42, .4, vat=.012)
-y2 = mai_ngoi(k, 13.6, 7.8, 2.6, 8.6, 6.55, up=.95, cot=.5, hang=5, c1=MAI, o="goc", dau_dao=.85, bo=VUA)
+y2 = mai_ngoi(k, 13.6, 7.8, 2.6, 8.6, 6.55, up=.95, cot=.62, hang=5, c1=MAI, o="goc", dau_dao=.85, bo=VUA)
 # lưỡng long chầu nhật đắp vữa gắn mảnh sành
 with k.chat("dat-nung"):
     k.hop(VUA, 0, y2 + .32, 0, 8.7, .22, .26, vat=.03, chia=2)
@@ -244,6 +246,7 @@ k.xong(ao=1.8, dam=.85)
 
 # ===== NHÀ BA GIAN =====
 k = Khoi("nha-ba-gian")
+giam(k)
 k.mau_san = {"tuong": "#d9c08a"}
 with k.chat("be-tong"):
     bac_da(k, 9, .4, 7)

@@ -811,30 +811,35 @@ def mai_ngoi(k, w, d, h, ridge, y, up=0.0, cot=.3, hang=9, c1="#ffffff", o="mai"
         for mat in range(4):
             dai = w if mat in (0, 2) else d
             n = max(3, round(dai / cot))
-            us = np.concatenate([[(i + f) / n for f in (0, .25, .5, .75)] for i in range(n)] + [[1.0]]) * 2 - 1
-            go = np.concatenate([[0, .62, 1, .62]] * n + [[0]])
+            us = np.concatenate([[(i + f) / n for f in (0, .3, .7)] for i in range(n)] + [[1.0]]) * 2 - 1
+            go = np.concatenate([[0, 1, 1]] * n + [[0]])  # mỗi viên ba mặt cong, đủ thấy sóng
             ts = np.linspace(0, 1, hang + 1)
             V, C = [], []
             for i, t in enumerate(ts):
                 for b in ((0, 1) if 0 < i < hang else (0,)):
                     P = diem(mat, us, np.full(len(us), t))
-                    P[:, 1] += go * .075 * (1 - t * .3) + (.045 if (b or i == 0) else 0)
+                    P[:, 1] += go * (.075 * (1 - t * .3) + (.045 if (b or i == 0) else 0))
                     V.append(P)
-                    vien = np.repeat(rng_uv.uniform(.8, 1.12, n), 4)  # mỗi viên một sắc, khe đọng rêu
+                    vien = np.repeat(rng_uv.uniform(.8, 1.12, n), 3)  # mỗi viên một sắc, khe đọng rêu
                     vien = np.append(vien, vien[-1])[:, None]
                     reu = (.35 * (1 - go) * (.4 + .6 * rng_uv.random(len(us))) * (1 - .5 * t))[:, None]
                     C.append(np.outer(.70 + .30 * go, mau(c1)) * vien * (1 - reu) + reu * mau("#4d4a34") * .8)
             m, L = len(V), len(us)
-            F = [[a * L + j, a * L + j + 1, (a + 1) * L + j + 1, (a + 1) * L + j] for a in range(m - 1) for j in range(L - 1)]
+            # hàng chẵn là mặt ngói; giữa hai hàng chỉ cần một miếng hình thang bịt đầu mỗi viên, phần dưới đã bị viên dưới che
+            F = [[a * L + j, a * L + j + 1, (a + 1) * L + j + 1, (a + 1) * L + j] for a in range(0, m - 1, 2) for j in range(L - 1)]
+            dau = [a * L + j + q for a in range(2, m, 2) for j in range(0, L - 1, 3) for q in range(4)]
+            F += [[m * L + i, m * L + i + 3, m * L + i + 2, m * L + i + 1] for i in range(0, len(dau), 4)]
+            V, C = np.concatenate(V), np.concatenate(C)
+            V, C = np.concatenate([V, V[dau]]), np.concatenate([C, C[dau] * .62])
             Lx, hx = 7, (0, hang // 3, 2 * hang // 3, hang)  # bản xa: mái trơn, giữ độ võng
-            i1 = [min(m - 1, max(0, 2 * h - 1)) * L + round(j * (L - 1) / (Lx - 1) / 4) * 4 + 1 * (j < Lx - 1) for h in hx for j in range(Lx)]
+            i1 = [min(m - 1, max(0, 2 * h - 1)) * L + round(j * (L - 1) / (Lx - 1) / 3) * 3 + 1 * (j < Lx - 1) for h in hx for j in range(Lx)]
             V1 = np.concatenate([diem(mat, np.linspace(-1, 1, Lx), np.full(Lx, h / hang)) + (0, .06, 0) for h in hx])
-            k.them(np.concatenate(V), F, np.concatenate(C), nhe=(V1, [[a * Lx + j, a * Lx + j + 1, (a + 1) * Lx + j + 1, (a + 1) * Lx + j] for a in range(3) for j in range(Lx - 1)], i1))
-            # mép mái dày
+            k.them(V, F, C, nhe=(V1, [[a * Lx + j, a * Lx + j + 1, (a + 1) * Lx + j + 1, (a + 1) * Lx + j] for a in range(3) for j in range(Lx - 1)], i1))
+            # mép mái dày: mỗi viên một miếng cong, dưới là dải thẳng
             P = diem(mat, us, np.zeros(len(us)))
-            Q = np.concatenate([P + np.outer(go * .075 + .045, (0, 1, 0)), P - (0, day, 0)])
+            Q = np.concatenate([P + np.outer(go * .12, (0, 1, 0)), P[::3] - (0, day, 0)])
             L = len(P)
-            k.them(Q, [[j + L, j + L + 1, j + 1, j] for j in range(L - 1)], mau(c1) * .5)
+            k.them(Q, [[L + j, L + j + 1, 3 * j + 3, 3 * j] for j in range(n)] + [[3 * j, 3 * j + 3, 3 * j + 2, 3 * j + 1] for j in range(n)], mau(c1) * .5)
         # mặt dưới mái, võng theo đúng dốc mái
         for mat in range(4):
             us = np.linspace(-1, 1, 11)

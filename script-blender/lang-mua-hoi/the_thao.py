@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from nhe import *
 from xe_co_khuon import hai_mat, hoan
+from giam_tai import giam
 
 don_canh()
 mac_dinh(nau="go-tron", xam="be-tong", trang="son", be="go-tron")
@@ -238,6 +239,7 @@ for s in (1, -1):
 k.xong(dam=.35, tia=6)
 
 k = Khoi("san-khau")  # sân khấu ngoài trời: mặt sàn cao 0,6, mặt trước +z
+giam(k)
 with k.chat("go-tron"):
     for i in range(5):
         for j in range(3):

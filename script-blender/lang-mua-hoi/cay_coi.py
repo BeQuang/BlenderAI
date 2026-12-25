@@ -97,6 +97,48 @@ for x, z, s in ((0, 0, 1), (.62, .35, .74), (-.48, .5, .52)):
 xong(k, xa=620)
 
 # ===== ĐÀO, MAI =====
+
+
+def hoa_nam_canh(k, ngon, loai, sac, mai):
+    """Hoa đậu đều dọc cành: từng bông năm cánh tròn, nụ xen kẽ, ít lộc non. Thẻ ảnh hoa nhỏ chỉ để lấp phía sau."""
+    c, c2, nhi = ("#d99a12", "#f3cc3c", "#a8641a") if mai else ("#d8809a", "#f4ccd6", "#a83a56")
+    V, F, C, N = [], [], [], []
+    for i, (p, d) in enumerate(ngon):
+        for lan in range(2 if i % 3 else 1):
+            h = dv(d * .5 + g.normal(0, .75, 3) + UP * .35)
+            q = p + h * g.uniform(.015, .04) + (g.normal(0, .035, 3) if lan else 0)
+            u = dv(np.cross(h, (.3, .2, 1))); v = np.cross(h, u)
+            r, khum, xo, dam_ = g.uniform(.062, .08), g.uniform(.15, .5), g.uniform(0, 1.2), g.uniform(.88, 1.08)
+            for m in range(5):
+                a = m * TAU / 5 + xo
+                e = u * math.cos(a) + v * math.sin(a); b = np.cross(h, e)
+                o = len(V)
+                V += [q + e * r * .08, q + (e * .55 + b * .42 + h * khum * .6) * r, q + (e * .98 + b * .24 + h * khum * .75) * r, q + (e * .98 - b * .24 + h * khum * .75) * r, q + (e * .55 - b * .42 + h * khum * .6) * r]
+                F.append([o, o + 4, o + 3, o + 2, o + 1])
+                C += [mau(c) * dam_ * .85, tron(c, c2, .7) * dam_, mau(c2) * dam_, mau(c2) * dam_, tron(c, c2, .7) * dam_]
+                N += [h + e * .3] * 5
+            o = len(V)  # nhị nhô giữa bông
+            V += [q + h * r * .32] + [q + (u * math.cos(a) + v * math.sin(a)) * r * .2 + h * r * .1 for a in np.arange(3) * TAU / 3]
+            F += [[o, o + 1, o + 2], [o, o + 2, o + 3], [o, o + 3, o + 1]]
+            C += [mau(nhi)] * 4
+            N += [h] * 4
+    with k.chat("la-xanh"), k.chi("gan"):  # chất lá hiện cả hai mặt nên chỉ cần một lượt cánh
+        k.them(V, F, np.array(C), N)
+    chon = ngon[1::3]
+    n = len(chon)
+    Q = np.array([p for p, _ in chon]) + g.normal(0, .02, (n, 3))
+    the(k, Q, dv(Q - (0, 1.4, 0)) * .5 + g.normal(0, .55, (n, 3)) + UP * .2, g.uniform(.2, .28, n), loai, nhuom(sac, n) * g.uniform(.85, 1.05, (n, 1)), (0, 1.0, 0))
+    with k.chat("la-xanh"), k.chi("gan"):  # lộc non
+        for p, d in ngon[::4]:
+            k.la("#7a5a30" if mai else "#5f7a34", p, dv(d + g.normal(0, .6, 3) + UP * .6), .1, .035, "#93a048", .2, dot=2)
+    with k.chi("xa"), k.chat("phang"):  # bản xa: đốm hoa rải theo cành, không thành khối tròn
+        for p, d in ngon:
+            h = dv(d * .5 + g.normal(0, .6, 3) + UP * .5)
+            u = dv(np.cross(h, (.3, .2, 1))) * .062; v = np.cross(h, u)
+            P_ = [p - u - v, p + u - v, p + u + v, p - u + v]
+            k.them(P_, [[0, 1, 2, 3]], tron(c, c2, g.uniform(.3, 1)), [h] * 4)
+
+
 for ten, loai, sac, vo in (("dao", DAO, ("#f4dcdc", "#ffffff"), "#4c3a30"), ("mai", MAI, ("#f4e4c8", "#ffffff"), "#54463a")):
     k = bat_dau(ten)
     P = ong(k, vo, [(0, -.06, 0), (.09, .3, .04), (-.08, .72, 0), (.06, 1.15, -.04), (.0, 1.6, 0), (.04, 2.05, .02)], [.15, .11, .095, .075, .05, .02], 9, 15, song=goc_re(4, .8, .06, .08), nut=.08)
@@ -114,12 +156,7 @@ for ten, loai, sac, vo in (("dao", DAO, ("#f4dcdc", "#ffffff"), "#4c3a30"), ("ma
             e = E[m] + dv(d * .3 + g.normal(0, .8, 3) + UP * .35) * g.uniform(.2, .36)
             ong(k, "#5d4638", [E[m], (E[m] + e) / 2 + g.normal(0, .02, 3), e], [.012, .009, .003], 4, 2, xa=False)
             ngon += [(e, d), (e * .5 + E[m] * .5, d)]
-    Q = np.array([p for p, _ in ngon for _ in range(2)]) + g.normal(0, .07, (2 * len(ngon), 3))
-    n = len(Q)
-    the(k, Q, dv(Q - (0, 1.4, 0)) * .5 + g.normal(0, .55, (n, 3)) + UP * .2, g.uniform(.34, .52, n), loai, nhuom(sac, n) * (1.15 * g.uniform(.85, 1.1, (n, 1))), (0, 1.0, 0))
-    for i in range(9):
-        a, R = i * 2.39996, .85 if i < 6 else .25
-        mui(k, (math.cos(a) * R, 1.62 + .1 * (i % 3) + (.55 if i > 5 else 0), math.sin(a) * R), (.46, .42, .46), mau(loai[2]) * .75, loai[2], 2, .25)
+    hoa_nam_canh(k, ngon, loai, sac, ten == "mai")
     a, R = np.arange(34) * 2.39996, .25 * np.sqrt(np.arange(34)) * .8 + .15  # cánh hoa rụng
     with ban_gan(k):
         for x, z, b in zip(np.cos(a) * R, np.sin(a) * R, a):
@@ -127,7 +164,7 @@ for ten, loai, sac, vo in (("dao", DAO, ("#f4dcdc", "#ffffff"), "#4c3a30"), ("ma
             w = np.array([-u[2], 0, u[0]]) * .8
             p = np.array([x, .02, z])
             k.them([p - u, p + w + UP * .006, p + u, p - w + UP * .006], [[0, 1, 2, 3]], loai[2], [UP] * 4)
-    xong(k, xa=560)
+    xong(k, xa=1500)
 
 # ===== BỤI, LÁ DONG, LÚA, CỎ, HOA =====
 for i, sac in enumerate((("#c4d4b8", "#fffadc"), ("#b8ccb4", "#eef4d4"))):

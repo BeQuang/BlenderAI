@@ -38,23 +38,28 @@ def doc_ngoi(k, A, B, C, D, cot=.2, hang=9, c="#ffffff", day=.05, song=.038, bac
     A, B, C, D = (np.asarray(p, float) for p in (A, B, C, D))
     n = np.cross(B - A, (D + C - A - B)); n /= np.linalg.norm(n)
     so = max(3, round(np.linalg.norm(B - A) / cot))
-    us = np.concatenate([[(i + f) / so for f in (0, .22, .5, .78)] for i in range(so)] + [[1.0]])
-    go = np.concatenate([[0, .7, 1, .7]] * so + [[0]])
+    us = np.concatenate([[(i + f) / so for f in (0, .28, .72)] for i in range(so)] + [[1.0]])
+    go = np.concatenate([[0, 1, 1]] * so + [[0]])  # mỗi viên ba mặt cong
     P = lambda u, t: (A + np.outer(u, B - A)) * (1 - t) + (D + np.outer(u, C - D)) * t
     V, M = [], []
     for i in range(hang + 1):
         for b in ((0, 1) if 0 < i < hang else (1,) if i == 0 else (0,)):
             lech = rng_uv.uniform(-.006, .006, so)  # viên không nằm thẳng tắp
-            V.append(P(us, max(0, i / hang - .012 * b)) + np.outer(go * song + bac * b + np.append(np.repeat(lech, 4), 0) * b, n))
-            sac = np.append(np.repeat(rng_uv.uniform(.74, 1.1, so), 4), 1)
+            V.append(P(us, max(0, i / hang - .012 * b)) + np.outer(go * (song + bac * b + np.append(np.repeat(lech, 3), 0) * b), n))
+            sac = np.append(np.repeat(rng_uv.uniform(.74, 1.1, so), 3), 1)
             reu = .3 * (1 - go) * rng_uv.random(len(us))
             M.append(np.outer((.66 + .34 * go) * sac * (1 if b else .72), mau(c)) * (1 - reu[:, None]) + np.outer(reu, mau("#4d4a34")) * .7)
     m, L = len(V), len(us)
-    F = [[a * L + j, a * L + j + 1, (a + 1) * L + j + 1, (a + 1) * L + j] for a in range(m - 1) for j in range(L - 1)]
+    # hàng chẵn là mặt ngói; đầu mỗi viên chỉ bịt một miếng hình thang, phần thấp hơn đã bị viên dưới che
+    F = [[a * L + j, a * L + j + 1, (a + 1) * L + j + 1, (a + 1) * L + j] for a in range(0, m - 1, 2) for j in range(L - 1)]
+    dau = [a * L + j + q for a in range(2, m, 2) for j in range(0, L - 1, 3) for q in range(4)]
+    F += [[m * L + i, m * L + i + 3, m * L + i + 2, m * L + i + 1] for i in range(0, len(dau), 4)]
+    mep, V, M = V[0], np.concatenate(V), np.concatenate(M)
+    V, M = np.concatenate([V, V[dau]]), np.concatenate([M, M[dau] * .62])
     up = n * song * .6
-    k.them(np.concatenate(V), F, np.concatenate(M), nhe=([A + up, B + up, C + up, D + up], [[0, 1, 2, 3]], [1, L - 2, (m - 1) * L + L - 2, (m - 1) * L + 1]))
+    k.them(V, F, M, nhe=([A + up, B + up, C + up, D + up], [[0, 1, 2, 3]], [1, L - 2, (m - 1) * L + L - 2, (m - 1) * L + 1]))
     d = n * day
-    k.them(np.concatenate([V[0], P(us, 0) - d]), [[j + L, j + L + 1, j + 1, j] for j in range(L - 1)], mau(c) * .45)
+    k.them(np.concatenate([mep, P(us[::3], 0) - d]), [[L + j, L + j + 1, 3 * j + 3, 3 * j] for j in range(so)] + [[3 * j, 3 * j + 3, 3 * j + 2, 3 * j + 1] for j in range(so)], mau(c) * .45)
     k.them([A - d, B - d, C - d, D - d], [[3, 2, 1, 0]], np.full(3, .3))
 
 

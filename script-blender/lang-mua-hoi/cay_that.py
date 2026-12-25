@@ -249,7 +249,7 @@ def tan(k, tam, r, loai, n, co, sac=("#d8dcc8", "#fffbe0"), giua=None, chum=7, d
     P = np.concatenate(P)
     the(k, P, np.concatenate(N), co * g.uniform(.8, 1.2, len(P)), loai, np.concatenate(C), np.concatenate(T))
     if xa:
-        tb = mau(loai[2])
+        tb = mau(loai[2]) * max(1, sang / 1.3) ** 2.5  # tán sáng hơn thường thì bản xa sáng theo
         mui(k, tam, r * .93, tb * mau(sac[0]), tb * mau(sac[1]), muc)
     return ngon
 
@@ -547,12 +547,12 @@ def tru_thanh_long(k, H, day, n, xoe, ru, so_qua, rong=.05):
     with k.chat("be-tong"):
         k.hop("#97948a", 0, H / 2 - .03, 0, day * 2, H + .06, day * 2, vat=.006)
     with k.chat("cao-su"), ban_gan(k):
-        k.vanh("#2c2b2a", 0, H + .01, 0, day * 2.6, day * .45, canh=14, ngang=5)
+        k.vanh("#2c2b2a", 0, H + .01, 0, day * 2.6, day * .45, canh=12, ngang=6)
     for i in range(n):
         a = i * TAU / n + g.uniform(-.15, .15)
         d, x, L = np.array([math.cos(a), 0, math.sin(a)]), xoe * g.uniform(.75, 1.1), ru * g.uniform(.7, 1.1)
         c = ("#4a6a34", "#577a3c", "#64803f")[i % 3]
-        m = 8
+        m = 6
         P = cong([d * day * 1.2 + UP * H * (.25 if i % 4 == 0 else .8), d * day * 1.6 + UP * (H + .04), d * x * .6 + UP * (H + .13 * xoe / .36), d * x + UP * (H - ru * .15), d * x * 1.1 + UP * (H - L)], m)
         # tiết diện ba cánh mỏng: sáu đỉnh, ba đỉnh ngoài và ba đỉnh lõm; mép phình thắt theo từng mắt gai
         t = dv(np.gradient(P, axis=0))
@@ -566,7 +566,7 @@ def tru_thanh_long(k, H, day, n, xoe, ru, so_qua, rong=.05):
                 V.append(P[j] + (e * math.cos(b) + f * math.sin(b)) * r)
                 C.append(mau(c) * (1.25 if q % 2 == 0 else .72) * (1 + .25 * j / m))
         F = [[j * 6 + q, j * 6 + (q + 1) % 6, j * 6 + 6 + (q + 1) % 6, j * 6 + 6 + q] for j in range(m) for q in range(6)]
-        i3 = [j * 6 + q for j in (0, 3, 5, 8) for q in (0, 2, 4)]
+        i3 = [j * 6 + q for j in (0, 2, 4, 6) for q in (0, 2, 4)]
         with k.chat("la-xanh"):
             k.them(V, F, np.array(C), nhe=(np.array(V)[i3], [[j * 3 + q, j * 3 + (q + 1) % 3, j * 3 + 3 + (q + 1) % 3, j * 3 + 3 + q] for j in range(3) for q in range(3)], i3))
         if i < so_qua * 2 and i % 2 == 0:

@@ -6,6 +6,7 @@ Con nào cũng nhìn về +z. Chân, hàm, cổ, cánh tách riêng để game c
 """
 import con_vat
 from con_vat import *
+from giam_tai import giam
 
 don_canh()
 mac_dinh(tat="da-thu", trang="dat-nung", toi="da-thu", xanh_la="da-thu")
@@ -570,10 +571,18 @@ def dot_song(k, p, t, r, gai, ngang):
 
 
 k = Khoi("kl-xuong")  # bộ xương bạo chúa trên bệ, dài 8 m
+giam(k, sai=.008, be=.05)
 with k.chat("da", co=1.2):
-    k.tien("#8a8272", [(0, 2.8), (.1, 2.8), (.14, 2.7), (.46, 2.7), (.5, 2.76), (.6, 2.76), (.62, 2.7), (.56, 2.62), (.56, 0)], 36)
+    with k.chi("gan"):
+        k.tien("#8a8272", [(0, 2.8), (.1, 2.8), (.14, 2.7), (.46, 2.7), (.5, 2.76), (.6, 2.76), (.62, 2.7), (.56, 2.62), (.56, 0)], 36)
+    with k.chi("xa"):
+        V = np.array([(r * math.sin(i * TAU / 20), y, r * math.cos(i * TAU / 20)) for y, r in ((0, 2.76), (.61, 2.74), (.61, 2.6)) for i in range(20)])
+        k.them(V, [[a * 20 + i, a * 20 + (i + 1) % 20, a * 20 + 20 + (i + 1) % 20, a * 20 + 20 + i] for a in range(2) for i in range(20)], "#8a8272")
 with k.chat("hat"):
-    k.tien("#b79d72", [(.58, 2.62), (.6, 1.5), (.585, 0)], 24)
+    with k.chi("gan"):
+        k.tien("#b79d72", [(.58, 2.62), (.6, 1.5), (.585, 0)], 24)
+    with k.chi("xa"):
+        k.them([(2.62 * math.sin(i * TAU / 20), .6, 2.62 * math.cos(i * TAU / 20)) for i in range(20)], [list(range(20))], "#b79d72")
 with k.chat("dong"):
     k.hop("#a5813c", 0, .36, 2.74, 1.1, .3, .05, rx=-.05, vat=.01)
 song = noi_suy([(3.3, -4.2, .03), (3.05, -3.2, .06), (3.05, -2.2, .1), (3.25, -1.1, .15), (3.42, -.2, .19), (3.6, .7, .18), (4.0, 1.45, .16), (4.6, 1.95, .14), (5.15, 2.42, .13)], 8)
@@ -586,6 +595,9 @@ with k.chat("dat-nung", co=.8):
         y1, z1 = (float(np.interp(max(t - .05, 0), L, song[:, q])) for q in (0, 1))
         dot_song(k, (0, y, z), (0, y2 - y1, z2 - z1), r, .05 + r * 1.35, r * 1.5 if z < 1.4 else r * .9)
         t += max(.09, r * 2.05)
+    with k.chi("xa"):  # đốt sống bé quá nên bản xa bỏ hết, thay bằng một dải liền từ đuôi tới cổ
+        S = song[::4]
+        k.ong(XUONG, np.c_[S[:, 0] * 0, S[:, 0] + S[:, 2] * .5, S[:, 1]], S[:, 2] * 1.35, 4)
     for i in range(11):  # xương sườn cong ôm lồng ngực
         z = -.25 + i * .165
         y, f = float(np.interp(z, song[:, 1], song[:, 0])), math.sin(math.pi * (i + 2.2) / 13)
@@ -610,7 +622,7 @@ with k.chat("dat-nung", co=.8):
         for j in (-1, 1):
             k.ong(XUONG, [(s * .54 + j * .03, 2.62, 1.75), (s * .54 + j * .05, 2.58, 1.88), (s * .54 + j * .05, 2.5, 1.94)], [.022, .018, .003], 5)
     with k.tai(0, 4.62, 2.38, s=1.7):
-        so_thu_du(k, 1500, .02, 9)
+        so_thu_du(k, 1200, .02, 9)
         with k.tai(0, .16, .16, rx=.24):  # hàm dưới há nhẹ
             for s in (1, -1):
                 V, F = loft([(s * .15, .0, 0, .02, .05, .05), (s * .14, -.03, .15, .024, .07, .06), (s * .1, -.03, .42, .024, .045, .05), (s * .055, -.02, .68, .024, .035, .05), (0, -.02, .78, .02, .03, .04)], 8)
@@ -620,6 +632,9 @@ with k.chat("kim-loai"):  # giá thép đỡ
     k.ong("#35353a", [(0, .58, -.15), (0, 3.25, -.15)], .045, 8); k.ong("#35353a", [(0, .58, 1.3), (0, 3.7, 1.3)], .035, 8); k.ong("#35353a", [(0, .58, -2.1), (0, 2.95, -2.1)], .03, 8)
     for z in (-.15, 1.3, -2.1):
         k.tien("#35353a", [(.58, .16), (.61, .16), (.62, .06)], 12, tam=(0, z))
+    with k.chi("xa"):
+        for y, z in ((3.25, -.15), (3.7, 1.3), (2.95, -2.1)):
+            k.ong("#35353a", [(0, .58, z), (0, y, z)], .045, 4)
 k.xong(dam=.3, tia=16)
 
 k = Khoi("kl-duong-xi")  # dương xỉ thân gỗ
@@ -763,12 +778,24 @@ with k.chat("dat-nung", co=.5):
 k.xong(dam=0, tia=16, dat=False)
 k = Khoi("kl-manh-oc")  # cúc đá: ống xoắn có gờ
 with k.chat("dat-nung", co=.4):
-    a = np.linspace(0, 6 * math.pi, 100)
-    R = .36 * np.exp(-.115 * a)
-    k.ong("#a98c62", np.stack([np.cos(a) * R, .11 + 0 * a, np.sin(a) * R], 1), R * .3 * (1 + .09 * np.cos(a * 8)), 8, det=.85, c2="#6e5538")
-    k.tien("#7a6040", [(.04, .1), (.11, .13), (.18, .1), (.19, 0)], 10)
+    # ba vòng xoắn áp sát nhau, rãnh nối sâu và sẫm; gờ toả ngang mỗi vòng, rốn lõm giữa
+    n, m = 176, 11
+    V, C = [], []
+    for a in np.linspace(0, 6 * math.pi, n):
+        R = .36 * math.exp(-.115 * a)
+        r = R * .315
+        gan_ = (.5 + .5 * math.cos(a * 17)) ** .7
+        for j in range(m):
+            b = j * TAU / m
+            lung = .35 + .65 * max(0, math.cos(b * .5 if b < math.pi else (TAU - b) * .5))  # gờ rõ ở lưng, mờ dần vào rốn
+            q = r * (1 + .15 * (gan_ - .5) * lung)
+            V.append((math.cos(a) * (R + math.cos(b) * q), .11 + math.sin(b) * q * .86, math.sin(a) * (R + math.cos(b) * q)))
+            ranh = max(0, abs(math.cos(b)) - .55) / .45  # chỗ hai vòng giáp nhau
+            C.append(tron("#5c432c", "#c2a478", .15 + .85 * gan_) * (1 - .72 * ranh) * (.92 + .1 * math.sin(a * 2.3)))
+    F = [[i * m + j, i * m + (j + 1) % m, i * m + m + (j + 1) % m, i * m + m + j] for i in range(n - 1) for j in range(m)]
+    k.them(V, F, np.array(C)).them(V[:m], [list(range(m))[::-1]], "#4a3726")
 gian(k, 1.08, 1.14)
-k.xong(dam=0, tia=16, dat=False)
+k.xong(dam=.6, ao=.12, tia=16, dat=False, goc_nhon=70, xa=520)
 k = Khoi("kl-khuc-go")  # khúc gỗ chắn đường, nằm ngang
 r_ = np.random.default_rng(3)
 m, X = 22, np.linspace(-1.27, 1.27, 13)

@@ -58,7 +58,7 @@ DANG = [((0, 8.8, 0), (2.6, 1.4, 2.5))]
 for i in range(7):
     a, l = i * TAU / 7 + .2, 3.5 + .5 * (i % 2)
     DANG.append(((math.cos(a) * l, 7.0 + .55 * (i % 3), math.sin(a) * l), (1.95, 1.05, 1.95)))
-LA_TRANG = ("la-2", 3, "#4f9a6c")  # bảng lá nhỏ, bản xa màu ngọc
+LA_TRANG = ("la-2", 3, "#5c7d4a")  # bảng lá nhỏ, bản xa màu ngọc
 P = ong(k, "#7c7468", [(0, -.6, 0), (.15, 1.2, 0), (-.12, 3.0, .1), (.05, 4.6, 0), (0, 7.8, 0)], [1.15, .92, .8, .6, .15], 16, 14, "#948c7e", song=goc_re(7, 1.0, .08, .08), nut=.05)
 re_noi(k, .95, 2.2, 9, "#6e665a", 1.6)
 for i, (t_, R) in enumerate(DANG):
@@ -67,7 +67,7 @@ for i, (t_, R) in enumerate(DANG):
     with k.o("sang"):  # các chùm phát sáng lẫn trong tán lá thường
         tan(k, t_ + UP * .12, R * 1.03, LA_TRANG, 26, .8, ("#8ee8dc", "#e0fff4"), (0, 6, 0), 6, -.2, 1.6, xa=False)
         for e in ngon[::3]:
-            mui(k, e + dv(e - t_) * .5, .42, "#4fd8a4", "#a8ffd8", 2)
+            mui(k, e + dv(e - t_) * .5, .3, "#6c8c62", "#a3bf9c", 2)
     if i:
         q = P[7 + i % 3]
         Q = ong(k, "#7c7468", [q, q * .5 + t_ * .5 + UP * (.55 - .5 * (i % 2)), t_ - UP * .25], [.40, .27, .10], 8, 6, "#948c7e", nut=.06)

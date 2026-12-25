@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from nhe import *
 from kien_truc import tuong, cua_so, cua_di, may_lanh, mang_dien
 from thu_vien import _cau as bau
+from giam_tai import giam
 
 don_canh()
 mac_dinh(xam="son", trang="son", nau="dat-nung")
@@ -492,6 +493,7 @@ for sx in (1, -1):
 k.xong(ao=.6, dam=.6, tia=8, xa=1100)
 
 k = Khoi("banh-trang")  # bánh lưới dây thép, đệm chữ V bằng titan
+giam(k, sai=.003, be=.01)
 with k.tai(rz=TAU / 4):
     with k.chat("thep"):
         n = 30
@@ -499,7 +501,7 @@ with k.tai(rz=TAU / 4):
         with k.chi("gan"):
             for i in range(n):
                 for e in (1, -1):
-                    k.ong("#8b8d8c", [P((i + e * u * .9) * TAU / n, u) for u in (-1, -.5, 0, .5, 1)], .0045, 3)
+                    k.ong("#8b8d8c", [P((i + e * u * .9) * TAU / n, u) for u in (-1, 0, 1)], .0045, 3)
         with k.chi("xa"):
             k.tien("#6d7070", [(-.18, .38), (-.1, .44), (.1, .44), (.18, .38)], 16, dau=False)
         k.tien("#4e5253", [(-.16, .385), (-.09, .425), (.09, .425), (.16, .385)], 30, dau=False)
@@ -511,7 +513,7 @@ with k.tai(rz=TAU / 4):
             for i in range(10):  # lỗ giảm nặng trên đĩa vành
                 a = i * TAU / 10
                 with k.tai(math.cos(a) * .23, s * .062, math.sin(a) * .23, rz=0):
-                    k.tru("#2b2d2e", 0, 0, 0, .032, .032, .02, 8)
+                    k.tien("#2b2d2e", [(-.01, .032), (.01, .032)], 6)
     with k.chat("son"):
         k.tien("#6d7072", [(-.17, 0), (-.17, .06), (-.15, .09), (.15, .09), (.17, .06), (.17, 0)], 18)
         for s in (1, -1):

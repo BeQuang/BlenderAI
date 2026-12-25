@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import con_vat
 from con_vat import *
 from thu_vien import _cau
+from giam_tai import giam
 
 don_canh()
 mac_dinh(nau="da", be="hat", xam="da", trang="hat", do="dat-nung", tim="dat-nung", vang="dat-nung", xanh_la="la-xanh")
@@ -78,15 +79,22 @@ with k.o("mau"), k.chat("dat-nung", co=.4):
         P, F = cau_min(66 if muc > 3 else 44)
         g = np.sin(P[:, 0] * 13 + 2.6 * np.sin(P[:, 2] * 7 + r * 9) + 1.8 * np.sin(P[:, 1] * 9)) * np.cos(P[:, 2] * 5 + 2.2 * np.sin(P[:, 0] * 6))
         g = em(-.25, .3, np.abs(g) * 1.6 - .45)  # rãnh ngoằn ngoèo giữa các gờ
-        k.them(P * (.93 + .085 * g)[:, None] * (r, r * .8, r) + (x, r * .3, z), F, mau("#ffffff") * (.3 + .68 * g)[:, None])
-    for y, R, tx, tz in ((.62, .62, -.3, -.8), (.95, .85, -.3, -.8), (.4, .42, -.72, -.55)):  # bàn san hô xoè tầng
-        m = 26
-        vg = [(-.05 if y < .5 else .0, .1), (y * .7, .12), (y - .07, R * .62), (y - .02, R), (y + .025, R * 1.0), (y + .0, R * .7), (y - .03, 0)]
-        V = np.array([(tx + math.cos(a) * r * w, yy + .05 * math.sin(a * 5) * (r / R) ** 2, tz + math.sin(a) * r * w) for yy, r in vg for a in np.arange(m) * TAU / m for w in [1 + .07 * math.sin(a * 7 + y * 9) * (r > .2) + .03 * math.sin(a * 13)]])
+        k.them(P * (.93 + .085 * g)[:, None] * (r, r * .8, r) + (x, r * .3, z), F, mau("#ffffff") * (.16 + .8 * g)[:, None])
+    for y, R, tx, tz in ((.62, .62, -.3, -.8), (.95, .85, -.3, -.8), (.4, .42, -.72, -.55)):  # bàn san hô: cuống loe thành phễu, mặt gân toả, mép tua nhợt
+        m = 44
+        vg = [(-.05 if y < .5 else .0, .17, .35), (y * .6, .13, .45), (y - .16, R * .3, .5), (y - .08, R * .66, .55), (y - .035, R * .95, .7), (y - .012, R, 1.05), (y + .02, R * .97, 1.0), (y + .012, R * .74, .72), (y - .01, R * .4, .55), (y - .03, 0, .45)]
+        V, C = [], []
+        for yy, r, sg in vg:
+            for j in range(m):
+                a = j * TAU / m
+                e = (r / R) ** 2 if r > .2 else 0
+                w = 1 + (.07 * math.sin(a * 3 + y * 9) + .035 * math.sin(a * 7 + 1) + .05 * (j % 2)) * e
+                V.append((tx + math.cos(a) * r * w, yy + (.045 * math.sin(a * 2 + y * 5) + .012 * (j % 2)) * e, tz + math.sin(a) * r * w))
+                C.append(mau("#ffffff") * sg * (1 if j % 2 else .8))
         F = [[i * m + j, i * m + m + j, i * m + m + (j + 1) % m, i * m + (j + 1) % m] for i in range(len(vg) - 1) for j in range(m)]
-        k.them(V, F, tron("#a5a5a5", "#ffffff", np.repeat([0, .1, .3, 1, 1, .5, .4], m)))
+        k.them(V, F, np.array(C))
 k.mau_san = {"mau": "#a88f5c"}
-nhe_xong(k, dam=.4, tia=16)
+nhe_xong(k, dam=.6, ao=.3, tia=16, goc_nhon=85)
 
 k = Khoi("san-ho-3")  # san hô ống và quạt biển
 r_ = np.random.default_rng(6)
@@ -320,6 +328,7 @@ class Khoi_tam:  # để mượn hoa() lấy lưới mà chưa ghi vào mô hìn
 
 
 k = Khoi("long-cung")  # Long Cung 24 x 14 m trên bệ đá, mặt tiền +z
+giam(k, sai=.009, be=.12, chia=2.5)
 with k.chat("da", co=1.5):
     for i in range(3):
         w, d = 27 - i * 1.6, 17 - i * 1.6
@@ -424,22 +433,35 @@ for s, rx in ((1, -.12), (-1, -1.05)):
                 D.append(t)
         V, D = np.array(V) - (0, s * .16, 0), np.array(D)
         F = [[i * m + j, i * m + j + 1, i * m + m + j + 1, i * m + m + j] for i in range(nb - 1) for j in range(m - 1)]
-        V2 = V - (0, s * .035, 0) - np.c_[0 * D, 0 * D, .02 * D]
+        V2 = V - (0, s * .06, 0) - np.c_[0 * D, 0 * D, .02 * D]
         vong_ = np.sin(D * 40) * .08
         with k.chat("men"):
-            k.them(V, [f[::-1] for f in F] if s > 0 else F, tron("#d9c9bb", "#efe6da", D) * loang(V, .3, .06)[:, None])
+            k.them(V, [f[::-1] for f in F] if s > 0 else F, (tron("#cbb09c", "#e6dccb", np.clip(D * 1.5, 0, 1)) * (1 - .22 * np.exp(-((D - .5) / .13) ** 2 - (V[:, 0] / .2) ** 2))[:, None]) * loang(V, .3, .08)[:, None])
         with k.chat("da", co=.5):
             k.them(V2, F if s > 0 else [f[::-1] for f in F], tron("#8b7f6a", "#a89b80", D) * ((1 + vong_) * loang(V, .25, .22, .05))[:, None])
             e = [(nb - 1) * m + j for j in range(m)]
             W = np.r_[V[e], V2[e]]
             F = [[j, j + 1, m + j + 1, m + j] for j in range(m - 1)]
             k.them(W, F if s < 0 else [f[::-1] for f in F], "#cfc3ab")
-with k.chat("da-nguoi"):  # áo trai gợn sóng theo nếp vỏ
-    for r0, y0, c in ((.9, .2, "#4c5a52"), (.76, .17, "#6b5862")):
-        P = [(math.sin(q) * .78 * r0, y0 + .035 * math.cos(q * 11.2) + .008 * math.sin(q * 24), -.5 + math.cos(q) * 1.1 * r0) for q in A[2:-2]]
-        k.ong(c, P, [.034 + .008 * math.sin(i * .7) for i in range(len(P))], 7, c2=c, det=.6)
-    k.nan([((0, .1, .0), (.46, .1, .4), 0, "#a98288"), ((0, .12, -.2), (.3, .12, .25), 0, "#b8959a")], .05, 4, .4)
-nhe_xong(k, dam=.3, tia=16)
+with k.chat("da-nguoi"):  # áo trai: một tấm thịt liền phủ lòng vỏ, viền gợn sóng, đốm lam trên nền nâu tím
+    B, T = np.linspace(-1.36, 1.36, 61), np.linspace(0, 1, 8)
+    V, C = [], []
+    for t in T:
+        r = .42 + .5 * t
+        for q in B:
+            nep = math.cos(q * 11.2)
+            song_ = .055 * t * nep + .022 * t * t * math.sin(q * 31) + .05 * math.sin(math.pi * t)
+            V.append((math.sin(q) * .8 * r * (1 + .05 * nep * t), .15 + .07 * t + song_, -.5 + math.cos(q) * 1.12 * r * (1 + .05 * nep * t)))
+            dom = max(0, math.sin(q * 23 + t * 9) * math.sin(t * 17 + q * 5)) * (t > .2)
+            C.append(tron(tron("#8a6670", "#4f5560", t), "#4f8f96", min(1, dom * 1.1)) * (1.25 if t > .95 else 1))
+    m2 = len(B)
+    F = [[a * m2 + b, a * m2 + m2 + b, a * m2 + m2 + b + 1, a * m2 + b + 1] for a in range(7) for b in range(m2 - 1)]
+    V = np.array(V)
+    k.them(V, F, np.array(C)).them(V - (0, .012, 0), [f[::-1] for f in F], np.array(C) * .6)
+    k.nan([((0, .1, .0), (.4, .13, .36), 0, "#a07f82"), ((0, .13, -.22), (.27, .13, .24), 0, "#b0949a"), ((.2, .15, .1), (.14, .1, .2), .3, "#94757c"), ((-.2, .15, .1), (.14, .1, .2), -.3, "#94757c")], .045, 3, .3)
+for V in k.V:  # vỏ dày hơn trước: co nhẹ về đúng cỡ bao cũ
+    V[:, 1:] *= (.96, .91)
+nhe_xong(k, dam=.6, ao=.35, tia=16, goc_nhon=80)
 
 k = Khoi("rua-bien")  # rùa biển dài 1,8 m, đầu về +z
 r_ = np.random.default_rng(17)
