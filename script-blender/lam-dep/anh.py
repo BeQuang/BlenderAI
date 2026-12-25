@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lang-mau"))
 import chat_lieu as cl  # noqa: E402
-from chat_lieu import N, X, Y, mau, muot, nen, nhieu, pha  # noqa: E402
+from chat_lieu import X, Y, mau, muot, nen, nhieu, pha  # noqa: E402
 
 RA = Path(__file__).resolve().parent / "anh"
 PHONG = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")

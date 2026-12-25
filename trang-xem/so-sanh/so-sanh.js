@@ -80,7 +80,8 @@ canh.add(dat);
 /* ----- Mô hình ----- */
 const nhom = { xe: new T.Group(), quan: new T.Group() }, daTai = {}, tt = { mau: 'xe', gio: 'ngay', goc: 'chung', hang: 'canh-dieu' };
 canh.add(nhom.xe, nhom.quan);
-const nap = new GLTFLoader(), anhNap = new T.TextureLoader();
+// Ảnh gói trong .glb đọc qua thẻ ảnh, vì có nơi chặn fetch tới blob:
+const nap = new GLTFLoader().register((p) => { p.textureLoader = new T.TextureLoader(p.options.manager); return { name: 'doc-anh' }; }), anhNap = new T.TextureLoader();
 const doc = async (p, bao) => {
   const r = await fetch(`mo-hinh/${p}.glb`);
   if (!r.ok) throw new Error(`${p}: ${r.status}`);

@@ -484,7 +484,6 @@ def tang_lau(q):
     # rèm và nền tối phía sau
     q.ho(b, 0, y + 1.0, T2, 4.6, 1.5, 2.9, "#b79f78", "-y")
     q.san("go", -2.3, y + .2, 2.3, y + 1.74, T2 + .01, GO)
-    P, T, N = [], [], []
     for s in (-1, 1):
         g = np.linspace(0, 1, 15)
         X = s * (.84 - .42 * g)

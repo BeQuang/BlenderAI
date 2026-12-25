@@ -1,7 +1,7 @@
 """Ô tô gia đình kiểu mới: thân cong thật, khe cửa thật, đèn có lòng, mâm nan, nội thất. Kiểu dáng tự nghĩ, không theo xe có thật."""
 import bpy
 import numpy as np
-from khoi_mem import (Gom, cat, cau, chuan, cong, da_giac, doi_xung, ep, giam, giao, gon, hop, hop_bo, hop_lai, huong, luoi, me_vien, nghieng, ong, que, tien, tru, vien)
+from khoi_mem import (Gom, cat, cau, chuan, cong, da_giac, doi_xung, ep, giam, giao, hop, hop_bo, hop_lai, huong, luoi, me_vien, nghieng, ong, tien, tru, vien)
 
 BANH = {"truoc": -1.33, "sau": 1.32}  # vị trí trục bánh theo chiều dài
 R_BANH, X_BANH, HOC = .335, .775, .385
@@ -112,7 +112,7 @@ def dung(tc=1.0):
     # đèn, lưới gió
     den_t = tach(lambda x, y, z: v(y < -1.45, da_giac(x, z, DEN_T, .022)))
     den_s = tach(lambda x, y, z: v(y > 1.55, giao(da_giac(x, z, DEN_S, .02), (1.79 + .55 * (z - .9) - y) * .85, .02)))
-    luoi_t = tach(lambda x, y, z: v(y < -1.6, da_giac(x, z, LUOI_T, .03)), .003)
+    tach(lambda x, y, z: v(y < -1.6, da_giac(x, z, LUOI_T, .03)), .003)
     tam("kinh-den", *den_t, 700, .02)
     tam("den-do", *den_s, 700, .012)
     thanh = tach(lambda x, y, z: v(y < -1.6, da_giac(x, z, [(-.4, .688), (.385, .688), (.375, .728), (-.4, .728)], .01)), .003)
