@@ -1212,18 +1212,6 @@ with k.chat("kim-loai"):
                 k.tru("#8b9092", 0, 0, 0, .014, .016, .02, 6)
 nhe_xong(k, tia=6)
 
-k = Khoi("quay-via-he")  # xe đẩy hàng rong có ô
-hop_nhe(k, "#d9a05a", 0, .75, 0, 1.6, .7, .8, day=True)
-for x in (-.6, .6):
-    k.vanh("#22252b", x, .3, .44, .26, .05, rx=math.pi / 2, canh=12, ngang=5)
-k.ong("#e9eef0", [(0, 1, 0), (0, 2.5, 0)], .03, 5)
-with k.o("mau"):
-    for i in range(10):
-        a, b = i * TAU / 10, (i + 1) * TAU / 10
-        k.them([(0, 2.75, 0), (math.sin(a) * 1.4, 2.25, math.cos(a) * 1.4), (math.sin(b) * 1.4, 2.25, math.cos(b) * 1.4)], [[0, 1, 2]], ("#ffffff", "#e6e6e6")[i % 2])
-for i in range(8):
-    k.cau(("#ff9a1f", "#8fce52", "#e8442e")[i % 3], -.6 + i * .17, 1.18, .1 * (-1) ** i, .12, muc=1)
-nhe_xong(k, tia=8)
 k = Khoi("cong-dien-tu")  # cổng đường đua, mục tiêu bay
 k.vanh("#ffffff", 0, 0, 0, 4, .22, rx=math.pi / 2, canh=28, ngang=6)
 k.xong(dam=0)

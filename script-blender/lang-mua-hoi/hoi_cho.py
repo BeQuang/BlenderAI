@@ -124,20 +124,6 @@ k = Khoi("vong-nem")
 k.vanh("#ffd23f", 0, 0, 0, .2, .025, canh=20, ngang=6)
 k.xong(dam=0, tia=1, dat=False)
 
-k = Khoi("xe-keo-bong")  # xe kẹo bông gòn
-k.hop(HONG, 0, .85, 0, 1.6, .8, .9); k.hop(KEM, 0, 1.28, 0, 1.75, .07, 1.02); k.tru("#c9ccd2", -.3, 1.42, 0, .42, .36, .22, 18)
-for s in (-1, 1):
-    k.vanh("#3a404c", s * .5, .38, .5, .34, .04, rx=math.pi / 2, canh=18, ngang=5).vanh("#3a404c", s * .5, .38, -.5, .34, .04, rx=math.pi / 2, canh=18, ngang=5)
-    k.ong(KEM, [(s * .75, 1.3, 0), (s * .75, 2.5, 0)], .035, 6)
-k.tien(HONG, [(2.45, 1.15), (2.55, 1.1), (3.0, .1)], 16)
-for i in range(5):
-    x = .25 + i * .13
-    k.ong(KEM, [(x, 1.3, .3 - i * .15), (x, 1.75, .3 - i * .15)], .012, 4); k.cau(("#f7a8c8", "#a8d8f7", "#fbe3a0")[i % 3], x, 1.95, .3 - i * .15, .17, .2, .17, 2)
-with k.o("sang"):
-    for i in range(12):
-        a = i * TAU / 12
-        k.cau(DEN[i % 5], 1.1 * math.cos(a), 2.42, 1.1 * math.sin(a), .06, .06, .06, 1)
-k.xong(dam=.2, tia=2)
 k = Khoi("xe-loa")  # xe loa dạo phố: xe tải chở sân khấu nhỏ, loa phóng thanh và dây đèn
 with k.o("mau"):
     vo(k, "#ffffff", [(1.2, 1.0, .5, 2.2), (1.5, 1.05, .45, 2.35), (2.5, 1.05, .45, 2.3), (2.95, .98, .5, 1.5), (3.05, .9, .5, 1.3)], 6, 24)

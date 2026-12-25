@@ -163,7 +163,11 @@ async function datHang() {
   danhDau();
   const cho = setTimeout(() => { $('cho').hidden = false; }, 250);
   try {
-    const [moi, cu] = await Promise.all([`thuong-hieu/${h.loai}/${h.ma}`, tt.cu && h.mo_hinh_goc].map((p) => p && nap.loadAsync(`mo-hinh/${p}.glb`)));
+    const [moi, cu] = await Promise.all([
+      nap.loadAsync(`mo-hinh/thuong-hieu/${h.loai}/${h.ma}.glb`),
+      // Mẫu gốc của các xe đã bỏ khỏi kho chỉ còn bản nhẹ, không đặt cạnh nữa.
+      tt.cu && nap.loadAsync(`mo-hinh/${h.mo_hinh_goc}.glb`).catch(() => null),
+    ]);
     if (n !== luot) return;
     don();
     nhom.add(sua(moi.scene));

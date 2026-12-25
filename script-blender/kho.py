@@ -157,6 +157,9 @@ def kiem_tra():
     loi += [f"Ghi hai lần: {p}" for p in sorted(set(ghi)) if ghi.count(p) > 1]
     loi += [f"Thiếu file: mo-hinh/{p}.glb" for p in ghi if p not in co]
     loi += [f"Thiếu file: file-blender/{p}.blend" for p in ghi if not (BLEND / f"{p}.blend").exists()]
+    for cu, moi in d.get("thay_the", {}).items():  # xe đời đầu đã thay bằng xe thương hiệu
+        loi += [f"Không có {moi} để thay cho {cu}"] * (moi not in co)
+        loi += [f"Thiếu file: mo-hinh-xa/{cu}.glb, chạy lang-mua-hoi/xe_hang.py"] * (not (XA / f"{cu}.glb").exists())
     for p in sorted(co):  # mẫu của hãng đọc lưới từ khuôn chung, khuôn đổi mà chưa ghép lại thì hỏng
         f = MO_HINH / f"{p}.glb"
         for b in json.loads(doc_dau(f)).get("buffers", []):

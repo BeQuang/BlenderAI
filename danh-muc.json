@@ -276,10 +276,7 @@
    "tau-thuyen/ghe-thuyen/thuyen",
    "dong-vat/vat-nuoi/trau",
    "dong-vat/vat-nuoi/trau-chan",
-   "dong-vat/vat-nuoi/vit",
-   "xe-co/xe-ban-hang/xe-banh-mi",
-   "xe-co/xe-may-xe-dap/xe-dap",
-   "xe-co/xe-may-xe-dap/xe-may"
+   "dong-vat/vat-nuoi/vit"
   ],
   "duoi-nuoc": [
    "dong-vat/duoi-nuoc/ca-voi",
@@ -364,7 +361,6 @@
    "vui-choi/hoi-cho/quay-nem",
    "do-vat/am-nhac-san-khau/san-khau-lo-to",
    "vui-choi/hoi-cho/vong-nem",
-   "xe-co/xe-ban-hang/xe-keo-bong",
    "xe-co/xe-ban-hang/xe-loa"
   ],
   "hoi-xuan": [
@@ -448,9 +444,6 @@
    "dong-vat/linh-vat/rong-duoi",
    "dong-vat/linh-vat/rong-than-1",
    "dong-vat/linh-vat/rong-than-2"
-  ],
-  "mui-tran": [
-   "xe-co/o-to/xe-mui-tran"
   ],
   "nghe-con": [
    "dong-vat/linh-vat/nghe-con"
@@ -561,8 +554,7 @@
   ],
   "pho-vui": [
    "vui-choi/gon-bida-bowling/ban-co",
-   "nha-cua/cua-hang/karaoke",
-   "xe-co/xe-ban-hang/xe-pho"
+   "nha-cua/cua-hang/karaoke"
   ],
   "su-kien": [
    "cay-coi/hoa-canh/bo-hoa",
@@ -613,7 +605,6 @@
    "nha-cua/nha-o/pho-c",
    "nha-cua/nha-o/pho-d",
    "nha-cua/nha-o/pho-e",
-   "xe-co/xe-ban-hang/quay-via-he",
    "do-vat/duong-pho/rao-chan",
    "nha-cua/dinh-chua/thap-rua",
    "nha-cua/dinh-chua/thap-sen",
@@ -852,14 +843,8 @@
    "tau-thuyen/ca-no-cuu-ho/moto-nuoc",
    "tau-thuyen/ghe-thuyen/thuyen-rong",
    "may-bay/may-bay/truc-thang",
-   "xe-co/xe-dich-vu/xe-buyt",
-   "xe-co/o-to/xe-con",
    "xe-co/xe-dich-vu/xe-cong-an",
-   "xe-co/o-to/xe-jeep",
    "xe-co/xe-may-xe-dap/xe-lam",
-   "xe-co/xe-dich-vu/xe-tai",
-   "xe-co/xe-may-xe-dap/xe-tay-ga",
-   "xe-co/o-to/xe-the-thao",
    "xe-co/xe-may-xe-dap/xich-lo"
   ],
   "lang-mau": [
@@ -1069,5 +1054,20 @@
    "thuong-hieu/khuon/do-ca-vien",
    "thuong-hieu/khuon/do-kem"
   ]
+ },
+ "thay_the": {
+  "xe-co/o-to/xe-con": "thuong-hieu/o-to-sang/cuu-dinh",
+  "xe-co/o-to/xe-mui-tran": "thuong-hieu/o-to-sang/bach-hac",
+  "xe-co/o-to/xe-jeep": "thuong-hieu/o-to-sang/kim-quy",
+  "xe-co/o-to/xe-the-thao": "thuong-hieu/o-to-sang/nguyet-anh",
+  "xe-co/xe-may-xe-dap/xe-tay-ga": "thuong-hieu/xe-may/chuon-kim",
+  "xe-co/xe-may-xe-dap/xe-may": "thuong-hieu/xe-may/ve-sau",
+  "xe-co/xe-may-xe-dap/xe-dap": "thuong-hieu/xe-may/thoi-dua",
+  "xe-co/xe-dich-vu/xe-buyt": "thuong-hieu/van-tai/do-ngang",
+  "xe-co/xe-dich-vu/xe-tai": "thuong-hieu/van-tai/oc-sen-bay",
+  "xe-co/xe-ban-hang/quay-via-he": "thuong-hieu/ca-phe/giot-dang",
+  "xe-co/xe-ban-hang/xe-keo-bong": "thuong-hieu/tra-sua/kem-canh-cut",
+  "xe-co/xe-ban-hang/xe-banh-mi": "thuong-hieu/an-nhanh/trong-choai",
+  "xe-co/xe-ban-hang/xe-pho": "thuong-hieu/pho-bun/pho-khoi-som"
  }
 }
