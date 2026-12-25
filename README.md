@@ -104,7 +104,7 @@ Folder `script-blender/lang-mua-hoi/` dựng các bộ mô hình cho [game Làng
 | `chat_lieu_them.py` | Vẽ các ảnh chất liệu trong `chat-lieu/` |
 | `kien_truc.py`, `con_vat.py`, `cay_that.py`, `xe_that.py`, `pho_that.py` | Bộ phận dùng lại: tường, cửa, lan can; thân thú và chim; cây; vỏ xe; biển hiệu |
 | `xe_hang.py` | Rút gọn xe thương hiệu thành xe trong game, thay 13 mẫu xe cũ |
-| `nhe_hang.py` | Bản nhẹ cho 100 mẫu thương hiệu, chạy lại sau `lam-dep/lam.py` |
+| `nhe_hang.py` | Bản nhẹ cho 100 mẫu thương hiệu và bộ Làng mẫu, chạy lại sau `lam-dep/lam.py` hoặc `lang-mau/dung.py`. Đặt biến `CHI="tên"` để chỉ làm vài mẫu |
 | `dong_goi.py` | Gói mọi mô hình của game thành một file: `python script-blender/lang-mua-hoi/dong_goi.py ../game-mua-le-hoi/src/assets/lang-mua-hoi.bin` |
 
 ### Chất liệu và bản nhẹ
