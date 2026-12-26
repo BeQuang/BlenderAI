@@ -19,8 +19,6 @@ button:focus-visible { outline-offset: -4px; }
 #hang button { display: flex; align-items: center; gap: 8px; }
 #hang i { width: 18px; height: 18px; flex: none; border-radius: 50%; border: 4px solid; }
 #so { margin: 0; padding: 4px 10px; border-radius: 8px; background: var(--cham-dam); color: #fff; font-weight: 400; font-size: 15px; }
-.nhan { position: fixed; left: 0; top: 0; padding: 5px 13px; border-radius: 6px; background: var(--men); color: var(--cham); pointer-events: none; will-change: transform; }
-#nhan-moi { background: var(--gach); color: #fff; }
 #cho { position: fixed; top: 40%; left: 50%; transform: translate(-50%, -50%); padding: 12px 20px; border-radius: 8px; background: var(--cham-dam); color: #fff; font-size: 18px; }
 #cho p { margin: 0; }
 [hidden] { display: none !important; }

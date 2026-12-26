@@ -37,33 +37,6 @@ def nhu(k, x, y, z, r, dai, chieu, c=KEM, c2=DA2, nghieng=0.0, canh=9):
 
 
 # Cửa hang: vòm đá rộng 15 m, miệng tối cao 6 m, dây leo, bảng gỗ và hai đèn bão.
-k = Khoi("mieng-hang")
-for i in range(11):
-    a = math.pi * i / 10
-    r = 5.7 + .5 * math.sin(i * 2.3)
-    tang_da(k, r * math.cos(a), .4 + 5.6 * math.sin(a), -1.2 + .5 * math.sin(i * 1.7), 2.5 + .5 * math.sin(i * 3.1), 2.2 + .4 * math.cos(i * 2.2), 3.0, hat=i)
-for i, (x, y, z, r) in enumerate(((-4.6, 3.2, -4.6, 4.4), (4.4, 3.4, -4.8, 4.6), (0, 7.4, -4.4, 4.2), (-8, 1, -3, 2.6), (8.2, .9, -3.2, 2.8), (0, 3, -7.6, 5.2))):
-    tang_da(k, x, y, z, r, r * .92, r, hat=20 + i, muc=3)
-k.them([(-4.4, 0, -1.7), (4.4, 0, -1.7), (4.4, 4.2, -1.7), (2.4, 5.9, -1.7), (-2.4, 5.9, -1.7), (-4.4, 4.2, -1.7)], [(0, 1, 2, 3, 4, 5)], "#0b0a10")
-for i in range(9):
-    x = -3.6 + i * .9
-    nhu(k, x, 5.7 - abs(x) * .33, .3 + .3 * math.sin(i * 2), .24 + .06 * (i % 3), .9 + .6 * abs(math.sin(i * 1.9)), -1)
-for i in range(12):
-    a = math.pi * (.12 + .76 * i / 11)
-    x, y = 6.4 * math.cos(a), 1.2 + 6.8 * math.sin(a)
-    tang_da(k, x, y, .2, .95, .36, .8, "#4f7f42", "#83b35a", 1, i)
-    if i % 2:
-        k.ong("#4f7f42", [(x * .82, y - .5, 1.5), (x * .8, y - 1.3, 1.75), (x * .82, y - 2.0 - .5 * math.sin(i), 1.7)], [.05, .045, .02], 5)
-for s in (-1, 1):
-    k.ong(GO, [(s * 4.6, 0, 2.6), (s * 4.6, 2.3, 2.6), (s * 4.1, 2.5, 2.6)], .07, 6)
-    k.tru(SAT, s * 4.1, 2.38, 2.6, .05, .16, .12, 8).tru(SAT, s * 4.1, 1.94, 2.6, .15, .15, .05, 8)
-    with k.o("sang"):
-        k.tru("#e8791f", s * 4.1, 2.15, 2.6, .12, .12, .34, 8)
-k.hop(GO, 6.6, .75, 2.6, .14, 1.5, .14); k.hop(GO2, 6.6, 1.5, 2.68, 2.1, .8, .1)
-for i in range(3):
-    k.hop("#5a3a20", 6.6, 1.68 - i * .19, 2.74, 1.5 - i * .3, .06, .03)
-k.xong(dam=.35, tia=2)
-
 def vay_quat(k, R, T, c, c2, gon=.05, hang=4, rach=.06, hat_=2):
     """Vây xoè: màng mỏng gợn theo tia, từ đường gốc R ra mép T, mép rách nhẹ."""
     r_ = np.random.default_rng(hat_)
