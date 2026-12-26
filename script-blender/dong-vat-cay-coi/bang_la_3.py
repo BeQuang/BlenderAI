@@ -92,26 +92,23 @@ def duong(x, y, goc, dai, n=14, cong=0.0, run=.05):
 
 # ===== TRE =====
 def tre(ru):
-    """Ít lá mà lá to, dài, chừa nhiều khe: nhìn xa ảnh thu nhỏ vẫn còn thấy từng lá nhọn chứ không bết thành mảng."""
-    t = To()
-    for lop in range(2):  # lớp sau tối, lớp trước sáng
-        s = (.72, 1.06)[lop]
-        P, A = duong(H / 2, H - 8, LEN + (lop - .5) * .1, H * .74, 16, .3 * (lop - .5), .03)
-        nhanh = [(P, A)]
-        for i in range(2 + lop * 2, 14, 4):
-            ben = 1 if (i // 2) % 2 == lop else -1
-            nhanh.append(duong(*P[i], A[i] + ben * g.uniform(.75, 1.05), H * .40 * (1 - i / 26) * g.uniform(.9, 1.1), 8, -ben * (.4 if not ru else -.6), .04))
+    """Nhánh tre rủ: cọng dài mảnh, lá hẹp như lưỡi lúa cùng xuôi về phía ngọn. Lá xuôi một chiều thì nhìn xa mới ra tre, xoè tròn là ra lá phong."""
+    t, r = To(), np.random.default_rng(71 + ru)
+    for lop in range(3):  # lớp sau tối, lớp trước sáng
+        s = (.62, .84, 1.08)[lop]
+        nhanh = [duong(H / 2 + (lop - 1) * 16, H - 8, LEN + (lop - 1) * .10, H * (.80 if ru else .72), 16, -(lop - 1) * .25, .02)]
+        for i in range(1 + lop, 13, 3):
+            ben = 1 if (i // 3 + lop) % 2 else -1
+            nhanh.append(duong(*nhanh[0][0][i], nhanh[0][1][i] + ben * r.uniform(.40, .70 if ru else .85), H * .44 * (1 - i / 24) * r.uniform(.85, 1.1), 8, -ben * .35, .03))
         for j, (p, a) in enumerate(nhanh):
-            t.canh(p, 10 if j == 0 else 6, pha("#8c8f45", "#a8a657"))
+            t.canh(p, 8 if j == 0 else 5, pha("#8c8f45", "#a8a657"))
         for j, (p, a) in enumerate(nhanh):
-            for i in range(4, len(p), 4):
-                cuoi = i >= len(p) - 2
-                for q in range(4 if cuoi else 2):  # chùm lá xoè như bàn tay ở mỗi mấu
-                    b = a[i] + (q - (1.5 if cuoi else .5)) * (g.uniform(.38, .55) if cuoi else 1.0) + g.normal(0, .12)
-                    if ru:
-                        b += .45 * math.copysign(1, math.cos(b)) * abs(math.cos(b))
-                    vang = g.random() < .05
-                    t.la(*p[i], b, g.uniform(210, 300), g.uniform(17, 22), (pha("#c9b45c", "#b89a4a") if vang else pha("#6f9233", "#b3bf56")) * s * g.uniform(.9, 1.1), .55, g.normal(0, .25), .9, 1.25)
+            for i in range(2 + lop % 2, len(p), 2 if j else 3):
+                cuoi = i >= len(p) - (2 if j else 3)
+                for q in ((-.30, 0, .30) if cuoi else (-.42, .42)):
+                    b = a[i] + q * r.uniform(.8, 1.25) + r.normal(0, .06)
+                    c = pha("#c9b45c", "#b89a4a", r.random()) if r.random() < .04 else pha("#668a30", "#b0bd58", r.random())
+                    t.la(*p[i], b, r.uniform(170, 245), r.uniform(12, 15), c * s * r.uniform(.9, 1.1), .5, -q * .5 + r.normal(0, .12), .9, 1.22)
     return t
 
 
@@ -410,8 +407,10 @@ def xong_o(t, ten):
 
 
 if __name__ == "__main__":
-    ds = [
-        ("tre", tre(False)), ("tre ru", tre(True)), ("phuong la", phuong_la()), ("phuong hoa", phuong_hoa()),
+    ds = [("tre", tre(False)), ("tre ru", tre(True))]
+    g = np.random.default_rng(32)
+    ds += [
+        ("phuong la", phuong_la()), ("phuong hoa", phuong_hoa()),
         ("da", canh_la("#3f6a2a", "#6f9438", 240, 62, 2, so=3, phu=6, nhon=.12, mu=.7)),
         ("xoai", canh_la("#3f6b2c", "#6c9040", 330, 38, 2, so=9, cum=True, phu=8, non=("#a8683c", .05), tu=.8, cong=.35)),
         ("bang lang", bang_lang()),

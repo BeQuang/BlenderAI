@@ -2,7 +2,7 @@
 
 Cành mọc bằng cách "đuổi theo ánh sáng": rải điểm trong khuôn tán, cành cứ thế vươn tới điểm gần nhất, nên dáng cành như thật.
 Lá là thẻ có cuống cắm vào đầu cành và gập rủ xuống, lấy hình từ chat-lieu/la-3-mau.png (vẽ bằng bang_la_3.py).
-Thử một cây: CHI="tre-gai" KHONG_BLEND=1 python cay_lon.py
+Thử một cây: CHI="tre-gai" TIA_THU=3 KHONG_BLEND=1 python cay_lon.py
 """
 import os
 import sys
@@ -17,6 +17,7 @@ bang_chat.CO_LA["la-3"] = "la-3-mau.png"
 TRE_1, TRE_2, PHUONG_LA, PHUONG_HOA, DA, XOAI, BL_HOA, BL_LA, GAO, TRAU, DUOC, NOT = range(12)
 CHUOI = [(0, .125, .5, .25), (.5, .125, 1, .25), (0, 0, .5, .125), (.5, 0, 1, .125)]  # nguyên, rách ít, rách nhiều, khô: u0 v0 u1 v1
 LON, TRE_DUA = "cay-coi/cay-lon", "cay-coi/tre-dua-chuoi"
+TIA_THU = int(os.environ.get("TIA_THU", 0))  # khi thử: TIA_THU=3 cho nhanh, bản cuối bỏ trống
 g = None
 
 
@@ -156,6 +157,8 @@ def xong3(k, ao=.6, dam=.6, che_la=.45, goc_nhon=80, **kw):
     cu = k._bong
 
     def bong(B, C, *a):
+        if TIA_THU:
+            a = (*a[:5], TIA_THU, *a[6:])
         C0 = C.copy()
         ra, n, che = cu(B, C, *a)
         for bat, so_v, f0, so_f, nhe, noi in k.D:
@@ -275,51 +278,50 @@ def huong_nut(P, cha):
 
 # ===== 1. TRE GAI =====
 def tre_gai():
+    """Khóm tre như đài phun nước: thân giữa đứng cao, thân ngoài cong vồng ra, ngọn nào cũng gục xuống, lá rủ thành rèm."""
     k = moi("tre-gai")
-    n, ngon, xa = 22, [], []
+    n, ngon, xa = 27, [], []
     for i in range(n):
-        q = math.sqrt((i + .5) / n)
+        q = math.sqrt((i + .3) / n)
         a = i * 2.39996 + g.normal(0, .15)
         d = np.array([math.cos(a), 0, math.sin(a)])
-        p0 = d * 1.0 * q + np.array([g.normal(0, .08), -.05, g.normal(0, .08)])
-        L, cong_ = g.uniform(8.6, 10.8) * (1.0 - .10 * q), g.uniform(.95, 1.5) * (.35 + .95 * q)
+        p0 = d * 1.05 * q + np.array([g.normal(0, .08), -.05, g.normal(0, .08)])
+        L = g.uniform(10.0, 11.0) * (1.08 - .33 * q * q) * (1 if i % 4 else .9)
         v = np.linspace(0, 1, 60)
-        th = .03 + .10 * q + cong_ * v ** 2.6 + .5 * q * np.maximum(0, v - .72) * 3  # góc ngả so với phương đứng
-        d2 = dv(d + np.array([math.cos(a + 1.6), 0, math.sin(a + 1.6)]) * g.normal(0, .3))
+        th = .02 + .07 * q + (.16 + .34 * q) * v ** 1.8 + g.uniform(1.25, 1.75) * np.maximum(0, (v - .55) / .45) ** 1.7  # góc ngả so với phương đứng
+        d2 = dv(d + np.array([math.cos(a + 1.6), 0, math.sin(a + 1.6)]) * g.normal(0, .35))
         S = p0 + np.r_[np.zeros((1, 3)), np.cumsum((d2 * np.sin(th)[:, None] + UP * np.cos(th)[:, None])[:-1] * L / 59, 0)]
         f = lambda s: np.stack([np.interp(s, v, S[:, j]) for j in range(3)], -1)
-        # thân: mỗi đốt hai vòng sát nhau, mấu phồng và có vành phấn trắng
-        ngoai = q > .52
-        dot = 12 if ngoai else 7
-        s = np.sort(np.r_[(np.arange(dot) + .0) / dot, (np.arange(1, dot)) / dot + .009, 1]) if ngoai else np.linspace(0, 1, dot + 1)
-        ban = g.uniform(.046, .058) * (1 - .80 * s ** 1.3) + .003
+        # thân: mỗi đốt hai vòng sát nhau, mấu phồng và có vành phấn trắng; phần khuất trong lá thì ít đốt
+        ngoai = q > .55
+        mau_dot = np.arange(1, 9) / 14 if ngoai else np.zeros(0)
+        s = np.sort(np.r_[0, mau_dot, mau_dot + .008, .68, .80, .91, 1]) if ngoai else np.linspace(0, 1, 7)
+        ban = g.uniform(.044, .056) * (1 - .84 * s ** 1.3) + .002
         c1 = mau(("#6d8a35", "#7f9a3e", "#94984a", "#5d7d33", "#a8a058")[i % 5])
         C = np.outer(1 - .10 * s, c1) + np.outer(s * .15, mau("#c2bd62"))
         if ngoai:
-            mau_ = np.zeros(len(s), bool)
-            mau_[1:-1:2] = True
-            ban[mau_] *= 1.20
-            C[mau_] = c1 * .55 + mau("#cfcfae") * .28
-            C[2:-1:2] = C[2:-1:2] * .72
+            m_ = np.isin(s, mau_dot)
+            ban[m_] *= 1.20
+            C[m_] = c1 * .55 + mau("#cfcfae") * .28
+            C[np.isin(s, mau_dot + .008)] *= .72
         ong_vong(k, f(s), ban, C, 5 if ngoai else 4, "son")
-        # cành nhỏ và lá: từ mấu toả ra, càng lên ngọn càng rậm và rủ
-        m = int(g.integers(40, 47))
-        s = np.r_[g.uniform(.30, 1, m - 5) ** .75, np.linspace(.93, 1, 5)]
+        # nhánh lá: từ mấu toả ngang rồi rủ, trên ngọn thì buông xuôi theo ngọn
+        m = 40
+        s = np.r_[g.uniform(.24, 1, m - 9) ** .8, np.linspace(.84, 1, 9)]
         goc, tt = f(s), dv(f(np.minimum(1, s + .02)) - f(s - .02))
-        ra = dv(ngau(m) * (1, .35, 1) + d * .7)
+        ra = dv(ngau(m) * (1, .2, 1) + d * 1.8)
         ra = dv(ra - tt * (ra * tt).sum(1, keepdims=True))
-        dai = (.75 + .75 * np.sin(np.pi * np.clip(s, 0, 1) ** 1.6) + .15) * g.uniform(.8, 1.15, m)
-        truc = dv(ra * (1.0 - .45 * s[:, None]) + tt * (.45 + .5 * s[:, None]) + UP * .1)
+        dai = (.95 + .5 * np.sin(np.pi * np.clip(s, 0, 1) ** 1.5)) * g.uniform(.8, 1.2, m)
+        truc = dv(ra * (1.0 - .35 * s[:, None]) + tt * (.25 + .7 * s[:, None]) + UP * .15)
         truc[-1] = tt[-1]
-        nh = np.arange(m) % 3 == 0
-        for j in np.nonzero(nh & (s < .8))[0]:
-            ong_vong(k, [goc[j], goc[j] + truc[j] * dai[j] * .45], [.012, .005], [c1, c1], 3, "son", xa=False, bit=False)
-        tam = np.array([goc[:, 0] * .55, goc[:, 1] - .5, goc[:, 2] * .55]).T
-        sang = np.clip(.62 + .28 * q + .22 * (s - .5) + g.normal(0, .09, m), .45, 1)
+        for j in np.nonzero((np.arange(m) % 4 == 0) & (s < .6))[0]:
+            ong_vong(k, [goc[j], goc[j] + truc[j] * dai[j] * .4], [.010, .004], [c1, c1], 3, "son", xa=False, bit=False)
+        tam = np.array([goc[:, 0] * .4, goc[:, 1] - 1.6, goc[:, 2] * .4]).T
+        sang = np.clip(.56 + .24 * q + .30 * (s - .4) + g.normal(0, .09, m), .45, 1)
         c = sang[:, None] * np.stack([1 + g.uniform(-.10, .06, m), np.ones(m), g.uniform(.75, 1, m)], 1)
-        the_la(k, goc, truc, UP * 1.0 + ra * .5 + ngau(m, .45), dai, dai * g.uniform(.75, .95, m), np.where(s > .7, TRE_2, g.integers(0, 2, m)), c, tam, g.uniform(.7, 1.3, m) + s * .5, tren=.15)
-        ngon += list(goc + truc * dai[:, None] * .35 - UP * .1)
-        xa.append((goc, truc, dai, c * mau("#a3b04c")))
+        the_la(k, goc, truc, UP * .8 + ra * .8 + ngau(m, .35), dai, dai * g.uniform(.6, .75, m), np.where(s > .55, TRE_2, g.integers(0, 2, m)), c, tam, g.uniform(1.1, 1.8, m), 2, tren=.25)
+        ngon += list(goc + truc * dai[:, None] * .3 - UP * .25)
+        xa.append((goc, dv(truc - UP * .5), dai, c * mau("#a3b04c")))
     for i in range(16):  # cành gai chằng chịt dưới gốc
         a, h = g.uniform(0, TAU), g.uniform(.3, 1.9)
         d = np.array([math.cos(a), 0, math.sin(a)])
@@ -328,11 +330,11 @@ def tre_gai():
         ong_vong(k, [p, p + d * .4 + e * .3 + UP * .15, p + d * .65 + e * .9 + UP * g.uniform(-.2, .3)], [.013, .009, .003], ["#8a8748"] * 3, 3, "son", xa=False, bit=False)
     for i in range(4):  # măng
         a = i * 1.7 + .6
-        with k.tai(math.cos(a) * 1.25, -.03, math.sin(a) * 1.25, rz=.08 * math.cos(a)), k.chat("tranh"):
+        with k.tai(math.cos(a) * 1.3, -.03, math.sin(a) * 1.3, rz=.08 * math.cos(a)), k.chat("tranh"):
             b = g.uniform(.45, 1.1)
             k.tien("#8a6f45", [(0, .07), (b * .35, .066), (b * .8, .03), (b, .005)], 6)
-    xa_tan(k, ngon, .5, "#38481a", "#7f9038", 800, 120)
-    gai_xa(k, *[np.concatenate(q) for q in zip(*xa)], .2, 420, .5)
+    xa_tan(k, ngon, .5, "#38481a", "#7f9038", 800, 130, det=(.9, 1.15, .9))
+    gai_xa(k, *[np.concatenate(q) for q in zip(*xa)], .16, 480, .5)
     return xong3(k, xa=2600)
 
 
