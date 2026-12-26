@@ -769,21 +769,23 @@ k = Khoi("trau")
 k.mau_san = {"long": "#6b625c"}
 trau_nuoc(k)
 hoan_tat(k, .8, .5, dat=False)
-k = Khoi("trau-chan")
-k.mau_san = {"long": "#6b625c"}
-chan_trau(k)
-hoan_tat(k, .4, .3, dat=False)
+for sau in (False, True):  # chân sau có khớp nhượng, gốc và chỗ chạm đất như chân trước
+    k = Khoi("trau-chan" + "-sau" * sau)
+    k.mau_san = {"long": "#6b625c"}
+    chan_trau(k, sau=sau)
+    hoan_tat(k, .4, .3, dat=False)
 
 k = Khoi("cho")
 k.mau_san = {"long": "#c8975c"}
 cho_ta(k)
 gian(k, 1.12, y=(.28, .925))
 hoan_tat(k, .4, .45, dat=False)
-k = Khoi("cho-chan")
-k.mau_san = {"long": "#c8975c"}
-chan_cho(k)
-gian(k, 1.18, 1.1)
-hoan_tat(k, .3, .3, dat=False)
+for sau in (False, True):
+    k = Khoi("cho-chan" + "-sau" * sau)
+    k.mau_san = {"long": "#c8975c"}
+    chan_cho(k, sau=sau)
+    gian(k, 1.18, 1.1)
+    hoan_tat(k, .3, .3, dat=False)
 
 k = Khoi("meo")
 k.mau_san = {"long": "#b39a7c"}

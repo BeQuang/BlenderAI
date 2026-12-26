@@ -1062,14 +1062,14 @@ with k.chat("son"):
         with k.tai(x, 0, 6.69):
             kinh_o(k, [(-1.75, -.9), (-.9, 0), (0, .9), (.9, 1.75)], .13, 2.82, "#33464e", "#6f8d99", ho=.01, le=.02)
 for x, s in ((-9, "GA ĐI"), (0, "SẢNH CHÍNH"), (9, "GA ĐẾN")):
-    chu(k, s, x, 3.33, 6.87, .3, "#f4f4ee", 2.9, o="den")
+    chu(k, s, x, 3.33, 6.87, .3, "#f4f4ee", 2.9, o="den", chat="kinh")
 with k.chat("son"):  # biển chính treo dưới diềm mái
     k.hop("#1f4f86", 0, 7.38, 8.12, 13.2, 1.06, .16, vat=.02)
     k.hop("#dfe3e2", 0, 7.38, 8.08, 13.4, 1.2, .1, vat=.02)
     for x in (-5.6, -1.9, 1.9, 5.6):
         que(k, THEP_, x, 8.1, 8.05, .06, .5, .06)
-chu(k, "CẢNG HÀNG KHÔNG", 0, 7.36, 8.21, .62, "#f7f7f2", 11.8, o="den")
-with k.chat("thep"):  # cột chữ Y đỡ mái chìa, dầm ống uốn theo mái
+chu(k, "CẢNG HÀNG KHÔNG", 0, 7.36, 8.21, .62, "#f7f7f2", 11.8, o="den", chat="kinh")
+with k.chat("son"):  # cột chữ Y thép sơn đỡ mái chìa, dầm ống uốn theo mái
     for x in (-15.2, -4.5, 4.5, 15.2):
         k.tien("#a9b0b2", [(.1, .3), (.18, .3), (.2, .19), (3.6, .16)], 8, dau=False, tam=(x, 7.7))
         for dx in (-1.7, 1.7):
@@ -1144,14 +1144,17 @@ with k.chat("son"):
             for y in (4.7, 7.4, 10.05) if i % 2 == 0 else (2.0, 4.7, 7.4, 10.05):
                 z = r8(y) * math.cos(P8)
                 for s in (1, -1):
-                    que(k, "#eae7de", s * .42, y, z + .05, .1, 1.75, .2), que(k, "#eae7de", 0, y + s * .85, z + .05, .94, .1, .22)
-                que(k, "#5b6467", 0, y + .15, z + .04, .74, .05, .06), que(k, "#5b6467", 0, y, z + .04, .05, 1.6, .06)
+                    with k.chi("gan"):
+                        que(k, "#eae7de", s * .42, y, z + .05, .1, 1.75, .2), que(k, "#eae7de", 0, y + s * .85, z + .05, .94, .1, .22)
+                with k.chi("gan"):
+                    que(k, "#5b6467", 0, y + .15, z + .04, .74, .05, .06), que(k, "#5b6467", 0, y, z + .04, .05, 1.6, .06)
     for i in range(16):  # chớp gió tầng máy
         with k.tai(ry=(i + .5) * TAU / 16):
             z = 3.0 * math.cos(math.pi / 16)
             if i % 2:
                 for j in range(5):
-                    que(k, "#6d7679", 0, 13.5 + j * .12, z + .02, .82, .07, .05, rx=.5)
+                    with k.chi("gan"):
+                        que(k, "#6d7679", 0, 13.5 + j * .12, z + .02, .82, .07, .05, rx=.5)
             # khung kính nghiêng
         with k.tai(ry=i * TAU / 16):
             k.ong("#e6e8e6", [(0, 14.92, 2.88), (0, 16.85, 3.5)], .055, 4)
@@ -1166,7 +1169,8 @@ with k.chat("son"):
         k.ong("#d8dad6" if y > 15.3 else "#aeb4b3", tron16(3.62, y), .032 if y > 15.3 else .02, 4)
     for i in range(32):
         with k.tai(ry=i * TAU / 32):
-            que(k, "#c4c9c7", 0, 14.92, 3.62 if i % 2 == 0 else 3.55, .04, 1.0, .04)
+            with k.chi("gan"):
+                que(k, "#c4c9c7", 0, 14.92, 3.62 if i % 2 == 0 else 3.55, .04, 1.0, .04)
     # máy móc trên mái
     k.hop("#c8cbc7", -1.5, 17.85, -.7, 1.5, .8, 1.1, vat=.03)
     k.hop("#dcdedb", 1.5, 17.8, -1.1, .9, .7, .5, vat=.03)
@@ -1211,7 +1215,7 @@ with k.o("den"), k.chat("kinh"):
         for x, y, z in ((0, 21.9, 0), (3.7, 17.5, 0), (-3.7, 17.5, 0), (0, 17.5, 3.7), (0, 17.5, -3.7)):  # đèn báo độ cao
             k.cau("#c8261c", x, y, z, .1, .1 if y > 20 else .14, .1, 1)
 cua_sau(k, 0, .36, -1.84, .95, 2.05, c="#8a9295", chat="son", canh="#5d696d", bac=None)
-nhe_xong(k, ao=1.2, xa=2600)
+nhe_xong(k, ao=1.2, xa=2400)
 k = Khoi("nha-chua-may-bay")  # vòm tôn sóng 18 x 14 m: sườn cong, tường hồi sau có cửa
 def vom(r, u):  # điểm trên cung, r: tỉ lệ bán kính
     a = u * math.pi

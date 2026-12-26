@@ -1,4 +1,4 @@
-"""Thú cưng đi theo người chơi: chó Vàng, mèo Mun, vịt Bầu, nghé con, khủng long con Rột. Mỗi con gồm thân, một chân và cái đuôi rời để game cử động.
+"""Thú cưng đi theo người chơi: chó Vàng, mèo Mun, vịt Bầu, nghé con, khủng long con Rột. Mỗi con gồm thân, chân trước, chân sau và cái đuôi rời để game cử động.
 
 Hình dựng bằng con_vat.py: cùng giải phẫu với chó, mèo, vịt ngoài làng, khác màu lông và dáng.
 
@@ -20,10 +20,11 @@ k = Khoi("thu-cho-than")
 cho_ta(k, V, LONG_CHO, o="goc", tai_cup=True, duoi=False, vai_z=.15, hong_z=-.27)
 gian(k, 1.1, y=(.265, .85))
 nhe_xong(k, dam=.3, tia=8, dat=False)
-k = Khoi("thu-cho-chan")
-chan_cho(k, V, KEM, o="goc", dai=.358, s=1.05)
-gian(k, 1.18, 1.1)
-nhe_xong(k, dam=.2, tia=4, dat=False)
+for sau in (False, True):
+    k = Khoi("thu-cho-chan" + "-sau" * sau)
+    chan_cho(k, V, KEM, o="goc", dai=.358, s=1.05, sau=sau)
+    gian(k, 1.18, 1.1)
+    nhe_xong(k, dam=.2, tia=4, dat=False)
 k = Khoi("thu-cho-duoi")
 with k.chat("long", co=.7):
     duoi_long(k, [(0, 0, .0), (0, .11, -.09), (0, .22, -.1), (0, .3, -.05), (0, .325, .02)], [.03, .037, .038, .032, .01], c=V, c2=KEM, n=80, dai=.055)
@@ -41,10 +42,11 @@ with k.tai(0, 0, -.02, s=1.24):
         k.cau("#c09a45", 0, .343, .234, .01, muc=2)
 gian(k, 1.12, 1.04, (.2, .67))
 nhe_xong(k, dam=.25, tia=8, dat=False)
-k = Khoi("thu-meo-chan")
-chan_cho(k, M, TR, o="goc", dai=.262, s=.78, tg=560)
-gian(k, 1.18, 1.15)
-nhe_xong(k, dam=0, dat=False)
+for sau in (False, True):
+    k = Khoi("thu-meo-chan" + "-sau" * sau)
+    chan_cho(k, M, TR, o="goc", dai=.262, s=.78, tg=560, sau=sau)
+    gian(k, 1.18, 1.15)
+    nhe_xong(k, dam=0, dat=False)
 k = Khoi("thu-meo-duoi")
 with k.chat("long", co=.4):
     duoi_long(k, [(0, 0, 0), (0, .06, -.12), (0, .2, -.2), (0, .33, -.17), (0, .425, -.06)], [.022, .027, .027, .025, .007], c=M, c2=M2, n=70, dai=.045)
@@ -79,9 +81,10 @@ N = "#7a6a5e"
 k = Khoi("thu-nghe-than")
 nghe_con(k, N)
 nhe_xong(k, dam=.3, tia=8, dat=False)
-k = Khoi("thu-nghe-chan")
-chan_trau(k, N, o="goc", dai=.48, s=.46, bung="#6b5b4f", tg=560)
-nhe_xong(k, dam=.2, tia=4, dat=False)
+for sau in (False, True):
+    k = Khoi("thu-nghe-chan" + "-sau" * sau)
+    chan_trau(k, N, o="goc", dai=.48, s=.46, bung="#6b5b4f", tg=560, sau=sau)
+    nhe_xong(k, dam=.2, tia=4, dat=False)
 k = Khoi("thu-nghe-duoi")
 with k.chat("long", co=.8):
     k.ong(N, [(0, .02, .02), (0, -.06, -.06), (0, -.2, -.1), (0, -.35, -.11)], [.032, .024, .016, .011], 8)

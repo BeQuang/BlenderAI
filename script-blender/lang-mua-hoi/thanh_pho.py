@@ -743,6 +743,8 @@ def lop(k, x0, x1, duoi, tren, xa, **kw):
 
 # ===== NHÀ THỜ =====
 k = Khoi("nha-tho")  # theo nhà thờ Đức Bà Sài Gòn: thân ba lòng, cánh ngang, cung thánh tròn, hai tháp chuông chóp kẽm
+# Tỉ lệ tháp theo số thật: gạch 36,6 m, tới chân thánh giá 57,6 m, tới đỉnh 60,5 m; ở đây cao 28,7 m nên gạch hết ở 17,4 m.
+giam(k, sai=.008)
 G, DT, NG, KEM = "#9e5b48", "#cfc5b0", "#8a4d3a", "#737d82"
 VI = (.2, .07, DT, "be-tong")
 KM = ("#3f6f8f", "#8f3f36", "#b98d3c", "#4d7a56", "#4a4f86")
@@ -756,13 +758,13 @@ def vet_gach(x, y, d):
 
 def kinh_mau(xs, yb, yt, z):
     """Kính ghép màu có đố chì."""
-    m = max(2, min(4, round((yt.max() - yb.min()) / 1.0)))
+    m = max(2, min(3, round((yt.max() - yb.min()) / 1.0)))
     with k.o("den"), k.chat("kinh"):
         for i in range(len(xs) - 1):
             for j in range(m):
                 p = lambda e, r: (xs[e], yb[e] + (yt[e] - yb[e]) * r / m, z)
                 k.them([p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1)], [[0, 1, 2, 3]], mau(KM[(i * 2 + j * 3 + min(i, len(xs) - 2 - i)) % 5]) * rgb.uniform(.5, .95))
-    with k.chat("son"):
+    with k.chat("kim-loai"):
         x, h = (xs[0] + xs[-1]) / 2, yt.max() - yb.min()
         thanh(k, "#3a3835", x, yb.min() + h / 2, z + .03, .06, h, .05)
         for j in range(1, m):
@@ -772,13 +774,13 @@ def kinh_mau(xs, yb, yt, z):
 def la_sach(xs, yb, yt, z):
     """Lá sách tháp chuông: nan nghiêng trước lòng tối."""
     x, w = (xs[0] + xs[-1]) / 2, xs[-1] - xs[0]
-    with k.chat("son"):
+    with k.chat("go-tron"):
         k.them([(q, y, z) for q, y in [*zip(xs, yt)] + [*zip(xs, yb)][::-1]], [list(range(2 * len(xs)))[::-1]], "#1f1e1c")
         y = yb[0] + .15
         while y < yt.max() - .1:
             ww = w if y < yt[0] else 2 * math.sqrt(max(.01, (w / 2) ** 2 - (y - yt[0]) ** 2))
-            tam(k, "#7a7468", x, y, z + .13, ww, .24, rx=-.7)
-            y += .27
+            tam(k, "#7a7468", x, y, z + .13, ww, .29, rx=-.7)
+            y += .33
 
 
 def cua_go(xs, yb, yt, z):
@@ -791,7 +793,7 @@ def cua_go(xs, yb, yt, z):
                 thanh(k, "#5d3e2a", x + s * w / 4, y + h * (j + .5) / 4, z + .03, w / 2 - .22, h / 4 - .14, .05)
         thanh(k, "#3a261b", x, y + h / 2, z + .04, .07, h, .07)
         thanh(k, "#3a261b", x, y + h, z + .05, w, .16, .1)
-    with k.chat("thep"):
+    with k.chat("go-tron"):
         for s in (1, -1):
             k.ong("#8b7a4e", [(x + s * .14, y + h * .42, z + .1), (x + s * .14, y + h * .52, z + .1)], .025, 5)
     kinh_mau(xs, np.full(len(xs), y + h + .08), np.maximum(yt, y + h + .09), z + .02)
@@ -827,6 +829,14 @@ def hoi_tuong(w, y, h, z=0.0, c=G):
             thanh(k, DT, s * w / 4, y + h / 2 + .08, z, math.hypot(w / 2, h) + .2, .2, .5, rz=-s * math.atan2(h, w / 2))
 
 
+def ap(k, c, x, y, z, w, h, d, mat=5):
+    """Khối ốp vào tường, bỏ mặt lưng. mat: 3 = trước và hai bên, 4 = thêm mặt dưới, 5 = thêm mặt trên."""
+    w, h, d = w / 2, h / 2, d / 2
+    P = np.array([(-w, -h, -d), (w, -h, -d), (w, h, -d), (-w, h, -d), (-w, -h, d), (w, -h, d), (w, h, d), (-w, h, d)]) + (x, y, z)
+    F = [[4, 5, 6, 7], [1, 2, 6, 5], [3, 0, 4, 7], [0, 1, 5, 4], [2, 3, 7, 6]][:mat]
+    k.them(np.concatenate([P[f] for f in F]), [[4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3] for i in range(mat)], c)
+
+
 def go_da(x, y, z, w, h, d):
     with k.chat("be-tong"):
         thanh(k, DT, x, y, z, w, h, d)
@@ -847,44 +857,44 @@ for s in (1, -1):
                 else:
                     mat_vom(k, W, .6, 6.4, [] if khuat else [CD(e * .85, .8, 2.2, 4.4) for e in (-1, 1)], G, "gach", vien=VI, nen=kinh_mau, o_xa="den", vet=vet_gach, oc=2.2, xa="#4b6374")
                 mat_vom(k, W, 6.4, 11.2, [] if khuat else [CD(e * .8, .85, 7.3, 9.4) for e in (-1, 1)], G, "gach", vien=VI, nen=kinh_mau, o_xa="den", vet=vet_gach, oc=2.2, xa="#4b6374")
-                mat_vom(k, W, 11.2, 17.6, [CD(e * .82, 1.15, 12.3, 15.2) for e in (-1, 1)], G, "gach", .4, vien=VI, nen=la_sach, vet=vet_gach, oc=2.2, xa="#4b4841")
+                mat_vom(k, W, 11.2, 16.9, [CD(e * .82, 1.15, 12.3, 15.2) for e in (-1, 1)], G, "gach", .4, vien=VI, nen=la_sach, vet=vet_gach, oc=2.2, xa="#4b4841")
                 with k.chat("gach"):
                     for e in (-1, 1):
-                        thanh(k, G, e * 1.98, 9.1, .06, .56, 17, .2)
+                        thanh(k, G, e * 1.98, 8.75, .06, .56, 16.3, .2)
                 with k.chi("gan"):
                     if not khuat:
                         go_da(0, 7.2, .1, 3.0, .14, .26)
                     go_da(0, 12.2, .1, 3.2, .16, .28)
                     for e in (-1, 1):  # đá góc
-                        for y in np.arange(12.6 if khuat else 1.6, 17, 2.0):
+                        for y in np.arange(12.6 if khuat else 1.6, 16.5, 2.4):
                             with k.chat("be-tong"):
-                                thanh(k, DT, e * 1.96, y, .09, .62, .16, .2)
+                                ap(k, DT, e * 1.96, y, .09, .62, .16, .2, 4)
                     for e in range(7):  # con sơn dưới gờ mái
                         with k.chat("be-tong"):
-                            thanh(k, DT, -1.8 + e * .6, 17.4, .16, .18, .3, .3)
+                            ap(k, DT, -1.8 + e * .6, 16.7, .16, .18, .3, .3, 4)
         with k.chat("be-tong"), k.chi("xa"):
-            for y, w, h in ((6.4, 4.8, .3), (11.2, 4.8, .3), (17.8, 5.04, .6)):
+            for y, w, h in ((6.4, 4.8, .3), (11.2, 4.8, .3), (17.1, 5.04, .6)):
                 hop_nhe(k, DT, 0, y, 0, w, h, w, tren=(1, 1))
         with k.chat("be-tong"), k.chi("gan"):
             for y in (6.4, 11.2):
                 vanh_mai(k, DT, 4.4, 4.4, [(0, y - .16, 0), (.2, y - .06, 0), (.24, y + .08, 0), (0, y + .2, 0)], n=2)
-            vanh_mai(k, DT, 4.4, 4.4, [(0, 17.5, 0), (.16, 17.6, 0), (.2, 17.8, 0), (.32, 17.86, 0), (.34, 18.05, 0), (-.1, 18.12, 0)], n=2)
+            vanh_mai(k, DT, 4.4, 4.4, [(0, 16.8, 0), (.16, 16.9, 0), (.2, 17.1, 0), (.32, 17.16, 0), (.34, 17.35, 0), (-.1, 17.42, 0)], n=2)
         with k.chat("kim-loai"):  # chóp kẽm
-            ho = [(.12, 18.05, 0), (.1, 18.2, 0), (-.32, 19.1, 0), (-.78, 21, 0), (-2.12, 27.2, 0)]
+            ho = [(.12, 17.35, 0), (.1, 17.5, 0), (-.32, 18.45, 0), (-.78, 20.4, 0), (-2.12, 26.95, 0)]
             vanh_mai(k, KEM, 4.4, 4.4, ho, n=5, vet=.18)
             with k.chi("gan"):
                 for m in range(4):
                     with k.tai(0, 0, 0, ry=m * math.pi / 2):
-                        k.ong("#8f999d", [(2.2 + o, y, 2.2 + o) for o, y, _ in ho], .07, 5)
+                        k.ong("#8f999d", [(2.2 + o, y, 2.2 + o) for o, y, _ in ho], .07, 4)
                         for e in (-.5, 0, .5):  # gờ ghép tấm kẽm
                             k.ong("#616b70", [(e * (2.2 + o), y, 2.21 + o) for o, y, _ in ho[1:]], .03, 3)
             for m in range(4):  # cửa trổ chân chóp
                 with k.tai(0, 0, 0, ry=m * math.pi / 2):
-                    k.hop("#7d868a", 0, 19.0, 1.78, 1.0, 1.5, .7, vat=.02)
-                    k.them([(-.66, 19.7, 2.2), (.66, 19.7, 2.2), (0, 20.65, 2.2), (0, 20.65, .8), (-.66, 19.7, 1.0), (.66, 19.7, 1.0)], [[0, 1, 2], [1, 5, 3, 2], [4, 0, 2, 3]], KEM)
-                    k.hop("#23272a", 0, 19.05, 2.13, .55, 1.0, .03, vat=.005)
-            k.tien("#5d666a", [(27, .16), (27.25, .2), (27.4, .08), (27.5, .06)], 8)
-            k.hop("#c9c6ba", 0, 28.05, 0, .13, 1.3, .13, vat=.02).hop("#c9c6ba", 0, 28.2, 0, .9, .13, .13, vat=.02)
+                    ap(k, "#7d868a", 0, 18.35, 1.78, 1.0, 1.5, .7, 3)
+                    k.them([(-.66, 19.05, 2.2), (.66, 19.05, 2.2), (0, 20.0, 2.2), (0, 20.0, .8), (-.66, 19.05, 1.0), (.66, 19.05, 1.0)], [[0, 1, 2], [1, 5, 3, 2], [4, 0, 2, 3]], KEM)
+                    tam(k, "#23272a", 0, 18.4, 2.14, .55, 1.0)
+            k.tien("#5d666a", [(26.75, .16), (26.95, .2), (27.1, .08), (27.2, .06)], 8)
+            k.hop("#c9c6ba", 0, 27.9, 0, .14, 1.6, .14, vat=.02).hop("#c9c6ba", 0, 28.1, 0, .92, .13, .13, vat=.02)
 with k.tai(0, 0, 11.05):  # mặt tiền giữa
     mat_vom(k, 4.9, .6, 5.5, [CD(0, 2.3, .6, 3.4)], G, "gach", .6, 10, vien=(.42, .14, DT, "be-tong"), nen=cua_go, vet=vet_gach, oc=2.2, xa="#4a3021")
     mat_vom(k, 4.9, 5.5, 7.3, [CD(-1.6 + i * .8, .5, 5.85, 6.65) for i in range(5)], G, "gach", .25, vien=(.1, .06, DT, "be-tong"), nen=kinh_mau, o_xa="den", vet=vet_gach, oc=2.2, xa="#4b6374")
@@ -894,21 +904,21 @@ with k.tai(0, 0, 11.05):  # mặt tiền giữa
     hoi_tuong(4.9, 11.8, 2.5)
     with k.chat("be-tong"):  # đồng hồ trên đầu hồi
         vong_det(k, DT, 0, 12.75, .07, .54, .7)
-    with k.o("den"), k.chat("son"):
+    with k.o("den"), k.chat("kinh"):
         a = np.linspace(0, TAU, 17)[:-1]
         k.them(np.c_[np.sin(a) * .56, 12.75 + np.cos(a) * .56, np.full(16, .05)], [list(range(16))[::-1]], "#d9d3c2")
-    with k.chat("son"), k.chi("gan"):
+    with k.chat("kim-loai"), k.chi("gan"):
         tam(k, "#23211f", 0, 12.93, .08, .05, .4)
         tam(k, "#23211f", .13, 12.75, .08, .28, .06)
     with k.chat("be-tong"):
         k.hop(DT, 0, 14.75, 0, .14, 1.0, .14, vat=.02).hop(DT, 0, 14.9, 0, .6, .14, .14, vat=.02)
-LOP = dict(cot=.8, c=NG, go=.07, reu=.3, vien="#7a4535")
+LOP = dict(cot=1.25, c=NG, go=.07, reu=.3, vien="#7a4535")
 for s in (1, -1):
     with k.tai(0, 0, 0, ry=s * math.pi / 2):  # +x ở đây là mặt hông; dọc nhà là lx = -s * z
         for z0, z1, n in ((7.3, -3.3, 3), (-7.9, -10.9, 1)):
             q = abs(z1 - z0)
             with k.tai(-s * (z0 + z1) / 2, 0, 6):  # lòng bên
-                mat_vom(k, q, .6, 6, [CD((i - (n - 1) / 2) * q / n, 1.35, 2.3, 4.3) for i in range(n)], G, "gach", .35, 8, vien=VI, nen=kinh_mau, o_xa="den", vet=vet_gach, oc=2.2, xa="#5a6d78")
+                mat_vom(k, q, .6, 6, [CD((i - (n - 1) / 2) * q / n, 1.35, 2.3, 4.3) for i in range(n)], G, "gach", .35, 6, vien=VI, nen=kinh_mau, o_xa="den", vet=vet_gach, oc=2.2, xa="#5a6d78")
                 with k.chat("be-tong"):
                     k.hop("#8f897d", 0, .95, .04, q, .7, .16, vat=.03, chia=5)
                     k.hop(DT, 0, 5.85, .1, q, .26, .36, vat=.03, chia=5)
@@ -928,7 +938,7 @@ for s in (1, -1):
             a, b = sorted((-s * z0, -s * z1))
             lop(k, a, b, (5.9, 6.4), (7.6, 3.55), "#955440", hang=4, **LOP)
         a, b = sorted((-s * 10.8, s * 11.1))
-        lop(k, a, b, (10.35, 4.0), (14.3, 0), "#955440", hang=5, **LOP)
+        lop(k, a, b, (10.35, 4.0), (14.3, 0), "#955440", hang=4, **LOP)
         with k.tai(s * 5.6, 0, 6.5):  # cánh ngang
             mat_vom(k, 4.6, .6, 10.5, [CD(0, 1.9, 2.6, 6.4)], G, "gach", .4, 10, vien=(.28, .1, DT, "be-tong"), nen=kinh_mau, o_xa="den", vet=vet_gach, oc=2.2, xa="#5a6d78")
             hoi_tuong(4.7, 10.5, 2.5)
@@ -977,7 +987,7 @@ for a, b in zip(g, g[1:]):  # cung thánh nhiều cạnh
                     C.append(mau(NG) * rgb.uniform(.75, 1.08))
         with k.chat("dat-nung"):
             k.them(V, [[r * 10 + i, r * 10 + i + 1, r * 10 + 6 + i, r * 10 + 5 + i] for r in range(7) for i in range(4)], np.array(C), nhe=([V[0], V[4], V[-1]], [[0, 1, 2]], [0, 4, 40]))
-nhe_xong(k, ao=2, xa=2500)
+nhe_xong(k, ao=2, xa=2400)
 
 # ===== CÔNG AN PHƯỜNG, BỆNH VIỆN =====
 def tru_so(ten, W, D, H, tang, cot, xem, c_bien, chu_bien, op, cua_xa="#36444a"):
@@ -1254,6 +1264,8 @@ nhe_xong(k)
 
 # ===== THÁP RÙA, TƯỢNG, ĐÀI PHUN NƯỚC, BÙNG BINH =====
 k = Khoi("thap-rua")  # ba tầng cửa vòm nhọn, tầng ba có cửa tròn, trên cùng là vọng lâu; vôi xám ố rêu
+# Mặt bằng bốn tầng theo số thật 6,28 x 4,54; 4,8 x 3,64; 2,97 x 1,9; 2 x 2 m, thu theo chiều cao 8,1 / 8,8 m.
+giam(k, sai=.006)
 VR, REU = "#a9a89c", mau("#4f5b3c") / mau("#a9a89c")
 SAM = mau("#3c3f3a") / mau("#a9a89c")
 
@@ -1285,21 +1297,21 @@ with k.chat("da"):
             w = TAU * r_ / n
             with k.chi("gan"):
                 k.hop(("#7d786c", "#6d6a60", "#8a8475", "#66685a")[rgb.integers(4)], math.sin(q) * r_, y + rgb.uniform(-.03, .05), math.cos(q) * r_, w * rgb.uniform(.8, 1.02), rgb.uniform(.34, .44), .42, ry=q, rx=-.3 + rgb.uniform(-.1, .1), rz=rgb.uniform(-.1, .1), vat=.07)
-    for w, d, y, h in ((5.3, 4.3, .36, .2), (4.95, 3.95, .53, .2)):
+    for w, d, y, h in ((6.3, 4.7, .36, .2), (6.04, 4.44, .53, .2)):
         k.hop("#8b8678", 0, y, 0, w, h, d, vat=.03, chia=4)
-TANG = ((.62, 2.74, 4.6, 3.6, .84, 1.32, 1.0), (3.0, 4.86, 3.6, 2.75, .62, 1.02, .85), (5.12, 6.5, 2.4, 1.75, .5, .8, .6), (6.74, 7.5, 1.35, 1.35, .5, .8, .28))
+TANG = ((.62, 2.74, 5.78, 4.18, .95, 1.68, .98), (3.0, 4.86, 4.42, 3.35, .72, 1.3, .84), (5.12, 6.5, 2.73, 1.75, .5, .8, .6), (6.74, 7.5, 1.84, 1.84, .5, .8, .28))
 for t, (y0, y1, w, d, cw, buoc, dung) in enumerate(TANG):
     for m in range(4):
         L, xa_ = ((w, d), (d, w))[m % 2]
         n = (3, 2)[m % 2] if t < 2 else 1
         lo = [((i - (n - 1) / 2) * buoc, cw, y0 + .02, y0 + dung, "nhon") for i in range(n)]
-        if t == 2 and m == 0:
-            lo = [(0, .68, 0, y0 + .66, "nguyet")]
+        if t == 2:  # tầng ba chỉ mở một cửa tròn ở mặt đông
+            lo = [(0, .68, 0, y0 + .66, "nguyet")] if m == 0 else []
         with k.tai(0, 0, 0, ry=m * math.pi / 2), k.tai(0, 0, xa_ / 2):
-            mat_vom(k, L, y0, y1, lo, VR, "voi", (.34, .3, .24, .18)[t], 8, trong=True, vien=((.1, .08, .07, .05)[t], .035, "#a39e8e", "voi"), vet=vet_reu, oc=.24, xa="#35352f", o_xa="den", sang_xa=np.array([1.2, 1.42, 1.6]))
+            mat_vom(k, L, y0, y1, lo, VR, "voi", (.34, .3, .24, .18)[t], 8, trong=True, vien=((.1, .08, .07, .05)[t], .035, "#a39e8e", "voi"), vet=vet_reu, oc=.42, xa="#35352f", o_xa="den", sang_xa=np.array([1.2, 1.42, 1.6]))
             with k.chat("voi"):
                 for e in (1, -1):  # trụ góc
-                    k.hop("#a9a494", e * (L / 2 - .1), (y0 + y1) / 2, .01, .26 - t * .03, y1 - y0, .09, vat=.012, chia=5)
+                    k.hop("#a9a494", e * (L / 2 - .1), (y0 + y1) / 2, .01, .26 - t * .03, y1 - y0, .09, vat=.012)
                 with k.chi("gan"):
                     thanh(k, "#8f8b7c", 0, y1 - .24, .02, L, .05, .07)
     with k.chat("voi"):
@@ -1311,21 +1323,24 @@ for t, (y0, y1, w, d, cw, buoc, dung) in enumerate(TANG):
             vao = -(w - TANG[t + 1][2]) / 2 - .06
             vanh_mai(k, "#8d897b", w, d, [(0, y1 - .16, 0), (.09, y1 - .13, 0), (.1, y1 - .04, 0), (.2, y1, .3), (.32, y1 + .03, 1), (.33, y1 + .1, 1), (.18, y1 + .15, .55), (0, y1 + .22, .1), (vao, y1 + .27, 0)], .2, 11, vet=.45)
         else:
-            vanh_mai(k, "#858174", w, d, [(0, y1 - .1, 0), (.1, y1 - .06, .1), (.26, y1 - .02, 1), (.27, y1 + .05, 1), (.05, y1 + .14, .5), (-.25, y1 + .32, .1), (-.5, y1 + .55, 0), (-.62, y1 + .66, 0)], .22, 11, vet=.45)
-            k.tien("#8d897b", [(8.08, .1), (8.16, .13), (8.2, .07), (8.28, .09), (8.36, .05), (8.42, .01)], 8)
+            vanh_mai(k, "#858174", w, d, [(0, y1 - .1, 0), (.1, y1 - .06, .1), (.26, y1 - .02, 1), (.27, y1 + .05, 1), (.05, y1 + .14, .5), (-.35, y1 + .3, .1), (-.7, y1 + .5, 0), (-.9, y1 + .58, 0)], .22, 11, vet=.45)
+            with k.tai(0, 8.25, 0, rx=math.pi / 2):  # mặt nguyệt trên bờ nóc, hai rồng chầu
+                k.tien("#8d897b", [(-.04, .01), (-.04, .17), (.04, .17), (.04, .01)], 10)
+            for e in (1, -1):
+                k.ong("#8d897b", [(e * .95, 8.0, 0), (e * .72, 8.02, 0), (e * .52, 8.16, 0), (e * .36, 8.08, 0), (e * .26, 8.24, 0)], [.02, .05, .06, .055, .03], 5)
         with k.chi("gan"):  # đầu đao nhỏ
             for sx in (1, -1):
                 for sz in (1, -1):
                     r_ = .3 if t < 3 else .24
                     y = y1 + (.26 if t < 3 else .22)
                     k.ong("#8d897b", [(sx * (w / 2 + r_ - .12), y - .06, sz * (d / 2 + r_ - .12)), (sx * (w / 2 + r_), y, sz * (d / 2 + r_)), (sx * (w / 2 + r_ + .05), y + .1, sz * (d / 2 + r_ + .05))], [.05, .04, .012], 5)
-for x, z, r_, n in ((3.35, 1.6, .55, 90), (-3.3, -1.7, .6, 90), (-3.0, 2.3, .4, 60), (2.6, -2.9, .45, 60), (.4, 3.35, .28, 36)):
+for x, z, r_, n in ((3.75, .9, .42, 60), (-3.7, -1.0, .45, 70), (-2.6, 2.85, .4, 50), (2.3, -3.1, .42, 50), (.4, 3.4, .3, 30)):
     tan_la(k, x, .3 + r_ * .6, z, r_, r_ * .85, r_ * .9, n, .24, "#33482a", "#5f7a40")
 with k.chat("la-xanh"), k.chi("gan"):
     for i in range(130):  # cỏ mọc rìa kè và chân tháp
-        q, r_ = rgb.uniform(0, TAU), rgb.uniform(3.3, 4.35)
+        q, r_ = rgb.uniform(0, TAU), rgb.uniform(3.6, 4.35)
         k.la("#54632f", (math.sin(q) * r_, .3 - max(0, r_ - 3.8) * .45, math.cos(q) * r_), (rgb.uniform(-.5, .5), 1, rgb.uniform(-.5, .5)), rgb.uniform(.15, .32), .035, "#8c8f52", .4, dot=2)
-nhe_xong(k, xa=2500)
+nhe_xong(k, xa=2400)
 
 k = Khoi("dai-phun")
 DAF = "#b3aa98"
@@ -1744,10 +1759,12 @@ for i, c in enumerate(("#b32d22", "#cf8f2a", "#a8386a", "#3f7f95", "#6f8f3f", "#
 nhe_xong(k, dam=.2, tia=6)
 
 # ===== CHÙA CẦU =====
-k = Khoi("chua-cau")  # cầu có mái: mố đá ba vòm rỗng, sàn ván cong, hai gian đầu mái thấp, miếu nhỏ bên hông
+k = Khoi("chua-cau")  # cầu có mái: hai mố đầu mỗi mố hai vòm, giữa năm nhịp kê trên bốn trụ, sàn ván cong, hai gian đầu mái thấp, miếu nhỏ bên hông
+giam(k, sai=.006)
 f = lambda x: .3 + 1.1 * np.sin(math.pi * (np.asarray(x, float) / 18 + .5))
 GO, GO2, VC = "#6b3a2a", "#4f2c21", "#c7b08c"
-VOM = [(-5.1, 3.1, -1.2, -.62, "tron", .85), (0, 3.7, -1.2, -.6, "tron", 1.25), (5.1, 3.1, -1.2, -.62, "tron", .85)]
+VOM = [(-1.0, 1.35, -1.2, -.5, "tron", .6), (.95, 1.25, -1.2, -.72, "tron", .5)]  # hai vòm của mố, tính từ giữa mố, phía lòng lạch trước
+TRU = (-2.82, -.94, .94, 2.82)
 
 
 def vet_da(x, y, d):
@@ -1760,16 +1777,65 @@ def vet_da(x, y, d):
 
 for s in (1, -1):
     with k.tai(0, 0, 0, ry=0 if s > 0 else math.pi), k.tai(0, 0, 2.6):
-        mat_vom(k, 18, -1.2, lambda x: f(x) - .16, VOM, "#a59a86", "da", 2.6, 12, vien=(.3, .07, "#8d8474", "da"), vet=vet_da, oc=.45, rong=True, sang_xa=np.array([.72, .82, .82]))
-        with k.chat("da"):
-            for x in (-2.55, 2.55):  # mũi rẽ nước
-                k.them([(x - .55, -1.2, 0), (x, -1.2, .5), (x + .55, -1.2, 0), (x - .55, -.1, 0), (x, -.1, .5), (x + .55, -.1, 0), (x, .3, 0)], [[0, 1, 4, 3], [1, 2, 5, 4], [3, 4, 6], [4, 5, 6]], "#8d8575")
+        for e in (1, -1):
+            with k.tai(e * 6.85, 0, 0):
+                mat_vom(k, 4.3, -1.2, lambda x, e=e: f(np.asarray(x) + e * 6.85) - .16, [(e * q[0], *q[1:]) for q in VOM], "#a59a86", "da", 2.6, 10, vien=(.2, .06, "#8d8474", "da"), vet=vet_da, oc=.7, rong=True, sang_xa=np.array([.72, .82, .82]))
         # dầm mép sàn và tay vịn đi theo độ cong
         X = np.linspace(-9, 9, 19)
         for x0, x1 in zip(X, X[1:]):
             y0, y1 = f(x0), f(x1)
             with k.chat("go-tron"):
                 thanh(k, GO2, (x0 + x1) / 2, (y0 + y1) / 2 - .1, .02, math.hypot(1, y1 - y0) + .02, .2, .16, rz=math.atan2(y1 - y0, x1 - x0))
+with k.chat("da"):
+    for x in TRU:  # bốn trụ giữa lạch, mũi rẽ nước hai đầu
+        h = float(f(x)) - .42
+        hop_nhe(k, "#93897a", x, (h - 1.2) / 2, 0, .5, h + 1.2, 4.7, tren=(1, 1))
+        hop_nhe(k, "#8d8575", x, h - .06, 0, .66, .16, 5.0, tren=(1, 1), day=True)
+        for s in (1, -1):
+            k.them([(x - s * .25, -1.2, s * 2.35), (x, -1.2, s * 2.68), (x + s * .25, -1.2, s * 2.35), (x - s * .25, h - .3, s * 2.35), (x, h - .3, s * 2.68), (x + s * .25, h - .3, s * 2.35)], [[0, 1, 4, 3], [1, 2, 5, 4], [3, 4, 5]], "#8d8575")
+    for s in (1, -1):  # mặt trong của mố
+        tam(k, "#8a806f", s * 4.7, -.16, 0, 5.2, 2.08, ry=-s * math.pi / 2)
+MOC = (-4.7, *TRU, 4.7)
+with k.chat("go-tron"):
+    for a, b in zip(MOC, MOC[1:]):  # dầm dọc kê trên trụ, mặt dưới sàn
+        ya, yb = float(f(a)), float(f(b))
+        with k.chi("gan"):
+            for z in (-2.3, -.8, .8, 2.3):
+                thanh(k, GO2, (a + b) / 2, (ya + yb) / 2 - .24, z, math.hypot(b - a, yb - ya), .28, .2, rz=math.atan2(yb - ya, b - a))
+        k.them([(a, ya - .04, 2.6), (a, ya - .04, -2.6), (b, yb - .04, -2.6), (b, yb - .04, 2.6)], [[0, 1, 2, 3]], "#33241b")
+
+
+def linh_thu(k, khi):
+    """Tượng gỗ ngồi chầu cao 1,1 m kể cả bệ, mặt nhìn +z. khi: khỉ, ngược lại là chó."""
+    c, c2 = ("#6e4a30", "#80583a") if khi else ("#74502f", "#5a3b25")
+    with k.chat("da"):
+        k.hop("#8d8577", 0, .11, 0, .5, .22, .62, vat=.02)
+    with k.chat("go-tron"):
+        with k.chi("xa"):
+            k.tien(c, [(.2, .2), (.55, .17), (.82, .1), (.95, .13), (1.1, .04)], 5)
+        with k.chi("gan"):
+            than = [((0, .42, -.1), (.17, .2, .19), 0, c), ((0, .64, -.02), (.14, .22, .13), 0, c)]
+            if khi:
+                than += [((0, .93, .04), (.115, .125, .115), 0, c), ((0, .895, .13), (.07, .06, .07), 0, c2), ((0, .97, .125), (.075, .03, .04), 0, c2)]
+                for s in (1, -1):
+                    than += [((s * .12, .945, .03), (.03, .045, .02), 0, c2), ((s * .15, .43, .1), (.065, .075, .17), 0, c), ((s * .15, .32, .22), (.05, .14, .055), 0, c), ((s * .15, .245, .27), (.05, .03, .09), 0, c2),
+                             ((s * .165, .66, .04), (.05, .14, .06), 0, c), ((s * .16, .55, .16), (.042, .05, .12), 0, c), ((s * .14, .52, .26), (.045, .035, .05), 0, c2)]
+            else:
+                than += [((0, .78, .05), (.095, .13, .1), 0, c), ((0, .94, .08), (.105, .1, .115), 0, c), ((0, .905, .2), (.055, .05, .1), 0, c2)]
+                for s in (1, -1):
+                    than += [((s * .085, 1.02, .04), (.032, .075, .025), 0, c2), ((s * .15, .36, -.02), (.07, .13, .16), 0, c), ((s * .16, .25, .12), (.045, .035, .12), 0, c),
+                             ((s * .085, .55, .13), (.05, .14, .06), 0, c), ((s * .085, .36, .16), (.042, .15, .045), 0, c), ((s * .085, .25, .2), (.05, .032, .08), 0, c2)]
+            k.nan(than, luoi=.022, muot=3, giu=.085)
+            duoi = [(0, .27, -.26), (.12, .27, -.27), (.22, .3, -.14), (.24, .3, 0)] if khi else [(0, .3, -.26), (.03, .45, -.32), (.02, .6, -.27), (-.02, .66, -.18)]
+            k.ong(c, duoi, [.035, .035, .03, .02], 5)
+            for s in (1, -1):  # mắt
+                k.cau("#1b1411", s * (.042 if khi else .055), .94 if khi else .965, .165 if khi else .172, .014, muc=1)
+
+
+for s in (1, -1):  # đầu đông đôi khỉ, đầu tây đôi chó, ngồi hai bên lối vào
+    for z in (1.93, -1.93):
+        with k.tai(s * 7.55, float(f(7.55)) - .02, z, ry=s * math.pi / 2):
+            linh_thu(k, s > 0)
 for s in (1, -1):  # đầu mố
     with k.tai(s * 9, 0, 0, ry=s * math.pi / 2), k.chat("da"):
         tam(k, "#978d7b", 0, -.46, 0, 5.2, 1.5)
@@ -1787,15 +1853,15 @@ for i, x in enumerate(COT):
     y0 = float(f(x))
     for s in (1, -1):
         yt = YM(x, 2.35) - .1
-        with k.chat("da"):
+        with k.chat("da"), k.chi("gan"):
             hop_nhe(k, "#8d8577", x, y0 + .06, s * 2.35, .4, .22, .4, tren=(.8, .8))
         with k.chat("go-tron"):
             with k.chi("gan"):
-                k.tien(GO, [(y0 + .14, .125), (y0 + 1.2, .14), (yt, .12)], 10, dau=False, tam=(x, s * 2.35))
+                k.tien(GO, [(y0 + .14, .125), (y0 + 1.2, .14), (yt, .12)], 8, dau=False, tam=(x, s * 2.35))
             with k.chi("xa"):
                 hop_nhe(k, GO, x, (y0 + yt) / 2, s * 2.35, .26, yt - y0 + .1, .26, tren=(1, 1))
             with k.chi("gan"):  # kẻ đỡ mái hiên
-                k.ong(GO2, [(x, yt - .75, s * 2.4), (x, yt - .4, s * 2.95), (x, YM(x, 3.5) - .1, s * 3.5)], [.06, .055, .04], 5)
+                k.ong(GO2, [(x, yt - .75, s * 2.4), (x, yt - .4, s * 2.95), (x, YM(x, 3.5) - .1, s * 3.5)], [.06, .055, .04], 4)
     with k.chat("go-tron"):  # vì nóc chồng rường
         yb = YM(x, 2.35) - .22
         yn = YM(x, 0)
@@ -1820,18 +1886,20 @@ for (a, b) in zip(COT, COT[1:]):  # lan can, ghế, xà dọc
                 thanh(k, GO2, x, YM(x, 2.35) - .3, s * 2.35, b - a, .2, .14)
             if s < 0 and abs(x) < 2.9:
                 continue  # gian giữa mở vào miếu
-            for h, t_, d_ in ((.2, .1, .1), (.72, .07, .08), (1.05, .1, .13)):
-                thanh(k, GO, x, ym + h, s * 2.35, L, t_, d_, rz=g)
+            with k.chi("gan"):
+                for h, t_, d_ in ((.2, .1, .1), (.72, .07, .08), (1.05, .1, .13)):
+                    thanh(k, GO, x, ym + h, s * 2.35, L, t_, d_, rz=g)
             with k.chi("xa"):
                 k.them([(x + e * L / 2, ym + e * (yb - ya) / 2 + h, s * 2.33) for e, h in ((-1, .2), (1, .2), (1, 1.05), (-1, 1.05))] * 2, [[0, 1, 2, 3], [7, 6, 5, 4]], "#5a3225")
             with k.chi("gan"):
                 thanh(k, "#74412e", x, ym + .46, s * 2.35, L, .46, .035, rz=g)
-                m = max(4, round(L / .2))
+                m = max(4, round(L / .28))
                 for j in range(m):
                     u = (j + .5) / m - .5
                     thanh(k, GO, x + u * L, ym + u * (yb - ya) + .88, s * 2.35, .04, .28, .04)
-            thanh(k, "#7b5a42", x, ym + .46, s * 1.95, L + .2, .06, .42, rz=g)  # ghế ván dọc cầu
-MN = dict(cot=.39, c="#7d6050", go=.065, reu=.6, vien="#a9a392", mep="#5a3b2a")
+            if abs(x) < 6.6:  # ghế ván dọc cầu, chừa gian đầu cho tượng
+                thanh(k, "#7b5a42", x, ym + .46, s * 1.95, L + .2, .06, .42, rz=g)
+MN = dict(cot=.56, c="#7d6050", go=.065, reu=.6, vien="#a9a392", mep="#5a3b2a")
 BO = "#aaa594"
 
 
@@ -1844,7 +1912,7 @@ def bo_noc(x0, x1, y, z=0.0, cong=.35, hai=(1, 1)):
         k.them(V, [[i * 8 + j, i * 8 + 8 + j, i * 8 + 9 + j, i * 8 + 1 + j] for i in range(10) for j in range(7)] + [list(range(8))[::-1], list(range(80, 88))], BO, lech=.05)
 
 
-for x0, x1, zz, yd, yn, h in ((-6.95, 6.95, 3.95, 4.55, 6.525, 9), (-9.55, -6.7, 3.85, 4.1, 6.025, 8), (6.7, 9.55, 3.85, 4.1, 6.025, 8)):
+for x0, x1, zz, yd, yn, h in ((-6.95, 6.95, 3.95, 4.55, 6.525, 8), (-9.55, -6.7, 3.85, 4.1, 6.025, 7), (6.7, 9.55, 3.85, 4.1, 6.025, 7)):
     for s in (1, -1):
         lop(k, x0, x1, (yd, s * zz), (yn, 0), "#755d4d", hang=h, **MN)
     ra = (x0, x1) if x1 - x0 > 5 else (x0,) if x0 < 0 else (x1,)
@@ -1882,7 +1950,7 @@ for q, ry, L, cua in (((0, z1), math.pi, 6, [(-1.7, .95, 0, 2.95, "nguyet"), (1.
                 thanh(k, "#7a3126", x + e * r_, y, z + .06, .05, 2 * r_ * math.sqrt(1 - e * e), .05)
     with k.tai(q[0], 0, q[1], ry=ry):
         b = 5.12 if L > 5 else (lambda x: 5.95 - np.abs(np.asarray(x)) * .55)
-        mat_vom(k, L, yn, b, cua, VC, "voi", .16, 14, vien=(.09, .05, "#7a3126", "go-tron"), nen=mat_cua, vet=lambda x, y, d: vet_gach(x, y - yn + .6, d - yn + .6), oc=.5, xa="#3a231c", sang_xa=np.array([1.35, 1.45, 1.5]))
+        mat_vom(k, L, yn, b, cua, VC, "voi", .16, 10, vien=(.09, .05, "#7a3126", "go-tron"), nen=mat_cua, vet=lambda x, y, d: vet_gach(x, y - yn + .6, d - yn + .6), oc=1.2, xa="#3a231c", sang_xa=np.array([1.35, 1.45, 1.5]))
         with k.chat("go-tron"):
             for e in (1, -1):
                 k.hop(GO, e * (L / 2 - .08), (yn + 5) / 2, .02, .18, 5.0 - yn, .12, vat=.02)
@@ -1902,7 +1970,7 @@ with k.tai(0, 0, z0 + .1):  # mặt miếu quay vào lòng cầu
 for a, b in (((4.9, -6.05), (6.2, -4.1)), ((4.98, -2.85), (6.2, -4.1))):
     lop(k, -3.45, 3.45, a, b, "#755d4d", hang=7 if a[1] < -4 else 4, **MN)
 bo_noc(-3.5, 3.5, 6.26, -4.1, .25)
-nhe_xong(k, ao=1.6, xa=2550)
+nhe_xong(k, ao=1.6, xa=2450)
 
 # ===== HỘI QUÁN =====
 k = Khoi("hoi-quan")
