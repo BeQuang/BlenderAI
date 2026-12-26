@@ -49,10 +49,10 @@ class Chim(Thu):
         C[1::3] *= .93
         k.them(V, F, C, uv=u * cv.bang_chat.CO_ANH["la-xanh"][0] * k.co_van)
 
-    def canh_xep(self, W, z0, hang, R, theo=None, lun=.02):
+    def canh_xep(self, W, z0, hang, R, theo=None, lun=.02, tl=1.0, lech=.08):
         """Cánh xếp áp sườn. W: (z, y tâm, nửa ngang, nửa cao) của mặt ngoài cánh, từ đuôi ra trước, có thể kéo quá thân.
 
-        hang như con_vat.canh_gap: u (m) lui từ z0 về sau, v (m) leo từ sườn lên lưng. R: bán kính đổi v ra góc."""
+        hang như con_vat.canh_gap: u (m) lui từ z0 về sau, v (m) leo từ sườn lên lưng. R: bán kính đổi v ra góc. tl: con nhỏ thì các lớp lông mỏng theo."""
         W = np.array(W, float)
         with self.k.chat("la-xanh"), self.k.theo(theo or hai_ben("canh")):
             for s in (1, -1):
@@ -60,13 +60,18 @@ class Chim(Thu):
                     yc, rx, ry = (np.interp(z0 - u, W[:, 0], W[:, i]) for i in (1, 2, 3))
                     g = min(1.46, v / R)
                     t = min(1, max(0, (g - .55) / .75))
-                    ra = .003 + ra * (1 - .75 * t) - .7 * lun * t
+                    ra = .003 * tl + ra * (1 - .75 * t) - .7 * lun * t
                     ra -= 1.7 * lun * min(1, max(0, 4 * lun - u) / (5 * lun)) ** 1.5 + .4 * lun * min(1, max(0, .15 - g) / .8)
                     return s * (rx + ra) * cos(g), y_(yc, ry, ra, g), z0 - u
                 y_ = lambda yc, ry, ra, g: yc + (ry + ra) * sin(g)
-                cv.canh_gap(self.k, m, hang)
+                for q in hang:
+                    q = dict(q)
+                    n, a, b, d, l, lop = q.pop("n"), np.array(q.pop("tu")), np.array(q.pop("den")), np.array(q.pop("huong"), float), q.pop("dai"), q.pop("lop", 0)
+                    for i in range(n):
+                        e = i / max(1, n - 1)
+                        cv.long_vu(self.k, m, a + (b - a) * e, d[0] + (d[1] - d[0]) * e, l[0] + (l[1] - l[0]) * e, lop=lop + .0012 * tl * i, lech=lech, **{"len_": .004 * tl, **q})
 
-    def chan_tran(self, ten, P, r, ngon, c, c_vuot="#4a3a30", sau=.4, cao_sau=1.0, mang=False, toe=.5, tu=0, canh=8):
+    def chan_tran(self, ten, P, r, ngon, c, c_vuot="#4a3a30", sau=.4, cao_sau=1.0, mang=False, toe=.5, canh=8, c_ban=None):
         """Cẳng chân trần và bàn chân. P: các điểm từ ống chân xuống khớp ngón (x, y, z); r: bán kính từng điểm; ngon: dài ngón giữa."""
         k = self.k
         with k.chat("son"), k.theo(self.quanh(f"{ten}_cang", f"{ten}_ong", f"{ten}_ban")):
@@ -84,11 +89,11 @@ class Chim(Thu):
                     h = y + (cao_sau - 1) * e * 2 if i == 3 else y
                     q = np.array([(0, h), (.3, e * .95), (.58, e * .72), (.85, e * .5)])
                     D = np.array([d * l * a_ + (s * x, b_, z) for a_, b_ in noi_suy(q, 2)])
-                    k.ong(c, D, e * np.array([.95, .82, .86, .68, .74, .58, .5])[:len(D)], max(6, canh - 1))
+                    k.ong(c_ban or c, D, e * np.array([.95, .82, .86, .68, .74, .58, .5])[:len(D)], max(6, canh - 1))
                     k.ong(c_vuot, [D[-1] - d * l * .02, D[-1] + d * l * .09 + (0, e * .1, 0), D[-1] + d * l * .19 - (0, e * .42, 0)], [e * .42, e * .3, e * .05], 5)
                 if mang:
                     A = [np.array([s * x, y * .9, z])] + [np.array([s * (x + sin(a) * ngon * q), e * .55, z + cos(a) * ngon * q]) for a, q in ((-toe, .84), (-toe / 2, .74), (0, .97), (toe / 2, .74), (toe * .95, .84))]
-                    k.them(A, [[0, i, i + 1][::-s] for i in range(1, 5)], cv.mau(c) * .9)
+                    k.them(A, [[0, i, i + 1][::-s] for i in range(1, 5)], cv.mau(c_ban or c) * .9)
 
     def mo(self, y, z, dai, rong, cao, c, **kw):
         """Mỏ hai mảnh, mỏ dưới gắn xương `ham`."""
@@ -125,7 +130,7 @@ class Chim(Thu):
         F += [[(j + 1) % m, j, n * m] for j in range(m)] + [[(n - 1) * m + j, (n - 1) * m + (j + 1) % m, n * m + 1] for j in range(m)]
         return doi((V, [f[::-1] for f in F]))
 
-    def long_canh(self, tc, sc, phu, mau_, goc=1.25, vong=.05, vuot=.03, duoi_canh=None, x0=None, dot=6, day=.004):
+    def long_canh(self, tc, sc, phu, mau_, goc=1.25, vong=.05, vuot=.03, duoi_canh=None, x0=None, dot=6, day=.004, tl=1.0):
         """Lông cánh xoè. tc: lông thứ cấp dict(n, dai (trong, ngoài), rong); sc: lông sơ cấp dict(n, dai [các mốc trong ra ngoài], rong, nhon).
 
         phu: các hàng lông phủ [(n, tỉ lệ dài, lùi, rộng, màu, màu chóp)]. mau_: (thứ cấp, chóp, sơ cấp, chóp). goc: hướng lông sơ cấp ngoài cùng, 0 là ra sau."""
@@ -166,12 +171,12 @@ class Chim(Thu):
             n = tc["n"]
             for i in range(n):
                 q = -.9 + 2.85 * i / (n - 1)
-                ve(q, huong(max(0, q)), np.interp(i / (n - 1), np.linspace(0, 1, len(tc["dai"])), tc["dai"]), .01, -.0006 * i, 0, tc["rong"], mau_[0], mau_[1], nhon=tc.get("nhon", .15), vong=.06, lech=.05)
+                ve(q, huong(max(0, q)), np.interp(i / (n - 1), np.linspace(0, 1, len(tc["dai"])), tc["dai"]), .01 * tl, -.0006 * tl * i, 0, tc["rong"], mau_[0], mau_[1], nhon=tc.get("nhon", .15), vong=.06, lech=.05)
             n = sc["n"]
             for i in range(n):
                 a = i / (n - 1)
                 q = 2.0 + 1.0 * a
-                ve(q, huong(q), np.interp(a, np.linspace(0, 1, len(sc["dai"])), sc["dai"]), .006, -.0006 * (i + tc["n"]), vuot * a, sc["rong"] * (1 - .25 * a), mau_[2], mau_[3], True, nhon=sc.get("nhon", .5) * (.4 + .6 * a), vong=.06, lech=.05)
+                ve(q, huong(q), np.interp(a, np.linspace(0, 1, len(sc["dai"])), sc["dai"]), .006 * tl, -.0006 * tl * (i + tc["n"]), vuot * a, sc["rong"] * (1 - .25 * a), mau_[2], mau_[3], True, nhon=sc.get("nhon", .5) * (.4 + .6 * a), vong=.06, lech=.05)
             for h_, (n, l, lui, rong, c, c2) in enumerate(phu):
                 for i in range(n):
                     q = -.8 + 3.75 * i / (n - 1)
@@ -193,6 +198,19 @@ class Chim(Thu):
             p.xoay(f"canh_4_{b}", 0, -s * (1.3 * uon * sin(tau * u - .6)), s * .3 * gap * len_)
 
     # ----- động tác -----
+    def buoc(self, p, t, sai, nhac, nhun=.015, dat=.62, nga=.40, got=.6, cup=.9, treo=.25, lech=0.0):
+        """Bước chân chim. Khớp ống chân luôn chĩa ra SAU: lúc nhấc, ống chân treo gần thẳng đứng, ngón cụp lại. treo: ống ngả ra trước giữa nhịp nhấc; lech: bàn chân đặt vào sát đường giữa (m)."""
+        p.doi("goc", z=p.d.get("goc", Vector()).z - nhun + nhun * .6 * cos(2 * tau * t))
+        for c, l in zip(self.chan, (0, .5)):
+            f, vao = (t + l) % 1, -c["s"] * lech
+            if f < dat:
+                u = f / dat
+                self.dat_chan(p, c, vao, -sai + 2 * sai * u, 0, -nga + 2 * nga * u, got * muot(.72, 1, u))
+            else:
+                u = (f - dat) / (1 - dat)
+                m, h = muot(0, 1, u), sin(pi * u) ** .9
+                self.dat_chan(p, c, vao, sai - 2 * sai * m, nhac * h, nga - 2 * nga * m + treo * h, got * (1 - m) + cup * h * (1 - .3 * u))
+
     def co_toi(self, p, dich, gat=0.0, quay=0.0, nghieng=0.0, goi=0.0, ten="co", tip=False):
         """Đưa khớp đầu (hay chóp mỏ, nếu tip) tới `dich` (trục hình, m) bằng cách uốn chuỗi xương cổ; đầu gật `gat`, quay `quay` theo trục thế giới.
 
@@ -264,9 +282,9 @@ def seu_mau(V, dau, truc_co):
     return C
 
 
-def dau_seu(y, z):
-    """Khối đầu sếu từ gáy ra gốc mỏ; (y, z): khớp đầu."""
-    return loft([(y - .012, z - .022, .016, .014, .018), (y + .004, z - .004, .0255, .025, .027), (y + .009, z + .024, .0285, .0275, .0275), (y + .004, z + .054, .0245, .0215, .0235), (y - .003, z + .080, .0165, .0155, .0175), (y - .006, z + .098, .0115, .0115, .0125)], 20)
+def dau_seu(y, z, s=1.0):
+    """Khối đầu sếu, cò từ gáy ra gốc mỏ; (y, z): khớp đầu."""
+    return loft([(y + a * s, z + b * s, *(q * s for q in r)) for a, b, *r in [(-.012, -.022, .016, .014, .018), (.004, -.004, .0255, .025, .027), (.009, .024, .0285, .0275, .0275), (.004, .054, .0245, .0215, .0235), (-.003, .080, .0165, .0155, .0175), (-.006, .098, .0115, .0115, .0125)]], 20)
 
 
 def seu_dau_do():
@@ -330,7 +348,7 @@ def seu_dau_do():
 
     def di(p, u):
         p.xoay("than", .02 * sin(2 * tau * u), .025 * sin(tau * u), .03 * sin(tau * u))
-        t.buoc(p, u, .17, .15, .012, dat=.62, gap=(1.0, 1.0), nga=.42, got=.7)
+        t.buoc(p, u, .17, .15, .012, nga=.42, got=.7, cup=.8)
         g = sin(2 * tau * u - .5)
         t.co_toi(p, d0 + (0, -.015 - .008 * cos(2 * tau * u), .015 + .034 * g), .05 + .03 * g)
         chop_mat(p, u, (.4,))
@@ -426,7 +444,7 @@ def seu_bay():
         n_ = -cos(tau * u - .5)
         p.doi("goc", z=.035 * n_)
         p.xoay("than", -.035 * sin(tau * u - .3))
-        t.vo(p, u, .52, .12, .42, .22)
+        t.vo(p, u, .56, .10, .42, .15)
         t.co_toi(p, d0 + (0, .010 * n_, 0), .02 * n_)
         p.xoay("duoi", .10 * sin(tau * u - .8))
         chan(p, -.03 * sin(tau * u - 1.0))
@@ -451,6 +469,160 @@ def seu_bay():
     t.xong()
 
 
-BANG = {"seu-dau-do": seu_dau_do, "seu-bay": seu_bay}
+def co_trang():
+    """Cò trắng nhỏ: cao chừng 0,55 m, cổ chữ S, mỏ đen, chân đen ngón vàng, lông cườm rủ sau gáy và lưng."""
+    t = Chim("co-trang", HOANG)
+    k = t.k
+    DY, DZ = .522, .104
+    CO = [(.330, .078), (.350, .114), (.388, .127), (.425, .106), (.462, .085), (.498, .085), (DY, DZ)]
+    P = [(.020, .292, -.010), (.027, .252, .030), (.025, .138, -.014), (.025, .0075, .0), (.025, .004, .050)]
+    t.xuong_song([("than", (0, .295, -.02), (0, .315, .06), "goc", None), ("hong", (0, .295, -.02), (0, .275, -.12), "than", (.055, .024)), ("nguc", (0, .305, -.01), (0, .325, .065), "than", (.056, .042)), ("duoi", (0, .272, -.12), (0, .252, -.20), "hong", None)])
+    n = t.chuoi_xuong("co", [(0, *q) for q in CO], "nguc", (.030, .018, .014, .013, .012), 8)
+    t.them_xuong("dau", (0, DY, DZ), (0, DY + .002, DZ + .035), f"co_{n}", (.013, .010))
+    t.them_chan("chan", P, "than", (.021, .020, .0055, .005, .005), truoc=False)
+    for s, b in HAI_BEN:
+        t.them_xuong(f"canh_{b}", (s * .038, .332, .045), (s * .04, .30, -.13), "nguc")
+    than = loft([(.258, -.160, .005, .005, .005), (.264, -.135, .020, .014, .017), (.279, -.085, .037, .031, .036), (.291, -.035, .049, .042, .052), (.302, .015, .051, .045, .056), (.314, .055, .042, .041, .049), (.328, .084, .029, .030, .036), (.350, .112, .0200, .021, .024), (.388, .127, .0150, .0155, .0165), (.425, .106, .0128, .013, .0135), (.462, .085, .0115, .012, .012), (.498, .085, .0108, .0112, .0112), (DY - .002, DZ + .004, .010, .010, .010)], 22, 4)
+    dui = ong_chan([(.020, .300, -.005, .018, .024, .020), (.024, .268, .016, .020, .023, .022), (.027, .238, .022, .0145, .016, .017), (.027, .208, .010, .0075, .009, .010), (.026, .188, .003, .0050, .0055, .0058), (.026, .175, .0, .0040, .0040, .0040)])
+    trang, trang2 = "#dedcd4", "#cbc9c2"
+    t.da([than, dau_seu(DY, DZ, .43), *dui], .0021, 5200, [(.262, -.15), (.29, 0), (.33, .08), (.39, .125), (.46, .085), (DY, .11), (DY, .15)], co=.20, muot=4, chat="vay",
+         to=lambda V: to_mau(V, trang, [((0, .245, 0), (.06, .025, .15), trang2, .6), ((.011, DY - .0002, DZ + .036), (.007, .0035, .010), "#a9a77e", .4)], co=.06, bien=.035),
+         tao=[((.0118, DY + .0043, DZ + .0165), .0043, -.0017), ((.0107, DY + .009, DZ + .017), (.0045, .0022, .007), .0009)])
+    t.mat(.0104, DY + .0041, DZ + .0168, .0029, huong=(1, .06, .28), con="#d9b93c", mi="#6e6a4a", dai=1.3)
+    t.mo(DY - .0017, DZ + .040, .086, .0042, .0076, "#26262a", c2="#2c2b2e", cong=.55)
+    W = [(-.285, .216, .005, .012), (-.21, .248, .016, .022), (-.150, .268, .030, .031), (-.090, .284, .043, .038), (-.035, .296, .0535, .045), (.015, .306, .0545, .047), (.045, .313, .048, .045), (.070, .322, .038, .038), (.09, .332, .030, .031)]
+    a, b, c = "#e2e0d9", "#d3d1ca", "#c6c4be"
+    t.canh_xep(W, .062, [
+        dict(n=8, tu=(.140, -.018), den=(.130, .024), huong=((1, -.02), (1, -.08)), dai=(.145, .120), rong=.020, c=b, c2=c, nhon=.5),
+        dict(n=9, tu=(.070, -.030), den=(.095, .040), huong=((1, .04), (1, -.03)), dai=(.128, .120), rong=.023, c=a, c2=c, lop=.0016, nhon=.3),
+        dict(n=9, tu=(.040, -.034), den=(.048, .050), huong=((1, .02), (1, .02)), dai=(.082, .082), rong=.021, c=a, c2=b, lop=.004, nhon=.15),
+        dict(n=8, tu=(.018, -.030), den=(.020, .050), huong=((1, -.05), (1, .04)), dai=(.055, .055), rong=.019, c=a, c2=b, lop=.0062, nhon=.05),
+        dict(n=7, tu=(.0, -.021), den=(-.002, .044), huong=((1, -.08), (1, .05)), dai=(.038, .038), rong=.017, c=a, c2=b, lop=.008, nhon=0)], R=.047, lun=.008, tl=.42, lech=.03)
+    with k.chat("la-xanh"), k.theo("duoi"):
+        for i in range(9):
+            a_ = (i - 4) / 4
+            t.long([(a_ * .012, .276 - .004 * abs(a_), -.125), (a_ * .021, .259 - .006 * abs(a_), -.175), (a_ * .028, .240 - .008 * abs(a_), -.222)], (a_ * .4, 1, -.4), .021, a, b, nhon=.15, lech=.03)
+    with k.chat("la-xanh"), k.theo("nguc"):  # lông cườm trên lưng, mảnh như tơ, rủ quá đuôi
+        for i in range(16):
+            a_ = (i - 7.5) / 7.5
+            l = .215 - .05 * abs(a_) + .012 * (i % 3)
+            x0, y0 = .026 * a_, .3445 - .006 * a_ * a_
+            t.long(noi_suy([(x0, y0, .012), (x0 * 1.15, y0 - .004, .012 - l * .35), (x0 * 1.25, y0 - .036, .012 - l * .72), (x0 * 1.3 + .004 * (i % 3 - 1), y0 - .070 + .012 * (i % 2), .012 - l)], 2), (a_ * .5, 1, -.35), .0092, a, "#eceae3", nhon=.9, goc=.6, lech=.03)
+    with k.chat("la-xanh"), k.theo("co_1"):  # tua lông trước ngực
+        for i in range(11):
+            a_ = (i - 5) / 5
+            g, l = a_ * .9, .070 - .018 * abs(a_)
+            t.long([(sin(g) * .016, .366 - .006 * abs(a_), .116 + cos(g) * .015), (sin(g) * .023, .338, .112 + cos(g) * .020), (sin(g) * .023, .366 - l, .100 + cos(g) * .019)], (sin(g), .1, cos(g)), .0085, a, "#eceae3", nhon=.85, goc=.7, lech=.03)
+    with k.chat("la-xanh"), k.theo("dau"):  # hai sợi mào dài sau gáy
+        for s in (1, -1):
+            t.long(noi_suy([(s * .0025, DY + .009, DZ - .002), (s * .005, DY + .003, DZ - .026), (s * .009, DY - .024, DZ - .052), (s * .012, DY - .060, DZ - .062)], 2), (s * .7, .6, -.5), .0042, a, "#eceae3", nhon=.8, goc=.8, lech=.0)
+    t.chan_tran("chan", [(.026, .190, .003), (.0255, .165, -.005), (.025, .147, -.0125), (.025, .138, -.0145), (.025, .127, -.0125), (.025, .070, -.006), (.025, .022, -.001), (.025, .0075, .0)], [.0042, .0038, .0048, .0058, .0048, .0036, .0038, .0046], .050, "#2a2a2c", c_ban="#c9a53a", c_vuot="#2c2a26", sau=.62, toe=.48)
+
+    d0 = t.dau0
+
+    def dung(p, u):
+        h, q = sin(tau * u), nhip(u, (.12, 0), (.17, 1), (.44, 1), (.50, -1), (.80, -1), (.86, 0))
+        p.gian("nguc", 1 + .012 * sin(2 * tau * u), 1)
+        t.dung_yen(p)
+        t.co_toi(p, d0 + (.008 * q, -.004 + .004 * h, -.006 * abs(q)), .04 * h, .60 * q)
+        p.xoay("duoi", 0, 0, .12 * dam(u, .55, .60, rong=.03))
+        chop_mat(p, u, (.15, .47, .83))
+
+    def di(p, u):  # rón rén: thân hạ, bước dài chậm, nhấc chân cao, đầu nhô rồi giữ yên
+        p.xoay("than", .06 + .015 * sin(2 * tau * u), .02 * sin(tau * u), .03 * sin(tau * u))
+        t.buoc(p, u, .062, .030, .008, dat=.66, nga=.42, got=.65, cup=.75)
+        g = sin(2 * tau * u - .5)
+        t.co_toi(p, d0 + (0, -.022 - .003 * cos(2 * tau * u), .030 + .016 * g), .10 + .03 * g)
+        chop_mat(p, u, (.4,))
+
+    def mo_ca(p, u):  # rình, phóng mỏ xuống nước, hất đầu nuốt
+        ranh, phong = nhip(u, (.03, 0), (.22, 1), (.80, 1), (.98, 0)), nhip(u, (.40, 0), (.455, 1), (.50, 1), (.60, 0))
+        nuot = nhip(u, (.58, 0), (.66, 1), (.76, 1), (.86, 0))
+        g = dam(u, .69, .74, rong=.025)
+        p.doi("goc", z=-.012 * ranh * (1 - nuot))
+        p.xoay("than", .30 * ranh * (1 - .8 * nuot) + .22 * phong, 0, 0)
+        t.dung_yen(p)
+        a_ = t.chop0 * (1 - ranh) + np.array([0, .275, .305]) * ranh
+        a_ = a_ * (1 - nuot) + (t.chop0 + (0, .070, -.030)) * nuot
+        dich = a_ * (1 - phong) + np.array([0, .012, .235]) * phong
+        dich += (0, .010 * g, 0)
+        t.co_toi(p, dich, (.42 * ranh) * (1 - nuot) + .75 * phong - .75 * nuot - .08 * g, goi=.012 * ranh, tip=True)
+        p.xoay("ham", .22 * dam(u, .445, rong=.035) + .20 * dam(u, .63, .69, .74, rong=.022))
+        p.xoay("duoi", -.12 * phong)
+        chop_mat(p, u, (.10, .49, .90))
+
+    t.dien("Dung tho", dung, 120, 2)
+    t.dien("Di", di, 56)
+    t.dien("Mo ca", mo_ca, 120)
+    t.xong()
+
+
+def co_bay():
+    """Cò trắng nhỏ đang bay: cổ gập chữ S, đầu rụt sát vai, chân đen duỗi quá đuôi, sải cánh 0,95 m, cánh rộng tròn."""
+    t = Chim("co-bay", HOANG)
+    k = t.k
+    DY, DZ = .034, .148
+    CO = [(-.006, .085), (-.030, .122), (-.034, .146), (-.012, .152), (.018, .128), (.034, .124), (DY, DZ)]
+    t.xuong_song([("than", (0, 0, 0), (0, .008, .07), "goc", None), ("nguc", (0, 0, 0), (0, .0, .075), "than", (.056, .040)), ("hong", (0, 0, -.012), (0, .0, -.13), "than", (.055, .020)), ("duoi", (0, .0, -.13), (0, .0, -.21), "hong", None)])
+    t.them_xuong("co_1", (0, -.010, .085), (0, -.020, .140), "nguc", (.032, .022))
+    t.them_xuong("dau", (0, DY - .006, DZ - .016), (0, DY + .002, DZ + .035), "co_1", (.016, .011))
+    for s, b in HAI_BEN:
+        t.them_xuong(f"chan_{b}", (s * .018, -.024, -.085), (s * .013, -.018, -.205), "hong", (.018, .006))
+        t.them_xuong(f"ban_{b}", (s * .013, -.018, -.205), (s * .011, -.016, -.330), f"chan_{b}", .005)
+    r = [.027, .017, .0115, .006]
+    t.xuong_canh([(.034, .020, .045), (.140, .028, .012), (.265, .025, .048), (.335, .020, .030)], .165, (.021, .015, .012, .008))
+    than = loft([(.0, -.165, .005, .004, .004), (.0, -.145, .017, .011, .013), (.0, -.10, .034, .023, .030), (.0, -.04, .049, .034, .044), (.0, .015, .050, .036, .048), (-.002, .055, .040, .032, .041), (-.006, .088, .026, .024, .029), (-.026, .121, .0185, .018, .021), (-.034, .147, .015, .015, .016), (-.012, .154, .0135, .0135, .0135), (.016, .130, .0125, .0125, .0125), (.032, .124, .0115, .0115, .0115), (DY, DZ + .003, .010, .010, .010)], 22, 5)
+    dui = doi(loft([(.017, -.022, -.065, .015, .018, .020), (.017, -.024, -.105, .014, .014, .016), (.0155, -.022, -.140, .0085, .0085, .009), (.014, -.020, -.165, .0048, .0048, .005), (.0137, -.0195, -.178, .0038, .0038, .0038)], 12, 3))
+    trang, trang2 = "#dedcd4", "#cbc9c2"
+    t.da([than, dau_seu(DY, DZ, .43), *dui, *t.tay_canh(r, vao=.024)], .0021, 5000, [(.0, -.16), (.0, 0), (-.01, .09), (-.01, .13), (DY, .15), (DY, .19)], co=.20, muot=4, chat="vay",
+         to=lambda V: to_mau(V, trang, [((0, -.045, 0), (.05, .022, .14), trang2, .6), ((.011, DY - .0002, DZ + .036), (.007, .0035, .010), "#a9a77e", .4)], co=.06, bien=.035),
+         tao=[((.0118, DY + .0043, DZ + .0165), .0043, -.0017), ((.0107, DY + .009, DZ + .017), (.0045, .0022, .007), .0009)])
+    t.mat(.0104, DY + .0041, DZ + .0168, .0029, huong=(1, .06, .28), con="#d9b93c", mi="#6e6a4a", dai=1.3)
+    t.mo(DY - .0017, DZ + .040, .086, .0042, .0076, "#26262a", c2="#2c2b2e", cong=.55)
+    a, b, c = "#e2e0d9", "#d3d1ca", "#c6c4be"
+    t.long_canh(dict(n=15, dai=(.130, .150, .152, .150), rong=.046, nhon=.05), dict(n=10, dai=(.152, .168, .178, .172, .150), rong=.034, nhon=.35), [
+        (16, .60, .005, .040, a, b), (16, .38, .002, .036, a, b), (16, .22, -.002, .032, a, a)],
+        (a, b, a, c), goc=1.18, vong=.020, vuot=.014, duoi_canh=[(14, .52, .004, .042, a, b)], tl=.42, day=.0017)
+    with k.chat("la-xanh"), k.theo("duoi"):
+        for h, (m, l) in enumerate(((11, .085), (9, .055))):
+            for i in range(m):
+                e = (i - (m - 1) / 2) / ((m - 1) / 2)
+                t.long([(e * .012, .004 + .002 * h - .004 * e * e, -.125), (e * .024, .003 + .002 * h - .005 * e * e, -.125 - l * .5), (e * .036, .0 + .002 * h - .008 * e * e, -.125 - l * (1 - .10 * e * e))], (e * .4, 1, 0), .021, a, b, nhon=.08, lech=.03)
+    with k.chat("son"), k.theo(t.quanh("chan", "ban")):
+        for s in (1, -1):
+            P = noi_suy([(.0138, -.0197, -.170, .0041), (.0133, -.0186, -.192, .0038), (.013, -.018, -.205, .0055), (.0127, -.0177, -.219, .0038), (.012, -.0165, -.270, .0033), (.011, -.016, -.326, .0042)], 3)
+            k.ong("#2a2a2c", P[:, :3] * (s, 1, 1), P[:, 3], 8)
+            for g, l in ((-.12, .042), (.02, .048), (.15, .042)):
+                Q = noi_suy([(.011, -.016, -.324, .0034), (.011 + g * l * .5, -.019, -.324 - l * .5, .0028), (.011 + g * l, -.024, -.324 - l, .0018), (.011 + g * l * 1.1, -.027, -.324 - l * 1.13, .0005)], 2)
+                k.ong("#c9a53a", Q[:, :3] * (s, 1, 1), Q[:, 3], 6)
+
+    def bay(p, u):
+        n_ = -cos(tau * u - .5)
+        p.doi("goc", z=.016 * n_)
+        p.xoay("than", -.05 * sin(tau * u - .3))
+        t.vo(p, u, .66, .08, .50, .17)
+        p.xoay("co_1", .05 * sin(tau * u - .3))
+        p.xoay("duoi", .12 * sin(tau * u - .8))
+        for s, b_ in HAI_BEN:
+            p.xoay(f"chan_{b_}", -.04 * sin(tau * u - 1.0))
+
+    def luon(p, u):
+        h = sin(tau * u)
+        p.doi("goc", z=.008 * sin(2 * tau * u), x=.012 * h)
+        p.xoay("than", .015 * cos(tau * u), .12 * h, 0)
+        for s, b_ in HAI_BEN:
+            g = .02 * sin(2 * tau * u + s)
+            for i, v in enumerate((-.02 + g, .10, .10, .06 + g + .012 * sin(9 * tau * u + s))):
+                p.xoay(f"canh_{i + 1}_{b_}", 0, s * v, 0)
+        p.xoay("dau", .02 * h, 0, .14 * sin(tau * u + .6))
+        p.xoay("duoi", .03 * h, .12 * h)
+        chop_mat(p, u, (.4, .8))
+
+    t.dien("Bay vo canh", bay, 22)
+    t.dien("Luon", luon, 120, 2)
+    t.xong()
+
+
+BANG = {"seu-dau-do": seu_dau_do, "seu-bay": seu_bay, "co-trang": co_trang, "co-bay": co_bay}
 if __name__ == "__main__":
     chay(BANG)
