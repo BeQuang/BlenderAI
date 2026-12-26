@@ -1347,7 +1347,15 @@
    "nha-cua/dia-danh/sg-van-phong-xa"
   ],
   "thu-moi": [
-   "dong-vat/lang-que/bo-vang"
+   "dong-vat/lang-que/bo-vang",
+   "dong-vat/lang-que/heo-con",
+   "dong-vat/lang-que/heo-mong-cai"
+  ],
+  "chim-moi": [
+   "dong-vat/hoang-da/seu-dau-do"
+  ],
+  "thu-rung": [
+   "dong-vat/hoang-da/ho-dong-duong"
   ]
  },
  "thay_the": {
