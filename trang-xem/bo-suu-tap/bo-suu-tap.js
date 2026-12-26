@@ -73,7 +73,7 @@ canh.add(dat);
 
 /* ----- Mô hình ----- */
 T.Cache.enabled = true; // khuôn chung chỉ tải một lần
-const tt = { hang: null, gio: 'ngay', goc: 'chung', cu: false }, nhom = new T.Group();
+const tt = { hang: null, gio: 'ngay', goc: 'chung' }, nhom = new T.Group();
 canh.add(nhom);
 let ds = [], luot = 0, hop = new T.Box3(), phong = null;
 const anhNap = new T.TextureLoader();
@@ -149,7 +149,7 @@ function datGoc() {
     if (nha) { const x = phong ? phong.getCenter(new T.Vector3()).x : c.x; t.set(x, 1.95, hop.max.z - 2); p.set(x - 2.1, 1.7, hop.max.z + 4.6); may.fov = 46; lech *= .4; }
     else { xa([-.45, .22, 1], .56); t.y = p.y = hop.min.y + s.y * .52; p.y += s.y * .22; t.z += s.z * .14; }
   } else if (tt.goc === 'sau') xa([.62, .34, -1]);
-  else xa(tt.cu ? [-.16, .2, 1] : nha ? [-.42, .16, 1] : [-.72, .34, 1]);
+  else xa(nha ? [-.42, .16, 1] : [-.72, .34, 1]);
   p.y = Math.max(p.y, .25);
   may.setViewOffset(innerWidth, H, 0, lech, innerWidth, H);
   may.updateProjectionMatrix();
@@ -163,20 +163,10 @@ async function datHang() {
   danhDau();
   const cho = setTimeout(() => { $('cho').hidden = false; }, 250);
   try {
-    const [moi, cu] = await Promise.all([
-      nap.loadAsync(`mo-hinh/thuong-hieu/${h.loai}/${h.ma}.glb`),
-      // Mẫu gốc của các xe đã bỏ khỏi kho chỉ còn bản nhẹ, không đặt cạnh nữa.
-      tt.cu && nap.loadAsync(`mo-hinh/${h.mo_hinh_goc}.glb`).catch(() => null),
-    ]);
+    const moi = await nap.loadAsync(`mo-hinh/thuong-hieu/${h.loai}/${h.ma}.glb`);
     if (n !== luot) return;
     don();
     nhom.add(sua(moi.scene));
-    if (cu) {
-      const a = new T.Box3().setFromObject(moi.scene), b = new T.Box3().setFromObject(sua(cu.scene));
-      nhom.add(cu.scene);
-      const r = (a.max.x - a.min.x + b.max.x - b.min.x) / 4 + .35 + .05 * (a.max.x - a.min.x);
-      moi.scene.position.x = r; cu.scene.position.x = -r;
-    }
     nhom.updateMatrixWorld(true);
     hop.setFromObject(nhom);
     phong = null;
@@ -187,7 +177,6 @@ async function datHang() {
     let tam = 0;
     moi.scene.traverse((v) => { if (v.isMesh) tam += v.geometry.index.count / 3; });
     $('so').textContent = `${tam.toLocaleString('vi-VN')} tam giác`;
-    $('nhan-cu').hidden = $('nhan-moi').hidden = !tt.cu;
     danhDau(); datGio(); datGoc();
     veLai(30); // ảnh bề mặt còn tải tiếp sau khi mô hình hiện
     $('cho-chu').textContent = 'Đang tải mô hình…';
@@ -209,14 +198,12 @@ function datLoai(loai) {
 }
 function danhDau() {
   for (const id of ['goc', 'gio', 'hang']) for (const b of $(id).children) b.ariaPressed = b.dataset.v === tt[id];
-  $('cu').ariaPressed = tt.cu;
 }
 const bam = (id, ham) => { $(id).onclick = (e) => { const b = e.target.closest('button'); if (b) ham(b.dataset.v); }; };
 bam('loai', (v) => { datLoai(v); chonHang(ds.find((h) => h.loai === v).ma); });
 bam('hang', (v) => chonHang(v));
 bam('goc', (v) => { tt.goc = v; danhDau(); datGoc(); });
 bam('gio', (v) => { tt.gio = v; danhDau(); datGio(); });
-$('cu').onclick = () => { tt.cu = !tt.cu; if (tt.cu) tt.goc = 'chung'; datHang(); };
 function chonHang(ma) {
   tt.hang = ma;
   if (tt.goc !== 'trong') tt.goc = 'chung';
@@ -241,14 +228,9 @@ T.DefaultLoadingManager.onLoad = () => { ve.shadowMap.needsUpdate = true; veLai(
 }
 
 /* ----- Vẽ ----- */
-const v3 = new T.Vector3();
 function ve1() {
   vom.position.copy(may.position);
   ve.render(canh, may);
-  if (tt.cu) nhom.children.forEach((o, i) => {
-    v3.set(o.position.x, hop.max.y + .15, 0).project(may);
-    $(i ? 'nhan-cu' : 'nhan-moi').style.transform = `translate(${(v3.x * .5 + .5) * innerWidth}px, ${(.5 - v3.y * .5) * innerHeight}px) translate(-50%, -100%)`;
-  });
 }
 function vong() {
   dk.update();

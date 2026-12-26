@@ -114,6 +114,7 @@ Folder `script-blender/lang-mua-hoi/` dựng các bộ mô hình cho [game Làng
 - Vật liệu đặt tên theo kiểu `<ô màu>.<chất liệu>`, ví dụ `tuong.voi`. Phần trước dấu chấm là chỗ game tô màu, phần sau là ảnh vân.
 - `mo-hinh-xa/` có bản nhẹ của từng mô hình, cùng cây thư mục, không dùng ảnh. Game dùng bản này cho vật ở xa. Script tự sinh ra nó mỗi lần dựng.
 - 13 mẫu xe đời đầu đã được thay bằng xe thương hiệu. Mục `thay_the` trong `danh-muc.json` ghi tên cũ nào ứng với xe nào. Game vẫn gọi tên cũ.
+- Mục `khong_goi` trong `danh-muc.json` là các mẫu còn giữ trong kho nhưng game không gọi, `dong_goi.py` bỏ qua để file gói nhẹ hơn. Muốn dùng lại thì xoá tên khỏi mục này rồi đóng gói lại.
 - Đặt biến môi trường `CHI="ten-1 ten-2"` trước khi chạy script để chỉ dựng vài mô hình.
 
 Vật liệu tên `goc` giữ nguyên màu; các tên khác (`tuong`, `mai`, `ao`, `quan`, `toc`, `da`...) là chỗ game tự tô màu. Đừng đổi tên mô hình và vật liệu, vì game tìm theo tên.
@@ -134,7 +135,7 @@ Folder `thuong-hieu/` có 100 hãng tự nghĩ ra, 4 loại xe và 6 loại quá
 
 ### Xem cả 100 hãng
 
-Mở `mo-trang-xem.bat` rồi bấm **Bộ sưu tập 100 thương hiệu**. Đổi được góc nhìn, vào bên trong quán, đổi ngày, chiều, tối, và đặt cạnh dáng cũ để so.
+Mở `mo-trang-xem.bat` rồi bấm **Bộ sưu tập 100 thương hiệu**. Đổi được góc nhìn, vào bên trong quán, đổi ngày, chiều, tối.
 
 ### Mô hình gắn hãng gồm hai phần
 

@@ -159,6 +159,7 @@ def kiem_tra():
     loi += [f"Thiếu file: file-blender/{p}.blend" for p in ghi if not (BLEND / f"{p}.blend").exists()]
     # khuôn chung không bày ra cảnh; bộ người ghép cố ý không có bản nhẹ (xem nhe_xuong.py); địa danh có sẵn mẫu "-xa" đi kèm
     loi += [f"Thiếu bản nhẹ: mo-hinh-xa/{p}.glb" for p in ghi if p in co and not p.startswith(("thuong-hieu/khuon/", "nhan-vat/nguoi-ghep/")) and not p.endswith("-xa") and f"{p}-xa" not in co and not (XA / f"{p}.glb").exists()]
+    loi += [f"Mục khong_goi ghi mẫu không có: {p}" for p in d.get("khong_goi", []) if p not in ghi]
     for cu, moi in d.get("thay_the", {}).items():  # xe đời đầu đã thay bằng xe thương hiệu
         loi += [f"Không có {moi} để thay cho {cu}"] * (moi not in co)
         loi += [f"Thiếu file: mo-hinh-xa/{cu}.glb, chạy lang-mua-hoi/xe_hang.py"] * (not (XA / f"{cu}.glb").exists())
@@ -194,6 +195,7 @@ def chuyen(tu, den):
         b.parent.mkdir(parents=True, exist_ok=True)
         os.replace(a, b)
     d["bo"] = {k: [moi if p == tu else p for p in v] for k, v in d["bo"].items()}
+    d["khong_goi"] = [moi if p == tu else p for p in d.get("khong_goi", [])]
     ghi_danh_muc(d)
     print(f"Đã dời {tu} sang {moi}")
 
