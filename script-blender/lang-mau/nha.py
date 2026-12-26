@@ -41,7 +41,7 @@ def cua(k, kieu, w, h, day):
                     if ten == "chop":
                         for y in np.arange(.1, h - .12, .07):
                             with k.tai(-s * b / 2, y, .022, rx=-28):
-                                k.hop("go", 0, 0, 0, b * .78, .055, .012, mau(c) * 1.05)
+                                k.hop("go", 0, 0, 0, b * .78, .055, .012, mau(c) * 1.05, bo="-x+x-z")  # lưng và hai đầu nan áp vào cánh, không ai thấy
     elif ten == "cuago":  # cửa đi hai cánh gỗ, mở hé
         c = tham or GO
         for x in (-w / 2 + .04, w / 2 - .04):
@@ -205,7 +205,7 @@ def lan_can(k, a, b, y, cao=.95, kieu="sat", c="#e8e4d8"):
             k.ong("voi", p(0, v + .04), p(1, v + .04), r, n=4, c=c)
         for u in np.linspace(0, 1, int(L / .24) + 1):
             x, _, z = p(u, 0)
-            k.tien("voi", [(.045, .06), (.075, .25), (.04, .45), (.07, .65), (.045, cao - .05)], 7, c, x, y, z)
+            k.tien("voi", [(.045, .06), (.075, .25), (.04, .45), (.07, .65), (.045, cao - .05)], 5, c, x, y, z)
 
 
 def bac(k, x, z, w, n, cao=.15, sau=.3, chat="be-tong", c="#ffffff", ry=0):
@@ -605,7 +605,7 @@ def cho():
                 for i in range(12):  # hàng bày trên bệ
                     loai, mau_, r = hang[int(rng.integers(len(hang)))]
                     gx, gz = x - 1.65 + (i % 6) * .66, z + (.32 if i < 6 else -.32)
-                    do.ro(k, gx, .68, gz, .27), do.dong(k, loai, gx, .72, gz, mau_, r, int(min(20, .03 / r ** 2)), .2 - r * .4)
+                    do.ro(k, gx, .68, gz, .27, n=9), do.dong(k, loai, gx, .72, gz, mau_, r, int(min(20, .03 / r ** 2)), .2 - r * .4, nhe=True)
         for x in (-7, 0, 7):
             k.hop("den", x, H + 1.3, 0, 1.3, .05, .1, "#fff1cf"), k.ong("kim-loai", (x, H + 1.35, 0), (x, H + 1.9, 0), .01, n=4, c="#333333")
         bien(k, 0, H - .1, d / 2 + 1.02, 6.4, 1.6)

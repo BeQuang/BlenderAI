@@ -7,27 +7,31 @@ from nha import GO, HANG, INOX, ban_ghe, bien, chau, doc_mai, ghe, la_dai, mat
 
 
 # ---------- chợ ----------
-def dong(k, hinh, x, y, z, c, r, n, rong):
-    """Đống rau quả xếp có ngọn."""
-    for _ in range(n):
+def dong(k, hinh, x, y, z, c, r, n, rong, nhe=False):
+    """Đống rau quả xếp có ngọn. nhe: ít cạnh, ít quả hơn, cho chỗ bày cả trăm rổ."""
+    for i in range(n):
         g, q = rng.uniform(0, 6.28), rong * np.sqrt(rng.random())
         h = (1 - (q / rong) ** 2) * r * 2.2
         s, m = rng.uniform(.85, 1.12), mau(c) * rng.uniform(.8, 1.12)
         px, py, pz = x + np.cos(g) * q, y + r * .7 + h * rng.uniform(.6, 1), z + np.sin(g) * q
+        if nhe and i % 3 == 2:  # bớt một phần ba, quả còn lại to hơn chút cho kín rổ (vẫn bốc đủ số ngẫu nhiên để mẫu khác không đổi)
+            rng.random({"la": 3, "dai": 1}.get(hinh, 0))
+            continue
+        s *= 1.12 if nhe else 1
         if hinh == "tron":
-            k.cau("nhua", px, py, pz, r * s, r * s * .92, r * s, 7, m)
+            k.cau("nhua", px, py, pz, r * s, r * s * .92, r * s, 5 if nhe else 7, m)
         elif hinh == "dai":
             a = rng.uniform(0, 3.14)
             v = np.array([np.cos(a), .12, np.sin(a)]) * r * 2
             p = np.array([px, py, pz])
-            k.duong("nhua", [p - v, p - v * .5, p + v * .5, p + v], [r * .15, r * .5, r * .45, r * .1], n=6, c=m, nap=False)
+            k.duong("nhua", [p - v, p - v * .5, p + v * .5, p + v], [r * .15, r * .5, r * .45, r * .1], n=4 if nhe else 6, c=m, nap=False)
         else:
             for _ in range(3):
                 la_dai(k, (px, py - r, pz), rng.uniform(0, 6.28), r * 2.4, r * 1.6, r * .55, m)
 
 
-def ro(k, x, y, z, r, cao=.16):
-    k.tien("tranh", [(r * .75, 0), (r, cao), (r * 1.04, cao + .02), (r * .96, cao), (r * .72, .03), (0, .03)], 14, "#b9a88a", x, y, z)
+def ro(k, x, y, z, r, cao=.16, n=14):
+    k.tien("tranh", [(r * .75, 0), (r, cao), (r * 1.04, cao + .02), (r * .96, cao), (r * .72, .03), (0, .03)], n, "#b9a88a", x, y, z)
 
 
 def sap(ten, hang, bat):

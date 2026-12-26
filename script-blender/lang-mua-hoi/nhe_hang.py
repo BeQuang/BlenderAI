@@ -166,7 +166,7 @@ def lam(duong):
     bpy.ops.import_scene.gltf(filepath=str(kho.MO_HINH / f"{duong}.glb"))
     bpy.context.view_layer.update()
     noi_nha = duong.startswith("nha-cua")
-    phan, bien, goc = {0: [], 1: [], 2: []}, [], 0
+    phan, bien, goc = {0: [], 1: [], 2: [], 3: []}, [], 0
     for o in bpy.context.scene.objects:
         if o.type != "MESH":
             continue
@@ -203,16 +203,31 @@ def lam(duong):
                 if trong:
                     continue
                 c = np.full_like(c, 1) * mau("#2b3236")  # kính cửa hàng thành tấm sẫm, đứng xa không nhìn xuyên
-            if loai not in XE and t.startswith(("vua-min", "be-tong", "gach")):  # mảng tường, sàn to: để một màu, vì bóng khe ở góc cửa sổ rút lưới xong thành vệt chéo
+            if loai not in XE and t.startswith(("vua-min", "be-tong", "gach", "voi") if que else ("vua-min", "be-tong", "gach")):  # mảng tường, sàn to: để một màu, vì bóng khe ở góc cửa sổ rút lưới xong thành vệt chéo
                 roi, c = tach_manh(P[vi[g]].reshape(-1, 3), np.arange(g.size).reshape(-1, 3)), c.copy()
                 for r in np.unique(roi):
                     c[roi == r] = np.percentile(c[roi == r].reshape(-1, 3), 80, axis=0)
             if t == "la":  # thẻ lá mất phần cắt nền, để sẫm hơn cho đỡ bệt
                 c = c * .75
             sang = t in ("den-trang", "den-hau", "den", "bang-den")
+            if que and noi_nha:  # chi tiết vụn đứng xa không thấy thì bỏ; ô kính, nền tối sau cửa là tấm phẳng thì giữ nguyên, rút lưới sẽ mất nửa ô
+                roi, giu, phang = tach_manh(P[vi[g]].reshape(-1, 3), np.arange(g.size).reshape(-1, 3)), np.ones(len(g), bool), np.zeros(len(g), bool)
+                for r in np.unique(roi):
+                    k = roi == r
+                    q = P[vi[g[k]]].reshape(-1, 3)
+                    d = np.sort(np.ptp(q, 0))
+                    if d[2] < .3 or d[1] < .07 and d[2] < 1.2:
+                        giu[k] = False
+                    elif k.sum() <= 4 and d[0] < .02 and d[1] > .15:  # kể cả tấm hai mặt
+                        phang[k] = True
+                if phang.any():
+                    phan[3].append((P[vi[g[phang]]], c[phang], np.full(phang.sum(), "goc")))
+                g, c = g[giu & ~phang], c[giu & ~phang]
+                if not len(g):
+                    continue
             phan[2 if t in ("vai-nen", "vai-nhan") and not trong else int(trong)].append((P[vi[g]], c, np.full(len(g), "den" if sang else "goc")))
     ra = {}
-    for k, han in ((0, (3200 if noi_nha else 700) if que else HAN_NGOAI if loai not in XE else 4500), (1, HAN_TRONG), (2, 1200)):  # vải mái hiên có sọc, rút lưới là nát sọc
+    for k, han in ((0, (4500 if "/cong-cong/" in duong else 3200 if noi_nha else 700) if que else HAN_NGOAI if loai not in XE else 4500), (1, HAN_TRONG), (2, 1200), (3, 10 ** 6)):  # vải mái hiên có sọc, rút lưới là nát sọc
         if not phan[k]:
             continue
         V = np.concatenate([p[0] for p in phan[k]])
