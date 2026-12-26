@@ -364,10 +364,10 @@ def hoan_thien(ten, ham, co=2048, tia=6, bui=1.0, dat=True):
 
 
 # ----- bản nhẹ -----
-def ban_nhe(p, han=4500, truc=None, o_mau=None, bo=()):
+def ban_nhe(p, han=4500, truc=None, o_mau=None, bo=(), bo_vat=()):
     """Rút mô hình vừa xuất thành bản màu đỉnh trong mo-hinh-xa/. truc: (x, z trước, z sau, y) trục bánh trong game; có thì bỏ bánh khỏi mẫu vì game tự gắn.
 
-    o_mau: tên vật liệu sơn mà game được tô màu khác."""
+    o_mau: tên vật liệu sơn mà game được tô màu khác. bo_vat: đầu tên các vật con game tự gắn (cánh quạt)."""
     import bmesh
     import chat
     import thu_vien as tv
@@ -380,7 +380,7 @@ def ban_nhe(p, han=4500, truc=None, o_mau=None, bo=()):
     banh = [o for o in vat if o.name.startswith("banh-")]
     V, F, O, C, M, so_vl, k = [], [], [], [], [], {}, 0
     for o in vat:
-        if truc and o in banh:
+        if truc and o in banh or o.name.startswith(tuple(bo_vat)):
             continue
         me = o.data
         c = xe_hang.mau_goc(me)
@@ -505,3 +505,82 @@ def chup(f, vat, goc=(-38, 14), co=(900, 620), tia=20, xa=1.0, tam=None, nen=(.6
     bpy.ops.render.render(write_still=True)
     for o in (cam, den, dat):
         bpy.data.objects.remove(o)
+
+
+# ----- mặt lưới và đồ mượn -----
+def mat_luoi(g, vl, P, day=0.0, kin=False, vl2=None, lat=False):
+    """Mặt cong từ lưới điểm P[n, m, 3]; day > 0: có mặt trong lùi vào từng ấy mét (vải, tôn, ván). kin: khép vòng theo chiều m. lat: đảo mặt."""
+    P = np.asarray(P, float)
+    n, m = P.shape[:2]
+    a = np.gradient(P, axis=0)
+    b = (np.roll(P, -1, 1) - np.roll(P, 1, 1)) if kin else np.gradient(P, axis=1)
+    N = np.cross(b, a).reshape(-1, 3) * (-1 if lat else 1)
+    N = chuan(N)
+    i, j = np.meshgrid(np.arange(n - 1), np.arange(m if kin else m - 1), indexing="ij")
+    i, j = i.ravel(), j.ravel()
+    k = (j + 1) % m
+    T = np.vstack([np.c_[i * m + j, i * m + k, (i + 1) * m + k], np.c_[i * m + j, (i + 1) * m + k, (i + 1) * m + j]])
+    Q = P.reshape(-1, 3)
+    if ((np.cross(Q[T[:, 1]] - Q[T[:, 0]], Q[T[:, 2]] - Q[T[:, 0]]) * N[T[:, 0]]).sum() < 0):
+        T = T[:, ::-1]
+    g.them(vl, Q, T, N)
+    if day:
+        R = Q - N * day
+        g.them(vl2 or vl, R, T[:, ::-1], -N)
+        for E in (vien(T),):  # mép
+            t = chuan(Q[E[:, 1]] - Q[E[:, 0]])
+            o = np.cross(t, N[E[:, 0]])
+            c = len(E)
+            V = np.vstack([Q[E[:, 0]], Q[E[:, 1]], R[E[:, 1]], R[E[:, 0]]])
+            s = np.arange(c)
+            F = np.vstack([np.c_[s, s + 3 * c, s + 2 * c], np.c_[s, s + 2 * c, s + c]])
+            g.them(vl, V, F, np.tile(o, (4, 1)))
+
+
+class _Doi(dict):
+    def __init__(self, vl, doi):
+        self.vl, self.doi = vl, doi
+
+    def __getitem__(self, k):
+        k = self.doi.get(k, k)
+        return self.vl[k] if k in self.vl else self.vl["BO"]
+
+
+def muon(ham, vl, dich=(0, 0, 0), xoay=0, **doi):
+    """Mượn một mẫu của bộ thương hiệu, đổi màu theo `doi` (son_nen="son-do"), bỏ logo. Trả về [thân, bánh...]."""
+    import bmesh
+    vl = dict(vl)
+    vl["BO"] = bpy.data.materials.new("BO")
+    doi = {"bien-so": "bien-trang", "son-chinh": "son-trang", "son-nen": "son-do", "son-nhan": "sat"} | {k.replace("_", "-"): v for k, v in doi.items()}
+    vat = ham(_Doi(vl, doi))
+    for me in {o.data for o in vat}:
+        ten = [m.name for m in me.materials]
+        if "BO" in ten:
+            b = bmesh.new()
+            b.from_mesh(me)
+            bmesh.ops.delete(b, geom=[f for f in b.faces if ten[f.material_index] == "BO"], context="FACES")
+            b.to_mesh(me)
+            b.free()
+            for i, t in enumerate(ten):
+                if t == "BO":
+                    me.materials[i] = vl["nhua"]
+    vat[0].location, vat[0].rotation_euler = dich, (0, 0, math.radians(xoay))
+    bpy.context.view_layer.update()
+    return vat
+
+
+def gop_than(than, g, vl):
+    """Gộp các mảnh mới dựng trong g vào thân mượn được."""
+    o = g.ra("them", vl)
+    bpy.ops.object.select_all(action="DESELECT")
+    con = [c for c in than.children]
+    M = than.matrix_world.copy()
+    than.select_set(True), o.select_set(True)
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.object.join()
+    for c in con:
+        w = M @ c.matrix_basis
+        c.parent = o
+        c.matrix_parent_inverse.identity()
+        c.matrix_basis = w
+    return [o, *con]
