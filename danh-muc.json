@@ -1351,6 +1351,20 @@
    "nha-cua/cong-trinh-viet/khue-van-cac",
    "nha-cua/cong-trinh-viet/chua-mot-cot",
    "nha-cua/cong-trinh-viet/cot-co-ha-noi"
+  ],
+  "vn-mien-trung": [
+   "nha-cua/cong-trinh-viet/cau-rong",
+   "nha-cua/cong-trinh-viet/thap-cham"
+  ],
+  "vn-thuong-ngay": [
+   "nha-cua/cong-trinh-viet/truong-tieu-hoc"
+  ],
+  "vn-mien-bac": [
+   "nha-cua/cong-trinh-viet/van-mieu-mon",
+   "nha-cua/cong-trinh-viet/o-quan-chuong",
+   "nha-cua/cong-trinh-viet/nha-hat-lon-ha-noi",
+   "nha-cua/cong-trinh-viet/cau-the-huc",
+   "nha-cua/cong-trinh-viet/thap-tran-quoc"
   ]
  },
  "thay_the": {
@@ -1385,6 +1399,14 @@
   "xe-co/phu-tung/bien-taxi",
   "nha-cua/cong-trinh-viet/khue-van-cac",
   "nha-cua/cong-trinh-viet/chua-mot-cot",
-  "nha-cua/cong-trinh-viet/cot-co-ha-noi"
+  "nha-cua/cong-trinh-viet/cot-co-ha-noi",
+  "nha-cua/cong-trinh-viet/cau-rong",
+  "nha-cua/cong-trinh-viet/truong-tieu-hoc",
+  "nha-cua/cong-trinh-viet/van-mieu-mon",
+  "nha-cua/cong-trinh-viet/o-quan-chuong",
+  "nha-cua/cong-trinh-viet/thap-cham",
+  "nha-cua/cong-trinh-viet/nha-hat-lon-ha-noi",
+  "nha-cua/cong-trinh-viet/cau-the-huc",
+  "nha-cua/cong-trinh-viet/thap-tran-quoc"
  ]
 }
