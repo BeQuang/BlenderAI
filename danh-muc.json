@@ -1350,13 +1350,23 @@
    "dong-vat/lang-que/bo-vang",
    "dong-vat/lang-que/de",
    "dong-vat/lang-que/heo-con",
-   "dong-vat/lang-que/heo-mong-cai"
+   "dong-vat/lang-que/heo-mong-cai",
+   "dong-vat/lang-que/ngua"
   ],
   "chim-moi": [
+   "dong-vat/hoang-da/seu-bay",
    "dong-vat/hoang-da/seu-dau-do"
   ],
   "thu-rung": [
    "dong-vat/hoang-da/ho-dong-duong"
+  ],
+  "cay-moi": [
+   "cay-coi/cay-lon/phuong-vi",
+   "cay-coi/tre-dua-chuoi/tre-gai"
+  ],
+  "hoa-ruong-moi": [
+   "cay-coi/hoa-canh/bong-sen",
+   "cay-coi/hoa-canh/dam-sen"
   ]
  },
  "thay_the": {
