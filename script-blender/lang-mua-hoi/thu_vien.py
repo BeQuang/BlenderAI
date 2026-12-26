@@ -500,7 +500,7 @@ class Khoi:
         for i, k in enumerate(zip(O, H)):
             nhom.setdefault(k, []).append(i)
         for (o, h), ds in nhom.items():
-            if o == "goc" and h not in ("son", "kinh", "nuoc") and h not in bang_chat.CO_LA and dt[ds].sum() < tong * .008 and len(nhom) > 4:
+            if o == "goc" and h not in ("son", "kinh", "kinh-trong", "nuoc") and h not in bang_chat.CO_LA and dt[ds].sum() < tong * .008 and len(nhom) > 4:
                 for i in ds:
                     ra[i] = "son"
         return ra
@@ -708,6 +708,8 @@ def vat_lieu(ten, nhuom=None):
         l.new(t.outputs[1], s.inputs["Alpha"])
     else:
         s.inputs["Roughness"].default_value, s.inputs["Metallic"].default_value = bang_chat.CO_TRON.get(ch, (.75, 0))
+        if ch == "kinh-trong":
+            s.inputs["Alpha"].default_value = bang_chat.DUC_KINH
     l.new(ra, s.inputs["Base Color"])
     if o in bang_chat.TU_SANG:
         l.new(a.outputs["Color"], s.inputs["Emission Color"])

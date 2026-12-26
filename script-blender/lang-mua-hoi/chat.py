@@ -22,11 +22,12 @@ CO_ANH = {
     "la-xanh": (.5, (.505, .505, .505), 1, 0, .8), "son": (1.5, (.962, .962, .962), 1, 0, .5),
 }
 # không có ảnh: (độ nhám, kim loại)
-CO_TRON = {"nhua": (.45, 0), "men": (.12, 0), "da-nguoi": (.6, 0), "kinh": (.06, 0), "thep": (.28, .95), "vang": (.3, .9), "dong": (.42, .85), "cao-su": (.85, 0), "nuoc": (.04, 0), "ngoc": (.15, 0), "phang": (.75, 0)}
+CO_TRON = {"nhua": (.45, 0), "men": (.12, 0), "da-nguoi": (.6, 0), "kinh": (.06, 0), "kinh-trong": (.05, 0), "thep": (.28, .95), "vang": (.3, .9), "dong": (.42, .85), "cao-su": (.85, 0), "nuoc": (.04, 0), "ngoc": (.15, 0), "phang": (.75, 0)}
 # bảng lá có nền trong suốt: (file, cắt nền)
 CO_LA = {"la": "la-mau.png", "la-2": "la-2-mau.png"}
 # màu nhuộm sẵn cho các ô để trắng, chỉ để xem; game tự đổi baseColorFactor
 MAU_O = {"tuong": "#e9d3a4", "mai": "#b5563a", "mau": "#b8433a", "ao": "#8a3f4f", "quan": "#2c2b30", "toc": "#1f1815", "da": "#d9a67f", "mu": "#d8c08a", "phu": "#d6b35a", "dai": "#8f2a2a"}
+DUC_KINH = .3  # độ đục của "kinh-trong"
 TU_SANG = {"den": .35, "sang": .45}  # phần của màu trung bình tự phát ra; ban đêm game tăng emissiveIntensity
 
 
@@ -91,6 +92,8 @@ def ghi_glb(ten, manh, sau, mau_o=None, xa=False):
             r["roughnessFactor"], r["metallicFactor"] = CO_TRON[chat]
         if chat == "la-xanh":
             m["doubleSided"] = True
+        if chat == "kinh-trong" and not xa:  # ly, lọ, tủ kính nhìn thấy đồ bên trong
+            m["alphaMode"], r["baseColorFactor"][3] = "BLEND", DUC_KINH
         if o in TU_SANG:
             m["emissiveFactor"] = [round(float(x) * TU_SANG[o] * (.3 if chat == "kinh" else 1), 4) for x in np.clip(C.mean(0), 0, 1)]
         J["materials"].append(m)
