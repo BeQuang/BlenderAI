@@ -14,6 +14,7 @@ from pathlib import Path
 
 GOC = Path(__file__).resolve().parents[1]
 MO_HINH, BLEND, DANH_MUC = GOC / "mo-hinh", GOC / "file-blender", GOC / "danh-muc.json"
+XA = GOC / "mo-hinh-xa"  # bản nhẹ để vẽ ở xa, cùng đường dẫn với mo-hinh/
 CHUA_XEP = "chua-phan-loai"
 
 
@@ -141,8 +142,11 @@ def tach_blend(cho_luu):
             f.parent.mkdir(parents=True, exist_ok=True)
             bpy.ops.wm.open_mainfile(filepath=str(Path(tam) / f"{ten}.blend"), load_ui=False)
             bpy.context.scene.name = "Scene"
+            for im in bpy.data.images:  # ảnh dùng chung thì trỏ tương đối, để chép cả kho sang máy khác vẫn thấy
+                if im.source == "FILE" and "chat-lieu" in im.filepath.replace("\\", "/"):
+                    im.filepath = "//" + "../" * len(p.split("/")) + "chat-lieu/" + im.filepath.replace("\\", "/").rsplit("/", 1)[-1]
             bpy.context.preferences.filepaths.save_version = 0
-            bpy.ops.wm.save_as_mainfile(filepath=str(f), compress=True)
+            bpy.ops.wm.save_as_mainfile(filepath=str(f), compress=True, relative_remap=False)
 
 
 # ----- lệnh -----
@@ -153,6 +157,11 @@ def kiem_tra():
     loi += [f"Ghi hai lần: {p}" for p in sorted(set(ghi)) if ghi.count(p) > 1]
     loi += [f"Thiếu file: mo-hinh/{p}.glb" for p in ghi if p not in co]
     loi += [f"Thiếu file: file-blender/{p}.blend" for p in ghi if not (BLEND / f"{p}.blend").exists()]
+    # khuôn chung không bày ra cảnh; bộ người ghép cố ý không có bản nhẹ (xem nhe_xuong.py)
+    loi += [f"Thiếu bản nhẹ: mo-hinh-xa/{p}.glb" for p in ghi if p in co and not p.startswith(("thuong-hieu/khuon/", "nhan-vat/nguoi-ghep/")) and not (XA / f"{p}.glb").exists()]
+    for cu, moi in d.get("thay_the", {}).items():  # xe đời đầu đã thay bằng xe thương hiệu
+        loi += [f"Không có {moi} để thay cho {cu}"] * (moi not in co)
+        loi += [f"Thiếu file: mo-hinh-xa/{cu}.glb, chạy lang-mua-hoi/xe_hang.py"] * (not (XA / f"{cu}.glb").exists())
     for p in sorted(co):  # mẫu của hãng đọc lưới từ khuôn chung, khuôn đổi mà chưa ghép lại thì hỏng
         f = MO_HINH / f"{p}.glb"
         for b in json.loads(doc_dau(f)).get("buffers", []):
@@ -174,7 +183,7 @@ def chuyen(tu, den):
     loai, _, kieu = den.partition("/")
     if kieu not in d["loai"].get(loai, {}).get("kieu", {}):
         raise SystemExit(f"Chưa có {den} trong danh-muc.json. Hãy thêm vào mục \"loai\" trước.")
-    cap = [(g / f"{tu}{duoi}", g / f"{moi}{duoi}") for g, duoi in ((MO_HINH, ".glb"), (BLEND, ".blend"))]
+    cap = [(g / f"{tu}{duoi}", g / f"{moi}{duoi}") for g, duoi in ((MO_HINH, ".glb"), (XA, ".glb"), (BLEND, ".blend"))]
     cap = [(a, b) for a, b in cap if a.exists()]
     if not cap:
         raise SystemExit(f"Không thấy mô hình {tu}")

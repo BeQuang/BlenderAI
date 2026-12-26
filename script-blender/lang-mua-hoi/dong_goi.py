@@ -12,6 +12,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import chat  # noqa: E402
 import kho  # noqa: E402
 
 KIEU = {5120: "i1", 5121: "u1", 5122: "<i2", 5123: "<u2", 5125: "<u4", 5126: "<f4"}
@@ -27,18 +29,21 @@ def ghi(a):
     dai += len(b)
 
 
-BO = ("nha-cua", "cay-coi", "do-vat", "nhan-vat", "le-hoi", "thanh-pho", "vung-mien", "xe-co", "vui-choi", "the-thao", "vung-moi", "tro-choi", "trang-ram", "duoi-nuoc", "thu-cung", "vu-tru", "pho-phuong", "phim-truong", "truyen-bon", "duong-sat", "pho-vui", "cuu-lut", "phi-vu", "kinh-thanh", "bong-xe", "nong-trai", "vit-vang", "bao-tang", "noel", "duong-may", "su-kien", "gon", "bida", "dia-bay", "hang", "hoi-cho", "xay", "cuop-co", "tau-luon", "ghe-ngo", "nha-ma", "dien-thoai-ban", "pho-bien", "mui-tran", "hoi-xuan", "khung-long", "dao-the-thao", "nhay-du", "truot-tuyet")
+BO = ("nha-cua", "cay-coi", "do-vat", "nhan-vat", "le-hoi", "thanh-pho", "vung-mien", "xe-co", "vui-choi", "the-thao", "vung-moi", "tro-choi", "trang-ram", "duoi-nuoc", "thu-cung", "vu-tru", "pho-phuong", "phim-truong", "truyen-bon", "duong-sat", "pho-vui", "cuu-lut", "phi-vu", "kinh-thanh", "bong-xe", "nong-trai", "vit-vang", "bao-tang", "noel", "duong-may", "su-kien", "gon", "bida", "dia-bay", "hang", "hoi-cho", "xay", "cuop-co", "tau-luon", "ghe-ngo", "nha-ma", "dien-thoai-ban", "pho-bien", "hoi-xuan", "khung-long", "dao-the-thao", "nhay-du", "truot-tuyet")
 DM = kho.doc_danh_muc()["bo"]
-for cho in (p for bo in BO for p in DM[bo]):
-    J, B = kho.doc_glb((kho.MO_HINH / f"{cho}.glb").read_bytes())
+# File gói không chứa ảnh, nên lấy bản nhẹ ở mo-hinh-xa/ (màu thật nằm sẵn ở đỉnh); mẫu có xương không có bản nhẹ thì lấy bản đủ.
+# Xe đời đầu đã bỏ khỏi kho: game vẫn gọi tên cũ, lấy bản rút từ xe thương hiệu (xe_hang.py).
+for cho in [p for bo in BO for p in DM[bo]] + list(kho.doc_danh_muc()["thay_the"]):
+    f = kho.XA / f"{cho}.glb"
+    J, B = kho.doc_glb((f if f.exists() else kho.MO_HINH / f"{cho}.glb").read_bytes())
 
     def doc(i):
         a = J["accessors"][i]
         v = J["bufferViews"][a["bufferView"]]
         t, k = np.dtype(KIEU[a["componentType"]]), SO[a["type"]]
         o = v.get("byteOffset", 0) + a.get("byteOffset", 0)
-        assert v.get("byteStride", t.itemsize * k) == t.itemsize * k
-        x = np.frombuffer(B, t, a["count"] * k, o).reshape(-1, k)
+        buoc = v.get("byteStride", t.itemsize * k)
+        x = np.ndarray((a["count"], k), t, B, o, (buoc, t.itemsize))
         return x.astype("f8") / np.iinfo(t).max if a.get("normalized") else x
 
     if J.get("skins"):
@@ -57,6 +62,8 @@ for cho in (p for bo in BO for p in DM[bo]):
         for p in J["meshes"][q["mesh"]]["primitives"]:
             A = p["attributes"]
             P, N, C = doc(A["POSITION"]), doc(A["NORMAL"]), doc(A["COLOR_0"])[:, :3]
+            o, _, chat_lieu = J["materials"][p["material"]]["name"].partition(".")
+            C = C * chat.trung_binh(chat_lieu)
             I = doc(p["indices"]).ravel().astype("i8")
             lo, ro = P.min(0), np.maximum(np.ptp(P, 0), 1e-5)
             u = np.round((P - lo) / ro * 65535).astype("i8")
@@ -72,7 +79,7 @@ for cho in (p for bo in BO for p in DM[bo]):
             zz = ((di << 1) ^ (di >> 63)).astype("u4")
             for k in range(3):
                 ghi(((zz >> (8 * k)) & 255).astype("u1"))
-            e = {"o": J["materials"][p["material"]]["name"], "v": len(P), "i": len(I), "lo": [round(float(x), 5) for x in lo], "ro": [round(float(x), 5) for x in ro]}
+            e = {"o": o, "v": len(P), "i": len(I), "lo": [round(float(x), 5) for x in lo], "ro": [round(float(x), 5) for x in ro]}
             if "JOINTS_0" in A and J.get("skins"):
                 e["x"] = 1
                 W = doc(A["WEIGHTS_0"])

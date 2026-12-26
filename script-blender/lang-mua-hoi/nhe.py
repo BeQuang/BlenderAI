@@ -9,6 +9,9 @@ KINH = ("#5f8296", "#6f94a8", "#4f7085")
 
 def hop_nhe(k, c, x, y, z, w, h, d, ry=0, day=False, tren=None, lech=0.0, rx=0, rz=0):
     """Hộp phẳng 5 mặt (bỏ đáy). `tren`: (tỉ lệ rộng, tỉ lệ sâu) của mặt trên để vuốt thon."""
+    nho = min(w, h, d)
+    if tren is None and nho > .012:  # vát cạnh để bắt sáng, bản xa vẫn là hộp trơn
+        return k.hop(c, x, y, z, w, h, d, rx=rx, ry=ry, rz=rz, vat=min(.02, nho * .2), lech=lech)
     a, b = tren or (1, 1)
     V = [(sx * w / 2 * (a if sy > 0 else 1), sy * h / 2, sz * d / 2 * (b if sy > 0 else 1)) for sy in (-1, 1) for sx, sz in ((-1, 1), (1, 1), (1, -1), (-1, -1))]
     F = [[0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7], [4, 5, 6, 7]] + ([[3, 2, 1, 0]] if day else [])
@@ -25,7 +28,7 @@ def tam(k, c, x, y, z, w, h, ry=0, rx=0):
 
 def o_kinh(k, x, y, z, w, h, ry=0, sang=.55):
     """Ô kính; một phần sáng đèn khi trời tối."""
-    with k.o("den" if rng.random() < sang else "goc"):
+    with k.o("den" if rng.random() < sang else "goc"), k.chat("kinh"):
         tam(k, KINH[rng.integers(3)], x, y, z, w, h, ry)
 
 

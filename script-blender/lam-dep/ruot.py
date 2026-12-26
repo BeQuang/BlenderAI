@@ -207,10 +207,10 @@ def tu_lanh(q, x, y, rz=0, w=1.0, h=2.05, mau_="nen"):
 
 def chai(q, x, y, z, c, kieu=0):
     if kieu:
-        q.tien("do-an", [(.030, 0), (.032, .005), (.032, .115), (.028, .125), (0, .126)], c, 9, (x, y, z))
+        q.tien("do-an", [(.032, 0), (.032, .115), (0, .126)], c, 7, (x, y, z))
     else:
-        q.tien("do-an", [(.028, 0), (.031, .01), (.031, .15), (.013, .215), (.013, .25), (0, .252)], c, 9, (x, y, z))
-        q.tien("do-an", [(.032, .05), (.032, .11)], KEM, 9, (x, y, z))
+        q.tien("do-an", [(.031, 0), (.031, .15), (.013, .215), (.013, .25), (0, .252)], c, 7, (x, y, z))
+        q.tien("do-an", [(.0325, .05), (.0325, .11)], KEM, 7, (x, y, z))
 
 
 def goi(q, x, y, z, w, d, h, i, vl="giay"):
@@ -253,7 +253,7 @@ def qua(q, x, y, z, w, d, c, r=.045, tang=2, vl="do-an"):
         for i in range(nx):
             for j in range(ny):
                 k = r * q.g.uniform(.88, 1.06)
-                q.tien(vl, [(0, -.94), (.62, -.72), (.97, -.1), (.86, .5), (.4, .87), (.06, .80), (0, .78)], mau(c) * q.g.uniform(.82, 1.08), 8,
+                q.tien(vl, [(.62, -.72), (.99, -.02), (.68, .70), (0, .86)], mau(c) * q.g.uniform(.82, 1.08), 7,
                        (x + (i - (nx - 1) / 2) * 2.05 * r + q.g.uniform(-.004, .004), y + (j - (ny - 1) / 2) * 2.05 * r, z + r + t * r * 1.5), co=k)
 
 
@@ -641,7 +641,7 @@ def ma_no_canh(q, x, y, rz, c, tay="#e8c9ae", quan_="#f4efe4", kieu=0):
                 if kieu != 1:
                     d = hop_lai(d, que(P, (s * .222, .01, 1.00), (s * .203, -.06, .82), .043), .02)
             return d if kieu == 1 else hop_lai(d, que(P, (0, 0, 1.34), (0, 0, 1.43), .056), .02)
-        for vl, f, lo, hi, n, m in (("da-mai", nguoi, (-.3, -.16, -.02), (.3, .16, 1.72), 1500, tay), ("vai", ao, (-.42, -.36, .1), (.42, .36, 1.5), 2200, c)):
+        for vl, f, lo, hi, n, m in (("da-mai", nguoi, (-.3, -.16, -.02), (.3, .16, 1.72), 1000, tay), ("vai", ao, (-.42, -.36, .1), (.42, .36, 1.5), 1500, c)):
             P, T = giam(*luoi(f, lo, hi, .014), n)
             P = ep(f, P)
             q.dat(vl, P, T, chuan(huong(f, P)), m)
@@ -654,13 +654,13 @@ def ao_treo(q, x, y, z, c, dai=.62, rz=0):
     """Áo treo trên móc: hai mặt vải có nếp, vai xuôi."""
     with q.tai(x, y, z, rz):
         q.ong("thep", [(0, 0, 0), (.0, 0, -.05), (0, .17, -.10)], .003, n=4), q.ong("thep", [(0, 0, -.05), (0, -.17, -.10)], .003, n=4)
-        u, v = np.meshgrid(np.linspace(-1, 1, 9), np.linspace(0, 1, 6), indexing="ij")
+        u, v = np.meshgrid(np.linspace(-1, 1, 8), np.linspace(0, 1, 4), indexing="ij")
         w = .20 + .035 * v
         Y, Z = u * w, -.055 - .055 * np.abs(u) - v * (dai - .05 * np.abs(u))
         for s in (-1, 1):
             X = s * (.018 + .010 * np.sin(u * 7 + v * 2) * v + .008 * (1 - u * u))
             P = np.stack([X, Y, Z], -1).reshape(-1, 3)
-            T = np.array([t for i in range(8) for j in range(5) for a in [i * 6 + j] for t in ([a, a + 6, a + 7], [a, a + 7, a + 1])])
+            T = np.array([t for i in range(7) for j in range(3) for a in [i * 4 + j] for t in ([a, a + 4, a + 5], [a, a + 5, a + 1])])
             n = np.stack([np.full(u.shape, float(s)), -.35 * np.cos(u * 7 + v * 2) * v * s, np.zeros(u.shape)], -1).reshape(-1, 3)
             n /= np.linalg.norm(n, axis=1, keepdims=True)
             if np.cross(P[T[0, 1]] - P[T[0, 0]], P[T[0, 2]] - P[T[0, 0]])[0] * s < 0:
