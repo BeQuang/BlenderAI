@@ -55,6 +55,13 @@ def doc_glb(d):
     return json.loads(d[20:20 + n]), d[28 + n:]
 
 
+def doc_dau(f):
+    """Phần chữ của file .glb, không đọc cả file."""
+    with open(f, "rb") as x:
+        d = x.read(20)
+        return x.read(struct.unpack_from("<I", d, 12)[0])
+
+
 def tach_glb(d):
     """Trả về {tên: nội dung .glb}, mỗi vật ở ngoài cùng một file, đặt lại về gốc toạ độ. Số liệu giữ nguyên từng byte."""
     J, B = doc_glb(d)
@@ -146,6 +153,11 @@ def kiem_tra():
     loi += [f"Ghi hai lần: {p}" for p in sorted(set(ghi)) if ghi.count(p) > 1]
     loi += [f"Thiếu file: mo-hinh/{p}.glb" for p in ghi if p not in co]
     loi += [f"Thiếu file: file-blender/{p}.blend" for p in ghi if not (BLEND / f"{p}.blend").exists()]
+    for p in sorted(co):  # mẫu của hãng đọc lưới từ khuôn chung, khuôn đổi mà chưa ghép lại thì hỏng
+        f = MO_HINH / f"{p}.glb"
+        for b in json.loads(doc_dau(f)).get("buffers", []):
+            if "uri" in b and not ((k := f.parent / b["uri"]).exists() and k.stat().st_size == b["byteLength"]):
+                loi.append(f"Khuôn đã đổi, cần ghép lại bằng lam-dep/lam.py: {p}")
     for p in sorted(co | set(ghi)):
         q = p.split("/")
         if len(q) != 3 or q[1] not in d["loai"].get(q[0], {}).get("kieu", {}):

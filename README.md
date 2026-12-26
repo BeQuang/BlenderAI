@@ -39,6 +39,7 @@ Mỗi mô hình là một file riêng, nằm ở `<loại>/<kiểu>/<tên>`. Hai
 | `cay-coi/` | Cây cối | `cay-lon`, `tre-dua-chuoi`, `hoa-canh`, `bui-co`, `nong-san` |
 | `thien-nhien/` | Thiên nhiên | `nui-da`, `hang-dong`, `day-bien`, `may`, `go-roi` |
 | `do-vat/` | Đồ vật | `noi-that`, `den`, `duong-pho`, `cho-que`, `nong-cu`, `mon-an-tet`, `qua-kho-bau`, `am-nhac-san-khau`, `tuong-trung-bay`, `co`, `phim-truong`, `cong-trinh-do`, `deo-tren-nguoi`, `hieu-ung` |
+| `thuong-hieu/` | Xe và cửa hàng đã gắn thương hiệu | `o-to-sang`, `o-to-pho-thong`, `xe-may`, `van-tai`, `ca-phe`, `tra-sua`, `an-nhanh`, `pho-bun`, `thoi-trang`, `sieu-thi` |
 | `vui-choi/` | Vui chơi, thể thao | `bong`, `bong-xe`, `truot-van`, `gon-bida-bowling`, `cong-vien`, `te-nuoc`, `nhay-may`, `dan-gian`, `hoi-cho`, `dua-thuyen` |
 
 `danh-muc.json` ghi tên tiếng Việt của loại và kiểu, và mô hình nào do bộ nào dựng.
@@ -103,6 +104,54 @@ Folder `script-blender/lang-mua-hoi/` dựng các bộ mô hình cho [game Làng
 
 Vật liệu tên `goc` giữ nguyên màu; các tên khác (`tuong`, `mai`, `ao`, `quan`, `toc`, `da`...) là chỗ game tự tô màu. Đừng đổi tên mô hình và vật liệu, vì game tìm theo tên.
 
+## Thương hiệu hư cấu
+
+Folder `thuong-hieu/` có 100 hãng tự nghĩ ra, 4 loại xe và 6 loại quán, mỗi loại 10 hãng. Mỗi hãng một folder `<loại>/<mã>/`:
+
+| File | Dùng cho |
+|---|---|
+| `bien-ngang` | Biển mặt tiền, tỉ lệ 4:1 |
+| `bien-vuong` | Biển vẫy, hộp đèn, thùng hàng |
+| `huy-hieu` | Huy hiệu tròn trước mũi xe |
+| `dan-ngang`, `logo-mau` | Tem nền trong suốt, dán lên xe đã sơn màu hãng |
+| `logo-mot-mau` | Logo một màu, làm mặt nạ hoặc dập nổi (chỉ có `.svg`) |
+
+`danh-sach.json` ghi tên, mã màu và mô hình gốc (`mo_hinh_goc`) của từng hãng. Mô hình gốc quyết định hãng đó dùng kiểu xe, kiểu nhà hay kiểu xe đẩy nào.
+
+### Xem cả 100 hãng
+
+Mở `mo-trang-xem.bat` rồi bấm **Bộ sưu tập 100 thương hiệu**. Đổi được góc nhìn, vào bên trong quán, đổi ngày, chiều, tối, và đặt cạnh dáng cũ để so.
+
+### Mô hình gắn hãng gồm hai phần
+
+- **Khuôn** ở `thuong-hieu/khuon/`: hình khối và ảnh đã nướng, nhiều hãng dùng chung. Ví dụ `nha-ngoi`, `ruot-ca-phe`, `xe-o`, `do-banh-mi`.
+- **File của hãng** ở `thuong-hieu/<loại>/<mã>`: chỉ ghi màu, logo và chỗ đặt khuôn, nên rất nhẹ.
+
+**Chú ý:** chép một hãng sang chỗ khác thì phải chép cả folder `khuon/` và folder ảnh `thuong-hieu/`, giữ nguyên cây thư mục.
+
+| Muốn đổi | Làm thế nào |
+|---|---|
+| Màu, logo của hãng | Sửa `danh-sach.json` hoặc ảnh logo, rồi kéo `script-blender/lam-dep/lam.py` thả vào `chay-script.bat`. Lệnh này ghép lại cả 100 hãng. |
+| Hình dáng một khuôn | Sửa script trong bảng dưới, rồi chạy `lam.py` với `-- khuon:nha-ngoi`. Các hãng dùng khuôn đó tự được ghép lại. Thêm `nhanh` trước tên khuôn để dựng bản nháp trong nửa phút. |
+| Hãng nào dùng khuôn nào | `script-blender/lam-dep/bo_mau.py` |
+
+| File trong `script-blender/lam-dep/` | Việc |
+|---|---|
+| `dang_xe.py`, `o_to.py` | 8 dáng ô tô |
+| `van_tai.py`, `hai_banh.py` | Xe buýt, xe tải, taxi, xe máy, xe đạp |
+| `nha_lau.py`, `nha_pho.py` | 5 kiểu nhà |
+| `ruot.py` | Bên trong 6 loại quán |
+| `xe_day.py` | 5 kiểu xe đẩy và 14 bộ món bày bán |
+| `do_quan.py`, `khoi_mem.py` | Đồ nghề dựng hình dùng chung |
+| `nuong.py`, `khuon.py` | Nướng bóng khe, bụi, ánh đèn vào ảnh; ghép hãng từ khuôn |
+| `anh.py` | Vẽ bảng thực đơn, nhãn hàng, tranh, biển số |
+
+Script ghi đè file trong `thuong-hieu/` của `file-blender/` và `mo-hinh/`, nên đừng sửa tay các file đó.
+
+Mỗi xe đẩy nặng từ 10.000 tam giác, một nhà hai gian đầy hàng nặng tới 156.000 tam giác, nên các mẫu này hợp đặt gần người chơi. Muốn rải cả phố thì cần thêm bản nhẹ để nhìn từ xa. `dong_goi.py` của game Làng Mùa Hội chưa đọc được các mô hình có ảnh này.
+
+Tên hãng chưa được tra nhãn hiệu chính thức. Hãy tra lại trước khi phát hành game.
+
 ## Làng mẫu: nơi câu chuyện bắt đầu
 
 Mở `mo-trang-xem.bat` rồi bấm **Đi dạo trong Làng mẫu** (hoặc vào `http://localhost:5180/lang-mau.html`).
@@ -132,6 +181,7 @@ Nhân vật dựng theo người thật chỉ để trên máy, git bỏ qua fol
 |---|---|
 | `mo-hinh/` | File `.glb` mà trang web hiển thị, xếp theo loại |
 | `file-blender/` | File gốc `.blend` để sửa, cùng cây thư mục |
+| `thuong-hieu/` | Logo, biển hiệu và danh sách 100 thương hiệu hư cấu |
 | `script-blender/` | Script dựng mô hình, add-on xuất, `kho.py` quản lý kho |
 | `anh-chup/` | Ảnh chụp từ nút "Chụp ảnh" |
 | `trang-xem/` | Mã của trang web; `thu-vien/` là Three.js 0.188.0 (giấy phép MIT) |
