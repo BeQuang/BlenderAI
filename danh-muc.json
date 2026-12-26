@@ -64,7 +64,8 @@
     "cong-chao": "Cổng chào, cổng đua",
     "choi-leu": "Chòi, lều nhỏ",
     "lap-ghep": "Mảnh ghép xây nhà",
-    "dia-danh": "Địa danh"
+    "dia-danh": "Địa danh",
+    "cong-trinh-viet": "Bộ mẫu công trình Việt Nam"
    }
   },
   "cay-coi": {
@@ -1345,6 +1346,11 @@
    "nha-cua/dia-danh/sg-ubnd-xa",
    "nha-cua/dia-danh/sg-van-phong",
    "nha-cua/dia-danh/sg-van-phong-xa"
+  ],
+  "vn-ha-noi": [
+   "nha-cua/cong-trinh-viet/khue-van-cac",
+   "nha-cua/cong-trinh-viet/chua-mot-cot",
+   "nha-cua/cong-trinh-viet/cot-co-ha-noi"
   ]
  },
  "thay_the": {
@@ -1376,6 +1382,9 @@
   "thien-nhien/nui-da/nui-1",
   "thien-nhien/nui-da/nui-2",
   "thien-nhien/nui-da/nui-3",
-  "xe-co/phu-tung/bien-taxi"
+  "xe-co/phu-tung/bien-taxi",
+  "nha-cua/cong-trinh-viet/khue-van-cac",
+  "nha-cua/cong-trinh-viet/chua-mot-cot",
+  "nha-cua/cong-trinh-viet/cot-co-ha-noi"
  ]
 }
