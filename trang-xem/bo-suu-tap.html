@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bộ sưu tập 100 thương hiệu</title>
+<meta name="claude:search" content="Trang 3D xem 100 thương hiệu Việt hư cấu: ô tô, xe máy, xe tải, quán cà phê, trà sữa, phở, thời trang, siêu thị và xe đẩy. Kéo để xoay, đổi giờ ngày, chiều, tối, xem bên trong quán, đặt cạnh dáng cũ.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Signika:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="bo-suu-tap/kieu.css">
+<script type="importmap">{"imports":{"three":"./thu-vien/three.module.js","three/addons/":"./thu-vien/addons/"}}</script>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Mô hình 3D của thương hiệu đang chọn. Kéo để xoay, phím trái và phải để đổi hãng"></canvas>
+<b class="nhan" id="nhan-cu" hidden>Dáng cũ</b><b class="nhan" id="nhan-moi" hidden>Bản mới</b>
+<header>
+  <h1 id="ten">100 thương hiệu</h1>
+  <p id="hang-ban"></p>
+</header>
+<footer>
+  <div class="nut">
+    <div role="group" aria-label="Góc nhìn" id="goc"><button data-v="chung">Toàn cảnh</button><button data-v="can">Lại gần</button><button data-v="trong" hidden>Bên trong</button><button data-v="sau">Phía sau</button></div>
+    <div role="group" aria-label="Giờ trong ngày" id="gio"><button data-v="ngay">Ngày</button><button data-v="chieu">Chiều</button><button data-v="toi">Tối</button></div>
+    <div role="group"><button id="cu" aria-pressed="false">Đặt cạnh dáng cũ</button></div>
+    <p id="so"></p>
+  </div>
+  <div role="group" class="dai" aria-label="Loại hàng" id="loai"></div>
+  <div role="group" class="dai" aria-label="Thương hiệu" id="hang"></div>
+</footer>
+<div id="cho" role="status"><p id="cho-chu">Đang tải mô hình…</p></div>
+<script type="module" src="bo-suu-tap/bo-suu-tap.js"></script>
+</body>
+</html>

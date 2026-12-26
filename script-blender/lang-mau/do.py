@@ -1,32 +1,37 @@
 """Đồ vật, cây cối, xe và người của Làng mẫu."""
 import numpy as np
 
+import nguoi_that
 from khoi import Khoi, dv, mau, rng
 from nha import GO, HANG, INOX, ban_ghe, bien, chau, doc_mai, ghe, la_dai, mat
 
 
 # ---------- chợ ----------
-def dong(k, hinh, x, y, z, c, r, n, rong):
-    """Đống rau quả xếp có ngọn."""
-    for _ in range(n):
+def dong(k, hinh, x, y, z, c, r, n, rong, nhe=False):
+    """Đống rau quả xếp có ngọn. nhe: ít cạnh, ít quả hơn, cho chỗ bày cả trăm rổ."""
+    for i in range(n):
         g, q = rng.uniform(0, 6.28), rong * np.sqrt(rng.random())
         h = (1 - (q / rong) ** 2) * r * 2.2
         s, m = rng.uniform(.85, 1.12), mau(c) * rng.uniform(.8, 1.12)
         px, py, pz = x + np.cos(g) * q, y + r * .7 + h * rng.uniform(.6, 1), z + np.sin(g) * q
+        if nhe and i % 3 == 2:  # bớt một phần ba, quả còn lại to hơn chút cho kín rổ (vẫn bốc đủ số ngẫu nhiên để mẫu khác không đổi)
+            rng.random({"la": 3, "dai": 1}.get(hinh, 0))
+            continue
+        s *= 1.12 if nhe else 1
         if hinh == "tron":
-            k.cau("nhua", px, py, pz, r * s, r * s * .92, r * s, 7, m)
+            k.cau("nhua", px, py, pz, r * s, r * s * .92, r * s, 5 if nhe else 7, m)
         elif hinh == "dai":
             a = rng.uniform(0, 3.14)
             v = np.array([np.cos(a), .12, np.sin(a)]) * r * 2
             p = np.array([px, py, pz])
-            k.duong("nhua", [p - v, p - v * .5, p + v * .5, p + v], [r * .15, r * .5, r * .45, r * .1], n=6, c=m, nap=False)
+            k.duong("nhua", [p - v, p - v * .5, p + v * .5, p + v], [r * .15, r * .5, r * .45, r * .1], n=4 if nhe else 6, c=m, nap=False)
         else:
             for _ in range(3):
                 la_dai(k, (px, py - r, pz), rng.uniform(0, 6.28), r * 2.4, r * 1.6, r * .55, m)
 
 
-def ro(k, x, y, z, r, cao=.16):
-    k.tien("tranh", [(r * .75, 0), (r, cao), (r * 1.04, cao + .02), (r * .96, cao), (r * .72, .03), (0, .03)], 14, "#b9a88a", x, y, z)
+def ro(k, x, y, z, r, cao=.16, n=14):
+    k.tien("tranh", [(r * .75, 0), (r, cao), (r * 1.04, cao + .02), (r * .96, cao), (r * .72, .03), (0, .03)], n, "#b9a88a", x, y, z)
 
 
 def sap(ten, hang, bat):
@@ -211,28 +216,176 @@ def cau_xi_mang():
     return k
 
 
+SAT_GI = "#7d5a45"
+
+
+def ong_son(k, diem, r, c, n=9, gi=True):
+    """Ống sắt sơn: khúc sát đất tróc sơn ngả màu gỉ. diem đi từ dưới lên."""
+    D = [np.asarray(p, float) for p in diem]
+    if gi:
+        m = D[0] + dv(D[1] - D[0]) * .3
+        k.duong("kim-loai", [D[0], m], r, n, SAT_GI, False, c)
+        D[0] = m
+    k.duong("kim-loai", D, r, n, c, not gi)
+
+
+def moi_han(k, p, r, c=SAT_GI):
+    k.cau("kim-loai", *p, r, r * .8, r, 6, c)
+
+
+def day_xich(k, a, b, mat_=.073, r=.0055):
+    """Dây xích thật: mắt bầu dục dài móc nhau, mắt sau xoay vuông góc mắt trước."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    t = dv(b - a)
+    n = round(np.linalg.norm(b - a) / mat_)
+    d = np.linalg.norm(b - a) / n
+    ngang = [dv(np.cross(t, [0, 0, 1.])), None]
+    ngang[1] = np.cross(t, ngang[0])
+    for i in range(n):
+        o, u = a + t * d * (i + .5), ngang[i % 2]
+        w = np.cross(t, u)
+        P, N = [], []
+        for q in ((-.6, 0), (-.4, .015), (.4, .015), (.6, 0), (.4, -.015), (-.4, -.015)):
+            v = o + t * q[0] * d + u * q[1]
+            e = dv(t * q[0] * .02 + u * q[1])  # hướng ra ngoài vòng mắt xích
+            for g in (0, 2.0944, 4.18879):
+                h = e * np.cos(g) + w * np.sin(g)
+                P.append(v + h * r), N.append(h)
+        F = [[i6 * 3 + j, ((i6 + 1) % 6) * 3 + j, ((i6 + 1) % 6) * 3 + (j + 1) % 3, i6 * 3 + (j + 1) % 3] for i6 in range(6) for j in range(3)]
+        f = F[0]
+        if np.cross(P[f[1]] - P[f[0]], P[f[2]] - P[f[0]]) @ (N[f[0]] + N[f[3]]) < 0:
+            F = [f[::-1] for f in F]
+        k.luoi("thep", P, F, mau("#a3a5a3") * rng.uniform(.62, 1), N)
+
+
+def dat_mon(k, x, z, rx, rz, n=16):
+    """Khoảnh đất bị chân trẻ con cào trụi: giữa sẫm và nhẵn, mép nham nhở nhạt dần rồi chìm vào nền."""
+    P, C = [(x, .005, z)], [mau("#d9ccb8")]
+    for q, y, c in ((.62, .01, "#eee3d2"), (1.0, -.012, "#fffaf0")):
+        for i in range(n):
+            a = i * 2 * np.pi / n
+            m = q * (1 + .07 * np.sin(a * 3 + x) + .05 * np.sin(a * 5 + z * 2 + 1)) * rng.uniform(.93, 1.03)
+            P.append((x + np.sin(a) * rx * m, y, z + np.cos(a) * rz * m)), C.append(mau(c) * rng.uniform(.88, 1))
+    F = [[0, 1 + i, 1 + (i + 1) % n] for i in range(n)] + [[1 + i, 1 + n + i, 1 + n + (i + 1) % n, 1 + (i + 1) % n] for i in range(n)]
+    P = np.array(P)
+    k.luoi("dat", P, F, np.array(C), np.tile([0, 1., 0], (len(P), 1)), P[:, [0, 2]] / 4)
+
+
+def van_mon(k, w, d, day, c, nx=6, nz=3, vong=0.0):
+    """Ván ghế quanh gốc, mặt trên y = 0: giữa mòn sáng màu, mép sẫm, vong: giữa trũng xuống."""
+    X, Z = np.linspace(-w / 2, w / 2, nx + 1), np.linspace(-d / 2, d / 2, nz + 1)
+    y = lambda x: -vong * (1 - (2 * x / w) ** 2)
+    P = np.array([(x, y(x), z) for z in Z for x in X])
+    m = np.clip(1 - (2 * P[:, 0] / w) ** 2, 0, 1) * np.where(abs(P[:, 2]) < d * .4, 1, .45)
+    C = mau(c) * .62 * (1 - m[:, None]) + mau("#c0a27c") * m[:, None]
+    V = np.vstack([P, P - (0, day, 0)])
+    b, n = nx + 1, len(P)
+    F = [[j * b + i, (j + 1) * b + i, (j + 1) * b + i + 1, j * b + i + 1] for j in range(nz) for i in range(nx)]
+    vien = [*range(nx), *[j * b + nx for j in range(nz)], *[nz * b + i for i in range(nx, 0, -1)], *[j * b for j in range(nz, 0, -1)]]
+    k.luoi("go", V, F + [[n + q for q in f[::-1]] for f in F] + [[p, q, n + q, n + p] for p, q in zip(vien, vien[1:] + vien[:1])], np.vstack([C, C * .6]), doc=(1, 0, 0))
+
+
+def mang_truot(k, x):
+    """Máng cầu trượt: tôn uốn chữ U liền một tấm, lòng inox bóng, thành sơn, mép cuốn tròn."""
+    G = np.array([(1.45, -.62), (1.4, -.48), (1.24, -.22), (.98, .16), (.7, .56), (.45, .92), (.28, 1.22), (.2, 1.5), (.18, 1.8)])
+    n = np.gradient(G, axis=0)
+    n = np.c_[n[:, 1], -n[:, 0]] / np.linalg.norm(n, axis=1)[:, None]  # (lên, ra trước)
+    dai = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G, axis=0), axis=1))]
+
+    def dai_mat(chat, H, c, dao):
+        H = np.array(H, float)
+        t = np.gradient(H, axis=0)
+        ph = np.c_[-t[:, 1], t[:, 0]] * (-1 if dao else 1)
+        m, L = len(H), np.r_[0, np.cumsum(np.linalg.norm(np.diff(H, axis=0), axis=1))]
+        P = [(x + h[0], g[0] + q[0] * h[1], g[1] + q[1] * h[1]) for g, q in zip(G, n) for h in H]
+        N = [(p[0], q[0] * p[1], q[1] * p[1]) for q in n for p in ph]
+        U = [(l / 1.6, v / 1.6) for v in dai for l in L]
+        F = [[i * m + j, (i + 1) * m + j, (i + 1) * m + j + 1, i * m + j + 1] for i in range(len(G) - 1) for j in range(m - 1)]
+        C = np.array([mau(c) * (1 if chat == "kim-loai" else .8 + .2 * (1 - (h[0] / .25) ** 2)) for _ in G for h in H])
+        k.luoi(chat, P, [f[::-1] for f in F] if dao else F, C, N, U)
+
+    long_ = [(-.244, .075), (-.23, .03), (-.19, .006), (-.1, 0), (0, 0), (.1, 0), (.19, .006), (.23, .03), (.244, .075)]
+    dai_mat("thep", long_, "#c9cccc", False)
+    dai_mat("kim-loai", [(p[0] * 1.03, p[1] - .012) for p in long_], "#8c9496", True)
+    for s in (-1, 1):
+        v = [(s * .244, .075), (s * .248, .175), (s * .262, .196), (s * .28, .188), (s * .276, .165), (s * .262, .16), (s * .2525, .06)]
+        dai_mat("kim-loai", v[::-1] if s < 0 else v, "#b5533a", False)
+    return G, n
+
+
 def xich_du():
+    """Sân chơi trong làng: xích đu, bập bênh, cầu trượt sắt hàn, sơn lại nhiều lần, đất dưới chân mòn trụi."""
     k = Khoi("san-choi-que")
+    DO, VANG, XANH = "#b0543c", "#c39a3d", "#40788a"
     for x in (-1.6, 1.6):
         for s in (-1, 1):
-            k.ong("kim-loai", (x, 0, s * .8), (x, 2.3, 0), .04, n=8, c="#d8542f")
-    k.ong("kim-loai", (-1.7, 2.3, 0), (1.7, 2.3, 0), .045, n=8, c="#e0b03a")
-    for x in (-.75, .75):
+            ong_son(k, [(x, 0, s * .8), (x, 2.3, 0)], .04, DO, 10)
+            k.tien("be-tong", [(.105, -.012), (.1, .025), (.085, .04), (.0, .045)], 9, "#a9a59b", x, 0, s * .755)
+            moi_han(k, (x, .62, s * .584), .05)
+        k.ong("kim-loai", (x, .62, -.584), (x, .62, .584), .024, n=8, c=DO, nap=False)
+        moi_han(k, (x, 2.27, 0), .066)
+    k.ong("kim-loai", (-1.7, 2.3, 0), (1.7, 2.3, 0), .045, n=12, c=VANG)
+    for i, x in enumerate((-.75, .75)):
+        dat_mon(k, x, .08, .55, .72)
         for u in (-.2, .2):
-            k.ong("thep", (x + u, 2.3, 0), (x + u, .5, .05), .008, n=4, c="#9aa0a2", nap=False)
-        k.hop("go", x, .46, .05, .5, .04, .2, "#a87c4f")
-    with k.tai(3.4, 0, 0):  # cầu trượt
-        k.hop("kim-loai", 0, 1.4, -1, .7, .05, .8, "#2f7f9a")
-        g = [(1.42, -.6), (1.2, -.2), (.55, .8), (.22, 1.4), (.18, 1.8)]
-        for (y0, z0), (y1, z1) in zip(g, g[1:]):
-            k.tam("thep", (-.25, y1, z1), (.25, y1, z1), (.25, y0, z0), (-.25, y0, z0), "#d9dcdd", True)
-            for s in (-1, 1):
-                k.tam("nhua", (s * .25, y1, z1), (s * .25, y1 + .2, z1), (s * .25, y0 + .2, z0), (s * .25, y0, z0), "#d8542f", True)
-        for x in (-.3, .3):
-            for z in (-1.35, -.65):
-                k.ong("kim-loai", (x, 0, z), (x, 2.2, z), .025, n=6, c="#e0b03a")
-            for y in (.35, .7, 1.05):
-                k.ong("kim-loai", (-.3, y, -1.37), (.3, y, -1.37), .018, n=5, c="#e0b03a")
+            with k.tai(x + u, 2.3, 0, rz=90):  # đai ôm ống ngang
+                k.tien("kim-loai", [(.045, -.022), (.052, -.02), (.052, .02), (.045, .022)], 10, SAT_GI)
+            k.hop("kim-loai", x + u, 2.215, 0, .012, .045, .034, SAT_GI)
+            day_xich(k, (x + u, 2.225, 0), (x + u, .5, .05))
+            k.hop("kim-loai", x + u, .449, .05, .034, .008, .215, SAT_GI)  # nẹp sắt đỡ ván
+            k.hop("kim-loai", x + u, .492, .05, .03, .014, .03, "#8a8a86")
+        with k.tai(x, .497, .05):
+            van_mon(k, .5, .2, .037, ("#8a6644", "#7d6049")[i], 10, 2, .008)
+            for u in (-.2, .2):  # lõi mảnh giấu trong xích, chung đỉnh với ván: nhờ vậy bản nhẹ giữ được ghế và dây
+                D = [(u + np.sin(a) * .004, 1.72, -.05 + np.cos(a) * .004) for a in (0, 2.0944, 4.18879)] + [(u, -.008 * (1 - .64), 0)]
+                k.luoi("thep", D, [[1, 0, 3], [2, 1, 3], [0, 2, 3]], "#8a8c8a")
+    # bập bênh, dọc theo z giữa xích đu và cầu trượt, một đầu chạm đất
+    X = 2.4
+    for z in (-1.05, 1.22):
+        dat_mon(k, X, z, .32, .36)
+    for s in (-1, 1):
+        ong_son(k, [(X + s * .17, 0, -.2), (X + s * .15, .5, .1)], .024, XANH, 8)
+        ong_son(k, [(X + s * .17, 0, .4), (X + s * .15, .5, .1)], .024, XANH, 8)
+        k.ong("kim-loai", (X + s * .17, .025, -.3), (X + s * .17, .025, .5), .024, n=8, c=SAT_GI)
+        moi_han(k, (X + s * .15, .5, .1), .04)
+    k.ong("thep", (X - .2, .5, .1), (X + .2, .5, .1), .017, n=8, c="#8f8f8c")
+    with k.tai(X, .5, .1, rx=17.5):
+        k.hop("kim-loai", 0, .012, 0, .07, .04, 2.5, XANH, bo="+y")
+        k.hop("kim-loai", 0, -.02, 0, .1, .034, .12, SAT_GI)
+        for s in (-1, 1):
+            with k.tai(0, .092, s * .72, ry=90):
+                van_mon(k, 1.3, .22, .04, "#8b5b40", 7, 2)
+            with k.tai(0, .118, s * 1.18, ry=90):
+                van_mon(k, .32, .27, .026, "#a8553c", 4, 3)
+            k.duong("kim-loai", [(-.14, .06, s * .86), (-.14, .27, s * .86), (-.11, .31, s * .86), (.11, .31, s * .86), (.14, .27, s * .86), (.14, .06, s * .86)], .013, 6, VANG)
+            k.hop("kim-loai", 0, .04, s * .86, .3, .02, .035, SAT_GI)
+            for u in (-.07, .07):
+                k.cau("thep", u, .093, s * .3, .011, .006, .011, 6, "#8f8f8c")
+    # cầu trượt
+    dat_mon(k, 3.4, 1.42, .335, .37)
+    with k.tai(3.4, 0, 0):
+        G, n = mang_truot(k, 0)
+        k.hop("kim-loai", 0, 1.4, -.82, .62, .035, .42, XANH, .006)
+        for i in range(4):  # gân chống trượt trên sàn
+            k.hop("kim-loai", 0, 1.434, -.94 + i * .08, .5, .006, .014, "#8b9a9c", bo="-y")
+        for s in (-1, 1):
+            x = s * .31
+            # thành thang nối liền tay vịn, uốn vòng qua đầu rồi cắm xuống sàn
+            ong_son(k, [(x, 0, -1.37), (x, .75, -1.2), (x, 1.42, -1.05), (x, 1.95, -1.0), (x, 2.06, -.982), (x, 2.14, -.935), (x, 2.185, -.87), (x, 2.185, -.795), (x, 2.14, -.73), (x, 2.06, -.68), (x, 1.95, -.66), (x, 1.42, -.64)], .024, VANG, 8)
+            ong_son(k, [(x, 0, -.64), (x, 1.42, -.64)], .026, VANG, 8)
+            k.ong("kim-loai", (x, 1.78, -1.016), (x, 1.78, -.652), .015, n=6, c=VANG, nap=False)
+            k.ong("kim-loai", (x, .62, -1.23), (x, .62, -.64), .015, n=6, c=VANG, nap=False)
+            for p in ((x, 1.78, -1.016), (x, 1.78, -.652), (x, .62, -1.23), (x, .62, -.64), (x, 1.41, -.65), (x, 1.41, -1.05)):
+                moi_han(k, p, .032)
+            for i, z in ((5, .92), (7, 1.5)):  # chân đỡ máng
+                k.ong("kim-loai", (s * .27, 0, z), (s * .235, G[i][0] + .02, z), .02, n=7, c=SAT_GI, c2=DO)
+        for i, z in ((5, .92), (7, 1.5)):
+            k.ong("kim-loai", (-.25, G[i][0] - .035, z), (.25, G[i][0] - .035, z), .017, n=6, c=DO)
+        for i in range(5):  # bậc thang bản dẹt, mặt mòn trơ thép
+            y = .24 + i * .245
+            z = -1.37 + (.17 * y / .75 if y < .75 else .17 + .15 * (y - .75) / .67)
+            k.hop("kim-loai", 0, y, z + .02, .61, .022, .085, VANG, .005)
+            k.hop("thep", 0, y + .021, z + .02, .3, .003, .06, "#9a9a94", bo="-y")
     k.va_hop(3.4, .2, .8, 3, 0, 2)
     return k
 
@@ -242,6 +395,8 @@ def la_the(k, p, n, co, o, sang=1.0, c="#ffffff"):
     """Một thẻ lá: quay ngẫu nhiên, pháp tuyến theo tán để bóng mềm."""
     u = dv(np.cross(n + rng.normal(0, .5, 3), rng.normal(0, 1, 3)))
     v = dv(np.cross(u, n + rng.normal(0, .35, 3)))
+    if np.cross(u, v) @ n < 0:  # mặt phải quay ra ngoài tán, không thì máy lật pháp tuyến làm lá tối đen
+        u = -u
     P = [p + (u * a + v * b) * co / 2 for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     x, y, e = (o % 2) * .5, (o // 2) * .5, .004
     k.luoi("la", P, [[0, 1, 2, 3]], mau(c) * np.clip(sang, 0, 1.3), [n] * 4, [(x + e, y + .5 - e), (x + .5 - e, y + .5 - e), (x + .5 - e, y + e), (x + e, y + e)])
@@ -253,7 +408,9 @@ def tan(k, tam, r, n, co, o, c="#ffffff"):
         d = dv(rng.normal(0, 1, 3))
         q = rng.random() ** .4
         p = tam + d * r * q
-        la_the(k, p, dv(d + [0, .45, 0]), co * rng.uniform(.8, 1.2), o, (.5 + .5 * q) * (.72 + .28 * (d[1] + 1) / 2) * rng.uniform(.88, 1.1), c)
+        sang = (.5 + .5 * q) * (.72 + .28 * (d[1] + 1) / 2)
+        hoa = o == 1  # phượng: hoa hứng nắng trên mặt tán nên sáng, lá xanh lộ ra bên dưới
+        la_the(k, p, dv(d + [0, 1.5 if hoa else .45, 0]), co * rng.uniform(.8, 1.2), 3 if hoa and d[1] < -.3 else o, (1.05 * sang ** .4 if hoa else sang) * rng.uniform(.88, 1.1), c)
 
 
 def cay_tan(ten, cao, r, o, n, goc=.28, xoe=.75, c="#ffffff", re=False):
@@ -333,7 +490,7 @@ def cay_chuoi():
     k = Khoi("bui-chuoi")
     for x, z, s in ((0, 0, 1), (.8, .4, .75), (-.5, .7, .6), (.2, -.8, .85)):
         with k.tai(x, 0, z, s=s, ry=float(rng.uniform(0, 360))):
-            k.duong("nhua", [(0, 0, 0), (.02, 1, 0), (.03, 2.1, 0)], [.15, .12, .08], n=9, c="#a3a55f", c2="#7f9448")
+            k.duong("vo-cay", [(0, 0, 0), (.02, 1, 0), (.03, 2.1, 0)], [.15, .12, .08], n=9, c="#d8c890", c2="#a9bd68")  # bẹ khô nâu ở gốc, xanh dần lên
             for i in range(8):
                 a, dai = i * 2.4, rng.uniform(1.5, 2)
                 h, ng = np.array([np.cos(a), 0, np.sin(a)]), np.array([-np.sin(a), 0, np.cos(a)])
@@ -344,8 +501,8 @@ def cay_chuoi():
                     w = .3 * np.sin(np.pi * (.1 + .88 * (j + .5) / 12)) ** .6
                     for b in (-1, 1):
                         P = [f(t0), f(t1), f(t1) + ng * b * w + [0, -.06 - rng.uniform(0, .1), 0], f(t0) + ng * b * w + [0, -.06, 0]]
-                        k.luoi("nhua", P, [[0, 1, 2, 3], [3, 2, 1, 0]], mau("#7d9a3c") * rng.uniform(.75, 1.15), [dv(np.array([0, 1, 0]) + ng * b * .3)] * 4)
-                k.duong("nhua", [f(t) + [0, .01, 0] for t in np.linspace(0, 1, 6)], np.linspace(.03, .006, 6), n=4, c="#b7bd72", nap=False)
+                        k.luoi("nhua", P, [[0, 1, 2, 3], [3, 2, 1, 0]], mau("#4d7430" if j < 10 else "#7c8038") * rng.uniform(.75, 1.15), [dv(np.array([0, 1, 0]) + ng * b * .3)] * 4)
+                k.duong("nhua", [f(t) + [0, .01, 0] for t in np.linspace(0, 1, 6)], np.linspace(.03, .006, 6), n=4, c="#92a052", nap=False)
     k.va_hop(.1, 0, .6, .6, 0, 2)
     return k
 
@@ -438,47 +595,54 @@ def xe_dap():
 
 
 # ---------- người ----------
+def non_la(k):
+    """Nón lá đội hơi ngửa cho thấy mắt: hai mặt lá, vành tre chằm nổi, chóp buộc chỉ."""
+    with k.tai(0, 1.632, -.014, rx=-7):
+        k.tien("tranh", [(.217, 0), (.150, .058), (.075, .117), (.0, .168)], 30, "#e8d8ae"), k.tien("tranh", [(.0, .160), (.215, -.004)], 30, "#a58f66")
+        for y, r in ((.001, .217), (.040, .172), (.080, .124)):
+            k.duong("tranh", [(np.sin(a) * r, y, np.cos(a) * r) for a in np.linspace(0, 2 * np.pi, 21)], [.0032 if y < .01 else .0015] * 21, 3, "#b08d55" if y < .01 else "#cdb98a", False)
+    k.duong("vai", [(-.066, 1.655, .004), (-.064, 1.585, .012), (-.046, 1.512, .036), (0, 1.478, .052), (.046, 1.512, .036), (.064, 1.585, .012), (.066, 1.655, .004)], [.0035] * 7, 5, "#a3445a")
+
+
+def khan_quang(k):
+    """Khăn quàng đỏ: vòng quanh cổ áo, nút thắt và hai đuôi trước ngực."""
+    do_ = mau("#c02a24")
+    q = [(.074 * np.sin(a), 1.442 - .020 * np.cos(a) - .004, .074 * np.cos(a) - .006) for a in np.linspace(.04, 2 * np.pi - .04, 15)]
+    k.duong("da-nguoi", q, [.010] + [.015] * 13 + [.010], 6, do_, det=(1, .7))
+    k.cau("da-nguoi", 0, 1.408, .094, .016, .014, .012, 8, do_)
+    for s in (1, -1):
+        P = [(s * .006, 1.408, .097), (s * .022, 1.35, .121), (s * .040, 1.27, .133), (s * .058, 1.205, .132)]
+        k.duong("da-nguoi", P, [.009, .021, .029, .004], 8, do_ * (1 if s > 0 else .85), det=(1, .16))
+
+
+# Mỗi người một khuôn mặt, dáng, tóc và bộ đồ. giu: số tam giác giữ lại của từng mảnh.
+NHE = {"dau": 1950, "toc-nam": 1250, "toc-dai": 1150, "toc-bui": 1200, "toc-duoi-ngua": 1450, "ao-thun": 1150, "ao-ba-ba": 1100, "tay-cut": 1450, "tay-dai": 1400, "quan-gon": 1500, "quan-rong": 1400, "rau": 160, "mu-luoi-trai": 650, "phu-khan-ran": 420}
+NGUOI = {
+    "co-ban-rau": dict(manh=["dau", "mat-nu", "toc-dai", "ao-ba-ba", "tay-dai", "quan-rong"], da="#c79470", phu="#5f3860", che=1.71,
+                       net_=dict(rong=.97, ham=-.05, ma=.035, mui=-.004, canh_mui=.05, moi=.002)),
+    "chu-xe-om": dict(manh=["dau", "mat-gia", "toc-nam", "mu-luoi-trai", "rau", "ao-thun", "tay-cut", "quan-gon"], da="#a8714c", goc_mu="#5d6146", phu="#2f4a3a", che=1.71, bung=.030,
+                      bo={"toc-nam": lambda i: 0 < i < 18, "rau": lambda i: i < 11}, net_=dict(rong=1.05, ham=.09, ma=.03, canh_mui=.16, mui=.001, gia=.55, rau=.35)),
+    "ba-ban-qua": dict(manh=["dau", "mat-gia", "toc-bui", "phu-khan-ran", "ao-ba-ba", "tay-dai", "quan-rong"], da="#b5805c", phu="#4c3324", che=1.71, lung=.020,
+                       net_=dict(rong=.96, ham=-.02, ma=.05, canh_mui=.12, mui=-.002, cam=.004, gia=1.0)),
+    "anh-tho": dict(manh=["dau", "mat-nam", "toc-nam", "ao-thun", "tay-cut", "quan-gon"], da="#b57e58", phu="#8a8474", che=1.765,
+                    net_=dict(rong=.98, ham=.05, ma=-.02, mui=.002, cam=.004, rau=.55)),
+    "hoc-sinh": dict(manh=["dau", "mat-nu", "toc-duoi-ngua", "ao-thun", "tay-cut", "quan-gon"], da="#d2a07c", phu="#f1f0ea", che=1.765, dau=.755, ngang=.80,
+                     net_=dict(rong=1.0, ham=-.05, ma=.075, tre=1.5, mat=1.18)),
+}
+
+
 def nguoi(ten, ao, quan, toc="#17120f", non=False, nu=False, cao=1.0, ao_dai_tay=True):
     """Người làng dáng thật, tay chân là phần riêng để trang map cho đi lại. Nhìn về +z."""
-    k = Khoi(ten)
-    da = "#c08a64" if rng.random() < .5 else "#b27c57"
-    v, e = (.155, .128) if nu else (.178, .142)
+    k, t = Khoi(ten), dict(NGUOI[ten])
+    mau_ = {"da": t.pop("da"), "phu": t.pop("phu"), "ao": ao, "quan": quan, "toc": toc}
+    if "goc_mu" in t:  # mũ vải lấy màu này thay cho trắng
+        mau_["mu"] = t.pop("goc_mu")
     with k.tai(s=cao):
-        L = lambda ch, q, b, c, det=(1, 1), n=14: k.duong(ch, q, b, n, c, det=det)
-        L("vai", [(0, .8, 0), (0, .9, 0), (0, 1.05, 0), (0, 1.22, .01), (0, 1.34, 0), (0, 1.405, -.005), (0, 1.43, -.005)], [.19, .182, e + .022, v * .99, v * .97, v * .74, .062], ao, (1.05, .68))
-        k.duong("vai", [(0, .72, 0), (0, .82, 0)], [.196, .19], 14, ao, False, det=(1.05, .72))
-        for y in (.95, 1.05, 1.15, 1.25):
-            k.cau("nhua", 0, y, .107 + (.006 if y > 1.1 else 0), .007, n=6, c="#efe6d2")
-        L("da-nguoi", [(0, 1.38, -.005), (0, 1.44, 0), (0, 1.5, .012)], [.062, .05, .052], da)
-        # đầu: cằm, má, trán
-        L("da-nguoi", [(0, 1.44, .045), (0, 1.462, .036), (0, 1.5, .022), (0, 1.555, .012), (0, 1.61, .004), (0, 1.655, -.006), (0, 1.685, -.012), (0, 1.697, -.012)], [.012, .042, .062, .075, .079, .068, .04, .01], da, (.92, 1.12), 18)
-        k.duong("da-nguoi", [(0, 1.59, .088), (0, 1.565, .1), (0, 1.545, .107), (0, 1.537, .092)], [.008, .011, .016, .008], 8, da)
-        for s in (-1, 1):
-            k.cau("nhua", s * .029, 1.585, .077, .0135, .0085, .009, 10, "#efeae2"), k.cau("nhua", s * .028, 1.585, .083, .0065, .0072, .004, 8, "#1c120c")
-            k.duong("nhua", [(s * .012, 1.603, .088), (s * .03, 1.609, .084), (s * .047, 1.602, .07)], [.003, .0045, .002], 5, toc), k.cau("da-nguoi", s * .073, 1.565, .0, .01, .026, .017, 8, da)
-            k.duong("da-nguoi", [(s * .014, 1.596, .084), (s * .03, 1.5975, .082), (s * .044, 1.592, .071)], [.003, .0045, .002], 5, mau(da) * .85)
-        k.duong("da-nguoi", [(-.022, 1.51, .081), (0, 1.511, .091), (.022, 1.51, .081)], [.003, .0065, .003], 6, "#a4584a" if nu else "#96594a")
-        # tóc
-        H = [(0, 1.565, -.035), (0, 1.61, -.022), (0, 1.66, -.016), (0, 1.695, -.016), (0, 1.712, -.016)]
-        k.duong("nhua", H, [.074, .086, .077, .05, .008], 16, toc, det=(.98, 1.05))
-        if nu:
-            k.duong("nhua", [(0, 1.62, -.09), (0, 1.5, -.1), (0, 1.3, -.125), (0, 1.12, -.12)], [.05, .042, .03, .012], 9, toc)
+        nguoi_that.ghep(k, t.pop("manh"), mau_, .155 if nu else .178, giu=NHE, **{"ngang": .84 if nu else .92} | t)
         if non:
-            k.tien("tranh", [(.215, 1.605), (.0, 1.795)], 28, "#e8d8ae"), k.tien("tranh", [(.0, 1.785), (.213, 1.6)], 28, "#b59f73"), k.duong("vai", [(-.075, 1.62, .02), (-.05, 1.47, .055), (0, 1.435, .06), (.05, 1.47, .055), (.075, 1.62, .02)], [.004] * 5, 5, "#a3445a")
-        for s, t in ((1, "tay-trai"), (-1, "tay-phai")):
-            with k.bo_phan(t, (s * v * 1.0, 1.36, 0)):
-                x = s * v
-                L("vai", [(x * .8, 1.372, 0), (x * 1.02, 1.335, 0), (x * 1.14, 1.2, 0)] + ([(x * 1.24, 1.08, .01), (x * 1.26, .9, .035)] if ao_dai_tay else [(x * 1.18, 1.12, 0)]), [.036, .053, .047] + ([.041, .043] if ao_dai_tay else [.05]), ao, n=11)
-                L("da-nguoi", [(x * 1.22, 1.16, 0), (x * 1.24, 1.07, .01), (x * 1.26, .86, .045)], [.036, .034, .023], da, n=9)
-                L("da-nguoi", [(x * 1.26, .87, .044), (x * 1.265, .83, .052), (x * 1.265, .78, .06), (x * 1.25, .735, .064)], [.022, .034, .033, .014], da, (.5, 1), 9)
-                k.duong("da-nguoi", [(x * 1.22, .845, .075), (x * 1.18, .8, .09)], [.012, .008], 6, da)
-        for s, t in ((1, "chan-trai"), (-1, "chan-phai")):
-            with k.bo_phan(t, (s * .085, .84, 0)):
-                x = s * .085
-                L("vai", [(x * .85, .88, 0), (x, .74, 0), (x * 1.05, .46, .01), (x * 1.05, .28, 0), (x * 1.05, .1, -.005)], [.078, .088, .068, .068, .072], quan, n=11)
-                L("da-nguoi", [(x * 1.05, .16, 0), (x * 1.05, .06, -.01)], [.034, .036], da, n=8)
-                L("da-nguoi", [(x * 1.05, .042, -.05), (x * 1.05, .046, .0), (x * 1.1, .036, .09), (x * 1.12, .024, .15)], [.028, .038, .036, .014], da, (1, .62), 9)
-                k.duong("nhua", [(x * 1.05, .008, -.075), (x * 1.05, .008, 0), (x * 1.1, .008, .1), (x * 1.12, .008, .16)], [.034, .042, .046, .02], 9, "#3b2f28", det=(1, .2))
+            non_la(k)
+        if ten == "hoc-sinh":
+            khan_quang(k)
     return k
 
 

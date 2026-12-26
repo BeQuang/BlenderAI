@@ -41,7 +41,7 @@ def cua(k, kieu, w, h, day):
                     if ten == "chop":
                         for y in np.arange(.1, h - .12, .07):
                             with k.tai(-s * b / 2, y, .022, rx=-28):
-                                k.hop("go", 0, 0, 0, b * .78, .055, .012, mau(c) * 1.05)
+                                k.hop("go", 0, 0, 0, b * .78, .055, .012, mau(c) * 1.05, bo="-x+x-z")  # lưng và hai đầu nan áp vào cánh, không ai thấy
     elif ten == "cuago":  # cửa đi hai cánh gỗ, mở hé
         c = tham or GO
         for x in (-w / 2 + .04, w / 2 - .04):
@@ -131,9 +131,12 @@ def doc_mai(k, chat, P, L, cao_doc, nu=1, c="#ffffff"):
         F = [f[::-1] for f in F]
     k.luoi(chat, V, F, np.array(C), uv=U)
     # trần dưới mái
-    D = [P(0, 0) - ph * .05, P(1, 0) - ph * .05, P(1, 1) - ph * .05, P(0, 1) - ph * .05]
-    f = [0, 1, 2, 3] if np.cross(D[1] - D[0], D[2] - D[0]) @ ph < 0 else [3, 2, 1, 0]
-    k.luoi("go" if chat != "ton" else "kim-loai", D, [f], "#5d4630" if chat != "ton" else "#8c9192")
+    m = 6 if nu > 1 else 1  # mái võng thì trần võng theo, trần phẳng sẽ trồi lên trên ngói
+    D = [np.asarray(P(u, t)) - ph * .05 for t in np.linspace(0, 1, m + 1) for u in ss]
+    G = [[a, a + 1, a + nu + 2, a + nu + 1] for i in range(m) for j in range(nu) for a in [i * (nu + 1) + j]]
+    if np.cross(D[1] - D[0], D[nu + 2] - D[0]) @ ph > 0:
+        G = [g[::-1] for g in G]
+    k.luoi("go" if chat != "ton" else "kim-loai", D, G, "#5d4630" if chat != "ton" else "#8c9192")
 
 
 def mai_hai_doc(k, w, d, y, len_, chat="ngoi", dua=.5, hoi=.35, c="#ffffff", tuong="voi", ct="#ffffff", lech=0.0):
@@ -202,7 +205,7 @@ def lan_can(k, a, b, y, cao=.95, kieu="sat", c="#e8e4d8"):
             k.ong("voi", p(0, v + .04), p(1, v + .04), r, n=4, c=c)
         for u in np.linspace(0, 1, int(L / .24) + 1):
             x, _, z = p(u, 0)
-            k.tien("voi", [(.045, .06), (.075, .25), (.04, .45), (.07, .65), (.045, cao - .05)], 7, c, x, y, z)
+            k.tien("voi", [(.045, .06), (.075, .25), (.04, .45), (.07, .65), (.045, cao - .05)], 5, c, x, y, z)
 
 
 def bac(k, x, z, w, n, cao=.15, sau=.3, chat="be-tong", c="#ffffff", ry=0):
@@ -602,7 +605,7 @@ def cho():
                 for i in range(12):  # hàng bày trên bệ
                     loai, mau_, r = hang[int(rng.integers(len(hang)))]
                     gx, gz = x - 1.65 + (i % 6) * .66, z + (.32 if i < 6 else -.32)
-                    do.ro(k, gx, .68, gz, .27), do.dong(k, loai, gx, .72, gz, mau_, r, int(min(20, .03 / r ** 2)), .2 - r * .4)
+                    do.ro(k, gx, .68, gz, .27, n=9), do.dong(k, loai, gx, .72, gz, mau_, r, int(min(20, .03 / r ** 2)), .2 - r * .4, nhe=True)
         for x in (-7, 0, 7):
             k.hop("den", x, H + 1.3, 0, 1.3, .05, .1, "#fff1cf"), k.ong("kim-loai", (x, H + 1.35, 0), (x, H + 1.9, 0), .01, n=4, c="#333333")
         bien(k, 0, H - .1, d / 2 + 1.02, 6.4, 1.6)

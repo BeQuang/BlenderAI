@@ -276,7 +276,7 @@ function veDs() {
   if (tim && !cay.size) $('ds').textContent = 'Không có mô hình nào khớp.';
 }
 $('tim').oninput = veDs;
-const moTuDs = (m) => mo(m.file, `/mo-hinh/${encodeURIComponent(m.file)}?v=${m.luc}`, m.nang, m.luc);
+const moTuDs = (m) => mo(m.file, `/mo-hinh/${m.file.split('/').map(encodeURIComponent).join('/')}?v=${m.luc}`, m.nang, m.luc);
 let lanDau = true;
 const nguon = new EventSource('/api/theo-doi');
 nguon.onopen = () => { $('noi').textContent = 'Tự cập nhật khi Blender xuất'; $('noi').className = ''; };

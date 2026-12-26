@@ -1,339 +1,150 @@
-"""Tạo linh thú NGHÊ CON: hình, màu, bộ xương và 3 động tác, rồi xuất sang trang xem.
+"""Tạo linh thú NGHÊ CON: tượng nghê đá đình làng Việt, có bộ xương và 3 động tác, rồi xuất sang trang xem.
 
-Cách chạy: kéo file này thả vào  chay-script.bat,
-hoặc trong Blender mở thẻ Scripting > Open > chọn file này > Run Script.
-Lưu ý: script xoá mọi thứ trong file Blender đang mở, nên hãy chạy ở file mới.
+Cách chạy: kéo file này thả vào  chay-script.bat.
+Script ghi đè nghe-con trong  file-blender/  và  mo-hinh/  (dong-vat/linh-vat).
+Hình viết theo trục của thu_vien (x ngang, y lên, z ra trước); xương và động tác theo trục Blender (mặt hướng -Y).
 """
-import math
-import os
+import sys
 from pathlib import Path
 
-import bpy
-import numpy as np
-from mathutils import Matrix, Vector
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tao_dan_lang_que import HAI_BEN, Khoi, NhanVatThat, chuoi, cv, hai_ben, len_xuong, ma_mau, math, muot, np, pi, sin, tau, tv
 
-GOC = Path(__file__).resolve().parent.parent if "__file__" in globals() else Path(r"D:\BlenderAI")
-if not (GOC / "mo-hinh").exists():
-    GOC = Path(r"D:\BlenderAI")
-LOAI = "dong-vat/linh-vat"  # folder con trong file-blender/ và mo-hinh/; dời nghê con bằng kho.py thì sửa cả ở đây
-
-# ===== BẢNG MÀU: đổi ở đây để ra skin khác =====
-MAU = {
-    "long": "#f2a33a",   # lông thân
-    "bung": "#ffe9c4",   # bụng, mõm
-    "bom": "#1f9e93",    # bờm, đuôi
-    "bom2": "#8fe0c8",   # ngọn bờm
-    "vong": "#d92b2b",   # vòng cổ
-    "vang": "#ffc933",   # chuông, ngọc trán
-    "mui": "#8a2f2a",
-    "mat": "#2a1712",
-    "trang": "#ffffff",
-}
+# ===== BẢNG MÀU: đổi ở đây để ra chất đá khác =====
+MAU = {"da": "#78726a", "sang": "#928b7c", "reu": "#5f6644", "khe": "#3b3833", "son": "#7c3b2c"}
 
 
-def mau(ten):
-    """Mã màu hex sang giá trị tuyến tính mà Blender dùng."""
-    h = MAU.get(ten, ten).lstrip("#")
-    c = np.array([int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)])
-    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+def da_cu(V, nen=MAU["da"]):
+    """Đá lâu năm: loang sẫm nhạt, rêu bám chỗ thấp, chỗ hay được xoa thì sáng."""
+    C = ma_mau(nen) * cv.loang(V, .22, .16, .05)[:, None]
+    r = np.clip(cv.loang(V, .13, 1.0) - 1.05 + .55 * len_xuong(.35, 0, V[:, 1]), 0, .55)[:, None]
+    return C * (1 - r) + ma_mau(MAU["reu"]) * r
 
 
-# ===== DỌN CẢNH =====
-bpy.ops.object.select_all(action="DESELECT")
-for khoi in (bpy.data.objects, bpy.data.meshes, bpy.data.armatures, bpy.data.materials, bpy.data.actions):
-    for x in list(khoi):
-        khoi.remove(x)
-scene = bpy.context.scene
-scene.render.fps = 24
-
-# ===== THÂN: nhiều khối bầu dục hoà vào nhau =====
-# (tâm, bán kính, góc nghiêng quanh trục trước-sau, xương, màu). Mặt hướng về -Y, đơn vị mét.
-KHOI = [
-    ((0, .20, .38), (.235, .24, .23), 0, "hong", "long"),
-    ((0, .06, .38), (.225, .25, .215), 0, "hong", "long"),
-    ((0, -.10, .43), (.24, .24, .24), 0, "nguc", "long"),
-    ((0, -.20, .38), (.17, .17, .19), 0, "nguc", "bung"),
-    ((0, .06, .29), (.17, .24, .15), 0, "hong", "bung"),
-    ((0, -.17, .60), (.19, .18, .18), 0, "nguc", "long"),
-    ((0, -.28, .83), (.345, .30, .30), 0, "dau", "long"),
-    ((0, -.545, .73), (.165, .13, .105), 0, "dau", "bung"),
-    ((0, -.47, .655), (.14, .13, .075), 0, "dau", "bung"),
-]
-for s, ten in ((1, "T"), (-1, "P")):  # Trái, Phải
-    KHOI += [
-        ((s * .18, -.42, .72), (.14, .13, .13), 0, "dau", "long"),
-        ((s * .15, -.20, .20), (.095, .10, .20), 0, f"chan_truoc_{ten}", "long"),
-        ((s * .15, -.245, .075), (.115, .14, .078), 0, f"chan_truoc_{ten}", "bung"),
-        ((s * .17, .23, .22), (.12, .14, .20), 0, f"chan_sau_{ten}", "long"),
-        ((s * .17, .19, .075), (.115, .145, .078), 0, f"chan_sau_{ten}", "bung"),
-        ((s * .37, -.22, .90), (.075, .055, .16), s * .75, f"tai_{ten}", "long"),
-    ]
-
-
-def qua_cau(tam, r, nghieng=0, chi_tiet=2):
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=chi_tiet, radius=1)
-    o = bpy.context.object
-    m = Matrix.Translation(tam) @ Matrix.Rotation(nghieng, 4, "Y") @ Matrix.Diagonal((*r, 1))
-    o.data.transform(m)
-    return o
-
-
-def gop(ds):
-    bpy.ops.object.select_all(action="DESELECT")
-    for o in ds:
-        o.select_set(True)
-    bpy.context.view_layer.objects.active = ds[0]
-    if len(ds) > 1:
-        bpy.ops.object.join()
-    return bpy.context.object
-
-
-than = gop([qua_cau(c, r, g, 3) for c, r, g, _, _ in KHOI])
-m = than.modifiers.new("Hoa khoi", "REMESH")
-m.mode, m.voxel_size = "VOXEL", .016
-m = than.modifiers.new("Lam min", "SMOOTH")
-m.factor, m.iterations = .5, 14
-m = than.modifiers.new("Giam luoi", "DECIMATE")
-m.ratio = .22
-for md in list(than.modifiers):
-    bpy.ops.object.modifier_apply(modifier=md.name)
-
-P = np.array([v.co for v in than.data.vertices])
-
-
-def khoang_cach(P, c, r, g):
-    """Khoảng cách gần đúng tới từng khối, để chia màu và trọng số xương cho mềm."""
-    d = P - np.array(c)
-    cos, sin = math.cos(-g), math.sin(-g)
-    d = np.stack([d[:, 0] * cos + d[:, 2] * sin, d[:, 1], -d[:, 0] * sin + d[:, 2] * cos], 1)
-    k = np.linalg.norm(d / np.array(r), axis=1)
-    return (k - 1) * min(r)
-
-
-D = np.stack([khoang_cach(P, c, r, g) for c, r, g, _, _ in KHOI], 1)
-
-
-def mem(D, k):
-    w = np.exp(-(D - D.min(1, keepdims=True)) / k)
-    return w / w.sum(1, keepdims=True)
-
-
-W_xuong, W_mau = mem(D, .022), mem(D, .010)
-mau_than = W_mau @ np.stack([mau(c) for *_, c in KHOI])
-
-
-def gan_mau(o, ds_mau):
-    a = o.data.color_attributes.new("Mau", "FLOAT_COLOR", "POINT")
-    a.data.foreach_set("color", np.concatenate([ds_mau, np.ones((len(ds_mau), 1))], 1).astype("f4").ravel())
-
-
-gan_mau(than, mau_than)
-for ten in sorted({k[3] for k in KHOI}):
-    g = than.vertex_groups.new(name=ten)
-    cot = W_xuong[:, [i for i, k in enumerate(KHOI) if k[3] == ten]].sum(1)
-    for i in np.nonzero(cot > .01)[0]:
-        g.add([int(i)], float(cot[i]), "REPLACE")
-
-# ===== VẬT LIỆU =====
-def vat_lieu(ten, nham, kim_loai=0):
-    v = bpy.data.materials.new(ten)
-    v.use_nodes = True
-    n = v.node_tree.nodes
-    bsdf = next(x for x in n if x.type == "BSDF_PRINCIPLED")
-    a = n.new("ShaderNodeVertexColor")
-    a.layer_name = "Mau"
-    v.node_tree.links.new(a.outputs["Color"], bsdf.inputs["Base Color"])
-    bsdf.inputs["Roughness"].default_value = nham
-    bsdf.inputs["Metallic"].default_value = kim_loai
-    return v
-
-
-VL = {"long": vat_lieu("Long", .62), "bong": vat_lieu("Bong", .18), "kim": vat_lieu("Kim loai", .3, .75)}
-than.data.materials.append(VL["long"])
-
-# ===== CHI TIẾT GẮN CỨNG VÀO XƯƠNG =====
-chi_tiet = []
-
-
-def gan(o, xuong, mau1, vl="long", mau2=None, truc=None):
-    """Gắn cả vật vào một xương; mau2 là màu chuyển dần dọc theo `truc` (mảng 0-1)."""
-    n = len(o.data.vertices)
-    c = np.tile(mau(mau1), (n, 1))
-    if mau2 is not None:
-        t = np.clip(truc, 0, 1)[:, None]
-        c = c * (1 - t) + mau(mau2) * t
-    gan_mau(o, c)
-    o.vertex_groups.new(name=xuong).add(list(range(n)), 1, "REPLACE")
-    o.data.materials.clear()
-    o.data.materials.append(VL[vl])
-    chi_tiet.append(o)
-    return o
-
-
-def ong(diem, ban_kinh, canh=8):
-    """Ống uốn theo đường điểm, to nhỏ theo ban_kinh."""
-    diem = np.array(diem, float)
-    n, v, f, t = len(diem), [], [], []
-    tt = np.gradient(diem, axis=0)
-    tt /= np.linalg.norm(tt, axis=1, keepdims=True)
-    chuan = np.cross(tt[0], (0, 0, 1.0) if abs(tt[0][2]) < .9 else (1.0, 0, 0))
-    for i in range(n):
-        chuan = chuan - tt[i] * (chuan @ tt[i])
-        chuan /= np.linalg.norm(chuan)
-        b = np.cross(tt[i], chuan)
-        for j in range(canh):
-            a = 2 * math.pi * j / canh
-            v.append(diem[i] + ban_kinh[i] * (math.cos(a) * chuan + math.sin(a) * b))
-            t.append(i / (n - 1))
-    for i in range(n - 1):
-        for j in range(canh):
-            k = (j + 1) % canh
-            f.append((i * canh + j, i * canh + k, (i + 1) * canh + k, (i + 1) * canh + j))
-    f += [tuple(range(canh))[::-1], tuple(range((n - 1) * canh, n * canh))]
-    me = bpy.data.meshes.new("ong")
-    me.from_pydata([tuple(map(float, x)) for x in v], [], f)
-    me.update()
-    o = bpy.data.objects.new("ong", me)
-    scene.collection.objects.link(o)
-    return o, np.array(t)
-
-
-def xoan(tam, r, phai, len_tren, xuong, chieu=1, vong=1.45, day=.42):
-    """Lọn bờm cuộn xoáy: hoa văn đặc trưng của nghê. Bắt đầu từ ngoài, cuộn vào tâm."""
-    tam, phai, len_tren = map(np.array, (tam, phai, len_tren))
-    phai = phai / np.linalg.norm(phai)
-    len_tren = len_tren - phai * (len_tren @ phai)
-    len_tren = len_tren / np.linalg.norm(len_tren)
+def xoan(k, tam, r, phai, len_tren, chieu=1, vong=1.45, day=.40, n=12):
+    """Vân xoắn chạm nổi: hoa văn đặc trưng của nghê. Bắt đầu từ ngoài, cuộn vào tâm."""
+    tam, phai, len_tren = (np.array(q, float) for q in (tam, phai, len_tren))
+    phai /= np.linalg.norm(phai)
+    len_tren -= phai * (len_tren @ phai)
+    len_tren /= np.linalg.norm(len_tren)
     ngoai = np.cross(phai, len_tren)
-    s = np.linspace(0, 1, 20)
-    goc = chieu * s * vong * 2 * math.pi
-    ban = r * (1 - .80 * s)
-    diem = tam + np.outer(ban * np.cos(goc), phai) + np.outer(ban * np.sin(goc), len_tren) + np.outer(-s * r * .38, ngoai)
-    day_ong = r * day * (1 - .30 * s) * np.clip(s * 7 + .25, 0, 1)
-    o, t = ong(diem, day_ong)
-    gan(o, xuong, "bom", mau2="bom2", truc=t ** 1.5)
+    s = np.linspace(0, 1, n)
+    goc, ban = chieu * s * vong * tau, r * (1 - .80 * s)
+    P = tam + np.outer(ban * np.cos(goc), phai) + np.outer(ban * np.sin(goc), len_tren) + np.outer(-s * r * .30 * chieu, ngoai)
+    k.ong(MAU["sang"], P, r * day * (1 - .30 * s) * np.clip(s * 5 + .25, 0, 1), 5)
 
 
-# Bờm quanh đầu: ba hàng lọn xoáy
-for y, ban_x, ban_z, r, so, mo in ((-.20, .335, .315, .098, 9, 118), (-.055, .30, .29, .112, 8, 122), (.07, .20, .20, .10, 5, 100)):
-    for i in range(so):
-        a = math.radians(-mo + 2 * mo * i / (so - 1))
-        ra = np.array([math.sin(a), 0, math.cos(a)])
-        c = (ra[0] * ban_x, y, .84 + ra[2] * ban_z)
-        ngang = np.array([math.cos(a), 0, -math.sin(a)])
-        s = 1 if a >= 0 else -1
-        xoan(c, r, ra, ngang * s + np.array([0, .25, 0]), "dau", chieu=s)
-# Lông mày và râu cuộn
-for s, ten in ((1, "T"), (-1, "P")):
-    xoan((s * .165, -.535, 1.01), .052, (s, 0, .1), (0, .2, 1), "dau", chieu=s, vong=1.2, day=.5)
-    xoan((s * .285, -.46, .665), .058, (-s, .3, 0), (0, .1, -1), "dau", chieu=s, vong=1.2, day=.5)
-# Vảy lưng
-for i in range(5):
-    y = .02 + i * .085
-    gan(qua_cau((0, y, .615 - .9 * max(0, y - .12) ** 2 - i * .004), (.045, .055, .05)), "hong", "bom2")
-# Đuôi: ba lọn lửa, mỗi lọn theo một xương để vẫy mềm
-goc_duoi = [((0, .40, .42), (0, .50, .50), (0, .56, .60)), ((0, .54, .57), (0, .60, .70), (0, .56, .83))]
-o, t = ong(goc_duoi[0], [.075, .08, .07], 10); gan(o, "duoi_1", "long", mau2="bom", truc=t * 2)
-o, t = ong(goc_duoi[1], [.095, .10, .06], 10); gan(o, "duoi_2", "bom")
-xoan((0, .50, .87), .125, (0, 1, .1), (0, 0, 1), "duoi_3", chieu=1, vong=1.35)
-for s in (1, -1):
-    xoan((s * .10, .59, .72), .085, (s, .3, 0), (0, 0, 1), "duoi_2", chieu=1, vong=1.3)
+def dung_hinh():
+    k = Khoi("nghe-con")
+    than = chuoi([("hong", None), ("nguc", lambda V: len_xuong(-.06, .10, V[:, 2])), ("dau", lambda V: len_xuong(.60, .70, V[:, 1]) * (V[:, 2] > -.05))])
+    with k.chat("da-nhuom", co=.7):
+        # Thân thon, ngực ưỡn, cổ to; đầu vuông, mõm rộng, mày và má nổi khối
+        t = cv.loft([(.44, -.37, .05, .05, .06), (.45, -.29, .145, .12, .14), (.44, -.12, .150, .12, .135), (.46, .04, .175, .15, .165), (.52, .14, .175, .17, .18), (.62, .17, .150, .15, .155), (.72, .15, .15, .13, .14), (.78, .12, .11, .08, .08)], 20)
+        d = cv.loft([(.82, .04, .10, .09, .10), (.85, .12, .19, .15, .16), (.86, .24, .215, .15, .17), (.83, .36, .195, .12, .145), (.80, .46, .175, .085, .125), (.785, .55, .160, .07, .115), (.775, .61, .125, .05, .085), (.77, .635, .06, .025, .04)], 22, vuong=2.5)
+        ds = [t, d, *cv.doi(cv.bau((.105, .955, .375), (.085, .042, .070), (.2, .3, -.25))), *cv.doi(cv.bau((.165, .775, .36), (.075, .085, .105))),
+              cv.bau((0, .865, .590), (.085, .045, .055)), *cv.doi(cv.bau((.060, .850, .600), (.045, .034, .040))), *cv.doi(cv.bau((.095, .50, .15), (.10, .13, .10)))]
+        with k.theo(than):
+            cv.hoa(k, ds, .012, 3800, [(.45, -.37), (.45, 0), (.62, .15), (.85, .2), (.78, .63)], muot=3, to=da_cu,
+                   tao=[((.105, .895, .450), .050, -.022), ((.040, .845, .640), .018, -.016), ((0, .93, .47), (.03, .05, .05), -.012), ((0, .52, -.12), (.02, .2, .3), .010)]
+                   + [((.15, .44, z), (.10, .12, .014), -.007) for z in (-.16, -.10, -.04, .02)])
+        with k.theo("dau"):
+            # Miệng ngậm: khe miệng cong, môi viền, hàng răng và bốn nanh
+            u = np.linspace(-1, 1, 17)
+            mieng = lambda y0, ra: [(.178 * sin(a * 1.32) / sin(1.32), y0 + .028 * a * a, .37 + (.265 + ra) * max(0, math.cos(a * 1.32)) ** .75) for a in u]
+            k.ong(MAU["khe"], mieng(.735, .002), .017, 6)
+            k.ong(MAU["sang"], mieng(.762, .008), .013, 6).ong(MAU["sang"], mieng(.708, .000), .013, 6)
+            for x, y, z in mieng(.737, .012)[3:14]:
+                k.hop(MAU["sang"], x, y, z, .022, .030, .012, ry=x * 5, vat=.004)
+            for s, _ in HAI_BEN:
+                k.ong(MAU["sang"], [(s * .108, .762, .600), (s * .112, .735, .612), (s * .118, .705, .606)], [.014, .012, .002], 6)
+                xoan(k, (s * .150, 1.005, .385), .050, (s, .1, -.3), (0, 1, .2), s, 1.2, .42)  # mày cuộn
+                xoan(k, (s * .222, .735, .330), .062, (0, .2, 1), (0, -1, 0), s, 1.3, .40)  # râu má
+                xoan(k, (s * .205, .640, .250), .052, (0, .2, 1), (0, -1, 0), s, 1.2, .42)
+                k.cau(MAU["son"], s * .040, .846, .640, .012, .010, .006, 1)
+            for i in range(5):  # râu cằm
+                x = (i - 2) * .034
+                k.ong(MAU["sang"], [(x, .690, .565 - abs(x) * .6), (x * 1.1, .640, .580 - abs(x) * .6), (x * 1.2, .600 + abs(x) * .4, .550 - abs(x) * .6)], [.016, .014, .003], 6)
+            # Ngọc trán và bờm: ba hàng vân xoắn
+            k.cau(MAU["son"], 0, .985, .425, .030, .032, .020, 2)
+            for z, bx, by, r, so, mo in ((.215, .222, .185, .072, 9, 112), (.090, .205, .190, .080, 8, 118), (-.020, .140, .150, .078, 5, 95)):
+                for i in range(so):
+                    a = math.radians(-mo + 2 * mo * i / (so - 1))
+                    s = 1 if a >= 0 else -1
+                    ra = np.array([sin(a), math.cos(a), 0])
+                    xoan(k, (ra[0] * bx, .855 + ra[1] * by, z), r, ra, (math.cos(a) * s, -sin(a) * s, -.25), s)
+        with k.theo(hai_ben("tai")):
+            cv.tai(k, (.185, .955, .265), (.335, 1.015, .215), .115, huong=(.2, .2, 1), c=MAU["da"], c2=MAU["khe"], vong=.6, day=.016, sau=.3)
+        for s, n in HAI_BEN:  # mắt lồi có con ngươi khoan lõm
+            with k.theo(f"mat_{n}"), k.tai(s * .108, .895, .440, ry=s * .35):
+                k.cau(MAU["sang"], 0, 0, 0, .046, .043, .040, 2)
+                k.vanh(MAU["da"], 0, 0, .018, .043, .008, rx=pi / 2, canh=16, ngang=5)
+                k.cau(MAU["khe"], 0, -.002, .0345, .016, .017, .008, 2)
+        with k.theo("nguc"):  # vòng cổ hạt và lục lạc chạm liền khối
+            for i in range(20):
+                a = i * tau / 20
+                k.cau(MAU["son"] if i % 5 == 0 else MAU["sang"], .178 * sin(a), .600 - .070 * math.cos(a), .155 + .180 * math.cos(a), .024, .024, .024, 1)
+            k.cau(MAU["sang"], 0, .485, .350, .042, .044, .038, 2)
+            k.hop(MAU["khe"], 0, .468, .384, .040, .008, .014, vat=.002)
+        with k.theo("hong"):  # sống lưng: vây khum xếp dọc
+            for i in range(7):
+                z = -.02 - i * .050
+                k.ong(MAU["sang"], [(0, .560 - i * .001, z + .02), (0, .600 - i * .002, z), (0, .606 - i * .003, z - .035)], [.030, .022, .004], 6, det=.6)
+        # Chân: bắp cuộn vân lửa, khuỷu gọn, bàn chân to có ngón
+        for s, n in HAI_BEN:
+            for ten, x, z, sau in (("truoc", .15, .185, 0), ("sau", .165, -.215, 1)):
+                with k.theo(f"chan_{ten}_{n}"):
+                    if sau:
+                        ds = [cv.loft([(.47, .02, .05, .06, .07), (.40, .01, .095, .13, .13), (.28, .01, .088, .11, .11), (.18, -.035, .058, .058, .062), (.10, -.035, .052, .055, .050), (.05, .0, .055, .06, .06)], 14)]
+                    else:
+                        ds = [cv.loft([(.46, .0, .05, .05, .05), (.40, .0, .085, .09, .09), (.28, -.005, .070, .070, .075), (.18, -.008, .056, .055, .060), (.10, .0, .054, .055, .055), (.05, .01, .055, .06, .06)], 14)]
+                    ds += cv.ban_chan(0, .035, .070, 1.25)
+                    with k.tai(s * x, 0, z):
+                        cv.hoa(k, ds, .0095, 760, [(.45, 0), (0, 0)], muot=2, to=da_cu)
+                        for i in range(4):
+                            a = (i - 1.5) / 2
+                            k.ong(MAU["khe"], [(a * .054, .034, .126 - .02 * a * a), (a * .056, .010, .134 - .02 * a * a)], [.010, .003], 5)
+                        ngoai = .083 if sau else .072
+                        xoan(k, (s * ngoai, .34, .0), .062 if sau else .050, (0, .3, 1), (0, 1, 0), s, 1.35, .36)
+                        for j in range(3):  # đao lửa sau khuỷu
+                            k.ong(MAU["sang"], [(s * .035, .22 - j * .045, -.055 - .02 * sau), (s * .038, .235 - j * .045, -.085 - .02 * sau), (s * .038, .265 - j * .045, -.105 - .02 * sau)], [.017, .014, .002], 5)
+        # Đuôi: cán cong rồi xoè ba dải lửa cuộn
+        k3 = [("duoi_1", [(0, .43, -.36), (0, .49, -.47), (0, .58, -.545)], [.060, .058, .056]), ("duoi_2", [(0, .56, -.535), (0, .70, -.590), (0, .84, -.560)], [.060, .075, .045])]
+        for b, P, r in k3:
+            with k.theo(b):
+                k.ong(MAU["da"], P, r, 10)
+        with k.theo("duoi_2"):
+            for s, _ in HAI_BEN:
+                xoan(k, (s * .080, .70, -.585), .082, (s, 0, -.3), (0, 1, 0), s, 1.35)
+                xoan(k, (s * .055, .575, -.565), .058, (s, 0, -.3), (0, 1, 0), s, 1.2)
+        with k.theo("duoi_3"):
+            xoan(k, (0, .885, -.515), .110, (0, .1, -1), (0, 1, 0), 1, 1.35)
+            for s, _ in HAI_BEN:
+                k.ong(MAU["sang"], [(s * .035, .82, -.56), (s * .075, .92, -.59), (s * .060, 1.04, -.555), (s * .085, 1.10, -.52)], [.034, .036, .024, .003], 6)
+            k.ong(MAU["sang"], [(0, .84, -.60), (0, .97, -.635), (0, 1.09, -.60), (0, 1.17, -.54)], [.034, .038, .026, .003], 6)
+    return k
 
-# Mắt
-for s, ten in ((1, "T"), (-1, "P")):
-    b = f"mat_{ten}"
-    gan(qua_cau((s * .145, -.530, .855), (.086, .050, .104), s * .08, 3), b, "trang", "bong")
-    gan(qua_cau((s * .138, -.556, .850), (.063, .034, .080), s * .08, 3), b, "mat", "bong")
-    gan(qua_cau((s * .138 + .022, -.587, .885), (.021, .010, .026)), b, "trang", "bong")
-    gan(qua_cau((s * .138 - .020, -.586, .822), (.010, .007, .012)), b, "trang", "bong")
-    # má hồng, răng nanh
-    gan(qua_cau((s * .262, -.505, .742), (.042, .020, .028)), "dau", "#ff8a6b")
-    gan(qua_cau((s * .072, -.640, .672), (.016, .014, .032)), "dau", "trang", "bong")
-gan(qua_cau((0, -.668, .775), (.060, .034, .040), 0, 3), "dau", "mui", "bong")
-# Miệng cười
-for s in (1, -1):
-    u = np.linspace(0, 1, 9)
-    d = [(s * .108 * x, -.672 + .055 * x ** 2, .705 - .028 * math.sin(math.pi * x) + .014 * x) for x in u]
-    o, _ = ong(d, [.009] * 8 + [.004], 6); gan(o, "dau", "mui")
-# Ngọc trán, vòng cổ, chuông
-gan(qua_cau((0, -.560, 1.00), (.040, .026, .050), 0, 3), "dau", "vang", "kim")
-u = np.linspace(0, 2 * math.pi, 29)
-o, _ = ong([(.222 * math.sin(a), -.185 - .205 * math.cos(a), .545 - .055 * math.cos(a)) for a in u], [.034] * 29, 8)
-gan(o, "nguc", "vong")
-gan(qua_cau((0, -.415, .455), (.058, .055, .058), 0, 3), "nguc", "vang", "kim")
-gan(qua_cau((0, -.462, .438), (.012, .014, .026)), "nguc", "mat")
-
-# ===== GỘP MỘT MESH =====
-nghe = gop([than] + chi_tiet)
-nghe.name = nghe.data.name = "Nghe con"
-bpy.ops.object.shade_smooth()
-# Sáng trên, tối dưới: bước đơn giản nhất của kiểu màu vẽ tay
-me = nghe.data
-N = np.array([v.normal for v in me.vertices])
-Z = np.array([v.co.z for v in me.vertices])
-c = np.empty(len(me.vertices) * 4, "f4")
-me.color_attributes["Mau"].data.foreach_get("color", c)
-c = c.reshape(-1, 4)
-do_sang = .80 + .22 * (N[:, 2] * .5 + .5) + .10 * np.clip(Z, 0, 1)
-am = np.stack([do_sang ** .8, do_sang, do_sang ** 1.25], 1)  # vùng tối ngả ấm
-c[:, :3] = np.clip(c[:, :3] * am, 0, 1)
-me.color_attributes["Mau"].data.foreach_set("color", c.ravel())
-me.color_attributes.active_color_name = "Mau"
 
 # ===== BỘ XƯƠNG =====
 XUONG = {  # tên: (gốc, ngọn, xương cha)
     "goc": ((0, .05, 0), (0, .05, .15), None),
-    "hong": ((0, .16, .36), (0, -.02, .40), "goc"),
-    "nguc": ((0, -.02, .40), (0, -.16, .60), "hong"),
-    "dau": ((0, -.18, .62), (0, -.24, 1.02), "nguc"),
-    "duoi_1": ((0, .40, .42), (0, .55, .57), "hong"),
-    "duoi_2": ((0, .55, .57), (0, .57, .80), "duoi_1"),
-    "duoi_3": ((0, .57, .80), (0, .50, 1.0), "duoi_2"),
+    "hong": ((0, .16, .42), (0, -.02, .44), "goc"),
+    "nguc": ((0, -.02, .44), (0, -.16, .60), "hong"),
+    "dau": ((0, -.14, .66), (0, -.20, 1.02), "nguc"),
+    "duoi_1": ((0, .36, .43), (0, .53, .57), "hong"),
+    "duoi_2": ((0, .53, .57), (0, .57, .82), "duoi_1"),
+    "duoi_3": ((0, .57, .82), (0, .52, 1.0), "duoi_2"),
 }
-for s, ten in ((1, "T"), (-1, "P")):
-    XUONG[f"chan_truoc_{ten}"] = ((s * .15, -.18, .34), (s * .15, -.20, .04), "nguc")
-    XUONG[f"chan_sau_{ten}"] = ((s * .17, .22, .34), (s * .17, .20, .04), "hong")
-    XUONG[f"tai_{ten}"] = ((s * .28, -.22, .99), (s * .47, -.22, .80), "dau")
-    XUONG[f"mat_{ten}"] = ((s * .145, -.53, .855), (s * .145, -.53, .96), "dau")
-arm = bpy.data.armatures.new("Xuong nghe con")
-rig = bpy.data.objects.new("Bo xuong", arm)
-scene.collection.objects.link(rig)
-bpy.ops.object.select_all(action="DESELECT")
-rig.select_set(True)
-bpy.context.view_layer.objects.active = rig
-bpy.ops.object.mode_set(mode="EDIT")
-for ten, (a, b, cha) in XUONG.items():
-    e = arm.edit_bones.new(ten)
-    e.head, e.tail = a, b
-    if cha:
-        e.parent = arm.edit_bones[cha]
-bpy.ops.object.mode_set(mode="OBJECT")
-rig.show_in_front = True
-nghe.parent = rig
-nghe.modifiers.new("Bo xuong", "ARMATURE").object = rig
+for s, ten in HAI_BEN:
+    XUONG[f"chan_truoc_{ten}"] = ((s * .15, -.18, .38), (s * .15, -.20, .04), "nguc")
+    XUONG[f"chan_sau_{ten}"] = ((s * .165, .21, .38), (s * .165, .20, .04), "hong")
+    XUONG[f"tai_{ten}"] = ((s * .185, -.265, .955), (s * .335, -.215, 1.015), "dau")
+    XUONG[f"mat_{ten}"] = ((s * .108, -.44, .895), (s * .108, -.44, .96), "dau")
+
 
 # ===== DIỄN HOẠT =====
-# Mỗi động tác là một hàm theo t (0 đến 1). Góc tính theo trục thế giới: x gật, y nghiêng, z xoay.
-sin, tau = math.sin, 2 * math.pi
-NGHI = {b.name: b.matrix_local.to_3x3() for b in arm.bones}
-
-
-class Dang:
-    def __init__(self):
-        self.x, self.d, self.g = {}, {}, {}
-
-    def xoay(self, b, x=0, y=0, z=0):
-        self.x[b] = (x, y, z)
-
-    def doi(self, b, x=0, y=0, z=0):
-        self.d[b] = Vector((x, y, z))
-
-    def gian(self, b, ngang, cao):  # bẹp hoặc giãn, giữ nguyên thể tích cho mềm
-        self.g[b] = (ngang, cao)
-
-
-def dung_tho(t):
-    p, h = Dang(), sin(tau * t)
+# Mỗi động tác đặt tư thế p tại thời điểm t (0 đến 1). Góc tính theo trục thế giới: x gật, y nghiêng, z xoay.
+def dung_tho(p, t):
+    h = sin(tau * t)
     p.gian("nguc", 1 + .025 * h, 1 + .02 * h)
     p.xoay("dau", .045 * sin(tau * t - .7), .05 * sin(tau * t), .06 * sin(tau * t))
     for i, b in enumerate(("duoi_1", "duoi_2", "duoi_3")):
@@ -342,33 +153,25 @@ def dung_tho(t):
         p.xoay(f"tai_{n}", 0, s * .13 * sin(tau * t - 1.1), 0)
         nham = max(0, 1 - abs(t - .62) / .035)  # chớp mắt
         p.gian(f"mat_{n}", 1, 1 - .92 * nham)
-    return p
 
 
-def chay(t):
-    p, h = Dang(), sin(tau * t)
+def chay(p, t):
+    h = sin(tau * t)
     p.doi("goc", z=.07 * max(0, h))
     p.xoay("hong", .13 * sin(tau * t + .5))
     p.xoay("nguc", -.16 * sin(tau * t + .5))
     p.xoay("dau", .12 * sin(tau * t + .2) + .05)
     for n, le in (("T", 0), ("P", .5)):
         p.xoay(f"chan_truoc_{n}", .85 * sin(tau * t + le))
-        p.xoay(f"chan_sau_{n}", .85 * sin(tau * t + math.pi + le))
+        p.xoay(f"chan_sau_{n}", .85 * sin(tau * t + pi + le))
     for i, b in enumerate(("duoi_1", "duoi_2", "duoi_3")):
         p.xoay(b, .30 * sin(tau * t - .8 - i * .6))
     for s, n in ((1, "T"), (-1, "P")):
         p.xoay(f"tai_{n}", 0, -s * (.35 + .40 * sin(tau * t - 1.2)), 0)
-    return p
 
 
-def muot(a, b, t):
-    t = min(1, max(0, (t - a) / (b - a)))
-    return t * t * (3 - 2 * t)
-
-
-def an_mung(t):
+def an_mung(p, t):
     """Nhún lấy đà, nhảy xoay một vòng, đáp đất bẹp mình rồi lắc đuôi."""
-    p = Dang()
     da = muot(0, .16, t) - muot(.16, .24, t)
     bay = min(1, max(0, (t - .22) / .33))
     cao = 4 * bay * (1 - bay)
@@ -387,57 +190,15 @@ def an_mung(t):
     for s, n in ((1, "T"), (-1, "P")):
         p.xoay(f"tai_{n}", 0, -s * (1.0 * cao * (1 if bay > .5 else .3) - .35 * dap), 0)
         p.gian(f"mat_{n}", 1, 1 - .85 * vui)  # híp mắt cười
-    return p
 
 
-def ghi(ten, ham, so_khung, buoc=1):
-    act = bpy.data.actions.new(ten)
-    act.use_fake_user = True
-    rig.animation_data_create()
-    rig.animation_data.action = act
-    for f in range(0, so_khung + 1, buoc):
-        p = ham(f / so_khung)
-        for pb in rig.pose.bones:
-            r = NGHI[pb.name]
-            pb.rotation_mode = "QUATERNION"
-            x, y, z = p.x.get(pb.name, (0, 0, 0))
-            q = Matrix.Rotation(z, 3, "Z") @ Matrix.Rotation(y, 3, "Y") @ Matrix.Rotation(x, 3, "X")
-            truoc = pb.rotation_quaternion.copy()
-            pb.rotation_quaternion = (r.inverted() @ q @ r).to_quaternion()
-            if f and truoc.dot(pb.rotation_quaternion) < 0:
-                pb.rotation_quaternion.negate()
-            pb.location = r.inverted() @ p.d.get(pb.name, Vector())
-            ng, ca = p.g.get(pb.name, (1, 1))
-            pb.scale = (ng, ca, ng)
-            for kenh in ("location", "rotation_quaternion", "scale"):
-                pb.keyframe_insert(kenh, frame=f + 1)
-    return act
-
-
-ds = [ghi("Dung tho", dung_tho, 72, 2), ghi("Chay", chay, 14), ghi("An mung", an_mung, 54)]
-rig.animation_data.action = ds[0]
-scene.frame_start, scene.frame_end = 1, 72
-scene.frame_set(1)
-
-# ===== ĐÈN VÀ MÁY QUAY để xem ngay trong Blender =====
-den = bpy.data.objects.new("Den", bpy.data.lights.new("Den", "SUN"))
-den.data.energy, den.rotation_euler = 3, (.8, .2, -.5)
-scene.collection.objects.link(den)
-mq = bpy.data.objects.new("May quay", bpy.data.cameras.new("May quay"))
-mq.location = (1.7, -2.7, 1.35)
-mq.rotation_euler = (Vector((0, 0, .55)) - mq.location).to_track_quat("-Z", "Y").to_euler()
-scene.collection.objects.link(mq)
-scene.camera = mq
-
-# ===== LƯU VÀ XUẤT =====
-BLEND, DICH = GOC / "file-blender" / LOAI, GOC / "mo-hinh" / LOAI
-os.makedirs(BLEND, exist_ok=True)
-os.makedirs(DICH, exist_ok=True)
-bpy.ops.wm.save_as_mainfile(filepath=str(BLEND / "nghe-con.blend"))
-bpy.ops.object.select_all(action="DESELECT")
-rig.select_set(True)
-nghe.select_set(True)
-tam = DICH / "_dang-xuat.glb"
-bpy.ops.export_scene.gltf(filepath=str(tam), export_format="GLB", use_selection=True, export_animations=True, export_animation_mode="ACTIONS")
-os.replace(tam, DICH / "nghe-con.glb")
-print("XONG:", DICH / "nghe-con.glb", "| so tam giac:", sum(len(p.vertices) - 2 for p in me.polygons))
+if __name__ == "__main__":
+    nv = NhanVatThat("Nghe con", "nghe-con/nghe-con", 1.06)
+    nv.xuong = XUONG
+    nv.nhap(dung_hinh(), giu=.70)
+    nv.dung_xuong()
+    nv.rig.name = "Bo xuong"
+    nv.ghi("Dung tho", dung_tho, 72, 2)
+    nv.ghi("Chay", chay, 14)
+    nv.ghi("An mung", an_mung, 54)
+    nv.luu()
