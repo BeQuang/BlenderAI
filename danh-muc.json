@@ -722,9 +722,7 @@
    "do-vat/am-nhac-san-khau/trong-dong",
    "vui-choi/cong-vien/vong-quay-banh",
    "vui-choi/cong-vien/vong-quay-buong",
-   "vui-choi/cong-vien/vong-quay-chan",
-   "xe-co/xe-dich-vu/xe-cuu-hoa",
-   "xe-co/xe-dich-vu/xe-cuu-thuong"
+   "vui-choi/cong-vien/vong-quay-chan"
   ],
   "vung-mien": [
    "may-bay/luon-va-khi-cau/cap-treo",
@@ -810,7 +808,6 @@
    "tau-thuyen/ca-no-cuu-ho/moto-nuoc",
    "tau-thuyen/ghe-thuyen/thuyen-rong",
    "may-bay/may-bay/truc-thang",
-   "xe-co/xe-dich-vu/xe-cong-an",
    "xe-co/xe-may-xe-dap/xe-lam",
    "xe-co/xe-may-xe-dap/xich-lo"
   ],
@@ -1345,6 +1342,11 @@
    "nha-cua/dia-danh/sg-ubnd-xa",
    "nha-cua/dia-danh/sg-van-phong",
    "nha-cua/dia-danh/sg-van-phong-xa"
+  ],
+  "phuong-tien": [
+   "xe-co/xe-dich-vu/xe-cuu-thuong",
+   "xe-co/xe-dich-vu/xe-cuu-hoa",
+   "xe-co/xe-dich-vu/xe-cong-an"
   ]
  },
  "thay_the": {

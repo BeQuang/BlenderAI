@@ -19,20 +19,6 @@ mac_dinh(nau="go-tron", xam="kim-loai", be="go-tron")
 # than: (z, nửa rộng, đáy, mặt trên). kinh: khoang kính.
 
 
-k = Xe("xe-cong-an")
-def soc_xanh(v):
-    soc(v, [[(-2.0, .66), (-2.0, .52), (1.9, .52), (1.86, .66)]], "#1d4f9e")
-    soc(v, [[(-2.0, .69), (-2.0, .672), (1.86, .672), (1.86, .69)]], "#d8b23a")
-sedan(k, soc_xanh)
-k.mau_san = {"mau": "#eceeec"}
-den_uu_tien(k, 1.70, -.35, 1.14)
-with k.chat("nhua"):
-    for s in (1, -1):
-        k.hop("#1d1f22", s * .50, 1.53, -.35, .05, .16, .1, vat=.008)
-for s in (1, -1):
-    chu(k, "CẢNH SÁT", s * .921, .59, -.2, .085, "#f4f4ef", ry=s * math.pi / 2, o="goc", chat="son")
-hoan(k)
-
 k = Khoi("bien-taxi")  # mào taxi: hộp mica vàng trên đế nhựa
 with k.chat("nhua"):
     k.hop("#1d1f22", 0, 1.582, -.2, .60, .03, .20, vat=.008)
@@ -67,71 +53,6 @@ def chan_bun(k, x, y, z, r, a0, a1, w=.075, c="#ffffff", o="mau"):
     with k.o(o), k.chat("men"):
         k.them(V, [f[::-1] for f in F], c).them(V, F, "#8a8a88")
 
-
-k = Khoi("xich-lo")  # khách ngồi trước, người đạp ngồi cao phía sau
-for x in (-.55, .55):
-    vanh_xe_dap(k, x, .40, .75, .375)
-    chan_bun(k, x, .40, .75, .43, .25, 2.9)
-vanh_xe_dap(k, 0, .40, -1.0, .375)
-chan_bun(k, 0, .40, -1.0, .43, .5, 3.0)
-with k.o("mau"), k.chat("men"):  # khung ống sơn
-    k.ong("#ffffff", [(-.55, .40, .75), (.55, .40, .75)], .02, 7)
-    for s in (1, -1):
-        k.ong("#ffffff", [(s * .43, .40, .75), (s * .43, .50, 1.05), (s * .40, .30, 1.32)], .017, 6)
-        k.ong("#ffffff", [(s * .43, .42, .75), (s * .43, .52, .15), (s * .20, .52, -.12), (0, .50, -.22)], .02, 7)
-        k.ong("#ffffff", [(s * .035, .40, -1.0), (s * .045, .62, -.74), (0, .88, -.64)], .013, 6)
-        k.ong("#ffffff", [(s * .035, .40, -1.0), (s * .03, .36, -.55)], .013, 6)
-    k.ong("#ffffff", [(0, .50, -.22), (0, .34, -.52), (0, .62, -.60), (0, 1.0, -.72)], .022, 8)
-    k.ong("#ffffff", [(0, .50, -.22), (0, .80, -.10), (0, 1.04, -.02)], .022, 8)
-    # thùng ghế: hông, đáy, lưng
-    k.hop("#ffffff", 0, .55, .52, .86, .03, .80, vat=.008)
-    for s in (1, -1):
-        P = [(.10, .56), (.94, .56), (.96, .72), (.80, .88), (.40, .92), (.20, 1.30), (.05, 1.30)]
-        P = bo_goc(P, .06)
-        n = len(P)
-        V = [(s * (.43 + e), y, z) for e in (0, .025) for z, y in P]
-        F = [list(range(n)), [n + i for i in range(n)][::-1]] + [[(i + 1) % n, i, n + i, n + (i + 1) % n] for i in range(n)]
-        k.them(V, F if s > 0 else [f[::-1] for f in F], "#ffffff")
-    k.hop("#ffffff", 0, .94, .10, .86, .74, .025, rx=-.12, vat=.008)
-with k.chat("thep"):
-    for s in (1, -1):  # tay vịn uốn, nẹp sáng
-        k.ong(CROM, [(s * .455, .74, .98), (s * .455, .90, .86), (s * .455, .955, .55), (s * .455, .955, .28)], .012, 6)
-    k.ong(CROM, [(-.36, 1.05, .02), (-.30, 1.12, -.02), (.30, 1.12, -.02), (.36, 1.05, .02)], .015, 7)
-    k.ong(CROM, [(0, .34, -.52), (.10, .34, -.52)], .012, 6).ong(CROM, [(.075, .34, -.52), (.10, .48, -.46), (.16, .48, -.46)], .012, 5).ong(CROM, [(-.075, .34, -.52), (-.10, .20, -.58), (-.16, .20, -.58)], .012, 5)
-    k.vanh("#8b9194", .06, .34, -.52, .085, .008, rz=math.pi / 2, canh=18, ngang=4)
-with k.chat("cao-su"):
-    k.ong("#2a2724", [(.06, .425, -.52), (.055, .43, -1.0)], .006, 4).ong("#2a2724", [(.06, .255, -.52), (.055, .37, -1.0)], .006, 4)
-    for s in (1, -1):
-        k.ong(CAO_SU, [(s * .30, 1.12, -.02), (s * .40, 1.02, .015)], .02, 7)
-        k.hop(CAO_SU, s * .15, .34 + s * .14, -.52 + s * .06, .09, .022, .08, vat=.004)
-with k.chat("da"):  # nệm da khâu múi, yên
-    for i in range(5):
-        k.cau("#7e2a22", -.32 + i * .16, .635, .56, .085, .058, .37, 2)
-        k.cau("#7e2a22", -.32 + i * .16, .97, .175, .085, .30, .05, 2, xoay_=(-.12, 0, 0))
-    k.nan([((0, 1.05, -.80), (.115, .04, .10), 0, "#3a2820"), ((0, 1.05, -.67), (.05, .035, .14), 0, "#3a2820")], .022, 3, .5)
-with k.chat("go-tron"):
-    for i in range(5):
-        k.hop("#7a5232", 0, .315 + i * .001, 1.10 + i * .075, .78, .018, .066, vat=.004)
-# mui xếp bằng bạt có gọng
-a = np.linspace(-.42, 1.32, 9)
-MX = [(.93 + math.cos(q) * .86, .33 + math.sin(q) * .74) for q in a]
-V, C = [], []
-for i, (y, z) in enumerate(MX):
-    for x in np.linspace(-1, 1, 7):
-        V.append((x * .475, y - .05 * x ** 4 - (.0 if i % 2 == 0 else .018), z)), C.append(mau("#ffffff") * (1 if i % 2 == 0 else .9))
-F = [[7 * i + j, 7 * i + 7 + j, 7 * i + 8 + j, 7 * i + 1 + j] for i in range(8) for j in range(6)]
-with k.o("mau"), k.chat("vai"):
-    k.them(V, F, np.array(C)).them([(x, y - .006, z) for x, y, z in V], [f[::-1] for f in F], np.array(C) * .6)
-    for s in (1, -1):  # hông mui
-        P = [(s * .475, y - .05, z) for y, z in MX[:6]] + [(s * .465, .98, .26)]
-        F = [[6, i, i + 1] for i in range(5)]
-        k.them(P, F if s > 0 else [f[::-1] for f in F], "#e4e4e0").them([(x - s * .006, y, z) for x, y, z in P], F if s < 0 else [f[::-1] for f in F], "#8d8d88")
-with k.chat("thep"):
-    for i in (0, 2, 4, 6, 8):
-        y, z = MX[i]
-        k.ong("#8b9194", [(-.46, .95, .30), (-.462, y - .075, z), (0, y - .02, z), (.462, y - .075, z), (.46, .95, .30)], .008, 4)
-k.mau_san = {"mau": "#2f6b52"}
-hoan(k)
 
 k = Xe("xe-lam")  # Lambro ba bánh: buồng lái mũi tròn, thùng ghế dọc, mui bạt
 v = Vo(*vo_xe([(.40, .38, 1.32, .52, 3.4), (.52, .33, 1.44, .60, 3.2), (.85, .32, 1.475, .635, 3), (1.08, .32, 1.43, .635, 3), (1.45, .34, 1.20, .60, 3.2), (1.74, .37, 1.06, .56, 3.4), (1.83, .44, .94, .46, 3.4)], K=22, oc=.3))
