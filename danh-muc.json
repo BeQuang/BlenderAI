@@ -1345,6 +1345,9 @@
    "nha-cua/dia-danh/sg-ubnd-xa",
    "nha-cua/dia-danh/sg-van-phong",
    "nha-cua/dia-danh/sg-van-phong-xa"
+  ],
+  "thu-moi": [
+   "dong-vat/lang-que/bo-vang"
   ]
  },
  "thay_the": {
