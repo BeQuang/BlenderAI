@@ -1,0 +1,46 @@
+{
+ "title": "Tách trà hoa mai và đĩa lót",
+ "key": "vat-pham/tach-tra-hoa-mai",
+ "pivots": {
+  "Cup": [
+   0,
+   0,
+   0
+  ]
+ },
+ "anchors": {
+  "Fill": [
+   0,
+   0,
+   0.056
+  ]
+ },
+ "box": [
+  [
+   -0.065,
+   -0.065,
+   0.0
+  ],
+  [
+   0.065,
+   0.065,
+   0.066
+  ]
+ ],
+ "colliders": [
+  [
+   [
+    0,
+    0,
+    0.033
+   ],
+   [
+    0.13,
+    0.13,
+    0.066
+   ]
+  ]
+ ],
+ "automatic": false,
+ "motion": []
+}

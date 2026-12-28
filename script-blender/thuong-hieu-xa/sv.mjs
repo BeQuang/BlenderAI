@@ -1,0 +1,5 @@
+import { createServer } from 'node:http'; import { createReadStream, statSync } from 'node:fs'; import { writeFile } from 'node:fs/promises'; import { join, extname, normalize } from 'node:path';
+const G = process.argv[2], K = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml' };
+createServer(async (q, r) => { const p = normalize(decodeURIComponent(new URL(q.url, 'http://a').pathname)); if (p.includes('..')) return r.writeHead(403).end();
+  if (q.method === 'POST') { const m = /[\\/]luu[\\/]([\w-]+\.(png|json))$/.exec(p); if (!m || q.headers.origin !== 'http://localhost:5181') return r.writeHead(403).end(); const b = []; for await (const x of q) b.push(x); await writeFile(join(G, 'bake', m[1]), Buffer.concat(b)); return r.end('ok'); }
+  try { const f = join(G, p), s = statSync(f); if (!s.isFile()) throw 0; r.writeHead(200, { 'content-type': K[extname(f)] ?? 'application/octet-stream', 'content-length': s.size, 'cache-control': 'no-store' }); createReadStream(f).pipe(r); } catch { r.writeHead(404).end(); } }).listen(5181, '127.0.0.1');

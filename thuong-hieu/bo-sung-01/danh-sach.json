@@ -1,0 +1,134 @@
+[
+  {
+    "ma": "san-may",
+    "ten": "Sân Mây",
+    "mat_hang": "Trung tâm thương mại",
+    "vi_tri": "Cổng chính, thang máy, túi mua sắm",
+    "mau": {
+      "nen": "#192e43",
+      "chinh": "#fff1cf",
+      "nhan": "#f5a255"
+    }
+  },
+  {
+    "ma": "la-hien",
+    "ten": "Lá Hiền",
+    "mat_hang": "Nhà thuốc",
+    "vi_tri": "Biển vẫy, túi giấy, quầy thuốc",
+    "mau": {
+      "nen": "#e1f5df",
+      "chinh": "#06544d",
+      "nhan": "#d77e2b"
+    }
+  },
+  {
+    "ma": "mam-khoi",
+    "ten": "Mầm Khơi",
+    "mat_hang": "Mầm non tư thục",
+    "vi_tri": "Cổng, ba lô, xe đưa đón",
+    "mau": {
+      "nen": "#fff1cc",
+      "chinh": "#334278",
+      "nhan": "#ec6248"
+    }
+  },
+  {
+    "ma": "nhip-vuon",
+    "ten": "Nhịp Vườn",
+    "mat_hang": "Phòng khám tư",
+    "vi_tri": "Quầy tiếp đón, thẻ, đồng phục",
+    "mau": {
+      "nen": "#124f5e",
+      "chinh": "#f5ffea",
+      "nhan": "#86d8aa"
+    }
+  },
+  {
+    "ma": "neo-cat",
+    "ten": "Neo Cát",
+    "mat_hang": "Xưởng tàu",
+    "vi_tri": "Mạn tàu, bảng xưởng, áo thợ",
+    "mau": {
+      "nen": "#112f55",
+      "chinh": "#f4e8c8",
+      "nhan": "#ff8050"
+    }
+  },
+  {
+    "ma": "van-lop",
+    "ten": "Vân Lốp",
+    "mat_hang": "Gara và phụ tùng",
+    "vi_tri": "Cửa cuốn, tem linh kiện, áo thợ",
+    "mau": {
+      "nen": "#ffcc51",
+      "chinh": "#212635",
+      "nhan": "#a33d2a"
+    }
+  },
+  {
+    "ma": "giot-deo",
+    "ten": "Giọt Đèo",
+    "mat_hang": "Nước uống",
+    "vi_tri": "Nhãn chai, lốc nước, tủ lạnh",
+    "mau": {
+      "nen": "#def4ff",
+      "chinh": "#125697",
+      "nhan": "#099996"
+    }
+  },
+  {
+    "ma": "lo-nang",
+    "ten": "Lò Nắng",
+    "mat_hang": "Tiệm bánh",
+    "vi_tri": "Tủ kính, hộp bánh, xe đẩy",
+    "mau": {
+      "nen": "#6d2621",
+      "chinh": "#fff2d1",
+      "nhan": "#f5ad43"
+    }
+  },
+  {
+    "ma": "vi-bai",
+    "ten": "Vị Bãi",
+    "mat_hang": "Hải sản",
+    "vi_tri": "Bể cá, thùng xốp, túi đông lạnh",
+    "mau": {
+      "nen": "#073f46",
+      "chinh": "#fff1d4",
+      "nhan": "#f27758"
+    }
+  },
+  {
+    "ma": "nep-go",
+    "ten": "Nếp Gỗ",
+    "mat_hang": "Nội thất",
+    "vi_tri": "Showroom, nhãn ghế, thùng carton",
+    "mau": {
+      "nen": "#f4e6cf",
+      "chinh": "#563d32",
+      "nhan": "#b85526"
+    }
+  },
+  {
+    "ma": "canh-kien",
+    "ten": "Cánh Kiện",
+    "mat_hang": "Giao hàng",
+    "vi_tri": "Thùng xe, kiện hàng, áo khoác",
+    "mau": {
+      "nen": "#392e62",
+      "chinh": "#fff4d8",
+      "nhan": "#e798ff"
+    }
+  },
+  {
+    "ma": "den-bap",
+    "ten": "Đèn Bắp",
+    "mat_hang": "Rạp phim",
+    "vi_tri": "Sảnh rạp, vé, hộp bắp",
+    "mau": {
+      "nen": "#3b1b34",
+      "chinh": "#ffeac9",
+      "nhan": "#ff665e"
+    }
+  }
+]
