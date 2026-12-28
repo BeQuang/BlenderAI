@@ -40,6 +40,10 @@ class ThanKhach:
         g, v = self.g, self.v
         K = vien_dg([(y0, z0), (y1, z0), (y1, z1), (y0, z1)], 7)
         g.them("nhua", *ong(v.cham(np.c_[np.full(len(K), -5.), K], (1, 0, 0), .006, 6), .020, 6, kin=True, len_=(1, 0, 0)))
+        for i in range(canh):  # kính từng cánh
+            a, b = y0 + (y1 - y0) * i / canh + .06, y0 + (y1 - y0) * (i + 1) / canh - .06
+            Y, Z = np.meshgrid(np.linspace(a, b, 4), np.linspace(z0 + .16, z1 - .08, 16), indexing="ij")
+            mat_luoi(g, "den-bong", v.cham(np.c_[np.full(64, -5.), Y.ravel(), Z.ravel()], (1, 0, 0), .009, 6).reshape(4, 16, 3))
         for i in range(1, canh):
             y = y0 + (y1 - y0) * i / canh
             g.them("nhua", *ong(v.cham(np.c_[np.full(6, -5.), np.full(6, y), np.linspace(z0, z1, 6)], (1, 0, 0), .006, 6), .014, 6))
@@ -101,13 +105,13 @@ def xe_khach(vl):
     for i in range(6):
         for x in (-.86, 0, .86):
             for z in (1.40, 2.38):
-                giuong(g, x, -2.75 + i * 1.56, z)
+                giuong(g, x, -2.78 + i * 1.47, z)
     for i in range(7):
         for x in (-.43, .43):
-            g.them("chrome", *ong([(x, -3.55 + i * 1.56, 1.36), (x, -3.55 + i * 1.56, 3.34)], .016, 6))
+            g.them("chrome", *ong([(x, -3.55 + i * 1.47, 1.36), (x, -3.55 + i * 1.47, 3.34)], .016, 6))
     ghe_lai(g, .62, -4.72, 1.42), tay_lai(g, .62, -5.18, 1.62, .23), g.them("trong", *hop_bo(0, -5.55, 1.0, 2.1, .46, .50, .08))
     # gương tai thỏ, gạt mưa, nóc
-    vt.guong(g, (1.02, -5.45, 3.10), (1.30, -5.98, 3.12), (1.30, -6.16, 2.86), .12, .28)
+    guong_dai(g, (1.02, -5.45, 3.10), (1.30, -5.98, 3.12), (1.30, -6.16, 2.86), .12, .28)
     for x0, x1 in ((-.92, -.08), (.12, .96)):
         nep(g, v, "nhua", np.linspace(x0, x1, 8), np.linspace(1.44, 1.56, 8), "truoc", .02, .012)
     for y, d in ((.9, 2.6), (-2.6, .9), (4.1, .9)):
@@ -130,7 +134,7 @@ def xe_khach(vl):
         d.chu("chu-trang", "GIƯỜNG NẰM BẮC NAM", (4.42, 1.10), .095, p, 1.7)
         d.chu("chu-do", "MÂY NGÀN", (1.0, 3.255), .15, p, 1.7)
     d.chu("chu-do", "MÂY NGÀN", (0, 1.23), .13, "truoc", 1.2)
-    d.chu("chu-trang", "MÂY NGÀN", (0, 1.88), .17, "sau", 1.5), d.chu("chu-trang", "SÀI GÒN – ĐÀ LẠT", (0, 1.40), .10, "sau", 1.5)
+    d.chu("chu-do", "MÂY NGÀN", (0, 1.88), .17, "sau", 1.5), d.chu("chu-trang", "SÀI GÒN – ĐÀ LẠT", (0, 1.40), .10, "sau", 1.5)
     return vt.lap("xe-khach", g, [(1.05, B[0], .5, 1.45, "thep"), (1.0, B[1], .5, 2.4, "thep")], vl)
 
 
@@ -204,7 +208,7 @@ def xe_buyt_dien(vl):
         for y in (-3.2, -1.5, .9, 2.6, 4.2):
             g.them("chrome", *ong([(s * .34, y, .45), (s * .34, y, 2.75)], .016, 6))
         g.them("den-am", *hop_bo(s * .16, .4, 2.72, .10, 7.8, .02, .006))
-    vt.guong(g, (1.06, -4.82, 2.50), (1.32, -5.22, 2.52), (1.34, -5.36, 2.30), .11, .26)
+    guong_dai(g, (1.06, -4.82, 2.50), (1.32, -5.22, 2.52), (1.34, -5.36, 2.30), .11, .26)
     nep(g, v, "nhua", np.linspace(-.95, .10, 8), np.linspace(1.08, 1.20, 8), "truoc", .02, .012), nep(g, v, "nhua", np.linspace(.18, 1.0, 8), np.linspace(1.08, 1.2, 8), "truoc", .02, .012)
     # nóc: ốp hộp pin và máy lạnh
     for y, d_ in ((-1.7, 3.4), (2.6, 2.7)):

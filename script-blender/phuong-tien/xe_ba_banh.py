@@ -3,7 +3,7 @@ import hai_banh as hb
 import numpy as np
 import van_tai as vt
 from khoi_mem import *
-from khung_xe import W, bien_so, bong, cat_banh, ghe_lai, nep, nep_hong, tay_lai, vien_dg
+from khung_xe import W, bien_so, bong, cat_banh, ghe_lai, guong_dai, nep, nep_hong, tay_lai, vien_dg
 from nen import Dan, bpy, dai, gop_than, mat_luoi, muon, nhuom, tam_chu, tam_day, them_xoay
 from van_tai import Vo
 
@@ -318,7 +318,7 @@ def xe_lam(vl):
     den_lap(g, 0, float(v.cham([(0, -9, .985)], (0, 1, 0), .0, 9)[0][1]) - .035, .985, .098)
     bong(g, v, .44, .74, .040, "truoc", "den-vang", -.004)
     nep(g, v, "chrome", np.linspace(-.56, .56, 17), .505, "truoc", .035, .022)
-    vt.guong(g, (.57, -.98, 1.30), (.70, -1.06, 1.38), (.735, -1.07, 1.40), .055, .10)
+    guong_dai(g, (.57, -.98, 1.30), (.70, -1.06, 1.38), (.735, -1.07, 1.40), .055, .10)
     for x0, x1 in ((.40, .10), (-.05, -.38)):
         nep(g, v, "nhua", np.linspace(x0, x1, 7), np.linspace(1.20, 1.30, 7), "truoc", .012, .006)
     # trong buồng lái: ghế băng, ghi-đông kiểu xe máy, hộp công tơ
@@ -492,8 +492,14 @@ def xe_ba_gac(vl):
         bao_tai(g, x, y, z + zz, .44, .58, .20, ("vai-kem", "son-nga")[i % 2] if i != 2 else "vai-kem", do)
     buong_chuoi(g, .26, 2.18, z + .02)
     ro_tre(g, -.27, 2.20, z + .20, .21, .18, dau=("qua-cam", .040))
-    for y in (1.36, 1.98):  # dây chằng
-        g.them("day", *ong(muot([(-.60, y, z + .10), (-.52, y, z + .42), (-.28, y + .01, z + .62), (0, y, z + .63), (.28, y + .01, z + .60), (.52, y, z + .42), (.60, y, z + .10)]), .008, 5))
+    d = Dan(g)
+    for y in (1.40, 1.86):  # dây chằng căng sát hàng
+        X = np.linspace(-w, w, 25)
+        H = np.fmax(3 - d.cham(np.c_[X, np.full(25, y), np.full(25, 3.)], (0, 0, -1)), z + cao)
+        k = [0]
+        while k[-1] < 24:  # bao lồi phía trên
+            k.append(max(range(k[-1] + 1, 25), key=lambda q: (H[q] - H[k[-1]]) / (X[q] - X[k[-1]])))
+        g.them("day", *ong(np.c_[X, np.full(25, y), np.interp(X, X[k], H[k]) + .006], .008, 5))
     d = Dan(g)
     for p in ("trai", "phai"):
         d.chu("chu-vang", "BA GÁC MÁY", (1.65, z + .15), .060, p, 1.2, .012)

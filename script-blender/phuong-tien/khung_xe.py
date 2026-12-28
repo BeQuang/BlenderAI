@@ -42,6 +42,14 @@ def tay_lai(g, x, y, z, r=.20, do=35):
     g.them("trong", *ong([(x, y, z), (x, y - .16 * 1.0, z - .30)], .03, 8))
 
 
+def guong_dai(g, a, b, c, w=.10, h=.17):
+    """Gương tay dài: chân a, khuỷu b, gương treo ở c; mặt kính vừa khít vỏ gương."""
+    g.hai_ben("nhua", *ong([a, b, c], .014 * min(1, w / .08), 7))
+    g.hai_ben("nhua", *hop_bo(c[0], c[1], c[2] - h * 1.5, w * 1.6, .07 * min(1, w / .08), h * 1.7, min(.03, w * .3)))
+    u, z, y = w * .68, h * .72, .035 * min(1, w / .08) + .002
+    g.hai_ben("guong", np.array([(-u, 0, -z), (u, 0, -z), (u, 0, z), (-u, 0, z)]) + [c[0], c[1] + y, c[2] - h * .65], [[2, 1, 0], [3, 2, 0]], np.tile([0., 1, 0], (4, 1)))
+
+
 def cum_den(g, v, dg, phia, vl_kinh, con=260):
     """Đèn cắt trên vỏ, có lòng đèn tối phía sau."""
     s = -1 if phia == "truoc" else 1
@@ -160,7 +168,7 @@ class Van:
     def xong(self, con=6500):
         g, v = self.g, self.v
         cat_banh(v, [(self.truoc, self.R, self.hoc), (self.sau, self.R, self.hoc)], self.son, con)
-        vt.guong(g, (.90, -1.62, 1.34), (1.06, -1.76, 1.42), (1.10, -1.78, 1.46), .08, .15)
+        guong_dai(g, (.90, -1.62, 1.34), (1.06, -1.76, 1.42), (1.10, -1.78, 1.46), .08, .15)
         # sàn, tấm lót, buồng lái
         g.them("nhua", *hop_bo(0, .1, .34, 1.72, 4.6, .05, .01))
         g.them("trong", *hop_bo(0, -1.78, .80, 1.62, .55, .38, .08))
@@ -225,7 +233,7 @@ class DauXe:
         cat_banh(v, [(self.truc, self.R, self.R + .10)], self.son, con)
         if guong:
             zt = self.cao - .42
-            vt.guong(g, (self.rong - .17, y0 + .46, zt - .02), (self.rong + .14, y0 + .10, zt + .04), (self.rong + .20, y0 + .06, zt - .02), .11, .24)
+            guong_dai(g, (self.rong - .17, y0 + .46, zt - .02), (self.rong + .14, y0 + .10, zt + .04), (self.rong + .20, y0 + .06, zt - .02), .11, .24)
         g.them("trong", *hop_bo(0, y0 + .42, 1.10, 2 * self.rong - .30, .42, .42, .08))
         g.them("trong", *hop_bo(0, (y0 + self.y1) / 2 + .1, .96, 2 * self.rong - .22, self.y1 - y0 - .35, .06, .01))
         for x in (-.55, .55):

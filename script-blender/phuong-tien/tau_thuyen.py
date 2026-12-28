@@ -485,7 +485,8 @@ def thuyen_thung(vl):
     cheo(g, (.30, -.95, .86), (-.52, .72, .30), "van-3", .16, .55)
     # lưới chất đống có phao, rổ cá, can nhựa, đèn pin
     f = lambda P: cau(P, (-.32, -.30, -.02), (.40, .34, .20)) + .018 * np.sin(P[:, 0] * 31 + P[:, 2] * 17) * np.sin(P[:, 1] * 29 + P[:, 2] * 23)
-    g.mem("luoi-ca", f, (-.8, -.75, -.3), (.2, .15, .3), .022, 1800)
+    day = lambda P: np.interp(np.hypot(P[:, 0], P[:, 1]), [0, .55, .8, .95], [-.12, -.09, 0, .17]) - P[:, 2]
+    g.mem("luoi-ca", lambda P: np.maximum(f(P), day(P)), (-.8, -.75, -.3), (.2, .15, .3), .022, 1800)
     t = np.linspace(0, 5 * np.pi, 50)
     D = np.c_[-.32 + (.34 - .012 * t) * np.cos(t), -.30 + (.29 - .010 * t) * np.sin(t), .06 + .010 * t + .018 * np.sin(5 * t)]
     g.them("ghe-lam", *ong(D, .008, 5))
@@ -502,7 +503,7 @@ def thuyen_thung(vl):
     # phao bơm phía mũi, cờ nhỏ
     them_qua(g, "phao-cam", (-.70, .38, .14), .13, 1, 14, 9)
     g.them("nhua", *ong([(-.70, .38, .26), (-.70, .38, .31)], .018, 7))
-    g.them("tre", *ong([(-.12, .90, -.02), (-.12, .985, .9), (-.12, 1.03, 1.45)], [.014, .012, .008], 6))
+    g.them("tre", *ong([(-.12, .86, .22), (-.12, .96, .9), (-.12, 1.03, 1.45)], [.014, .012, .008], 6))
     co_vn(g, (-.12, 1.03, 1.43), .36, .24, .025)
     return [g.ra("thuyen-thung", vl)]
 
@@ -598,7 +599,7 @@ def tau_ca(vl):
     for s in (-1, 1):  # neo treo mũi
         c = np.array([s * .62, -7.9, 2.15])
         g.them("sat", *ong([c, c + [0, 0, -.75]], .035, 7)), g.them("sat", *ong([c + [0, -.32, -.48], c + [0, -.2, -.72], c + [0, 0, -.80], c + [0, .2, -.72], c + [0, .32, -.48]], [.012, .035, .045, .035, .012], 7)), g.them("sat", *ong([c + [-.22, 0, -.06], c + [.22, 0, -.06]], .022, 6))
-        for y in (-4.2, -1.4, 1.4, 4.2):
+        for y in (-3.0, -.8, 1.4, 4.2):
             z = .78
             lop_xe(g, s * (v.rong(y, z) + .11), y, z, s, .36, .11)
             day_ong(g, "day", (s * (v.rong(y, z) + .13), y, z + .3), (s * (v.rong(y, v.mep(y) - .1) + .10), y, v.mep(y) + .04), r=.016)
@@ -612,7 +613,7 @@ def tau_ca(vl):
     d = Dan(g)
     mat_ghe(d, -6.75, 1.62, .24, "chu-do", 1.7, .16)
     for p in ("trai", "phai"):
-        d.chu("chu-trang", "LV 11326 TS", (-4.55, 1.02), .27, p, 2.1, day=.012)
+        d.chu("chu-trang", "LV 11326 TS", (-4.62, .86), .24, p, 1.9, day=.012)
     tam_chu(g, "chu-do", "LV 11326 TS", (0, ya - .02, 3.42), .20, "truoc", 1.9)
     return [g.ra("tau-ca", vl)]
 

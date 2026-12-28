@@ -240,13 +240,15 @@ def may_bay(vl):
     for x in (-.26, .26):
         g.them("nhua", *ong([(x, -1.10, 1.03), (x, -.93, 1.03)], .014, 6)), g.them("nhua", *ong([(x - .13, -.92, 1.10), (x - .12, -.92, 1.02), (x + .12, -.92, 1.02), (x + .13, -.92, 1.10)], .014, 6))
     s = lambda y, h: np.interp(y, [-3.0, -1.4, .8, 4.3], [.94, .90, .92, 1.16]) + h
-    nhuom(g, dai(lambda y: s(y, -.09), lambda y: s(y, .04), -3.1, 4.4), "son-xanh-dam"), nhuom(g, dai(lambda y: s(y, .06), lambda y: s(y, .085), -3.1, 4.4), "son-vang")
+    lim = lambda y: np.interp(y, [.7, 1.8, 3.2, 4.3], [.61, .46, .24, .10])  # chỉ sơn thân, chừa thanh chống và cánh đuôi
+    than_ = [lambda x, y, z, *_: x - lim(y), lambda x, y, z, *_: -x - lim(y)]
+    nhuom(g, dai(lambda y: s(y, -.09), lambda y: s(y, .04), -3.1, 4.4) + than_, "son-xanh-dam"), nhuom(g, dai(lambda y: s(y, .06), lambda y: s(y, .085), -3.1, 4.4) + than_, "son-vang")
     nhuom(g, [lambda x, y, z, *_: 1.95 - z + 0 * x, lambda x, y, z, *_: 3.4 - y, lambda x, y, z, *_: z - 2.25], "son-xanh-dam")
     d = Dan(g)
     for p in ("trai", "phai"):
         d.chu("chu-xanh", "VN-LV26", (1.62, 1.16), .13, p, .75, nghieng_=0)
         d.chu("chu-trang", "CÁNH CÒ", (-2.15, .885), .075, p)
-    d.chu("chu-xanh", "VN-LV26", (3.6, -.28), .42, "tren", 2.0)
+    d.chu("chu-xanh", "VN-LV26", (3.6, -.28), .42, "tren", 2.0, nghieng_=180)
     for q, u in ((1, "den-quay-do"), (-1, "den-luc")):
         den_nho(g, u, q * 5.57, -.55, 1.92, .035)
     den_nho(g, "den-quay-do", 0, 4.22, 2.53, .04, 1)
