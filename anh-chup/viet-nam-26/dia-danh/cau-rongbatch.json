@@ -1,0 +1,1 @@
+{"metrics":[{"size":[666,47.898094177246094,36],"min":[-333,0,-18],"clips":0}],"tri":67338,"calls":3,"test":{"median":3.5,"p95":4.300000000745058,"calls":2,"tri":3366802,"gpu":"ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 Ti (0x00001F95) Direct3D11 vs_5_0 ps_5_0, D3D11)"}}

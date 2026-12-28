@@ -1,0 +1,45 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Phố thương hiệu</title>
+<style>body{margin:0;overflow:hidden;font:14px system-ui}canvas{width:100vw;height:100vh;display:block}#b{position:fixed;left:12px;top:12px;background:#000a;color:#fff;padding:8px 12px;border-radius:8px}</style>
+<script type="importmap">{"imports":{"three":"../thu-vien/three.module.js","three/addons/":"../thu-vien/addons/"}}</script><canvas id="c"></canvas><div id="b">Đang dựng phố…</div>
+<script type="module">
+// Phố thử: ?sl=50 số mẫu, ?che=tudong|xa|day (tự đổi theo khoảng cách | toàn bản nhẹ | toàn bản đầy đủ), ?do để đo tốc độ.
+// Đi bằng W A S D hoặc phím mũi tên, kéo chuột để nhìn quanh.
+import * as T from 'three'; import { PhoThuongHieu, nap, thongKe } from './kho.js';
+const Q = new URLSearchParams(location.search), sl = +(Q.get('sl') ?? 50), che = Q.get('che') ?? 'tudong', dang = Q.has('do'), b = document.getElementById('b');
+const ve = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, powerPreference: 'high-performance' }); ve.setPixelRatio(1); ve.info.autoReset = false;
+ve.shadowMap.enabled = true; ve.shadowMap.type = T.PCFShadowMap; ve.toneMapping = T.ACESFilmicToneMapping; ve.toneMappingExposure = .92;
+const gl = ve.getContext(), px = new Uint8Array(4), c = new T.Scene(), mt = new T.Scene(), may = new T.PerspectiveCamera(50, 1.6, .1, 400);
+const co = () => { const [w, h] = dang ? [1280, 800] : [innerWidth, innerHeight]; ve.setSize(w, h, false); may.aspect = w / h; may.updateProjectionMatrix(); }; co(); addEventListener('resize', co);
+mt.background = new T.Color('#9fbfe0'); c.environment = new T.PMREMGenerator(ve).fromScene(mt).texture; c.background = new T.Color('#bcd9f0');
+const n = new T.DirectionalLight('#fff1dc', 3.3); n.castShadow = true; n.shadow.mapSize.set(2048, 2048); n.shadow.normalBias = .03; Object.assign(n.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 140 }); c.add(n, n.target);
+const dat = new T.Mesh(new T.PlaneGeometry(600, 600).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ roughness: 1, color: '#8b8a84' })); dat.receiveShadow = true; c.add(dat);
+const R = globalThis.R = { may, khung: () => khung(), pho: () => pho, xong: false, loi: [] }, pho = new PhoThuongHieu({ ve, canh: c, goc: '../' }); pho.may = may;
+const ds = await (await fetch('../thuong-hieu/danh-sach.json')).json(), z = [0, 0], o0 = performance.now();
+for (let i = 0; i < sl; i++) { // trộn đều mười ngành, xếp hai bên đường
+  const h = ds[(i % 10) * 10 + Math.floor(i / 10) % 10], k = z[0] <= z[1] ? 0 : 1; let m, o;
+  if (che === 'day') { o = (await nap.loadAsync(`../mo-hinh/thuong-hieu/${h.loai}/${h.ma}.glb`)).scene; o.traverse((v) => { if (v.isMesh) { v.castShadow = !v.material.transparent; v.receiveShadow = true; } }); m = new T.Group(); m.add(o); c.add(m); }
+  else { const q = await pho.them(h, 0, 0); m = q.o; o = q.xa; m.userData.q = q; }
+  const x = new T.Box3().setFromObject(o), r = x.max.x - x.min.x; m.rotation.y = k ? -Math.PI / 2 : Math.PI / 2; m.updateMatrixWorld(true); const y = new T.Box3().setFromObject(m), ria = 6;
+  m.position.set(k ? ria - y.min.x : -ria - y.max.x, 0, -(z[k] + 3) - y.max.z); m.updateMatrixWorld(true); if (m.userData.q) m.userData.q.hop.setFromObject(m); z[k] += r + 1.5;
+}
+R.nap = Math.round(performance.now() - o0); const dai = Math.max(...z); may.position.set(0, 1.7, 2); let gx = 0, gy = -.01;
+const nhin = () => may.rotation.set(gy, gx, 0, 'YXZ'); nhin();
+function mb() { const s = new Set(); let t = 0; const xem = (v) => { if (v.isMesh) for (const a of Object.values(v.material)) if (a?.isTexture && a.image && !s.has(a.source)) { s.add(a.source); t += a.image.width * a.image.height * 4 * 1.33; } }; c.traverse(xem); for (const k of pho.dayDu.values()) k.g?.scene.traverse(xem); return Math.round(t / 1e6); }
+function khung() { ve.info.reset(); if (che === 'tudong') pho.capNhat(may); n.target.position.set(0, 0, may.position.z - 22); n.position.set(-20, 45, may.position.z + 8); ve.render(c, may); }
+const tk = (v) => { v = [...v].sort((a, b) => a - b); return { ms: +v[v.length >> 1].toFixed(1), p95: +v[Math.floor(v.length * .95)].toFixed(1), max: +v.at(-1).toFixed(1) }; };
+const cho = () => new Promise((r) => setTimeout(r, 0)), dem = () => { const t = performance.now(); khung(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return performance.now() - t; };
+const yen = async () => { for (let i = 0, k = 0; i < 1500 && k < 15; i++) { khung(); k = pho.dangTai ? 0 : k + 1; await new Promise((r) => setTimeout(r, 15)); } };
+if (dang) { try {
+  await yen(); let v = []; for (let i = 0; i < 62; i++) { const t = dem(); if (i > 11) v.push(t); await cho(); }
+  R.dau = { ...tk(v), goi: ve.info.render.calls, tg: ve.info.render.triangles, mb: mb(), day: pho.ds.filter((q) => q.gan).length };
+  v = []; let day = 0, mbM = 0; const buoc = Math.max(dai, 30) / 400; // đi hết phố, 400 bước
+  for (let i = 0; i < 400; i++) { may.position.z -= buoc; v.push(dem()); if (i % 40 === 0) { mbM = Math.max(mbM, mb()); day = Math.max(day, pho.ds.filter((q) => q.gan).length); } await new Promise((r) => setTimeout(r, 12)); }
+  R.di = { ...tk(v), tren33: v.filter((t) => t > 33).length, mb: mbM, day }; R.kho = thongKe(); R.dai = Math.round(dai); } catch (e) { R.loi.push(String(e.stack)); }
+  R.mat = gl.isContextLost(); R.xong = true; b.textContent = JSON.stringify([R.dau, R.di, R.loi]);
+} else {
+  const p = new Set(); addEventListener('keydown', (e) => p.add(e.code)); addEventListener('keyup', (e) => p.delete(e.code)); addEventListener('blur', () => p.clear());
+  addEventListener('pointermove', (e) => { if (e.buttons) { gx += e.movementX * .004; gy = Math.max(-1.2, Math.min(1.2, gy + e.movementY * .004)); nhin(); } });
+  let t0 = performance.now(), s = 0, k = 0; ve.setAnimationLoop((t) => { const d = Math.min(.1, (t - t0) / 1000); t0 = t; const q = (a, b) => (p.has(a) || p.has(b) ? 1 : 0), f = q('KeyW', 'ArrowUp') - q('KeyS', 'ArrowDown'), g = q('KeyD', 'ArrowRight') - q('KeyA', 'ArrowLeft');
+    may.position.x += (-Math.sin(gx) * f + Math.cos(gx) * g) * 5 * d; may.position.z += (-Math.cos(gx) * f - Math.sin(gx) * g) * 5 * d; khung(); s += d; if (++k === 30) { b.textContent = `${sl} mẫu · ${Math.round(k / s)} hình/giây · ${pho.ds.filter((q) => q.gan).length} mẫu đang ở bản đầy đủ`; s = k = 0; } });
+}
+</script></html>

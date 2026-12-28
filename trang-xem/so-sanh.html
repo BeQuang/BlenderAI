@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>So sánh cũ và mới</title>
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#20242a;color:#f4f1ea;font:16px/1.4 "Segoe UI",system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.ten{position:fixed;top:14px;padding:6px 14px;border-radius:6px;background:#14171bcc;font-weight:600;pointer-events:none}
+#cu{left:14px}#moi{left:calc(50% + 14px)}.ten small{display:block;font-weight:400;color:#cfd3d6;font-variant-numeric:tabular-nums}
+#vach{position:fixed;left:50%;top:0;bottom:0;width:2px;background:#f4f1ea;pointer-events:none}
+nav{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:max-content;max-width:96vw;padding:8px;border-radius:10px;background:#14171be6}
+button{font:inherit;color:inherit;background:#343b44;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}button[aria-pressed=true]{background:#e7b45c;color:#1b1b1b}button:focus-visible{outline:3px solid #fff}
+nav i{width:1px;background:#59616b}#fps{align-self:center;padding:0 8px;min-width:5.5em;font-variant-numeric:tabular-nums}
+#loi{position:fixed;inset:40% 10% auto;text-align:center;font-size:18px}
+</style>
+<script type="importmap">{"imports":{"three":"./thu-vien/three.module.js","three/addons/":"./thu-vien/addons/"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="Hai mô hình cạnh nhau, kéo để xoay cả hai"></canvas><div id="vach"></div>
+<p class="ten" id="cu">Bản cũ<small></small></p><p class="ten" id="moi">Bản mới<small></small></p><p id="loi" role="status">Đang tải…</p>
+<nav aria-label="Chọn mô hình và góc nhìn"><button data-vat="nha">Ngôi nhà</button><span id="nguoi"></span><i></i><span id="goc"></span><i></i><output id="fps"></output></nav>
+<script type="module">
+import * as T from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { Sky } from 'three/addons/objects/Sky.js';
+import { vatLieu, datNet } from './lang-mau/vat-lieu.js';
+const $ = (s) => document.querySelector(s), ve = new T.WebGLRenderer({ canvas: $('#c'), antialias: true, powerPreference: 'high-performance' });
+ve.toneMapping = T.ACESFilmicToneMapping; ve.toneMappingExposure = .8; ve.shadowMap.enabled = true; ve.shadowMap.type = T.PCFShadowMap; ve.setPixelRatio(Math.min(devicePixelRatio, 1.5)); ve.autoClear = false; ve.info.autoReset = false; datNet(8);
+const huong = new T.Vector3().setFromSphericalCoords(1, 50 * Math.PI / 180, 38 * Math.PI / 180), troi = new Sky(); troi.scale.setScalar(400);
+Object.assign(troi.material.uniforms.sunPosition, { value: huong }); troi.material.uniforms.rayleigh.value = 1.1; troi.material.uniforms.mieCoefficient.value = .004; if (troi.material.uniforms.showSunDisc) troi.material.uniforms.showSunDisc.value = 0;
+const tam = new T.Scene(); tam.add(troi); const mt = new T.PMREMGenerator(ve).fromScene(tam, 0, .1, 1000).texture;
+const tai = new GLTFLoader(); tai.register((p) => ({ name: 'BO', loadMaterial: (i) => (p.json.asset.generator === 'BlenderAI lang-mau' ? Promise.resolve(vatLieu(p.json.materials[i].name)) : null) }));
+const may = new T.PerspectiveCamera(35, 1, .05, 600), xoay = new OrbitControls(may, $('#c')); xoay.enableDamping = true; xoay.maxPolarAngle = 1.62;
+const BO = {
+  nha: { ds: ['nha-cua/nha-o/nha-ba-gian-que', 'nha-cua/nha-o/nha-ba-gian-que-that'], r: 13, goc: { 'Toàn nhà': [[-13, 5.5, 21], [0, 2.4, 0]], 'Hiên': [[-5.2, 1.75, 9.6], [0, 1.9, 3]], 'Mái': [[-7, 7.6, 11], [-2, 4.4, 2.5]], 'Cửa sổ': [[3.2, 1.9, 6.9], [3.9, 1.9, 3]], 'Phía sau': [[11, 5, -17], [0, 2.4, 0]] } },
+};
+// Người thật: tên và mô hình chỉ có trên máy của chủ dự án.
+const GOC_NGUOI = { 'Toàn thân': [[.9, 1.25, 4.1], [0, .87, 0]], 'Khuôn mặt': [[.32, 1.62, .95], [0, 1.57, 0]], 'Phía sau': [[-1.2, 1.4, -3.9], [0, .87, 0]] };
+try {
+  const r = await fetch('../mo-hinh/nhan-vat/nguoi-that/cho-dung.json');
+  if (r.ok) for (const [k, { ten }] of Object.entries(await r.json())) {
+    BO[k] = { nguoi: true, ds: [`nhan-vat/nguoi-that/${k}`, `nhan-vat/nguoi-that/${k}-moi`], r: 1.6, goc: GOC_NGUOI };
+    const b = document.createElement('button'); b.dataset.vat = k; b.textContent = ten; b.style.marginRight = '6px'; $('#nguoi').append(b);
+  }
+} catch { /* không có thì chỉ xem nhà */ }
+const kho = {}; let nay, tron = [], dem = 0, cu = 0, tu = performance.now(), so = [0, 0];
+async function dung(k) {
+  const b = BO[k];
+  return kho[k] ??= await Promise.all(b.ds.map(async (f) => {
+    const g = await tai.loadAsync(`../mo-hinh/${f}.glb`), c = new T.Scene(), n = new T.DirectionalLight('#ffedcf', 4.2); let tg = 0;
+    g.scene.getObjectByName('xa')?.removeFromParent(); { const xa = []; g.scene.traverse((h) => h.material?.name === 'Xa' && xa.push(h)); xa.forEach((h) => h.removeFromParent()); }
+    g.scene.traverse((h) => { if (h.isMesh) { h.castShadow = h.receiveShadow = true; h.frustumCulled = false; if (h.material.alphaTest) h.material.alphaToCoverage = true; tg += (h.geometry.index?.count ?? h.geometry.attributes.position.count) / 3; } });
+    n.position.copy(huong).multiplyScalar(40); n.castShadow = true; n.shadow.mapSize.set(2048, 2048); Object.assign(n.shadow.camera, { left: -b.r, right: b.r, top: b.r, bottom: -b.r, near: 5, far: 80 }); n.shadow.normalBias = b.r / 420; n.shadow.bias = -.0002;
+    const dat = new T.Mesh(new T.CircleGeometry(b.r * 3, 48).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#8f8672', roughness: 1 })); dat.receiveShadow = true;
+    c.add(g.scene, n, new T.HemisphereLight('#d8dfe6', '#8a7755', .55), dat); c.environment = mt; c.environmentIntensity = .28; c.background = new T.Color('#b9cbd6');
+    const m = new T.AnimationMixer(g.scene), clip = Object.fromEntries(g.animations.map((a) => [a.name, m.clipAction(a)])); clip['Dung tho']?.play();
+    return { c, m, clip, tg };
+  }));
+}
+function nhin(t) { const [p, q] = BO[nay].goc[t]; may.position.set(...p); xoay.target.set(...q); document.querySelectorAll('[data-goc]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.goc === t)); }
+async function chon(k) {
+  document.querySelectorAll('[data-vat]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.vat === k));
+  $('#loi').textContent = 'Đang tải…';
+  try { tron = await dung(k); } catch (e) { delete kho[k]; tron = []; $('#loi').textContent = BO[k].nguoi ? 'Chưa có mô hình của người này trên máy.' : `Không tải được: ${e.message}`; return; }
+  $('#loi').textContent = ''; nay = k; ve.toneMappingExposure = BO[k].nguoi ? .5 : .75;
+  ['#cu', '#moi'].forEach((s, i) => { $(`${s} small`).textContent = `${Math.round(tron[i].tg).toLocaleString('vi')} tam giác`; });
+  $('#goc').replaceChildren(...Object.keys(BO[k].goc).map((t) => { const b = document.createElement('button'); b.textContent = t; b.dataset.goc = t; b.style.marginRight = '6px'; b.onclick = () => nhin(t); return b; }), ...(BO[k].nguoi ? [['Đứng', 'Dung tho'], ['Đi bộ', 'Di bo'], ['Vẫy tay', 'Vay tay']].map(([n, t]) => { const b = document.createElement('button'); b.textContent = n; b.style.marginRight = '6px'; b.onclick = () => tron.forEach((x) => { Object.values(x.clip).forEach((a) => a.stop()); x.clip[t]?.play(); }); return b; }) : []));
+  nhin(Object.keys(BO[k].goc)[0]);
+}
+function khung(dt) {
+  const w = innerWidth, h = innerHeight, g = ve.getSize(new T.Vector2()); if (g.x !== w || g.y !== h) ve.setSize(w, h, false);
+  xoay.update(); may.aspect = w / 2 / h; may.fov = w / 2 < h ? 46 : 35; may.updateProjectionMatrix(); ve.info.reset(); ve.setScissorTest(true);
+  tron.forEach((x, i) => { x.m.update(dt); ve.setViewport(i * w / 2, 0, w / 2, h); ve.setScissor(i * w / 2, 0, w / 2, h); ve.clear(); ve.render(x.c, may); });
+}
+ve.setAnimationLoop((t) => { khung(Math.min(.05, (t - cu) / 1000)); cu = t; dem++; if (t - tu > 1000) { $('#fps').textContent = `${Math.round(dem * 1000 / (t - tu))} hình/s`; dem = 0; tu = t; } });
+document.querySelectorAll('[data-vat]').forEach((b) => { b.onclick = () => chon(b.dataset.vat); });
+globalThis.SS = { ve, chon, nhin, khung, T, may, tron: () => tron };
+chon(BO[location.hash.slice(1)] ? location.hash.slice(1) : 'nha');
+</script>
+</body>
+</html>

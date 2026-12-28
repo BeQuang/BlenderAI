@@ -134,6 +134,8 @@ async function mo(file, url, nang_, luc) {
   let g;
   try { g = await nap.loadAsync(url); } catch (e) { if (lan === tt.lan) bao(`Không đọc được ${file}. Hãy xuất lại từ Blender với định dạng .glb.`, true); console.error(e); return; }
   if (lan !== tt.lan) return huy(g.scene);
+  // Lưới "Xa" là bản nhẹ dùng khi đứng xa, nằm trùng chỗ bản chính: bỏ đi khi xem gần.
+  { const xa = [], gan = []; g.scene.traverse((o) => o.isMesh && (o.material?.name === 'Xa' ? xa : gan).push(o)); if (gan.length) xa.forEach((o) => { o.removeFromParent(); o.geometry.dispose(); o.material.dispose(); }); }
   const truoc = lai && tt.clip ? { ten: tt.clip.name, luc: tt.action.time } : null;
   if (tt.goc) { dat.remove(tt.goc); tt.mixer.stopAllAction(); huy(tt.goc); }
   if (tt.xuong) { canh.remove(tt.xuong); tt.xuong.dispose(); }
