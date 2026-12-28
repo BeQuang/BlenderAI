@@ -1,0 +1,8390 @@
+[
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Cửu Đỉnh",
+  "ma": "cuu-dinh",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#1d1a17",
+   "chinh": "#d9b46a",
+   "nhan": "#8f2f22"
+  },
+  "tep": "o-to-sang/cuu-dinh/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-sang/cuu-dinh.glb",
+  "vi_tri": "Ô tô thượng hạng"
+ },
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Bạch Hạc",
+  "ma": "bach-hac",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#e9edf0",
+   "chinh": "#1f3a52",
+   "nhan": "#c8402f"
+  },
+  "tep": "o-to-sang/bach-hac/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-sang/bach-hac.glb",
+  "vi_tri": "Xe sang cổ điển"
+ },
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Ngọc Lân",
+  "ma": "ngoc-lan",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#0f3d3a",
+   "chinh": "#e8dcc0",
+   "nhan": "#e0a63a"
+  },
+  "tep": "o-to-sang/ngoc-lan/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-sang/ngoc-lan.glb",
+  "vi_tri": "Xe chủ tịch"
+ },
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Kim Quy",
+  "ma": "kim-quy",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#3b2f12",
+   "chinh": "#f0c95a",
+   "nhan": "#f7efe0"
+  },
+  "tep": "o-to-sang/kim-quy/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-sang/kim-quy.glb",
+  "vi_tri": "Xe bọc thép và hộ tống"
+ },
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Nguyệt Ảnh",
+  "ma": "nguyet-anh",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#141c3a",
+   "chinh": "#e6e9f5",
+   "nhan": "#8fb4ff"
+  },
+  "tep": "o-to-sang/nguyet-anh/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-sang/nguyet-anh.glb",
+  "vi_tri": "Xe điện hạng sang"
+ },
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Trấn Vũ",
+  "ma": "tran-vu",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#7a1420",
+   "chinh": "#f4ece2",
+   "nhan": "#f2b441"
+  },
+  "tep": "o-to-sang/tran-vu/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-sang/tran-vu.glb",
+  "vi_tri": "Xe hiệu suất cao"
+ },
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Huyền Phong",
+  "ma": "huyen-phong",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#16181c",
+   "chinh": "#f2f3f5",
+   "nhan": "#ff5a2b"
+  },
+  "tep": "o-to-sang/huyen-phong/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-sang/huyen-phong.glb",
+  "vi_tri": "Xe thể thao"
+ },
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Én Bạc",
+  "ma": "en-bac",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#51606e",
+   "chinh": "#f3f6f8",
+   "nhan": "#f7c9a8"
+  },
+  "tep": "o-to-sang/en-bac/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-sang/en-bac.glb",
+  "vi_tri": "Xe du lịch đường dài"
+ },
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Kinh Dương",
+  "ma": "kinh-duong",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#f3ead7",
+   "chinh": "#1b4f6b",
+   "nhan": "#d9482b"
+  },
+  "tep": "o-to-sang/kinh-duong/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-sang/kinh-duong.glb",
+  "vi_tri": "Xe sang gia đình"
+ },
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Lạc Cầm",
+  "ma": "lac-cam",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#0c4a4e",
+   "chinh": "#e9b872",
+   "nhan": "#fff3dc"
+  },
+  "tep": "o-to-sang/lac-cam/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-sang/lac-cam.glb",
+  "vi_tri": "Xe concept"
+ },
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Lạc Vân",
+  "ma": "lac-van",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/o-to-sang/lac-van/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Trầm Sơn",
+  "ma": "tram-son",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/o-to-sang/tram-son/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Uy Vũ",
+  "ma": "uy-vu",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/o-to-sang/uy-vu/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Thiên Trác",
+  "ma": "thien-trac",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/o-to-sang/thien-trac/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Dạ Lam",
+  "ma": "da-lam",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/o-to-sang/da-lam/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Kim Thạch",
+  "ma": "kim-thach",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/o-to-sang/kim-thach/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Ngân Kình",
+  "ma": "ngan-kinh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/o-to-sang/ngan-kinh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Hổ Phách",
+  "ma": "ho-phach",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/o-to-sang/ho-phach/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Đan Phong",
+  "ma": "dan-phong",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/o-to-sang/dan-phong/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "o-to-sang",
+  "nganh": "Ô tô sang",
+  "ten": "Nhật Quế",
+  "ma": "nhat-que",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/o-to-sang/nhat-que/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Sơn Dương",
+  "ma": "son-duong",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#35452b",
+   "chinh": "#f1ead6",
+   "nhan": "#e39a2d"
+  },
+  "tep": "o-to-pho-thong/son-duong/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-pho-thong/son-duong.glb",
+  "vi_tri": "Xe leo núi"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Trâu Vàng",
+  "ma": "trau-vang",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#f2b01e",
+   "chinh": "#2a1d12",
+   "nhan": "#ffffff"
+  },
+  "tep": "o-to-pho-thong/trau-vang/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-pho-thong/trau-vang.glb",
+  "vi_tri": "Xe bán tải"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Đèo Gió",
+  "ma": "deo-gio",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#dbe7ee",
+   "chinh": "#23435c",
+   "nhan": "#e8562a"
+  },
+  "tep": "o-to-pho-thong/deo-gio/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-pho-thong/deo-gio.glb",
+  "vi_tri": "Xe đường trường"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Cánh Diều",
+  "ma": "canh-dieu",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#2f7fd1",
+   "chinh": "#ffffff",
+   "nhan": "#ffd23f"
+  },
+  "tep": "o-to-pho-thong/canh-dieu/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-pho-thong/canh-dieu.glb",
+  "vi_tri": "Xe gia đình nhỏ"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Hạt Thóc",
+  "ma": "hat-thoc",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#fff4cf",
+   "chinh": "#b3710f",
+   "nhan": "#3f8f3a"
+  },
+  "tep": "o-to-pho-thong/hat-thoc/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-pho-thong/hat-thoc.glb",
+  "vi_tri": "Xe điện cỡ nhỏ"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Cá Cơm",
+  "ma": "ca-com",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#ff7d5c",
+   "chinh": "#fff6ec",
+   "nhan": "#17405a"
+  },
+  "tep": "o-to-pho-thong/ca-com/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-pho-thong/ca-com.glb",
+  "vi_tri": "Xe mini trong phố"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Châu Chấu",
+  "ma": "chau-chau",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#cfe05a",
+   "chinh": "#1f3d1c",
+   "nhan": "#e2472b"
+  },
+  "tep": "o-to-pho-thong/chau-chau/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-pho-thong/chau-chau.glb",
+  "vi_tri": "Xe mui bạt"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Lá Cọ",
+  "ma": "la-co",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#0f5c46",
+   "chinh": "#dff2c8",
+   "nhan": "#f3b23c"
+  },
+  "tep": "o-to-pho-thong/la-co/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-pho-thong/la-co.glb",
+  "vi_tri": "Xe hybrid"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Sóng Cả",
+  "ma": "song-ca",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#0b3f73",
+   "chinh": "#ffffff",
+   "nhan": "#37c2c8"
+  },
+  "tep": "o-to-pho-thong/song-ca/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-pho-thong/song-ca.glb",
+  "vi_tri": "SUV bảy chỗ"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Nếp Nhà",
+  "ma": "nep-nha",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#f7f2ea",
+   "chinh": "#a03a24",
+   "nhan": "#2e4a3f"
+  },
+  "tep": "o-to-pho-thong/nep-nha/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/o-to-pho-thong/nep-nha.glb",
+  "vi_tri": "Xe đa dụng gia đình"
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Đồi Xa",
+  "ma": "doi-xa",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/o-to-pho-thong/doi-xa/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Thềm Gió",
+  "ma": "them-gio",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/o-to-pho-thong/them-gio/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Đá Cuội",
+  "ma": "da-cuoi",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/o-to-pho-thong/da-cuoi/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Lượn Sóng",
+  "ma": "luon-song",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/o-to-pho-thong/luon-song/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Thảo Lộ",
+  "ma": "thao-lo",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/o-to-pho-thong/thao-lo/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Nắng Bền",
+  "ma": "nang-ben",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/o-to-pho-thong/nang-ben/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Dốc Mượt",
+  "ma": "doc-muot",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/o-to-pho-thong/doc-muot/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Hải Yến",
+  "ma": "hai-yen",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/o-to-pho-thong/hai-yen/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Chim Di",
+  "ma": "chim-di",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/o-to-pho-thong/chim-di/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "o-to-pho-thong",
+  "nganh": "Ô tô phổ thông",
+  "ten": "Đường Quanh",
+  "ma": "duong-quanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/o-to-pho-thong/duong-quanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Chuồn Kim",
+  "ma": "chuon-kim",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#c8f0ea",
+   "chinh": "#0d5b66",
+   "nhan": "#ef5d60"
+  },
+  "tep": "xe-may/chuon-kim/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/xe-may/chuon-kim.glb",
+  "vi_tri": "Xe tay ga"
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Ve Sầu",
+  "ma": "ve-sau",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#f4c430",
+   "chinh": "#3a2412",
+   "nhan": "#d43d1a"
+  },
+  "tep": "xe-may/ve-sau/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/xe-may/ve-sau.glb",
+  "vi_tri": "Xe côn tay"
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Sẻ Nâu",
+  "ma": "se-nau",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#f3e4cf",
+   "chinh": "#7b4a2b",
+   "nhan": "#e98a2e"
+  },
+  "tep": "xe-may/se-nau/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/xe-may/se-nau.glb",
+  "vi_tri": "Xe số quốc dân"
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Đom Đóm",
+  "ma": "dom-dom",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#0e1f1a",
+   "chinh": "#d8efe2",
+   "nhan": "#d9ff45"
+  },
+  "tep": "xe-may/dom-dom/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/xe-may/dom-dom.glb",
+  "vi_tri": "Xe máy điện"
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Ngựa Gỗ",
+  "ma": "ngua-go",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#b8452f",
+   "chinh": "#fbe9cf",
+   "nhan": "#2c1a12"
+  },
+  "tep": "xe-may/ngua-go/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/xe-may/ngua-go.glb",
+  "vi_tri": "Xe cổ phục chế"
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Gió Nồm",
+  "ma": "gio-nom",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#e7f1f6",
+   "chinh": "#2c6e8f",
+   "nhan": "#f39a7b"
+  },
+  "tep": "xe-may/gio-nom/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/xe-may/gio-nom.glb",
+  "vi_tri": "Xe ga cao cấp"
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Chớp Bể",
+  "ma": "chop-be",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#1b1f5e",
+   "chinh": "#ffffff",
+   "nhan": "#ffde2e"
+  },
+  "tep": "xe-may/chop-be/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/xe-may/chop-be.glb",
+  "vi_tri": "Mô tô thể thao"
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Guốc Mộc",
+  "ma": "guoc-moc",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#ffd9c9",
+   "chinh": "#6b2d2a",
+   "nhan": "#e0563f"
+  },
+  "tep": "xe-may/guoc-moc/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/xe-may/guoc-moc.glb",
+  "vi_tri": "Xe tay ga cổ điển"
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Dế Mèn",
+  "ma": "de-men",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#6bbf59",
+   "chinh": "#2b1c12",
+   "nhan": "#fff1b8"
+  },
+  "tep": "xe-may/de-men/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/xe-may/de-men.glb",
+  "vi_tri": "Xe cub"
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Thoi Đưa",
+  "ma": "thoi-dua",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#efe7f7",
+   "chinh": "#4d2f7a",
+   "nhan": "#e2529a"
+  },
+  "tep": "xe-may/thoi-dua/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/xe-may/thoi-dua.glb",
+  "vi_tri": "Xe đạp và xích lô"
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Cào Cào Đỏ",
+  "ma": "cao-cao-do",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/xe-may/cao-cao-do/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Bọ Rùa",
+  "ma": "bo-rua",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/xe-may/bo-rua/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Én Chao",
+  "ma": "en-chao",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/xe-may/en-chao/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Cánh Cứng",
+  "ma": "canh-cung",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/xe-may/canh-cung/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Tia Chớp Nhỏ",
+  "ma": "tia-chop-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/xe-may/tia-chop-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Lướt Ngõ",
+  "ma": "luot-ngo",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/xe-may/luot-ngo/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Bánh Gió",
+  "ma": "banh-gio",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/xe-may/banh-gio/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Vệt Nắng",
+  "ma": "vet-nang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/xe-may/vet-nang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Ong Đất",
+  "ma": "ong-dat",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/xe-may/ong-dat/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xe-may",
+  "nganh": "Xe máy",
+  "ten": "Chim Ri",
+  "ma": "chim-ri",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/xe-may/chim-ri/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Chim Sáo",
+  "ma": "chim-sao",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#ffcf33",
+   "chinh": "#1c1c1c",
+   "nhan": "#e4581f"
+  },
+  "tep": "van-tai/chim-sao/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/van-tai/chim-sao.glb",
+  "vi_tri": "Taxi"
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Hoa Gạo",
+  "ma": "hoa-gao",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#fdf0ea",
+   "chinh": "#d42a24",
+   "nhan": "#f7a823"
+  },
+  "tep": "van-tai/hoa-gao/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/van-tai/hoa-gao.glb",
+  "vi_tri": "Taxi điện"
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Đò Ngang",
+  "ma": "do-ngang",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#12586b",
+   "chinh": "#fdf6e3",
+   "nhan": "#f2a541"
+  },
+  "tep": "van-tai/do-ngang/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/van-tai/do-ngang.glb",
+  "vi_tri": "Xe khách liên tỉnh"
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Dặm Dài",
+  "ma": "dam-dai",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#2b2350",
+   "chinh": "#f6f1ff",
+   "nhan": "#ff8f3d"
+  },
+  "tep": "van-tai/dam-dai/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/van-tai/dam-dai.glb",
+  "vi_tri": "Xe giường nằm"
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Ong Thợ",
+  "ma": "ong-tho",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#fff0b3",
+   "chinh": "#2a2118",
+   "nhan": "#f5a800"
+  },
+  "tep": "van-tai/ong-tho/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/van-tai/ong-tho.glb",
+  "vi_tri": "Giao hàng"
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Ốc Sên Bay",
+  "ma": "oc-sen-bay",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#7ed0c0",
+   "chinh": "#1d3b3a",
+   "nhan": "#fff7e0"
+  },
+  "tep": "van-tai/oc-sen-bay/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/van-tai/oc-sen-bay.glb",
+  "vi_tri": "Chuyển phát thong thả"
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Vành Nón",
+  "ma": "vanh-non",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#1f8f5f",
+   "chinh": "#ffffff",
+   "nhan": "#ffd98a"
+  },
+  "tep": "van-tai/vanh-non/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/van-tai/vanh-non.glb",
+  "vi_tri": "Xe buýt thành phố"
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Voi Con",
+  "ma": "voi-con",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#8fb7e8",
+   "chinh": "#22365c",
+   "nhan": "#ffffff"
+  },
+  "tep": "van-tai/voi-con/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/van-tai/voi-con.glb",
+  "vi_tri": "Taxi tải, chuyển nhà"
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Ới",
+  "ma": "oi",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#ff4f6d",
+   "chinh": "#ffffff",
+   "nhan": "#ffe14d"
+  },
+  "tep": "van-tai/oi/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/van-tai/oi.glb",
+  "vi_tri": "Xe ôm gọi là tới"
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Cửu Vạn",
+  "ma": "cuu-van",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#e7ddc9",
+   "chinh": "#33302b",
+   "nhan": "#d2561e"
+  },
+  "tep": "van-tai/cuu-van/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/van-tai/cuu-van.glb",
+  "vi_tri": "Bốc xếp, chở vật liệu"
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Vạn Nẻo",
+  "ma": "van-neo",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/van-tai/van-neo/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Chuyến Xanh",
+  "ma": "chuyen-xanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/van-tai/chuyen-xanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Cột Cây Số",
+  "ma": "cot-cay-so",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/van-tai/cot-cay-so/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Cầu Bến",
+  "ma": "cau-ben",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/van-tai/cau-ben/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Nối Miền",
+  "ma": "noi-mien",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/van-tai/noi-mien/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Đường Mía",
+  "ma": "duong-mia",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/van-tai/duong-mia/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Dọc Ngang",
+  "ma": "doc-ngang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/van-tai/doc-ngang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Dặm Tre",
+  "ma": "dam-tre",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/van-tai/dam-tre/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Xuyên Đồi",
+  "ma": "xuyen-doi",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/van-tai/xuyen-doi/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "van-tai",
+  "nganh": "Vận tải",
+  "ten": "Đón Bình Minh",
+  "ma": "don-binh-minh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/van-tai/don-binh-minh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Sương Sớm",
+  "ma": "suong-som",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#4a2c1d",
+   "chinh": "#e9b44c",
+   "nhan": "#fbf1dc"
+  },
+  "tep": "ca-phe/suong-som/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/ca-phe/suong-som.glb",
+  "vi_tri": "Cà phê"
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Gác Mái",
+  "ma": "gac-mai",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#d8c3a5",
+   "chinh": "#4b3527",
+   "nhan": "#c8553d"
+  },
+  "tep": "ca-phe/gac-mai/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/ca-phe/gac-mai.glb",
+  "vi_tri": "Cà phê sách"
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Giọt Đắng",
+  "ma": "giot-dang",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#1b1412",
+   "chinh": "#f5efe6",
+   "nhan": "#c26a2e"
+  },
+  "tep": "ca-phe/giot-dang/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/ca-phe/giot-dang.glb",
+  "vi_tri": "Cà phê phin"
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Hiên Mưa",
+  "ma": "hien-mua",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#5f7f8c",
+   "chinh": "#f4f1e8",
+   "nhan": "#bfe3ee"
+  },
+  "tep": "ca-phe/hien-mua/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/ca-phe/hien-mua.glb",
+  "vi_tri": "Cà phê"
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Ghế Cóc",
+  "ma": "ghe-coc",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#d8352a",
+   "chinh": "#ffffff",
+   "nhan": "#ffc93c"
+  },
+  "tep": "ca-phe/ghe-coc/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/ca-phe/ghe-coc.glb",
+  "vi_tri": "Cà phê vỉa hè"
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Vợt Khuya",
+  "ma": "vot-khuya",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#222a44",
+   "chinh": "#f0d9a8",
+   "nhan": "#ff9e57"
+  },
+  "tep": "ca-phe/vot-khuya/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/ca-phe/vot-khuya.glb",
+  "vi_tri": "Cà phê kho đêm"
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Mèo Ngủ Trưa",
+  "ma": "meo-ngu-trua",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#ffd7a8",
+   "chinh": "#4a3a4f",
+   "nhan": "#f2785c"
+  },
+  "tep": "ca-phe/meo-ngu-trua/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/ca-phe/meo-ngu-trua.glb",
+  "vi_tri": "Cà phê mèo"
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Radio Cũ",
+  "ma": "radio-cu",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#1f6f6b",
+   "chinh": "#fbe7c6",
+   "nhan": "#e76f3c"
+  },
+  "tep": "ca-phe/radio-cu/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/ca-phe/radio-cu.glb",
+  "vi_tri": "Cà phê nhạc xưa"
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Bến Đợi",
+  "ma": "ben-doi",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#e9e2d0",
+   "chinh": "#2d4654",
+   "nhan": "#e0a030"
+  },
+  "tep": "ca-phe/ben-doi/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/ca-phe/ben-doi.glb",
+  "vi_tri": "Cà phê"
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Rang Củi",
+  "ma": "rang-cui",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#f0e3cf",
+   "chinh": "#a8321b",
+   "nhan": "#2b1a12"
+  },
+  "tep": "ca-phe/rang-cui/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/ca-phe/rang-cui.glb",
+  "vi_tri": "Cà phê rang mộc"
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Ngói Ướt",
+  "ma": "ngoi-uot",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/ca-phe/ngoi-uot/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Phin Nâu",
+  "ma": "phin-nau",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/ca-phe/phin-nau/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Tháng Chạp",
+  "ma": "thang-chap",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/ca-phe/thang-chap/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Hiên Khuya",
+  "ma": "hien-khuya",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/ca-phe/hien-khuya/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Hẻm Gạch",
+  "ma": "hem-gach",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/ca-phe/hem-gach/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Thềm Me",
+  "ma": "them-me",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/ca-phe/them-me/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Chái Bếp",
+  "ma": "chai-bep",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/ca-phe/chai-bep/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Rêu Trên Mái",
+  "ma": "reu-tren-mai",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/ca-phe/reu-tren-mai/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Nhà Bên Dốc",
+  "ma": "nha-ben-doc",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/ca-phe/nha-ben-doc/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "ca-phe",
+  "nganh": "Cà phê",
+  "ten": "Giờ Tan Tầm",
+  "ma": "gio-tan-tam",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/ca-phe/gio-tan-tam/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Trân Châu Nhảy",
+  "ma": "tran-chau-nhay",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#f6c9b0",
+   "chinh": "#4a2316",
+   "nhan": "#ffffff"
+  },
+  "tep": "tra-sua/tran-chau-nhay/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/tra-sua/tran-chau-nhay.glb",
+  "vi_tri": "Trà sữa"
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Mây Tím",
+  "ma": "may-tim",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#cdb4f0",
+   "chinh": "#4b2a7b",
+   "nhan": "#ffffff"
+  },
+  "tep": "tra-sua/may-tim/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/tra-sua/may-tim.glb",
+  "vi_tri": "Trà hoa"
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Kem Cánh Cụt",
+  "ma": "kem-canh-cut",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#bfe6fb",
+   "chinh": "#1d2f4d",
+   "nhan": "#ff9c3a"
+  },
+  "tep": "tra-sua/kem-canh-cut/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/tra-sua/kem-canh-cut.glb",
+  "vi_tri": "Kem ốc quế"
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Má Lúm",
+  "ma": "ma-lum",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#ffe066",
+   "chinh": "#d63c6b",
+   "nhan": "#ffffff"
+  },
+  "tep": "tra-sua/ma-lum/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/tra-sua/ma-lum.glb",
+  "vi_tri": "Trà sữa tươi"
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Lá Dứa",
+  "ma": "la-dua",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#e6f5c9",
+   "chinh": "#2f7d32",
+   "nhan": "#f2c14e"
+  },
+  "tep": "tra-sua/la-dua/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/tra-sua/la-dua.glb",
+  "vi_tri": "Chè và sữa đậu"
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Đá Bào Cô Út",
+  "ma": "da-bao-co-ut",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#19a7b8",
+   "chinh": "#ffffff",
+   "nhan": "#ff5c7a"
+  },
+  "tep": "tra-sua/da-bao-co-ut/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/tra-sua/da-bao-co-ut.glb",
+  "vi_tri": "Đá bào si rô"
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Bè Sen",
+  "ma": "be-sen",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#fbe6ec",
+   "chinh": "#c23a74",
+   "nhan": "#3f8c7a"
+  },
+  "tep": "tra-sua/be-sen/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/tra-sua/be-sen.glb",
+  "vi_tri": "Trà sen"
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Vải Chín",
+  "ma": "vai-chin",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#ffe9e3",
+   "chinh": "#d1273f",
+   "nhan": "#2f7a44"
+  },
+  "tep": "tra-sua/vai-chin/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/tra-sua/vai-chin.glb",
+  "vi_tri": "Trà trái cây"
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Chè Ba Tầng",
+  "ma": "che-ba-tang",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#fff3dc",
+   "chinh": "#7a2f1d",
+   "nhan": "#e9a820"
+  },
+  "tep": "tra-sua/che-ba-tang/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/tra-sua/che-ba-tang.glb",
+  "vi_tri": "Chè ly"
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Ếch Xanh",
+  "ma": "ech-xanh",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#f4f28a",
+   "chinh": "#2c8a3d",
+   "nhan": "#ffffff"
+  },
+  "tep": "tra-sua/ech-xanh/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/tra-sua/ech-xanh.glb",
+  "vi_tri": "Trà chanh"
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Mây Dẻo",
+  "ma": "may-deo",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/tra-sua/may-deo/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Bông Bưởi",
+  "ma": "bong-buoi",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/tra-sua/bong-buoi/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Gấu Ú",
+  "ma": "gau-u",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/tra-sua/gau-u/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Trà Tí Hon",
+  "ma": "tra-ti-hon",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/tra-sua/tra-ti-hon/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Bọt Mơ",
+  "ma": "bot-mo",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/tra-sua/bot-mo/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Khoai Tròn",
+  "ma": "khoai-tron",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/tra-sua/khoai-tron/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Hồng Lựu",
+  "ma": "hong-luu",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/tra-sua/hong-luu/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Ly Lắc",
+  "ma": "ly-lac",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/tra-sua/ly-lac/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Lá Ngọt",
+  "ma": "la-ngot",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/tra-sua/la-ngot/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tra-sua",
+  "nganh": "Trà sữa",
+  "ten": "Thỏ Mận",
+  "ma": "tho-man",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/tra-sua/tho-man/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Gà Giòn Cô Ba",
+  "ma": "ga-gion-co-ba",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#f07a1c",
+   "chinh": "#fff6e2",
+   "nhan": "#1f5c3a"
+  },
+  "tep": "an-nhanh/ga-gion-co-ba/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/an-nhanh/ga-gion-co-ba.glb",
+  "vi_tri": "Gà rán"
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Trống Choai",
+  "ma": "trong-choai",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#ffe9c7",
+   "chinh": "#33211a",
+   "nhan": "#e23b22"
+  },
+  "tep": "an-nhanh/trong-choai/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/an-nhanh/trong-choai.glb",
+  "vi_tri": "Gà rán cay"
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Lửa Rơm",
+  "ma": "lua-rom",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#f3d27a",
+   "chinh": "#5a3411",
+   "nhan": "#d9431e"
+  },
+  "tep": "an-nhanh/lua-rom/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/an-nhanh/lua-rom.glb",
+  "vi_tri": "Gà nướng rơm"
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Tròn Vo",
+  "ma": "tron-vo",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#7c2d8a",
+   "chinh": "#ffc861",
+   "nhan": "#8ce06a"
+  },
+  "tep": "an-nhanh/tron-vo/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/an-nhanh/tron-vo.glb",
+  "vi_tri": "Burger"
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Mẹt Tre",
+  "ma": "met-tre",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#2f4b2f",
+   "chinh": "#f0cf8e",
+   "nhan": "#e2552f"
+  },
+  "tep": "an-nhanh/met-tre/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/an-nhanh/met-tre.glb",
+  "vi_tri": "Pizza kiểu Việt"
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Bờ Đê",
+  "ma": "bo-de",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#d9ecf7",
+   "chinh": "#b3261e",
+   "nhan": "#f4b400"
+  },
+  "tep": "an-nhanh/bo-de/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/an-nhanh/bo-de.glb",
+  "vi_tri": "Khoai lắc"
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Ông Táo",
+  "ma": "ong-tao",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#b5121b",
+   "chinh": "#ffe3b0",
+   "nhan": "#1a1212"
+  },
+  "tep": "an-nhanh/ong-tao/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/an-nhanh/ong-tao.glb",
+  "vi_tri": "Mì cay bảy cấp"
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Than Hồng",
+  "ma": "than-hong",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#26211f",
+   "chinh": "#f6e6cf",
+   "nhan": "#ff5a1f"
+  },
+  "tep": "an-nhanh/than-hong/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/an-nhanh/than-hong.glb",
+  "vi_tri": "Xiên nướng"
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Phi Thuyền",
+  "ma": "phi-thuyen",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#1a2a6c",
+   "chinh": "#ffd08a",
+   "nhan": "#ff4d4d"
+  },
+  "tep": "an-nhanh/phi-thuyen/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/an-nhanh/phi-thuyen.glb",
+  "vi_tri": "Xúc xích kẹp"
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Bong Bóng",
+  "ma": "bong-bong",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#ffb3c7",
+   "chinh": "#8a1f4d",
+   "nhan": "#fff5d6"
+  },
+  "tep": "an-nhanh/bong-bong/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/an-nhanh/bong-bong.glb",
+  "vi_tri": "Cá viên chiên"
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Giòn Rụm",
+  "ma": "gion-rum",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/an-nhanh/gion-rum/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Bếp Chớp",
+  "ma": "bep-chop",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/an-nhanh/bep-chop/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Cắn Một Miếng",
+  "ma": "can-mot-mieng",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/an-nhanh/can-mot-mieng/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Gà Bắp",
+  "ma": "ga-bap",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/an-nhanh/ga-bap/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Khói Que",
+  "ma": "khoi-que",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/an-nhanh/khoi-que/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Bánh Kẹp Vui",
+  "ma": "banh-kep-vui",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/an-nhanh/banh-kep-vui/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Đùi Vàng",
+  "ma": "dui-vang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/an-nhanh/dui-vang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Chảo Tí Tách",
+  "ma": "chao-ti-tach",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/an-nhanh/chao-ti-tach/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Khoai Xoáy",
+  "ma": "khoai-xoay",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/an-nhanh/khoai-xoay/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "an-nhanh",
+  "nganh": "Ăn nhanh",
+  "ten": "Xốt Me",
+  "ma": "xot-me",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/an-nhanh/xot-me/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Phở Khói Sớm",
+  "ma": "pho-khoi-som",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#f5ecd9",
+   "chinh": "#8c1c13",
+   "nhan": "#3d6b4f"
+  },
+  "tep": "pho-bun/pho-khoi-som/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/pho-bun/pho-khoi-som.glb",
+  "vi_tri": "Phở bò"
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Phở Muôi Đồng",
+  "ma": "pho-muoi-dong",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#22372b",
+   "chinh": "#e2a45c",
+   "nhan": "#f6ead2"
+  },
+  "tep": "pho-bun/pho-muoi-dong/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/pho-bun/pho-muoi-dong.glb",
+  "vi_tri": "Phở gia truyền"
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Bún Bò Cầu Ngói",
+  "ma": "bun-bo-cau-ngoi",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#e8c9a1",
+   "chinh": "#5b1f4a",
+   "nhan": "#d8432b"
+  },
+  "tep": "pho-bun/bun-bo-cau-ngoi/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/pho-bun/bun-bo-cau-ngoi.glb",
+  "vi_tri": "Bún bò"
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Bánh Mì Chuông Xe",
+  "ma": "banh-mi-chuong-xe",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#f6c453",
+   "chinh": "#6b3410",
+   "nhan": "#c22b1e"
+  },
+  "tep": "pho-bun/banh-mi-chuong-xe/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/pho-bun/banh-mi-chuong-xe.glb",
+  "vi_tri": "Bánh mì rong"
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Mỏ Nhọn",
+  "ma": "mo-nhon",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#2a5d84",
+   "chinh": "#f7d9a0",
+   "nhan": "#f4f4ee"
+  },
+  "tep": "pho-bun/mo-nhon/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/pho-bun/mo-nhon.glb",
+  "vi_tri": "Bánh mì chảo"
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Sân Gạch",
+  "ma": "san-gach",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#f1e4d3",
+   "chinh": "#1f5f63",
+   "nhan": "#d9822b"
+  },
+  "tep": "pho-bun/san-gach/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/pho-bun/san-gach.glb",
+  "vi_tri": "Cơm tấm"
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Gõ Nhịp",
+  "ma": "go-nhip",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#ef5b3a",
+   "chinh": "#fff2d8",
+   "nhan": "#2b1b17"
+  },
+  "tep": "pho-bun/go-nhip/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/pho-bun/go-nhip.glb",
+  "vi_tri": "Hủ tiếu gõ"
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Lụa Mỏng",
+  "ma": "lua-mong",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#dfe9e2",
+   "chinh": "#2e5a50",
+   "nhan": "#e08a3c"
+  },
+  "tep": "pho-bun/lua-mong/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/pho-bun/lua-mong.glb",
+  "vi_tri": "Bánh cuốn"
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Chảo Gang",
+  "ma": "chao-gang",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#f7b733",
+   "chinh": "#241f1c",
+   "nhan": "#ffffff"
+  },
+  "tep": "pho-bun/chao-gang/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/pho-bun/chao-gang.glb",
+  "vi_tri": "Bánh xèo"
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Xuồng Con",
+  "ma": "xuong-con",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#0f4c5c",
+   "chinh": "#f6e7cb",
+   "nhan": "#ff7b3a"
+  },
+  "tep": "pho-bun/xuong-con/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/pho-bun/xuong-con.glb",
+  "vi_tri": "Lẩu mắm"
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Bếp Củi Hồng",
+  "ma": "bep-cui-hong",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/pho-bun/bep-cui-hong/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Đũa Cau",
+  "ma": "dua-cau",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/pho-bun/dua-cau/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Nồi Đồng Nhỏ",
+  "ma": "noi-dong-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/pho-bun/noi-dong-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Cọng Bún",
+  "ma": "cong-bun",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/pho-bun/cong-bun/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Tiệm Mì Gánh",
+  "ma": "tiem-mi-ganh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/pho-bun/tiem-mi-ganh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Lá É Xanh",
+  "ma": "la-e-xanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/pho-bun/la-e-xanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Bún Sớm Mai",
+  "ma": "bun-som-mai",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/pho-bun/bun-som-mai/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Cơm Mùa Gặt",
+  "ma": "com-mua-gat",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/pho-bun/com-mua-gat/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Quán Nước Lèo",
+  "ma": "quan-nuoc-leo",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/pho-bun/quan-nuoc-leo/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "pho-bun",
+  "nganh": "Quán ăn Việt",
+  "ten": "Phở Sân Ga",
+  "ma": "pho-san-ga",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/pho-bun/pho-san-ga/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Lụa Hạ",
+  "ma": "lua-ha",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#f6e9e4",
+   "chinh": "#8c3b4a",
+   "nhan": "#c99a4b"
+  },
+  "tep": "thoi-trang/lua-ha/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/thoi-trang/lua-ha.glb",
+  "vi_tri": "Lụa tơ tằm"
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Yếm Đào",
+  "ma": "yem-dao",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#e85d75",
+   "chinh": "#fff4ec",
+   "nhan": "#5a1230"
+  },
+  "tep": "thoi-trang/yem-dao/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/thoi-trang/yem-dao.glb",
+  "vi_tri": "Váy áo cách tân"
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Nút Thắt",
+  "ma": "nut-that",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#2f2a28",
+   "chinh": "#e6d3b3",
+   "nhan": "#b5523b"
+  },
+  "tep": "thoi-trang/nut-that/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/thoi-trang/nut-that.glb",
+  "vi_tri": "Phụ kiện da"
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Chàm Khuya",
+  "ma": "cham-khuya",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#1c2b5a",
+   "chinh": "#e8ecf7",
+   "nhan": "#7fa3e0"
+  },
+  "tep": "thoi-trang/cham-khuya/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/thoi-trang/cham-khuya.glb",
+  "vi_tri": "Vải nhuộm chàm"
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Khuy Ngọc",
+  "ma": "khuy-ngoc",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#dfeee6",
+   "chinh": "#1d5a48",
+   "nhan": "#5fbf9a"
+  },
+  "tep": "thoi-trang/khuy-ngoc/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/thoi-trang/khuy-ngoc.glb",
+  "vi_tri": "Áo dài may đo"
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Quạt Giấy",
+  "ma": "quat-giay",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#f4efe3",
+   "chinh": "#1f1f24",
+   "nhan": "#c9302c"
+  },
+  "tep": "thoi-trang/quat-giay/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/thoi-trang/quat-giay.glb",
+  "vi_tri": "Lễ phục"
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Trâm Bạc",
+  "ma": "tram-bac",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#3c3550",
+   "chinh": "#e9e6f2",
+   "nhan": "#e7a7c4"
+  },
+  "tep": "thoi-trang/tram-bac/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/thoi-trang/tram-bac.glb",
+  "vi_tri": "Trang sức"
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Hài Thêu",
+  "ma": "hai-theu",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#7d1d3f",
+   "chinh": "#f8dfa9",
+   "nhan": "#ff8a7a"
+  },
+  "tep": "thoi-trang/hai-theu/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/thoi-trang/hai-theu.glb",
+  "vi_tri": "Giày thủ công"
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Vỏ Trai",
+  "ma": "vo-trai",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#dbe4ea",
+   "chinh": "#34495e",
+   "nhan": "#d98fa6"
+  },
+  "tep": "thoi-trang/vo-trai/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/thoi-trang/vo-trai.glb",
+  "vi_tri": "Khảm xà cừ"
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Vải Mây",
+  "ma": "vai-may",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#e9dcc3",
+   "chinh": "#6e4a24",
+   "nhan": "#3f6f62"
+  },
+  "tep": "thoi-trang/vai-may/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/thoi-trang/vai-may.glb",
+  "vi_tri": "Túi đan"
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Vạt Xéo",
+  "ma": "vat-xeo",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/thoi-trang/vat-xeo/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Mũi Thùa",
+  "ma": "mui-thua",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/thoi-trang/mui-thua/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Vải Mộc",
+  "ma": "vai-moc",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/thoi-trang/vai-moc/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Đường May",
+  "ma": "duong-may",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/thoi-trang/duong-may/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Áo Bông Gạo",
+  "ma": "ao-bong-gao",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/thoi-trang/ao-bong-gao/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Nếp Xếp",
+  "ma": "nep-xep",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/thoi-trang/nep-xep/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Lụa Rủ",
+  "ma": "lua-ru",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/thoi-trang/lua-ru/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Chỉ Son",
+  "ma": "chi-son",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/thoi-trang/chi-son/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Vạt Nắng",
+  "ma": "vat-nang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/thoi-trang/vat-nang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "thoi-trang",
+  "nganh": "Thời trang",
+  "ten": "Đũi Mây",
+  "ma": "dui-may",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/thoi-trang/dui-may/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Giỏ Cói",
+  "ma": "gio-coi",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#e4efcf",
+   "chinh": "#3f6b2a",
+   "nhan": "#d98e2b"
+  },
+  "tep": "sieu-thi/gio-coi/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/sieu-thi/gio-coi.glb",
+  "vi_tri": "Siêu thị xanh"
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Bà Năm",
+  "ma": "ba-nam",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#fbe3d6",
+   "chinh": "#b23a48",
+   "nhan": "#2f7f86"
+  },
+  "tep": "sieu-thi/ba-nam/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/sieu-thi/ba-nam.glb",
+  "vi_tri": "Tạp hoá"
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Đèn Khuya",
+  "ma": "den-khuya",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#17233f",
+   "chinh": "#f1f4ff",
+   "nhan": "#ffcf4a"
+  },
+  "tep": "sieu-thi/den-khuya/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/sieu-thi/den-khuya.glb",
+  "vi_tri": "Cửa hàng thâu đêm"
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Vựa Nắng",
+  "ma": "vua-nang",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#ffb733",
+   "chinh": "#6a2c12",
+   "nhan": "#fff8e3"
+  },
+  "tep": "sieu-thi/vua-nang/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/sieu-thi/vua-nang.glb",
+  "vi_tri": "Nông sản"
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Quang Gánh",
+  "ma": "quang-ganh",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#cfe8ef",
+   "chinh": "#7a3b1d",
+   "nhan": "#e5533d"
+  },
+  "tep": "sieu-thi/quang-ganh/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/sieu-thi/quang-ganh.glb",
+  "vi_tri": "Chợ giao tận nhà"
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Cân Đủ",
+  "ma": "can-du",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#e63b2e",
+   "chinh": "#ffffff",
+   "nhan": "#ffd447"
+  },
+  "tep": "sieu-thi/can-du/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/sieu-thi/can-du.glb",
+  "vi_tri": "Siêu thị giá sỉ"
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Hũ Gạo",
+  "ma": "hu-gao",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#c9d8c5",
+   "chinh": "#4a2c1a",
+   "nhan": "#cf2e2e"
+  },
+  "tep": "sieu-thi/hu-gao/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/sieu-thi/hu-gao.glb",
+  "vi_tri": "Gạo và đồ khô"
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Góc Phố",
+  "ma": "goc-pho",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#fdf7ec",
+   "chinh": "#24507a",
+   "nhan": "#f0673c"
+  },
+  "tep": "sieu-thi/goc-pho/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/sieu-thi/goc-pho.glb",
+  "vi_tri": "Cửa hàng tiện lợi"
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Thúng Đầy",
+  "ma": "thung-day",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#5a9e3f",
+   "chinh": "#fff3d1",
+   "nhan": "#ff8a34"
+  },
+  "tep": "sieu-thi/thung-day/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/sieu-thi/thung-day.glb",
+  "vi_tri": "Chợ trái cây"
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Mũi Ghe",
+  "ma": "mui-ghe",
+  "nguon": "Kho gốc",
+  "mau": {
+   "nen": "#c9302c",
+   "chinh": "#fbf3df",
+   "nhan": "#1b1b1b"
+  },
+  "tep": "sieu-thi/mui-ghe/bien-ngang",
+  "glb": "mo-hinh/thuong-hieu/sieu-thi/mui-ghe.glb",
+  "vi_tri": "Chợ nổi"
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Sọt Tre",
+  "ma": "sot-tre",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/sieu-thi/sot-tre/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Rổ Đầy",
+  "ma": "ro-day",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/sieu-thi/ro-day/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Gần Ngõ",
+  "ma": "gan-ngo",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/sieu-thi/gan-ngo/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Túi Quê",
+  "ma": "tui-que",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/sieu-thi/tui-que/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Chạn Nhỏ",
+  "ma": "chan-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/sieu-thi/chan-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Giỏ Trưa",
+  "ma": "gio-trua",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/sieu-thi/gio-trua/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Bốn Bữa",
+  "ma": "bon-bua",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/sieu-thi/bon-bua/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Góc Bếp Xanh",
+  "ma": "goc-bep-xanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/sieu-thi/goc-bep-xanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Lối Chợ",
+  "ma": "loi-cho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/sieu-thi/loi-cho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sieu-thi",
+  "nganh": "Siêu thị và tạp hóa",
+  "ten": "Sạp Thân Quen",
+  "ma": "sap-than-quen",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/sieu-thi/sap-than-quen/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Sân Mây",
+  "ma": "san-may",
+  "nguon": "Bổ sung 01",
+  "mau": {
+   "nen": "#192e43",
+   "chinh": "#fff1cf",
+   "nhan": "#f5a255"
+  },
+  "tep": "bo-sung-01/san-may/bien-ngang",
+  "glb": "",
+  "vi_tri": "Cổng chính, thang máy, túi mua sắm"
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Vòm Phố",
+  "ma": "vom-pho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/trung-tam/vom-pho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Bến Kính",
+  "ma": "ben-kinh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/trung-tam/ben-kinh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Quảng Trường Mơ",
+  "ma": "quang-truong-mo",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/trung-tam/quang-truong-mo/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Tầng Nắng",
+  "ma": "tang-nang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/trung-tam/tang-nang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Phố Hội Tụ",
+  "ma": "pho-hoi-tu",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/trung-tam/pho-hoi-tu/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Cánh Cổng Lam",
+  "ma": "canh-cong-lam",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/trung-tam/canh-cong-lam/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Nhịp Thành",
+  "ma": "nhip-thanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/trung-tam/nhip-thanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Thềm Đô Thị",
+  "ma": "them-do-thi",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/trung-tam/them-do-thi/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Trục Sao",
+  "ma": "truc-sao",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/trung-tam/truc-sao/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Đài Vân",
+  "ma": "dai-van",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/trung-tam/dai-van/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Sảnh Ngọc",
+  "ma": "sanh-ngoc",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/trung-tam/sanh-ngoc/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Vòng Phố",
+  "ma": "vong-pho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/trung-tam/vong-pho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Phố Trên Cao",
+  "ma": "pho-tren-cao",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/trung-tam/pho-tren-cao/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Lầu Ánh Sáng",
+  "ma": "lau-anh-sang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/trung-tam/lau-anh-sang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Dải Thiên Hà",
+  "ma": "dai-thien-ha",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/trung-tam/dai-thien-ha/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Hiên Phố Mới",
+  "ma": "hien-pho-moi",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/trung-tam/hien-pho-moi/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Ngã Tư Vui",
+  "ma": "nga-tu-vui",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/trung-tam/nga-tu-vui/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Khối Lụa",
+  "ma": "khoi-lua",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/trung-tam/khoi-lua/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "trung-tam",
+  "nganh": "Trung tâm thương mại",
+  "ten": "Vườn Trên Mái",
+  "ma": "vuon-tren-mai",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/trung-tam/vuon-tren-mai/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Lá Hiền",
+  "ma": "la-hien",
+  "nguon": "Bổ sung 01",
+  "mau": {
+   "nen": "#e1f5df",
+   "chinh": "#06544d",
+   "nhan": "#d77e2b"
+  },
+  "tep": "bo-sung-01/la-hien/bien-ngang",
+  "glb": "",
+  "vi_tri": "Biển vẫy, túi giấy, quầy thuốc"
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Dược Thảo Viên",
+  "ma": "duoc-thao-vien",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/nha-thuoc/duoc-thao-vien/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Cành Hương",
+  "ma": "canh-huong",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/nha-thuoc/canh-huong/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Búp Lành",
+  "ma": "bup-lanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/nha-thuoc/bup-lanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Tủ Thuốc Xanh",
+  "ma": "tu-thuoc-xanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/nha-thuoc/tu-thuoc-xanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Lá An Nhiên",
+  "ma": "la-an-nhien",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/nha-thuoc/la-an-nhien/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Nhành Tía Tô",
+  "ma": "nhanh-tia-to",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/nha-thuoc/nhanh-tia-to/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Dược Bình Minh",
+  "ma": "duoc-binh-minh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/nha-thuoc/duoc-binh-minh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Hạt Sương Lành",
+  "ma": "hat-suong-lanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/nha-thuoc/hat-suong-lanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Góc Dược",
+  "ma": "goc-duoc",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/nha-thuoc/goc-duoc/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Sen Dịu",
+  "ma": "sen-diu",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/nha-thuoc/sen-diu/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Mạch Lá",
+  "ma": "mach-la",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/nha-thuoc/mach-la/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Trạm An Tâm",
+  "ma": "tram-an-tam",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/nha-thuoc/tram-an-tam/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Gừng Mật",
+  "ma": "gung-mat",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/nha-thuoc/gung-mat/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Hương Tràm Non",
+  "ma": "huong-tram-non",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/nha-thuoc/huong-tram-non/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Dược Hiên",
+  "ma": "duoc-hien",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/nha-thuoc/duoc-hien/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Diệp Hòa",
+  "ma": "diep-hoa",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/nha-thuoc/diep-hoa/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Vườn Dược Nhỏ",
+  "ma": "vuon-duoc-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/nha-thuoc/vuon-duoc-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Chồi An",
+  "ma": "choi-an",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/nha-thuoc/choi-an/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nha-thuoc",
+  "nganh": "Nhà thuốc",
+  "ten": "Thiện Mầm",
+  "ma": "thien-mam",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/nha-thuoc/thien-mam/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Mầm Khơi",
+  "ma": "mam-khoi",
+  "nguon": "Bổ sung 01",
+  "mau": {
+   "nen": "#fff1cc",
+   "chinh": "#334278",
+   "nhan": "#ec6248"
+  },
+  "tep": "bo-sung-01/mam-khoi/bien-ngang",
+  "glb": "",
+  "vi_tri": "Cổng, ba lô, xe đưa đón"
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Bé Hạt Dẻ",
+  "ma": "be-hat-de",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/mam-non/be-hat-de/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Cầu Mây Nhỏ",
+  "ma": "cau-may-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/mam-non/cau-may-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Búp Tre Non",
+  "ma": "bup-tre-non",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/mam-non/bup-tre-non/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Nhím Con",
+  "ma": "nhim-con",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/mam-non/nhim-con/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Mèo Tam Thể",
+  "ma": "meo-tam-the",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/mam-non/meo-tam-the/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Cầu Vồng Bé",
+  "ma": "cau-vong-be",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/mam-non/cau-vong-be/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Nhà Của Gấu",
+  "ma": "nha-cua-gau",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/mam-non/nha-cua-gau/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Hạt Mít Con",
+  "ma": "hat-mit-con",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/mam-non/hat-mit-con/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Bồ Câu Non",
+  "ma": "bo-cau-non",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/mam-non/bo-cau-non/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Vườn Bi Bô",
+  "ma": "vuon-bi-bo",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/mam-non/vuon-bi-bo/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Chim Sâu Nhỏ",
+  "ma": "chim-sau-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/mam-non/chim-sau-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Lớp Lá Vui",
+  "ma": "lop-la-vui",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/mam-non/lop-la-vui/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Cá Nóc Con",
+  "ma": "ca-noc-con",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/mam-non/ca-noc-con/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Bầu Trời Bé",
+  "ma": "bau-troi-be",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/mam-non/bau-troi-be/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Đồng Cỏ Nhỏ",
+  "ma": "dong-co-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/mam-non/dong-co-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Nhà Kẹo Bông",
+  "ma": "nha-keo-bong",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/mam-non/nha-keo-bong/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Bé Sóc Nâu",
+  "ma": "be-soc-nau",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/mam-non/be-soc-nau/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Dép Xinh",
+  "ma": "dep-xinh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/mam-non/dep-xinh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "mam-non",
+  "nganh": "Mầm non tư thục",
+  "ten": "Cánh Diều Bé",
+  "ma": "canh-dieu-be",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/mam-non/canh-dieu-be/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "Nhịp Vườn",
+  "ma": "nhip-vuon",
+  "nguon": "Bổ sung 01",
+  "mau": {
+   "nen": "#124f5e",
+   "chinh": "#f5ffea",
+   "nhan": "#86d8aa"
+  },
+  "tep": "bo-sung-01/nhip-vuon/bien-ngang",
+  "glb": "",
+  "vi_tri": "Quầy tiếp đón, thẻ, đồng phục"
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "Mạch Dịu",
+  "ma": "mach-diu",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/phong-kham/mach-diu/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "An Dưỡng Viên",
+  "ma": "an-duong-vien",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/phong-kham/an-duong-vien/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "Nhịp Bình An",
+  "ma": "nhip-binh-an",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/phong-kham/nhip-binh-an/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "Thềm An Lành",
+  "ma": "them-an-lanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/phong-kham/them-an-lanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "Mộc Tâm Y",
+  "ma": "moc-tam-y",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/phong-kham/moc-tam-y/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "Y Quán Sớm",
+  "ma": "y-quan-som",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/phong-kham/y-quan-som/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "Bình Yên Mới",
+  "ma": "binh-yen-moi",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/phong-kham/binh-yen-moi/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "Bên Hiên Xanh",
+  "ma": "ben-hien-xanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/phong-kham/ben-hien-xanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "Đồi An Tĩnh",
+  "ma": "doi-an-tinh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/phong-kham/doi-an-tinh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "Thanh Mạch",
+  "ma": "thanh-mach",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/phong-kham/thanh-mach/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "Vườn Sức Khỏe",
+  "ma": "vuon-suc-khoe",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/phong-kham/vuon-suc-khoe/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "An Hòa Viên",
+  "ma": "an-hoa-vien",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/phong-kham/an-hoa-vien/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "Nhịp Sống Êm",
+  "ma": "nhip-song-em",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/phong-kham/nhip-song-em/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "Thân Tâm Việt",
+  "ma": "than-tam-viet",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/phong-kham/than-tam-viet/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "Minh Y Đường",
+  "ma": "minh-y-duong",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/phong-kham/minh-y-duong/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "Mạch Ban Mai",
+  "ma": "mach-ban-mai",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/phong-kham/mach-ban-mai/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "Khu Vườn Lành",
+  "ma": "khu-vuon-lanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/phong-kham/khu-vuon-lanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "Tâm An Viện",
+  "ma": "tam-an-vien",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/phong-kham/tam-an-vien/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "phong-kham",
+  "nganh": "Phòng khám tư",
+  "ten": "Y Gia Nhỏ",
+  "ma": "y-gia-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/phong-kham/y-gia-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Neo Cát",
+  "ma": "neo-cat",
+  "nguon": "Bổ sung 01",
+  "mau": {
+   "nen": "#112f55",
+   "chinh": "#f4e8c8",
+   "nhan": "#ff8050"
+  },
+  "tep": "bo-sung-01/neo-cat/bien-ngang",
+  "glb": "",
+  "vi_tri": "Mạn tàu, bảng xưởng, áo thợ"
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Mũi Ván",
+  "ma": "mui-van",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/xuong-tau/mui-van/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Lườn Gỗ",
+  "ma": "luon-go",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/xuong-tau/luon-go/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Ụ Xanh",
+  "ma": "u-xanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/xuong-tau/u-xanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Neo Đồng",
+  "ma": "neo-dong",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/xuong-tau/neo-dong/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Sườn Sóng",
+  "ma": "suon-song",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/xuong-tau/suon-song/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Bánh Lái Đỏ",
+  "ma": "banh-lai-do",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/xuong-tau/banh-lai-do/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Ván Mạn",
+  "ma": "van-man",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/xuong-tau/van-man/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Cọc Bến",
+  "ma": "coc-ben",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/xuong-tau/coc-ben/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Bến Sơn Tàu",
+  "ma": "ben-son-tau",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/xuong-tau/ben-son-tau/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Ke Gỗ",
+  "ma": "ke-go",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/xuong-tau/ke-go/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Đà Trượt",
+  "ma": "da-truot",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/xuong-tau/da-truot/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Đinh Tán",
+  "ma": "dinh-tan",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/xuong-tau/dinh-tan/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Hải Đà",
+  "ma": "hai-da",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/xuong-tau/hai-da/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Cánh Buồm Thép",
+  "ma": "canh-buom-thep",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/xuong-tau/canh-buom-thep/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Sóng Đầu Mũi",
+  "ma": "song-dau-mui",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/xuong-tau/song-dau-mui/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Sườn Lim",
+  "ma": "suon-lim",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/xuong-tau/suon-lim/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Neo Mỏ Vịt",
+  "ma": "neo-mo-vit",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/xuong-tau/neo-mo-vit/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Mạn Xanh",
+  "ma": "man-xanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/xuong-tau/man-xanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "xuong-tau",
+  "nganh": "Xưởng tàu",
+  "ten": "Chân Vịt Vàng",
+  "ma": "chan-vit-vang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/xuong-tau/chan-vit-vang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Vân Lốp",
+  "ma": "van-lop",
+  "nguon": "Bổ sung 01",
+  "mau": {
+   "nen": "#ffcc51",
+   "chinh": "#212635",
+   "nhan": "#a33d2a"
+  },
+  "tep": "bo-sung-01/van-lop/bien-ngang",
+  "glb": "",
+  "vi_tri": "Cửa cuốn, tem linh kiện, áo thợ"
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Cờ Lê Nâu",
+  "ma": "co-le-nau",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/gara/co-le-nau/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Nâng Gầm",
+  "ma": "nang-gam",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/gara/nang-gam/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Bánh Răng Đỏ",
+  "ma": "banh-rang-do",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/gara/banh-rang-do/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Đầu Tuýp",
+  "ma": "dau-tuyp",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/gara/dau-tuyp/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Hộp Số Xanh",
+  "ma": "hop-so-xanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/gara/hop-so-xanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Trục Bền",
+  "ma": "truc-ben",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/gara/truc-ben/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Ốc Lục Giác",
+  "ma": "oc-luc-giac",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/gara/oc-luc-giac/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Đường Pít Tông",
+  "ma": "duong-pit-tong",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/gara/duong-pit-tong/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Vành Bạc",
+  "ma": "vanh-bac",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/gara/vanh-bac/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Bơm Hơi Nhanh",
+  "ma": "bom-hoi-nhanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/gara/bom-hoi-nhanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Cầu Nâng Số Ba",
+  "ma": "cau-nang-so-ba",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/gara/cau-nang-so-ba/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Bugi Sáng",
+  "ma": "bugi-sang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/gara/bugi-sang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Lốp Đồi",
+  "ma": "lop-doi",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/gara/lop-doi/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Dầu Máy Mượt",
+  "ma": "dau-may-muot",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/gara/dau-may-muot/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Thợ Bánh Xe",
+  "ma": "tho-banh-xe",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/gara/tho-banh-xe/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Chỉnh Lái",
+  "ma": "chinh-lai",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/gara/chinh-lai/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Moay Ơ",
+  "ma": "moay-o",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/gara/moay-o/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Nhông Xích",
+  "ma": "nhong-xich",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/gara/nhong-xich/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "gara",
+  "nganh": "Gara và phụ tùng",
+  "ten": "Chốt Thép",
+  "ma": "chot-thep",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/gara/chot-thep/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Giọt Đèo",
+  "ma": "giot-deo",
+  "nguon": "Bổ sung 01",
+  "mau": {
+   "nen": "#def4ff",
+   "chinh": "#125697",
+   "nhan": "#099996"
+  },
+  "tep": "bo-sung-01/giot-deo/bien-ngang",
+  "glb": "",
+  "vi_tri": "Nhãn chai, lốc nước, tủ lạnh"
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Mạch Sỏi",
+  "ma": "mach-soi",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/nuoc-uong/mach-soi/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Suối Lưng Đồi",
+  "ma": "suoi-lung-doi",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/nuoc-uong/suoi-lung-doi/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Bọt Biển Nhỏ",
+  "ma": "bot-bien-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/nuoc-uong/bot-bien-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Đá Tan",
+  "ma": "da-tan",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/nuoc-uong/da-tan/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Chanh Rừng",
+  "ma": "chanh-rung",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/nuoc-uong/chanh-rung/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Hạt Mưa Mát",
+  "ma": "hat-mua-mat",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/nuoc-uong/hat-mua-mat/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Dừa Bên Sông",
+  "ma": "dua-ben-song",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/nuoc-uong/dua-ben-song/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Tắc Mật",
+  "ma": "tac-mat",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/nuoc-uong/tac-mat/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Quýt Gió",
+  "ma": "quyt-gio",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/nuoc-uong/quyt-gio/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Hương Sả",
+  "ma": "huong-sa",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/nuoc-uong/huong-sa/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Giếng Trăng",
+  "ma": "gieng-trang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/nuoc-uong/gieng-trang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Giọt Nguồn",
+  "ma": "giot-nguon",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/nuoc-uong/giot-nguon/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Trà Đồi Xa",
+  "ma": "tra-doi-xa",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/nuoc-uong/tra-doi-xa/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Mía Xanh Rì",
+  "ma": "mia-xanh-ri",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/nuoc-uong/mia-xanh-ri/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Nước Mây",
+  "ma": "nuoc-may",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/nuoc-uong/nuoc-may/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Sen Lạnh",
+  "ma": "sen-lanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/nuoc-uong/sen-lanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Vườn Cam Mọng",
+  "ma": "vuon-cam-mong",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/nuoc-uong/vuon-cam-mong/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Mơ Ngâm Nắng",
+  "ma": "mo-ngam-nang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/nuoc-uong/mo-ngam-nang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nuoc-uong",
+  "nganh": "Nước uống",
+  "ten": "Sương Khe",
+  "ma": "suong-khe",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/nuoc-uong/suong-khe/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Lò Nắng",
+  "ma": "lo-nang",
+  "nguon": "Bổ sung 01",
+  "mau": {
+   "nen": "#6d2621",
+   "chinh": "#fff2d1",
+   "nhan": "#f5ad43"
+  },
+  "tep": "bo-sung-01/lo-nang/bien-ngang",
+  "glb": "",
+  "vi_tri": "Tủ kính, hộp bánh, xe đẩy"
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Bột Nở",
+  "ma": "bot-no",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/tiem-banh/bot-no/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Mẻ Sáng",
+  "ma": "me-sang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/tiem-banh/me-sang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Vỏ Giòn",
+  "ma": "vo-gion",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/tiem-banh/vo-gion/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Lúa Bơ",
+  "ma": "lua-bo",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/tiem-banh/lua-bo/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Bánh Mật Ong",
+  "ma": "banh-mat-ong",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/tiem-banh/banh-mat-ong/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Mẩu Bánh Nhỏ",
+  "ma": "mau-banh-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/tiem-banh/mau-banh-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Que Quế",
+  "ma": "que-que",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/tiem-banh/que-que/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Lò Hẻm",
+  "ma": "lo-hem",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/tiem-banh/lo-hem/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Bơ Mềm",
+  "ma": "bo-mem",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/tiem-banh/bo-mem/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Ruột Bông",
+  "ma": "ruot-bong",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/tiem-banh/ruot-bong/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Mứt Vỏ Cam",
+  "ma": "mut-vo-cam",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/tiem-banh/mut-vo-cam/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Men Sớm",
+  "ma": "men-som",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/tiem-banh/men-som/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Bánh Sừng Mây",
+  "ma": "banh-sung-may",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/tiem-banh/banh-sung-may/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Khay Nóng",
+  "ma": "khay-nong",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/tiem-banh/khay-nong/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Hạnh Nhân Nâu",
+  "ma": "hanh-nhan-nau",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/tiem-banh/hanh-nhan-nau/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Kem Trứng",
+  "ma": "kem-trung",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/tiem-banh/kem-trung/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Lát Bơ Vàng",
+  "ma": "lat-bo-vang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/tiem-banh/lat-bo-vang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Tầng Bột",
+  "ma": "tang-bot",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/tiem-banh/tang-bot/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem-banh",
+  "nganh": "Tiệm bánh",
+  "ten": "Bánh Trên Kệ",
+  "ma": "banh-tren-ke",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/tiem-banh/banh-tren-ke/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "Vị Bãi",
+  "ma": "vi-bai",
+  "nguon": "Bổ sung 01",
+  "mau": {
+   "nen": "#073f46",
+   "chinh": "#fff1d4",
+   "nhan": "#f27758"
+  },
+  "tep": "bo-sung-01/vi-bai/bien-ngang",
+  "glb": "",
+  "vi_tri": "Bể cá, thùng xốp, túi đông lạnh"
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "Mẻ Lưới",
+  "ma": "me-luoi",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/hai-san/me-luoi/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "Đầm Ngao",
+  "ma": "dam-ngao",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/hai-san/dam-ngao/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "Sóng Bạc Đầu",
+  "ma": "song-bac-dau",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/hai-san/song-bac-dau/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "Rổ Ghẹ",
+  "ma": "ro-ghe",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/hai-san/ro-ghe/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "Mực Một Nắng",
+  "ma": "muc-mot-nang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/hai-san/muc-mot-nang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "Chài Sớm",
+  "ma": "chai-som",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/hai-san/chai-som/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "Chợ Cá Nhỏ",
+  "ma": "cho-ca-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/hai-san/cho-ca-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "Vịnh Tôm",
+  "ma": "vinh-tom",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/hai-san/vinh-tom/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "Hàu Bờ Đá",
+  "ma": "hau-bo-da",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/hai-san/hau-bo-da/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "Cua Mắt Biếc",
+  "ma": "cua-mat-biec",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/hai-san/cua-mat-biec/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "Thúng Hải Vị",
+  "ma": "thung-hai-vi",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/hai-san/thung-hai-vi/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "Ốc Xoắn",
+  "ma": "oc-xoan",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/hai-san/oc-xoan/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "Bè Cá Xanh",
+  "ma": "be-ca-xanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/hai-san/be-ca-xanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "San Hô Đỏ",
+  "ma": "san-ho-do",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/hai-san/san-ho-do/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "Khoang Đầy",
+  "ma": "khoang-day",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/hai-san/khoang-day/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "Bãi Sò",
+  "ma": "bai-so",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/hai-san/bai-so/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "Nước Ròng",
+  "ma": "nuoc-rong",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/hai-san/nuoc-rong/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "Lưới Đêm",
+  "ma": "luoi-dem",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/hai-san/luoi-dem/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "hai-san",
+  "nganh": "Hải sản",
+  "ten": "Cá Về Bến",
+  "ma": "ca-ve-ben",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/hai-san/ca-ve-ben/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Nếp Gỗ",
+  "ma": "nep-go",
+  "nguon": "Bổ sung 01",
+  "mau": {
+   "nen": "#f4e6cf",
+   "chinh": "#563d32",
+   "nhan": "#b85526"
+  },
+  "tep": "bo-sung-01/nep-go/bien-ngang",
+  "glb": "",
+  "vi_tri": "Showroom, nhãn ghế, thùng carton"
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Ghế Mây Đan",
+  "ma": "ghe-may-dan",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/noi-that/ghe-may-dan/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Thớ Lim",
+  "ma": "tho-lim",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/noi-that/tho-lim/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Mộng Gỗ",
+  "ma": "mong-go",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/noi-that/mong-go/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Chân Bàn",
+  "ma": "chan-ban",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/noi-that/chan-ban/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Bếp Gọn",
+  "ma": "bep-gon",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/noi-that/bep-gon/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Góc Tựa",
+  "ma": "goc-tua",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/noi-that/goc-tua/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Kệ Dài",
+  "ma": "ke-dai",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/noi-that/ke-dai/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Đệm Êm Nhà",
+  "ma": "dem-em-nha",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/noi-that/dem-em-nha/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Vân Sồi",
+  "ma": "van-soi",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/noi-that/van-soi/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Phòng Nhỏ",
+  "ma": "phong-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/noi-that/phong-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Tủ Mây",
+  "ma": "tu-may",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/noi-that/tu-may/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Đèn Góc Nhà",
+  "ma": "den-goc-nha",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/noi-that/den-goc-nha/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Nhà Có Nắng",
+  "ma": "nha-co-nang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/noi-that/nha-co-nang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Chạm Tre",
+  "ma": "cham-tre",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/noi-that/cham-tre/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Ván Nâu",
+  "ma": "van-nau",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/noi-that/van-nau/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Bàn Trà Thấp",
+  "ma": "ban-tra-thap",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/noi-that/ban-tra-thap/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Khung Mộc",
+  "ma": "khung-moc",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/noi-that/khung-moc/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Chỗ Ngồi Êm",
+  "ma": "cho-ngoi-em",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/noi-that/cho-ngoi-em/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "noi-that",
+  "nganh": "Nội thất",
+  "ten": "Hiên Sồi",
+  "ma": "hien-soi",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/noi-that/hien-soi/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Cánh Kiện",
+  "ma": "canh-kien",
+  "nguon": "Bổ sung 01",
+  "mau": {
+   "nen": "#392e62",
+   "chinh": "#fff4d8",
+   "nhan": "#e798ff"
+  },
+  "tep": "bo-sung-01/canh-kien/bien-ngang",
+  "glb": "",
+  "vi_tri": "Thùng xe, kiện hàng, áo khoác"
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Kiện Bay",
+  "ma": "kien-bay",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/giao-hang/kien-bay/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Thùng Nhanh",
+  "ma": "thung-nhanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/giao-hang/thung-nhanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Đến Tận Ngõ",
+  "ma": "den-tan-ngo",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/giao-hang/den-tan-ngo/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Bưu Én",
+  "ma": "buu-en",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/giao-hang/buu-en/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Túi Gió",
+  "ma": "tui-gio",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/giao-hang/tui-gio/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Chuyền Tay",
+  "ma": "chuyen-tay",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/giao-hang/chuyen-tay/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Chạm Cửa",
+  "ma": "cham-cua",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/giao-hang/cham-cua/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Gói Thần Tốc",
+  "ma": "goi-than-toc",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/giao-hang/goi-than-toc/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Nối Hai Nhà",
+  "ma": "noi-hai-nha",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/giao-hang/noi-hai-nha/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Chuyến Cuối Phố",
+  "ma": "chuyen-cuoi-pho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/giao-hang/chuyen-cuoi-pho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Hộp Có Cánh",
+  "ma": "hop-co-canh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/giao-hang/hop-co-canh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Đúng Hẹn Nhé",
+  "ma": "dung-hen-nhe",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/giao-hang/dung-hen-nhe/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Dây Buộc",
+  "ma": "day-buoc",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/giao-hang/day-buoc/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Nhanh Chân",
+  "ma": "nhanh-chan",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/giao-hang/nhanh-chan/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Nửa Vòng Phố",
+  "ma": "nua-vong-pho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/giao-hang/nua-vong-pho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Bưu Xe Nhỏ",
+  "ma": "buu-xe-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/giao-hang/buu-xe-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Trạm Gửi",
+  "ma": "tram-gui",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/giao-hang/tram-gui/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Gói Sang Sông",
+  "ma": "goi-sang-song",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/giao-hang/goi-sang-song/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "giao-hang",
+  "nganh": "Giao hàng",
+  "ten": "Sáng Gửi Chiều Nhận",
+  "ma": "sang-gui-chieu-nhan",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/giao-hang/sang-gui-chieu-nhan/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Đèn Bắp",
+  "ma": "den-bap",
+  "nguon": "Bổ sung 01",
+  "mau": {
+   "nen": "#3b1b34",
+   "chinh": "#ffeac9",
+   "nhan": "#ff665e"
+  },
+  "tep": "bo-sung-01/den-bap/bien-ngang",
+  "glb": "",
+  "vi_tri": "Sảnh rạp, vé, hộp bắp"
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Màn Nhung",
+  "ma": "man-nhung",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/rap-phim/man-nhung/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Thước Phim",
+  "ma": "thuoc-phim",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/rap-phim/thuoc-phim/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Hàng Ghế Đỏ",
+  "ma": "hang-ghe-do",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/rap-phim/hang-ghe-do/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Khung Hình Bạc",
+  "ma": "khung-hinh-bac",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/rap-phim/khung-hinh-bac/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Suất Khuya",
+  "ma": "suat-khuya",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/rap-phim/suat-khuya/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Đèn Chiếu",
+  "ma": "den-chieu",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/rap-phim/den-chieu/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Phòng Tối Nhỏ",
+  "ma": "phong-toi-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/rap-phim/phong-toi-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Vé Đôi",
+  "ma": "ve-doi",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/rap-phim/ve-doi/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Góc Điện Ảnh",
+  "ma": "goc-dien-anh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/rap-phim/goc-dien-anh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Cuộn Sáng",
+  "ma": "cuon-sang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/rap-phim/cuon-sang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Sảnh Sao",
+  "ma": "sanh-sao",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/rap-phim/sanh-sao/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Phim Trên Mây",
+  "ma": "phim-tren-may",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/rap-phim/phim-tren-may/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Màn Bạc Xanh",
+  "ma": "man-bac-xanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/rap-phim/man-bac-xanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Ống Kính Mơ",
+  "ma": "ong-kinh-mo",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/rap-phim/ong-kinh-mo/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Cảnh Tiếp Theo",
+  "ma": "canh-tiep-theo",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/rap-phim/canh-tiep-theo/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Khán Đài Trăng",
+  "ma": "khan-dai-trang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/rap-phim/khan-dai-trang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Giờ Lên Phim",
+  "ma": "gio-len-phim",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/rap-phim/gio-len-phim/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Rạp Dưới Sao",
+  "ma": "rap-duoi-sao",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/rap-phim/rap-duoi-sao/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "rap-phim",
+  "nganh": "Rạp phim",
+  "ten": "Vệt Máy Chiếu",
+  "ma": "vet-may-chieu",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/rap-phim/vet-may-chieu/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Gió Lộng",
+  "ma": "gio-long",
+  "nguon": "Cù Lao",
+  "mau": {},
+  "tep": "cu-lao/gio-long/gio-long",
+  "glb": "mo-hinh/cu-lao/cua-hang/gio-long.glb",
+  "vi_tri": "Biển tiệm"
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Góc Gió",
+  "ma": "goc-gio",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/tiem/goc-gio/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Ngăn Kéo",
+  "ma": "ngan-keo",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/tiem/ngan-keo/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Ô Cửa Nâu",
+  "ma": "o-cua-nau",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/tiem/o-cua-nau/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Kệ Đầu Hè",
+  "ma": "ke-dau-he",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/tiem/ke-dau-he/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Gánh Lẻ",
+  "ma": "ganh-le",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/tiem/ganh-le/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Tiệm Đầu Xóm",
+  "ma": "tiem-dau-xom",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/tiem/tiem-dau-xom/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Hộp Sắc Màu",
+  "ma": "hop-sac-mau",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/tiem/hop-sac-mau/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Nhà Đủ Món",
+  "ma": "nha-du-mon",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/tiem/nha-du-mon/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Chìa Đồng",
+  "ma": "chia-dong",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/tiem/chia-dong/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Góc Xinh Xắn",
+  "ma": "goc-xinh-xan",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/tiem/goc-xinh-xan/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Hộp Diêm Nhỏ",
+  "ma": "hop-diem-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/tiem/hop-diem-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Khay Mây",
+  "ma": "khay-may",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/tiem/khay-may/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Quầy Nho Nhỏ",
+  "ma": "quay-nho-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/tiem/quay-nho-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Tủ Đầu Ngõ",
+  "ma": "tu-dau-ngo",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/tiem/tu-dau-ngo/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Vật Dụng Quanh Nhà",
+  "ma": "vat-dung-quanh-nha",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/tiem/vat-dung-quanh-nha/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Tiệm Cuối Đường",
+  "ma": "tiem-cuoi-duong",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/tiem/tiem-cuoi-duong/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Hộc Bàn",
+  "ma": "hoc-ban",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/tiem/hoc-ban/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Giỏ Vặt",
+  "ma": "gio-vat",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/tiem/gio-vat/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "tiem",
+  "nganh": "Cửa hàng tổng hợp",
+  "ten": "Món Nhỏ Mỗi Ngày",
+  "ma": "mon-nho-moi-ngay",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/tiem/mon-nho-moi-ngay/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Mái Ngói",
+  "ma": "mai-ngoi",
+  "nguon": "Cù Lao",
+  "mau": {},
+  "tep": "cu-lao/mai-ngoi/mai-ngoi",
+  "glb": "mo-hinh/cu-lao/cua-hang/mai-ngoi.glb",
+  "vi_tri": "Biển tiệm"
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Kéo Bạc",
+  "ma": "keo-bac",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/toc/keo-bac/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Lọn Mây",
+  "ma": "lon-may",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/toc/lon-may/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Tóc Hạt Dẻ",
+  "ma": "toc-hat-de",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/toc/toc-hat-de/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Ngôi Giữa",
+  "ma": "ngoi-giua",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/toc/ngoi-giua/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Sóng Tóc",
+  "ma": "song-toc",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/toc/song-toc/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Lược Gỗ",
+  "ma": "luoc-go",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/toc/luoc-go/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Tiệm Uốn Nhỏ",
+  "ma": "tiem-uon-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/toc/tiem-uon-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Mái Thưa",
+  "ma": "mai-thua",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/toc/mai-thua/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Đường Kéo",
+  "ma": "duong-keo",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/toc/duong-keo/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Tiệm Tóc Ngõ",
+  "ma": "tiem-toc-ngo",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/toc/tiem-toc-ngo/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Tóc Màu Nắng",
+  "ma": "toc-mau-nang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/toc/toc-mau-nang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Gương Tròn",
+  "ma": "guong-tron",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/toc/guong-tron/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Kéo Lướt",
+  "ma": "keo-luot",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/toc/keo-luot/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Lọn Xoăn",
+  "ma": "lon-xoan",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/toc/lon-xoan/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Bím Nhỏ",
+  "ma": "bim-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/toc/bim-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Nếp Suôn",
+  "ma": "nep-suon",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/toc/nep-suon/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Góc Cắt Tỉa",
+  "ma": "goc-cat-tia",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/toc/goc-cat-tia/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Chiếc Lược Xinh",
+  "ma": "chiec-luoc-xinh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/toc/chiec-luoc-xinh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "toc",
+  "nganh": "Tiệm tóc",
+  "ten": "Tóc Phố Chiều",
+  "ma": "toc-pho-chieu",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/toc/toc-pho-chieu/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Bến Chữ",
+  "ma": "ben-chu",
+  "nguon": "Cù Lao",
+  "mau": {},
+  "tep": "cu-lao/ben-chu/ben-chu",
+  "glb": "mo-hinh/cu-lao/cua-hang/ben-chu.glb",
+  "vi_tri": "Biển tiệm"
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Trang Gấp",
+  "ma": "trang-gap",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/sach/trang-gap/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Dấu Kẹp",
+  "ma": "dau-kep",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/sach/dau-kep/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Giấy Ngà",
+  "ma": "giay-nga",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/sach/giay-nga/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Nét Mực",
+  "ma": "net-muc",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/sach/net-muc/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Gác Sách",
+  "ma": "gac-sach",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/sach/gac-sach/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Góc Đọc Thầm",
+  "ma": "goc-doc-tham",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/sach/goc-doc-tham/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Kệ Chữ",
+  "ma": "ke-chu",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/sach/ke-chu/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Trang Đầu",
+  "ma": "trang-dau",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/sach/trang-dau/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Cuốn Sách Xanh",
+  "ma": "cuon-sach-xanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/sach/cuon-sach-xanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Chữ Bên Thềm",
+  "ma": "chu-ben-them",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/sach/chu-ben-them/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Vườn Trang Giấy",
+  "ma": "vuon-trang-giay",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/sach/vuon-trang-giay/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Đèn Đọc",
+  "ma": "den-doc",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/sach/den-doc/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Mực Tím Nhạt",
+  "ma": "muc-tim-nhat",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/sach/muc-tim-nhat/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Dấu Chấm Nhỏ",
+  "ma": "dau-cham-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/sach/dau-cham-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Bìa Vải",
+  "ma": "bia-vai",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/sach/bia-vai/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Chương Mới",
+  "ma": "chuong-moi",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/sach/chuong-moi/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Sách Cạnh Cửa",
+  "ma": "sach-canh-cua",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/sach/sach-canh-cua/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Chồng Sách Nhỏ",
+  "ma": "chong-sach-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/sach/chong-sach-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "sach",
+  "nganh": "Sách và thư viện",
+  "ten": "Thềm Tri Thức",
+  "ma": "them-tri-thuc",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/sach/them-tri-thuc/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Dòng Sáng",
+  "ma": "dong-sang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/dien-may/dong-sang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Ổ Cắm Vui",
+  "ma": "o-cam-vui",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/dien-may/o-cam-vui/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Mạch Đồng",
+  "ma": "mach-dong",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/dien-may/mach-dong/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Đèn Xanh Nhà",
+  "ma": "den-xanh-nha",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/dien-may/den-xanh-nha/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Điện Sóng",
+  "ma": "dien-song",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/dien-may/dien-song/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Quạt Gió Mát",
+  "ma": "quat-gio-mat",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/dien-may/quat-gio-mat/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Nhà Bật Sáng",
+  "ma": "nha-bat-sang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/dien-may/nha-bat-sang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Phích Cắm",
+  "ma": "phich-cam",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/dien-may/phich-cam/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Điểm Điện",
+  "ma": "diem-dien",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/dien-may/diem-dien/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Loa Tròn",
+  "ma": "loa-tron",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/dien-may/loa-tron/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Tia Đồng",
+  "ma": "tia-dong",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/dien-may/tia-dong/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Công Tắc Xanh",
+  "ma": "cong-tac-xanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/dien-may/cong-tac-xanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Kho Máy Mới",
+  "ma": "kho-may-moi",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/dien-may/kho-may-moi/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Rơ Le Vàng",
+  "ma": "ro-le-vang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/dien-may/ro-le-vang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Máy Nhà Mình",
+  "ma": "may-nha-minh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/dien-may/may-nha-minh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Điện Bên Hiên",
+  "ma": "dien-ben-hien",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/dien-may/dien-ben-hien/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Dây Nguồn",
+  "ma": "day-nguon",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/dien-may/day-nguon/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Máy Đầu Phố",
+  "ma": "may-dau-pho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/dien-may/may-dau-pho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Nhịp Điện",
+  "ma": "nhip-dien",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/dien-may/nhip-dien/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "dien-may",
+  "nganh": "Điện máy",
+  "ten": "Sáng Từng Phòng",
+  "ma": "sang-tung-phong",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/dien-may/sang-tung-phong/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Trụ Gió",
+  "ma": "tru-gio",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/nhien-lieu/tru-gio/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Bình Đầy",
+  "ma": "binh-day",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/nhien-lieu/binh-day/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Dọc Quốc Lộ",
+  "ma": "doc-quoc-lo",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/nhien-lieu/doc-quoc-lo/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Giọt Lửa",
+  "ma": "giot-lua",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/nhien-lieu/giot-lua/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Trạm Đường Dài",
+  "ma": "tram-duong-dai",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/nhien-lieu/tram-duong-dai/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Đèo Bình Minh",
+  "ma": "deo-binh-minh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/nhien-lieu/deo-binh-minh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Tiếp Sức Xe",
+  "ma": "tiep-suc-xe",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/nhien-lieu/tiep-suc-xe/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Trạm Bờ Tre",
+  "ma": "tram-bo-tre",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/nhien-lieu/tram-bo-tre/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Dặm Lửa",
+  "ma": "dam-lua",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/nhien-lieu/dam-lua/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Nạp Năng Lượng",
+  "ma": "nap-nang-luong",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/nhien-lieu/nap-nang-luong/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Đường Ven Núi",
+  "ma": "duong-ven-nui",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/nhien-lieu/duong-ven-nui/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Vòng Bánh Xa",
+  "ma": "vong-banh-xa",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/nhien-lieu/vong-banh-xa/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Dầu Biển Lam",
+  "ma": "dau-bien-lam",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/nhien-lieu/dau-bien-lam/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Cây Số Xanh",
+  "ma": "cay-so-xanh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/nhien-lieu/cay-so-xanh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Trạm Cuối Dốc",
+  "ma": "tram-cuoi-doc",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/nhien-lieu/tram-cuoi-doc/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Cung Đường Mới",
+  "ma": "cung-duong-moi",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/nhien-lieu/cung-duong-moi/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Tia Nhiệt",
+  "ma": "tia-nhiet",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/nhien-lieu/tia-nhiet/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Chặng Tiếp",
+  "ma": "chang-tiep",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/nhien-lieu/chang-tiep/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Nhiên Liệu Vịnh",
+  "ma": "nhien-lieu-vinh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/nhien-lieu/nhien-lieu-vinh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "nhien-lieu",
+  "nganh": "Trạm nhiên liệu",
+  "ten": "Bến Tiếp Dầu",
+  "ma": "ben-tiep-dau",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/nhien-lieu/ben-tiep-dau/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Phòng Hướng Biển",
+  "ma": "phong-huong-bien",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f5ded1",
+   "chinh": "#72273d",
+   "nhan": "#b65626"
+  },
+  "tep": "du-tru/khach-san/phong-huong-bien/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Đồi Đón Gió",
+  "ma": "doi-don-gio",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#145961",
+   "chinh": "#f4f9ee",
+   "nhan": "#ffb086"
+  },
+  "tep": "du-tru/khach-san/doi-don-gio/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Thềm Trăng",
+  "ma": "them-trang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#463d74",
+   "chinh": "#fdeed0",
+   "nhan": "#f49789"
+  },
+  "tep": "du-tru/khach-san/them-trang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Rèm Lụa",
+  "ma": "rem-lua",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffe183",
+   "chinh": "#252047",
+   "nhan": "#b94526"
+  },
+  "tep": "du-tru/khach-san/rem-lua/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Sân Trong",
+  "ma": "san-trong",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f4e7fd",
+   "chinh": "#49316a",
+   "nhan": "#a84c64"
+  },
+  "tep": "du-tru/khach-san/san-trong/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Đêm Bên Vịnh",
+  "ma": "dem-ben-vinh",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4ff",
+   "chinh": "#1c3962",
+   "nhan": "#c14737"
+  },
+  "tep": "du-tru/khach-san/dem-ben-vinh/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Hiên Cát",
+  "ma": "hien-cat",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#293967",
+   "chinh": "#fff2db",
+   "nhan": "#65d3cf"
+  },
+  "tep": "du-tru/khach-san/hien-cat/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Chăn Mây",
+  "ma": "chan-may",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#242525",
+   "chinh": "#e5c589",
+   "nhan": "#f5f0df"
+  },
+  "tep": "du-tru/khach-san/chan-may/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Mái Vòm Trắng",
+  "ma": "mai-vom-trang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#113129",
+   "chinh": "#e6f2be",
+   "nhan": "#dfb060"
+  },
+  "tep": "du-tru/khach-san/mai-vom-trang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Cửa Sổ Đồi",
+  "ma": "cua-so-doi",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ebf4d4",
+   "chinh": "#23553b",
+   "nhan": "#bd572c"
+  },
+  "tep": "du-tru/khach-san/cua-so-doi/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Bình Minh Trên Sóng",
+  "ma": "binh-minh-tren-song",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f0e5",
+   "chinh": "#583829",
+   "nhan": "#a85034"
+  },
+  "tep": "du-tru/khach-san/binh-minh-tren-song/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Phòng Gác Nhỏ",
+  "ma": "phong-gac-nho",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffa846",
+   "chinh": "#3b221e",
+   "nhan": "#773521"
+  },
+  "tep": "du-tru/khach-san/phong-gac-nho/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Nhà Bên Bãi",
+  "ma": "nha-ben-bai",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#7a2630",
+   "chinh": "#ffebc8",
+   "nhan": "#f8ae67"
+  },
+  "tep": "du-tru/khach-san/nha-ben-bai/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Bến Nghỉ",
+  "ma": "ben-nghi",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#174383",
+   "chinh": "#f3f5f4",
+   "nhan": "#ffba36"
+  },
+  "tep": "du-tru/khach-san/ben-nghi/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Đêm Phố Vắng",
+  "ma": "dem-pho-vang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8e6ec",
+   "chinh": "#77254d",
+   "nhan": "#53589c"
+  },
+  "tep": "du-tru/khach-san/dem-pho-vang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Đồi Đèn Vàng",
+  "ma": "doi-den-vang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f9f1dc",
+   "chinh": "#164f6e",
+   "nhan": "#27857d"
+  },
+  "tep": "du-tru/khach-san/doi-den-vang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Ban Công Biển",
+  "ma": "ban-cong-bien",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#ffd3b8",
+   "chinh": "#512a27",
+   "nhan": "#9b462b"
+  },
+  "tep": "du-tru/khach-san/ban-cong-bien/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Chìa Khóa Ngọc",
+  "ma": "chia-khoa-ngoc",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#153e44",
+   "chinh": "#fbf2d3",
+   "nhan": "#f2a54b"
+  },
+  "tep": "du-tru/khach-san/chia-khoa-ngoc/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Vườn Dưới Trăng",
+  "ma": "vuon-duoi-trang",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#342138",
+   "chinh": "#fde7c8",
+   "nhan": "#e999bc"
+  },
+  "tep": "du-tru/khach-san/vuon-duoi-trang/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ },
+ {
+  "loai": "khach-san",
+  "nganh": "Khách sạn",
+  "ten": "Ngủ Giữa Mây",
+  "ma": "ngu-giua-may",
+  "nguon": "Dự trữ",
+  "mau": {
+   "nen": "#f8f6dc",
+   "chinh": "#394d22",
+   "nhan": "#957116"
+  },
+  "tep": "du-tru/khach-san/ngu-giua-may/bien-ngang",
+  "glb": "",
+  "vi_tri": ""
+ }
+]

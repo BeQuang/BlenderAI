@@ -1,0 +1,561 @@
+﻿Loại,Thương hiệu,Mã,Nguồn,Biển PNG tính từ thuong-hieu,GLB sẵn có,Gợi ý từ kho cũ
+Ô tô sang,Cửu Đỉnh,cuu-dinh,Kho gốc,o-to-sang/cuu-dinh/bien-ngang.png,mo-hinh/thuong-hieu/o-to-sang/cuu-dinh.glb,Ô tô thượng hạng
+Ô tô sang,Bạch Hạc,bach-hac,Kho gốc,o-to-sang/bach-hac/bien-ngang.png,mo-hinh/thuong-hieu/o-to-sang/bach-hac.glb,Xe sang cổ điển
+Ô tô sang,Ngọc Lân,ngoc-lan,Kho gốc,o-to-sang/ngoc-lan/bien-ngang.png,mo-hinh/thuong-hieu/o-to-sang/ngoc-lan.glb,Xe chủ tịch
+Ô tô sang,Kim Quy,kim-quy,Kho gốc,o-to-sang/kim-quy/bien-ngang.png,mo-hinh/thuong-hieu/o-to-sang/kim-quy.glb,Xe bọc thép và hộ tống
+Ô tô sang,Nguyệt Ảnh,nguyet-anh,Kho gốc,o-to-sang/nguyet-anh/bien-ngang.png,mo-hinh/thuong-hieu/o-to-sang/nguyet-anh.glb,Xe điện hạng sang
+Ô tô sang,Trấn Vũ,tran-vu,Kho gốc,o-to-sang/tran-vu/bien-ngang.png,mo-hinh/thuong-hieu/o-to-sang/tran-vu.glb,Xe hiệu suất cao
+Ô tô sang,Huyền Phong,huyen-phong,Kho gốc,o-to-sang/huyen-phong/bien-ngang.png,mo-hinh/thuong-hieu/o-to-sang/huyen-phong.glb,Xe thể thao
+Ô tô sang,Én Bạc,en-bac,Kho gốc,o-to-sang/en-bac/bien-ngang.png,mo-hinh/thuong-hieu/o-to-sang/en-bac.glb,Xe du lịch đường dài
+Ô tô sang,Kinh Dương,kinh-duong,Kho gốc,o-to-sang/kinh-duong/bien-ngang.png,mo-hinh/thuong-hieu/o-to-sang/kinh-duong.glb,Xe sang gia đình
+Ô tô sang,Lạc Cầm,lac-cam,Kho gốc,o-to-sang/lac-cam/bien-ngang.png,mo-hinh/thuong-hieu/o-to-sang/lac-cam.glb,Xe concept
+Ô tô sang,Lạc Vân,lac-van,Dự trữ,du-tru/o-to-sang/lac-van/bien-ngang.png,,
+Ô tô sang,Trầm Sơn,tram-son,Dự trữ,du-tru/o-to-sang/tram-son/bien-ngang.png,,
+Ô tô sang,Uy Vũ,uy-vu,Dự trữ,du-tru/o-to-sang/uy-vu/bien-ngang.png,,
+Ô tô sang,Thiên Trác,thien-trac,Dự trữ,du-tru/o-to-sang/thien-trac/bien-ngang.png,,
+Ô tô sang,Dạ Lam,da-lam,Dự trữ,du-tru/o-to-sang/da-lam/bien-ngang.png,,
+Ô tô sang,Kim Thạch,kim-thach,Dự trữ,du-tru/o-to-sang/kim-thach/bien-ngang.png,,
+Ô tô sang,Ngân Kình,ngan-kinh,Dự trữ,du-tru/o-to-sang/ngan-kinh/bien-ngang.png,,
+Ô tô sang,Hổ Phách,ho-phach,Dự trữ,du-tru/o-to-sang/ho-phach/bien-ngang.png,,
+Ô tô sang,Đan Phong,dan-phong,Dự trữ,du-tru/o-to-sang/dan-phong/bien-ngang.png,,
+Ô tô sang,Nhật Quế,nhat-que,Dự trữ,du-tru/o-to-sang/nhat-que/bien-ngang.png,,
+Ô tô phổ thông,Sơn Dương,son-duong,Kho gốc,o-to-pho-thong/son-duong/bien-ngang.png,mo-hinh/thuong-hieu/o-to-pho-thong/son-duong.glb,Xe leo núi
+Ô tô phổ thông,Trâu Vàng,trau-vang,Kho gốc,o-to-pho-thong/trau-vang/bien-ngang.png,mo-hinh/thuong-hieu/o-to-pho-thong/trau-vang.glb,Xe bán tải
+Ô tô phổ thông,Đèo Gió,deo-gio,Kho gốc,o-to-pho-thong/deo-gio/bien-ngang.png,mo-hinh/thuong-hieu/o-to-pho-thong/deo-gio.glb,Xe đường trường
+Ô tô phổ thông,Cánh Diều,canh-dieu,Kho gốc,o-to-pho-thong/canh-dieu/bien-ngang.png,mo-hinh/thuong-hieu/o-to-pho-thong/canh-dieu.glb,Xe gia đình nhỏ
+Ô tô phổ thông,Hạt Thóc,hat-thoc,Kho gốc,o-to-pho-thong/hat-thoc/bien-ngang.png,mo-hinh/thuong-hieu/o-to-pho-thong/hat-thoc.glb,Xe điện cỡ nhỏ
+Ô tô phổ thông,Cá Cơm,ca-com,Kho gốc,o-to-pho-thong/ca-com/bien-ngang.png,mo-hinh/thuong-hieu/o-to-pho-thong/ca-com.glb,Xe mini trong phố
+Ô tô phổ thông,Châu Chấu,chau-chau,Kho gốc,o-to-pho-thong/chau-chau/bien-ngang.png,mo-hinh/thuong-hieu/o-to-pho-thong/chau-chau.glb,Xe mui bạt
+Ô tô phổ thông,Lá Cọ,la-co,Kho gốc,o-to-pho-thong/la-co/bien-ngang.png,mo-hinh/thuong-hieu/o-to-pho-thong/la-co.glb,Xe hybrid
+Ô tô phổ thông,Sóng Cả,song-ca,Kho gốc,o-to-pho-thong/song-ca/bien-ngang.png,mo-hinh/thuong-hieu/o-to-pho-thong/song-ca.glb,SUV bảy chỗ
+Ô tô phổ thông,Nếp Nhà,nep-nha,Kho gốc,o-to-pho-thong/nep-nha/bien-ngang.png,mo-hinh/thuong-hieu/o-to-pho-thong/nep-nha.glb,Xe đa dụng gia đình
+Ô tô phổ thông,Đồi Xa,doi-xa,Dự trữ,du-tru/o-to-pho-thong/doi-xa/bien-ngang.png,,
+Ô tô phổ thông,Thềm Gió,them-gio,Dự trữ,du-tru/o-to-pho-thong/them-gio/bien-ngang.png,,
+Ô tô phổ thông,Đá Cuội,da-cuoi,Dự trữ,du-tru/o-to-pho-thong/da-cuoi/bien-ngang.png,,
+Ô tô phổ thông,Lượn Sóng,luon-song,Dự trữ,du-tru/o-to-pho-thong/luon-song/bien-ngang.png,,
+Ô tô phổ thông,Thảo Lộ,thao-lo,Dự trữ,du-tru/o-to-pho-thong/thao-lo/bien-ngang.png,,
+Ô tô phổ thông,Nắng Bền,nang-ben,Dự trữ,du-tru/o-to-pho-thong/nang-ben/bien-ngang.png,,
+Ô tô phổ thông,Dốc Mượt,doc-muot,Dự trữ,du-tru/o-to-pho-thong/doc-muot/bien-ngang.png,,
+Ô tô phổ thông,Hải Yến,hai-yen,Dự trữ,du-tru/o-to-pho-thong/hai-yen/bien-ngang.png,,
+Ô tô phổ thông,Chim Di,chim-di,Dự trữ,du-tru/o-to-pho-thong/chim-di/bien-ngang.png,,
+Ô tô phổ thông,Đường Quanh,duong-quanh,Dự trữ,du-tru/o-to-pho-thong/duong-quanh/bien-ngang.png,,
+Xe máy,Chuồn Kim,chuon-kim,Kho gốc,xe-may/chuon-kim/bien-ngang.png,mo-hinh/thuong-hieu/xe-may/chuon-kim.glb,Xe tay ga
+Xe máy,Ve Sầu,ve-sau,Kho gốc,xe-may/ve-sau/bien-ngang.png,mo-hinh/thuong-hieu/xe-may/ve-sau.glb,Xe côn tay
+Xe máy,Sẻ Nâu,se-nau,Kho gốc,xe-may/se-nau/bien-ngang.png,mo-hinh/thuong-hieu/xe-may/se-nau.glb,Xe số quốc dân
+Xe máy,Đom Đóm,dom-dom,Kho gốc,xe-may/dom-dom/bien-ngang.png,mo-hinh/thuong-hieu/xe-may/dom-dom.glb,Xe máy điện
+Xe máy,Ngựa Gỗ,ngua-go,Kho gốc,xe-may/ngua-go/bien-ngang.png,mo-hinh/thuong-hieu/xe-may/ngua-go.glb,Xe cổ phục chế
+Xe máy,Gió Nồm,gio-nom,Kho gốc,xe-may/gio-nom/bien-ngang.png,mo-hinh/thuong-hieu/xe-may/gio-nom.glb,Xe ga cao cấp
+Xe máy,Chớp Bể,chop-be,Kho gốc,xe-may/chop-be/bien-ngang.png,mo-hinh/thuong-hieu/xe-may/chop-be.glb,Mô tô thể thao
+Xe máy,Guốc Mộc,guoc-moc,Kho gốc,xe-may/guoc-moc/bien-ngang.png,mo-hinh/thuong-hieu/xe-may/guoc-moc.glb,Xe tay ga cổ điển
+Xe máy,Dế Mèn,de-men,Kho gốc,xe-may/de-men/bien-ngang.png,mo-hinh/thuong-hieu/xe-may/de-men.glb,Xe cub
+Xe máy,Thoi Đưa,thoi-dua,Kho gốc,xe-may/thoi-dua/bien-ngang.png,mo-hinh/thuong-hieu/xe-may/thoi-dua.glb,Xe đạp và xích lô
+Xe máy,Cào Cào Đỏ,cao-cao-do,Dự trữ,du-tru/xe-may/cao-cao-do/bien-ngang.png,,
+Xe máy,Bọ Rùa,bo-rua,Dự trữ,du-tru/xe-may/bo-rua/bien-ngang.png,,
+Xe máy,Én Chao,en-chao,Dự trữ,du-tru/xe-may/en-chao/bien-ngang.png,,
+Xe máy,Cánh Cứng,canh-cung,Dự trữ,du-tru/xe-may/canh-cung/bien-ngang.png,,
+Xe máy,Tia Chớp Nhỏ,tia-chop-nho,Dự trữ,du-tru/xe-may/tia-chop-nho/bien-ngang.png,,
+Xe máy,Lướt Ngõ,luot-ngo,Dự trữ,du-tru/xe-may/luot-ngo/bien-ngang.png,,
+Xe máy,Bánh Gió,banh-gio,Dự trữ,du-tru/xe-may/banh-gio/bien-ngang.png,,
+Xe máy,Vệt Nắng,vet-nang,Dự trữ,du-tru/xe-may/vet-nang/bien-ngang.png,,
+Xe máy,Ong Đất,ong-dat,Dự trữ,du-tru/xe-may/ong-dat/bien-ngang.png,,
+Xe máy,Chim Ri,chim-ri,Dự trữ,du-tru/xe-may/chim-ri/bien-ngang.png,,
+Vận tải,Chim Sáo,chim-sao,Kho gốc,van-tai/chim-sao/bien-ngang.png,mo-hinh/thuong-hieu/van-tai/chim-sao.glb,Taxi
+Vận tải,Hoa Gạo,hoa-gao,Kho gốc,van-tai/hoa-gao/bien-ngang.png,mo-hinh/thuong-hieu/van-tai/hoa-gao.glb,Taxi điện
+Vận tải,Đò Ngang,do-ngang,Kho gốc,van-tai/do-ngang/bien-ngang.png,mo-hinh/thuong-hieu/van-tai/do-ngang.glb,Xe khách liên tỉnh
+Vận tải,Dặm Dài,dam-dai,Kho gốc,van-tai/dam-dai/bien-ngang.png,mo-hinh/thuong-hieu/van-tai/dam-dai.glb,Xe giường nằm
+Vận tải,Ong Thợ,ong-tho,Kho gốc,van-tai/ong-tho/bien-ngang.png,mo-hinh/thuong-hieu/van-tai/ong-tho.glb,Giao hàng
+Vận tải,Ốc Sên Bay,oc-sen-bay,Kho gốc,van-tai/oc-sen-bay/bien-ngang.png,mo-hinh/thuong-hieu/van-tai/oc-sen-bay.glb,Chuyển phát thong thả
+Vận tải,Vành Nón,vanh-non,Kho gốc,van-tai/vanh-non/bien-ngang.png,mo-hinh/thuong-hieu/van-tai/vanh-non.glb,Xe buýt thành phố
+Vận tải,Voi Con,voi-con,Kho gốc,van-tai/voi-con/bien-ngang.png,mo-hinh/thuong-hieu/van-tai/voi-con.glb,"Taxi tải, chuyển nhà"
+Vận tải,Ới,oi,Kho gốc,van-tai/oi/bien-ngang.png,mo-hinh/thuong-hieu/van-tai/oi.glb,Xe ôm gọi là tới
+Vận tải,Cửu Vạn,cuu-van,Kho gốc,van-tai/cuu-van/bien-ngang.png,mo-hinh/thuong-hieu/van-tai/cuu-van.glb,"Bốc xếp, chở vật liệu"
+Vận tải,Vạn Nẻo,van-neo,Dự trữ,du-tru/van-tai/van-neo/bien-ngang.png,,
+Vận tải,Chuyến Xanh,chuyen-xanh,Dự trữ,du-tru/van-tai/chuyen-xanh/bien-ngang.png,,
+Vận tải,Cột Cây Số,cot-cay-so,Dự trữ,du-tru/van-tai/cot-cay-so/bien-ngang.png,,
+Vận tải,Cầu Bến,cau-ben,Dự trữ,du-tru/van-tai/cau-ben/bien-ngang.png,,
+Vận tải,Nối Miền,noi-mien,Dự trữ,du-tru/van-tai/noi-mien/bien-ngang.png,,
+Vận tải,Đường Mía,duong-mia,Dự trữ,du-tru/van-tai/duong-mia/bien-ngang.png,,
+Vận tải,Dọc Ngang,doc-ngang,Dự trữ,du-tru/van-tai/doc-ngang/bien-ngang.png,,
+Vận tải,Dặm Tre,dam-tre,Dự trữ,du-tru/van-tai/dam-tre/bien-ngang.png,,
+Vận tải,Xuyên Đồi,xuyen-doi,Dự trữ,du-tru/van-tai/xuyen-doi/bien-ngang.png,,
+Vận tải,Đón Bình Minh,don-binh-minh,Dự trữ,du-tru/van-tai/don-binh-minh/bien-ngang.png,,
+Cà phê,Sương Sớm,suong-som,Kho gốc,ca-phe/suong-som/bien-ngang.png,mo-hinh/thuong-hieu/ca-phe/suong-som.glb,Cà phê
+Cà phê,Gác Mái,gac-mai,Kho gốc,ca-phe/gac-mai/bien-ngang.png,mo-hinh/thuong-hieu/ca-phe/gac-mai.glb,Cà phê sách
+Cà phê,Giọt Đắng,giot-dang,Kho gốc,ca-phe/giot-dang/bien-ngang.png,mo-hinh/thuong-hieu/ca-phe/giot-dang.glb,Cà phê phin
+Cà phê,Hiên Mưa,hien-mua,Kho gốc,ca-phe/hien-mua/bien-ngang.png,mo-hinh/thuong-hieu/ca-phe/hien-mua.glb,Cà phê
+Cà phê,Ghế Cóc,ghe-coc,Kho gốc,ca-phe/ghe-coc/bien-ngang.png,mo-hinh/thuong-hieu/ca-phe/ghe-coc.glb,Cà phê vỉa hè
+Cà phê,Vợt Khuya,vot-khuya,Kho gốc,ca-phe/vot-khuya/bien-ngang.png,mo-hinh/thuong-hieu/ca-phe/vot-khuya.glb,Cà phê kho đêm
+Cà phê,Mèo Ngủ Trưa,meo-ngu-trua,Kho gốc,ca-phe/meo-ngu-trua/bien-ngang.png,mo-hinh/thuong-hieu/ca-phe/meo-ngu-trua.glb,Cà phê mèo
+Cà phê,Radio Cũ,radio-cu,Kho gốc,ca-phe/radio-cu/bien-ngang.png,mo-hinh/thuong-hieu/ca-phe/radio-cu.glb,Cà phê nhạc xưa
+Cà phê,Bến Đợi,ben-doi,Kho gốc,ca-phe/ben-doi/bien-ngang.png,mo-hinh/thuong-hieu/ca-phe/ben-doi.glb,Cà phê
+Cà phê,Rang Củi,rang-cui,Kho gốc,ca-phe/rang-cui/bien-ngang.png,mo-hinh/thuong-hieu/ca-phe/rang-cui.glb,Cà phê rang mộc
+Cà phê,Ngói Ướt,ngoi-uot,Dự trữ,du-tru/ca-phe/ngoi-uot/bien-ngang.png,,
+Cà phê,Phin Nâu,phin-nau,Dự trữ,du-tru/ca-phe/phin-nau/bien-ngang.png,,
+Cà phê,Tháng Chạp,thang-chap,Dự trữ,du-tru/ca-phe/thang-chap/bien-ngang.png,,
+Cà phê,Hiên Khuya,hien-khuya,Dự trữ,du-tru/ca-phe/hien-khuya/bien-ngang.png,,
+Cà phê,Hẻm Gạch,hem-gach,Dự trữ,du-tru/ca-phe/hem-gach/bien-ngang.png,,
+Cà phê,Thềm Me,them-me,Dự trữ,du-tru/ca-phe/them-me/bien-ngang.png,,
+Cà phê,Chái Bếp,chai-bep,Dự trữ,du-tru/ca-phe/chai-bep/bien-ngang.png,,
+Cà phê,Rêu Trên Mái,reu-tren-mai,Dự trữ,du-tru/ca-phe/reu-tren-mai/bien-ngang.png,,
+Cà phê,Nhà Bên Dốc,nha-ben-doc,Dự trữ,du-tru/ca-phe/nha-ben-doc/bien-ngang.png,,
+Cà phê,Giờ Tan Tầm,gio-tan-tam,Dự trữ,du-tru/ca-phe/gio-tan-tam/bien-ngang.png,,
+Trà sữa,Trân Châu Nhảy,tran-chau-nhay,Kho gốc,tra-sua/tran-chau-nhay/bien-ngang.png,mo-hinh/thuong-hieu/tra-sua/tran-chau-nhay.glb,Trà sữa
+Trà sữa,Mây Tím,may-tim,Kho gốc,tra-sua/may-tim/bien-ngang.png,mo-hinh/thuong-hieu/tra-sua/may-tim.glb,Trà hoa
+Trà sữa,Kem Cánh Cụt,kem-canh-cut,Kho gốc,tra-sua/kem-canh-cut/bien-ngang.png,mo-hinh/thuong-hieu/tra-sua/kem-canh-cut.glb,Kem ốc quế
+Trà sữa,Má Lúm,ma-lum,Kho gốc,tra-sua/ma-lum/bien-ngang.png,mo-hinh/thuong-hieu/tra-sua/ma-lum.glb,Trà sữa tươi
+Trà sữa,Lá Dứa,la-dua,Kho gốc,tra-sua/la-dua/bien-ngang.png,mo-hinh/thuong-hieu/tra-sua/la-dua.glb,Chè và sữa đậu
+Trà sữa,Đá Bào Cô Út,da-bao-co-ut,Kho gốc,tra-sua/da-bao-co-ut/bien-ngang.png,mo-hinh/thuong-hieu/tra-sua/da-bao-co-ut.glb,Đá bào si rô
+Trà sữa,Bè Sen,be-sen,Kho gốc,tra-sua/be-sen/bien-ngang.png,mo-hinh/thuong-hieu/tra-sua/be-sen.glb,Trà sen
+Trà sữa,Vải Chín,vai-chin,Kho gốc,tra-sua/vai-chin/bien-ngang.png,mo-hinh/thuong-hieu/tra-sua/vai-chin.glb,Trà trái cây
+Trà sữa,Chè Ba Tầng,che-ba-tang,Kho gốc,tra-sua/che-ba-tang/bien-ngang.png,mo-hinh/thuong-hieu/tra-sua/che-ba-tang.glb,Chè ly
+Trà sữa,Ếch Xanh,ech-xanh,Kho gốc,tra-sua/ech-xanh/bien-ngang.png,mo-hinh/thuong-hieu/tra-sua/ech-xanh.glb,Trà chanh
+Trà sữa,Mây Dẻo,may-deo,Dự trữ,du-tru/tra-sua/may-deo/bien-ngang.png,,
+Trà sữa,Bông Bưởi,bong-buoi,Dự trữ,du-tru/tra-sua/bong-buoi/bien-ngang.png,,
+Trà sữa,Gấu Ú,gau-u,Dự trữ,du-tru/tra-sua/gau-u/bien-ngang.png,,
+Trà sữa,Trà Tí Hon,tra-ti-hon,Dự trữ,du-tru/tra-sua/tra-ti-hon/bien-ngang.png,,
+Trà sữa,Bọt Mơ,bot-mo,Dự trữ,du-tru/tra-sua/bot-mo/bien-ngang.png,,
+Trà sữa,Khoai Tròn,khoai-tron,Dự trữ,du-tru/tra-sua/khoai-tron/bien-ngang.png,,
+Trà sữa,Hồng Lựu,hong-luu,Dự trữ,du-tru/tra-sua/hong-luu/bien-ngang.png,,
+Trà sữa,Ly Lắc,ly-lac,Dự trữ,du-tru/tra-sua/ly-lac/bien-ngang.png,,
+Trà sữa,Lá Ngọt,la-ngot,Dự trữ,du-tru/tra-sua/la-ngot/bien-ngang.png,,
+Trà sữa,Thỏ Mận,tho-man,Dự trữ,du-tru/tra-sua/tho-man/bien-ngang.png,,
+Ăn nhanh,Gà Giòn Cô Ba,ga-gion-co-ba,Kho gốc,an-nhanh/ga-gion-co-ba/bien-ngang.png,mo-hinh/thuong-hieu/an-nhanh/ga-gion-co-ba.glb,Gà rán
+Ăn nhanh,Trống Choai,trong-choai,Kho gốc,an-nhanh/trong-choai/bien-ngang.png,mo-hinh/thuong-hieu/an-nhanh/trong-choai.glb,Gà rán cay
+Ăn nhanh,Lửa Rơm,lua-rom,Kho gốc,an-nhanh/lua-rom/bien-ngang.png,mo-hinh/thuong-hieu/an-nhanh/lua-rom.glb,Gà nướng rơm
+Ăn nhanh,Tròn Vo,tron-vo,Kho gốc,an-nhanh/tron-vo/bien-ngang.png,mo-hinh/thuong-hieu/an-nhanh/tron-vo.glb,Burger
+Ăn nhanh,Mẹt Tre,met-tre,Kho gốc,an-nhanh/met-tre/bien-ngang.png,mo-hinh/thuong-hieu/an-nhanh/met-tre.glb,Pizza kiểu Việt
+Ăn nhanh,Bờ Đê,bo-de,Kho gốc,an-nhanh/bo-de/bien-ngang.png,mo-hinh/thuong-hieu/an-nhanh/bo-de.glb,Khoai lắc
+Ăn nhanh,Ông Táo,ong-tao,Kho gốc,an-nhanh/ong-tao/bien-ngang.png,mo-hinh/thuong-hieu/an-nhanh/ong-tao.glb,Mì cay bảy cấp
+Ăn nhanh,Than Hồng,than-hong,Kho gốc,an-nhanh/than-hong/bien-ngang.png,mo-hinh/thuong-hieu/an-nhanh/than-hong.glb,Xiên nướng
+Ăn nhanh,Phi Thuyền,phi-thuyen,Kho gốc,an-nhanh/phi-thuyen/bien-ngang.png,mo-hinh/thuong-hieu/an-nhanh/phi-thuyen.glb,Xúc xích kẹp
+Ăn nhanh,Bong Bóng,bong-bong,Kho gốc,an-nhanh/bong-bong/bien-ngang.png,mo-hinh/thuong-hieu/an-nhanh/bong-bong.glb,Cá viên chiên
+Ăn nhanh,Giòn Rụm,gion-rum,Dự trữ,du-tru/an-nhanh/gion-rum/bien-ngang.png,,
+Ăn nhanh,Bếp Chớp,bep-chop,Dự trữ,du-tru/an-nhanh/bep-chop/bien-ngang.png,,
+Ăn nhanh,Cắn Một Miếng,can-mot-mieng,Dự trữ,du-tru/an-nhanh/can-mot-mieng/bien-ngang.png,,
+Ăn nhanh,Gà Bắp,ga-bap,Dự trữ,du-tru/an-nhanh/ga-bap/bien-ngang.png,,
+Ăn nhanh,Khói Que,khoi-que,Dự trữ,du-tru/an-nhanh/khoi-que/bien-ngang.png,,
+Ăn nhanh,Bánh Kẹp Vui,banh-kep-vui,Dự trữ,du-tru/an-nhanh/banh-kep-vui/bien-ngang.png,,
+Ăn nhanh,Đùi Vàng,dui-vang,Dự trữ,du-tru/an-nhanh/dui-vang/bien-ngang.png,,
+Ăn nhanh,Chảo Tí Tách,chao-ti-tach,Dự trữ,du-tru/an-nhanh/chao-ti-tach/bien-ngang.png,,
+Ăn nhanh,Khoai Xoáy,khoai-xoay,Dự trữ,du-tru/an-nhanh/khoai-xoay/bien-ngang.png,,
+Ăn nhanh,Xốt Me,xot-me,Dự trữ,du-tru/an-nhanh/xot-me/bien-ngang.png,,
+Quán ăn Việt,Phở Khói Sớm,pho-khoi-som,Kho gốc,pho-bun/pho-khoi-som/bien-ngang.png,mo-hinh/thuong-hieu/pho-bun/pho-khoi-som.glb,Phở bò
+Quán ăn Việt,Phở Muôi Đồng,pho-muoi-dong,Kho gốc,pho-bun/pho-muoi-dong/bien-ngang.png,mo-hinh/thuong-hieu/pho-bun/pho-muoi-dong.glb,Phở gia truyền
+Quán ăn Việt,Bún Bò Cầu Ngói,bun-bo-cau-ngoi,Kho gốc,pho-bun/bun-bo-cau-ngoi/bien-ngang.png,mo-hinh/thuong-hieu/pho-bun/bun-bo-cau-ngoi.glb,Bún bò
+Quán ăn Việt,Bánh Mì Chuông Xe,banh-mi-chuong-xe,Kho gốc,pho-bun/banh-mi-chuong-xe/bien-ngang.png,mo-hinh/thuong-hieu/pho-bun/banh-mi-chuong-xe.glb,Bánh mì rong
+Quán ăn Việt,Mỏ Nhọn,mo-nhon,Kho gốc,pho-bun/mo-nhon/bien-ngang.png,mo-hinh/thuong-hieu/pho-bun/mo-nhon.glb,Bánh mì chảo
+Quán ăn Việt,Sân Gạch,san-gach,Kho gốc,pho-bun/san-gach/bien-ngang.png,mo-hinh/thuong-hieu/pho-bun/san-gach.glb,Cơm tấm
+Quán ăn Việt,Gõ Nhịp,go-nhip,Kho gốc,pho-bun/go-nhip/bien-ngang.png,mo-hinh/thuong-hieu/pho-bun/go-nhip.glb,Hủ tiếu gõ
+Quán ăn Việt,Lụa Mỏng,lua-mong,Kho gốc,pho-bun/lua-mong/bien-ngang.png,mo-hinh/thuong-hieu/pho-bun/lua-mong.glb,Bánh cuốn
+Quán ăn Việt,Chảo Gang,chao-gang,Kho gốc,pho-bun/chao-gang/bien-ngang.png,mo-hinh/thuong-hieu/pho-bun/chao-gang.glb,Bánh xèo
+Quán ăn Việt,Xuồng Con,xuong-con,Kho gốc,pho-bun/xuong-con/bien-ngang.png,mo-hinh/thuong-hieu/pho-bun/xuong-con.glb,Lẩu mắm
+Quán ăn Việt,Bếp Củi Hồng,bep-cui-hong,Dự trữ,du-tru/pho-bun/bep-cui-hong/bien-ngang.png,,
+Quán ăn Việt,Đũa Cau,dua-cau,Dự trữ,du-tru/pho-bun/dua-cau/bien-ngang.png,,
+Quán ăn Việt,Nồi Đồng Nhỏ,noi-dong-nho,Dự trữ,du-tru/pho-bun/noi-dong-nho/bien-ngang.png,,
+Quán ăn Việt,Cọng Bún,cong-bun,Dự trữ,du-tru/pho-bun/cong-bun/bien-ngang.png,,
+Quán ăn Việt,Tiệm Mì Gánh,tiem-mi-ganh,Dự trữ,du-tru/pho-bun/tiem-mi-ganh/bien-ngang.png,,
+Quán ăn Việt,Lá É Xanh,la-e-xanh,Dự trữ,du-tru/pho-bun/la-e-xanh/bien-ngang.png,,
+Quán ăn Việt,Bún Sớm Mai,bun-som-mai,Dự trữ,du-tru/pho-bun/bun-som-mai/bien-ngang.png,,
+Quán ăn Việt,Cơm Mùa Gặt,com-mua-gat,Dự trữ,du-tru/pho-bun/com-mua-gat/bien-ngang.png,,
+Quán ăn Việt,Quán Nước Lèo,quan-nuoc-leo,Dự trữ,du-tru/pho-bun/quan-nuoc-leo/bien-ngang.png,,
+Quán ăn Việt,Phở Sân Ga,pho-san-ga,Dự trữ,du-tru/pho-bun/pho-san-ga/bien-ngang.png,,
+Thời trang,Lụa Hạ,lua-ha,Kho gốc,thoi-trang/lua-ha/bien-ngang.png,mo-hinh/thuong-hieu/thoi-trang/lua-ha.glb,Lụa tơ tằm
+Thời trang,Yếm Đào,yem-dao,Kho gốc,thoi-trang/yem-dao/bien-ngang.png,mo-hinh/thuong-hieu/thoi-trang/yem-dao.glb,Váy áo cách tân
+Thời trang,Nút Thắt,nut-that,Kho gốc,thoi-trang/nut-that/bien-ngang.png,mo-hinh/thuong-hieu/thoi-trang/nut-that.glb,Phụ kiện da
+Thời trang,Chàm Khuya,cham-khuya,Kho gốc,thoi-trang/cham-khuya/bien-ngang.png,mo-hinh/thuong-hieu/thoi-trang/cham-khuya.glb,Vải nhuộm chàm
+Thời trang,Khuy Ngọc,khuy-ngoc,Kho gốc,thoi-trang/khuy-ngoc/bien-ngang.png,mo-hinh/thuong-hieu/thoi-trang/khuy-ngoc.glb,Áo dài may đo
+Thời trang,Quạt Giấy,quat-giay,Kho gốc,thoi-trang/quat-giay/bien-ngang.png,mo-hinh/thuong-hieu/thoi-trang/quat-giay.glb,Lễ phục
+Thời trang,Trâm Bạc,tram-bac,Kho gốc,thoi-trang/tram-bac/bien-ngang.png,mo-hinh/thuong-hieu/thoi-trang/tram-bac.glb,Trang sức
+Thời trang,Hài Thêu,hai-theu,Kho gốc,thoi-trang/hai-theu/bien-ngang.png,mo-hinh/thuong-hieu/thoi-trang/hai-theu.glb,Giày thủ công
+Thời trang,Vỏ Trai,vo-trai,Kho gốc,thoi-trang/vo-trai/bien-ngang.png,mo-hinh/thuong-hieu/thoi-trang/vo-trai.glb,Khảm xà cừ
+Thời trang,Vải Mây,vai-may,Kho gốc,thoi-trang/vai-may/bien-ngang.png,mo-hinh/thuong-hieu/thoi-trang/vai-may.glb,Túi đan
+Thời trang,Vạt Xéo,vat-xeo,Dự trữ,du-tru/thoi-trang/vat-xeo/bien-ngang.png,,
+Thời trang,Mũi Thùa,mui-thua,Dự trữ,du-tru/thoi-trang/mui-thua/bien-ngang.png,,
+Thời trang,Vải Mộc,vai-moc,Dự trữ,du-tru/thoi-trang/vai-moc/bien-ngang.png,,
+Thời trang,Đường May,duong-may,Dự trữ,du-tru/thoi-trang/duong-may/bien-ngang.png,,
+Thời trang,Áo Bông Gạo,ao-bong-gao,Dự trữ,du-tru/thoi-trang/ao-bong-gao/bien-ngang.png,,
+Thời trang,Nếp Xếp,nep-xep,Dự trữ,du-tru/thoi-trang/nep-xep/bien-ngang.png,,
+Thời trang,Lụa Rủ,lua-ru,Dự trữ,du-tru/thoi-trang/lua-ru/bien-ngang.png,,
+Thời trang,Chỉ Son,chi-son,Dự trữ,du-tru/thoi-trang/chi-son/bien-ngang.png,,
+Thời trang,Vạt Nắng,vat-nang,Dự trữ,du-tru/thoi-trang/vat-nang/bien-ngang.png,,
+Thời trang,Đũi Mây,dui-may,Dự trữ,du-tru/thoi-trang/dui-may/bien-ngang.png,,
+Siêu thị và tạp hóa,Giỏ Cói,gio-coi,Kho gốc,sieu-thi/gio-coi/bien-ngang.png,mo-hinh/thuong-hieu/sieu-thi/gio-coi.glb,Siêu thị xanh
+Siêu thị và tạp hóa,Bà Năm,ba-nam,Kho gốc,sieu-thi/ba-nam/bien-ngang.png,mo-hinh/thuong-hieu/sieu-thi/ba-nam.glb,Tạp hoá
+Siêu thị và tạp hóa,Đèn Khuya,den-khuya,Kho gốc,sieu-thi/den-khuya/bien-ngang.png,mo-hinh/thuong-hieu/sieu-thi/den-khuya.glb,Cửa hàng thâu đêm
+Siêu thị và tạp hóa,Vựa Nắng,vua-nang,Kho gốc,sieu-thi/vua-nang/bien-ngang.png,mo-hinh/thuong-hieu/sieu-thi/vua-nang.glb,Nông sản
+Siêu thị và tạp hóa,Quang Gánh,quang-ganh,Kho gốc,sieu-thi/quang-ganh/bien-ngang.png,mo-hinh/thuong-hieu/sieu-thi/quang-ganh.glb,Chợ giao tận nhà
+Siêu thị và tạp hóa,Cân Đủ,can-du,Kho gốc,sieu-thi/can-du/bien-ngang.png,mo-hinh/thuong-hieu/sieu-thi/can-du.glb,Siêu thị giá sỉ
+Siêu thị và tạp hóa,Hũ Gạo,hu-gao,Kho gốc,sieu-thi/hu-gao/bien-ngang.png,mo-hinh/thuong-hieu/sieu-thi/hu-gao.glb,Gạo và đồ khô
+Siêu thị và tạp hóa,Góc Phố,goc-pho,Kho gốc,sieu-thi/goc-pho/bien-ngang.png,mo-hinh/thuong-hieu/sieu-thi/goc-pho.glb,Cửa hàng tiện lợi
+Siêu thị và tạp hóa,Thúng Đầy,thung-day,Kho gốc,sieu-thi/thung-day/bien-ngang.png,mo-hinh/thuong-hieu/sieu-thi/thung-day.glb,Chợ trái cây
+Siêu thị và tạp hóa,Mũi Ghe,mui-ghe,Kho gốc,sieu-thi/mui-ghe/bien-ngang.png,mo-hinh/thuong-hieu/sieu-thi/mui-ghe.glb,Chợ nổi
+Siêu thị và tạp hóa,Sọt Tre,sot-tre,Dự trữ,du-tru/sieu-thi/sot-tre/bien-ngang.png,,
+Siêu thị và tạp hóa,Rổ Đầy,ro-day,Dự trữ,du-tru/sieu-thi/ro-day/bien-ngang.png,,
+Siêu thị và tạp hóa,Gần Ngõ,gan-ngo,Dự trữ,du-tru/sieu-thi/gan-ngo/bien-ngang.png,,
+Siêu thị và tạp hóa,Túi Quê,tui-que,Dự trữ,du-tru/sieu-thi/tui-que/bien-ngang.png,,
+Siêu thị và tạp hóa,Chạn Nhỏ,chan-nho,Dự trữ,du-tru/sieu-thi/chan-nho/bien-ngang.png,,
+Siêu thị và tạp hóa,Giỏ Trưa,gio-trua,Dự trữ,du-tru/sieu-thi/gio-trua/bien-ngang.png,,
+Siêu thị và tạp hóa,Bốn Bữa,bon-bua,Dự trữ,du-tru/sieu-thi/bon-bua/bien-ngang.png,,
+Siêu thị và tạp hóa,Góc Bếp Xanh,goc-bep-xanh,Dự trữ,du-tru/sieu-thi/goc-bep-xanh/bien-ngang.png,,
+Siêu thị và tạp hóa,Lối Chợ,loi-cho,Dự trữ,du-tru/sieu-thi/loi-cho/bien-ngang.png,,
+Siêu thị và tạp hóa,Sạp Thân Quen,sap-than-quen,Dự trữ,du-tru/sieu-thi/sap-than-quen/bien-ngang.png,,
+Trung tâm thương mại,Sân Mây,san-may,Bổ sung 01,bo-sung-01/san-may/bien-ngang.png,,"Cổng chính, thang máy, túi mua sắm"
+Trung tâm thương mại,Vòm Phố,vom-pho,Dự trữ,du-tru/trung-tam/vom-pho/bien-ngang.png,,
+Trung tâm thương mại,Bến Kính,ben-kinh,Dự trữ,du-tru/trung-tam/ben-kinh/bien-ngang.png,,
+Trung tâm thương mại,Quảng Trường Mơ,quang-truong-mo,Dự trữ,du-tru/trung-tam/quang-truong-mo/bien-ngang.png,,
+Trung tâm thương mại,Tầng Nắng,tang-nang,Dự trữ,du-tru/trung-tam/tang-nang/bien-ngang.png,,
+Trung tâm thương mại,Phố Hội Tụ,pho-hoi-tu,Dự trữ,du-tru/trung-tam/pho-hoi-tu/bien-ngang.png,,
+Trung tâm thương mại,Cánh Cổng Lam,canh-cong-lam,Dự trữ,du-tru/trung-tam/canh-cong-lam/bien-ngang.png,,
+Trung tâm thương mại,Nhịp Thành,nhip-thanh,Dự trữ,du-tru/trung-tam/nhip-thanh/bien-ngang.png,,
+Trung tâm thương mại,Thềm Đô Thị,them-do-thi,Dự trữ,du-tru/trung-tam/them-do-thi/bien-ngang.png,,
+Trung tâm thương mại,Trục Sao,truc-sao,Dự trữ,du-tru/trung-tam/truc-sao/bien-ngang.png,,
+Trung tâm thương mại,Đài Vân,dai-van,Dự trữ,du-tru/trung-tam/dai-van/bien-ngang.png,,
+Trung tâm thương mại,Sảnh Ngọc,sanh-ngoc,Dự trữ,du-tru/trung-tam/sanh-ngoc/bien-ngang.png,,
+Trung tâm thương mại,Vòng Phố,vong-pho,Dự trữ,du-tru/trung-tam/vong-pho/bien-ngang.png,,
+Trung tâm thương mại,Phố Trên Cao,pho-tren-cao,Dự trữ,du-tru/trung-tam/pho-tren-cao/bien-ngang.png,,
+Trung tâm thương mại,Lầu Ánh Sáng,lau-anh-sang,Dự trữ,du-tru/trung-tam/lau-anh-sang/bien-ngang.png,,
+Trung tâm thương mại,Dải Thiên Hà,dai-thien-ha,Dự trữ,du-tru/trung-tam/dai-thien-ha/bien-ngang.png,,
+Trung tâm thương mại,Hiên Phố Mới,hien-pho-moi,Dự trữ,du-tru/trung-tam/hien-pho-moi/bien-ngang.png,,
+Trung tâm thương mại,Ngã Tư Vui,nga-tu-vui,Dự trữ,du-tru/trung-tam/nga-tu-vui/bien-ngang.png,,
+Trung tâm thương mại,Khối Lụa,khoi-lua,Dự trữ,du-tru/trung-tam/khoi-lua/bien-ngang.png,,
+Trung tâm thương mại,Vườn Trên Mái,vuon-tren-mai,Dự trữ,du-tru/trung-tam/vuon-tren-mai/bien-ngang.png,,
+Nhà thuốc,Lá Hiền,la-hien,Bổ sung 01,bo-sung-01/la-hien/bien-ngang.png,,"Biển vẫy, túi giấy, quầy thuốc"
+Nhà thuốc,Dược Thảo Viên,duoc-thao-vien,Dự trữ,du-tru/nha-thuoc/duoc-thao-vien/bien-ngang.png,,
+Nhà thuốc,Cành Hương,canh-huong,Dự trữ,du-tru/nha-thuoc/canh-huong/bien-ngang.png,,
+Nhà thuốc,Búp Lành,bup-lanh,Dự trữ,du-tru/nha-thuoc/bup-lanh/bien-ngang.png,,
+Nhà thuốc,Tủ Thuốc Xanh,tu-thuoc-xanh,Dự trữ,du-tru/nha-thuoc/tu-thuoc-xanh/bien-ngang.png,,
+Nhà thuốc,Lá An Nhiên,la-an-nhien,Dự trữ,du-tru/nha-thuoc/la-an-nhien/bien-ngang.png,,
+Nhà thuốc,Nhành Tía Tô,nhanh-tia-to,Dự trữ,du-tru/nha-thuoc/nhanh-tia-to/bien-ngang.png,,
+Nhà thuốc,Dược Bình Minh,duoc-binh-minh,Dự trữ,du-tru/nha-thuoc/duoc-binh-minh/bien-ngang.png,,
+Nhà thuốc,Hạt Sương Lành,hat-suong-lanh,Dự trữ,du-tru/nha-thuoc/hat-suong-lanh/bien-ngang.png,,
+Nhà thuốc,Góc Dược,goc-duoc,Dự trữ,du-tru/nha-thuoc/goc-duoc/bien-ngang.png,,
+Nhà thuốc,Sen Dịu,sen-diu,Dự trữ,du-tru/nha-thuoc/sen-diu/bien-ngang.png,,
+Nhà thuốc,Mạch Lá,mach-la,Dự trữ,du-tru/nha-thuoc/mach-la/bien-ngang.png,,
+Nhà thuốc,Trạm An Tâm,tram-an-tam,Dự trữ,du-tru/nha-thuoc/tram-an-tam/bien-ngang.png,,
+Nhà thuốc,Gừng Mật,gung-mat,Dự trữ,du-tru/nha-thuoc/gung-mat/bien-ngang.png,,
+Nhà thuốc,Hương Tràm Non,huong-tram-non,Dự trữ,du-tru/nha-thuoc/huong-tram-non/bien-ngang.png,,
+Nhà thuốc,Dược Hiên,duoc-hien,Dự trữ,du-tru/nha-thuoc/duoc-hien/bien-ngang.png,,
+Nhà thuốc,Diệp Hòa,diep-hoa,Dự trữ,du-tru/nha-thuoc/diep-hoa/bien-ngang.png,,
+Nhà thuốc,Vườn Dược Nhỏ,vuon-duoc-nho,Dự trữ,du-tru/nha-thuoc/vuon-duoc-nho/bien-ngang.png,,
+Nhà thuốc,Chồi An,choi-an,Dự trữ,du-tru/nha-thuoc/choi-an/bien-ngang.png,,
+Nhà thuốc,Thiện Mầm,thien-mam,Dự trữ,du-tru/nha-thuoc/thien-mam/bien-ngang.png,,
+Mầm non tư thục,Mầm Khơi,mam-khoi,Bổ sung 01,bo-sung-01/mam-khoi/bien-ngang.png,,"Cổng, ba lô, xe đưa đón"
+Mầm non tư thục,Bé Hạt Dẻ,be-hat-de,Dự trữ,du-tru/mam-non/be-hat-de/bien-ngang.png,,
+Mầm non tư thục,Cầu Mây Nhỏ,cau-may-nho,Dự trữ,du-tru/mam-non/cau-may-nho/bien-ngang.png,,
+Mầm non tư thục,Búp Tre Non,bup-tre-non,Dự trữ,du-tru/mam-non/bup-tre-non/bien-ngang.png,,
+Mầm non tư thục,Nhím Con,nhim-con,Dự trữ,du-tru/mam-non/nhim-con/bien-ngang.png,,
+Mầm non tư thục,Mèo Tam Thể,meo-tam-the,Dự trữ,du-tru/mam-non/meo-tam-the/bien-ngang.png,,
+Mầm non tư thục,Cầu Vồng Bé,cau-vong-be,Dự trữ,du-tru/mam-non/cau-vong-be/bien-ngang.png,,
+Mầm non tư thục,Nhà Của Gấu,nha-cua-gau,Dự trữ,du-tru/mam-non/nha-cua-gau/bien-ngang.png,,
+Mầm non tư thục,Hạt Mít Con,hat-mit-con,Dự trữ,du-tru/mam-non/hat-mit-con/bien-ngang.png,,
+Mầm non tư thục,Bồ Câu Non,bo-cau-non,Dự trữ,du-tru/mam-non/bo-cau-non/bien-ngang.png,,
+Mầm non tư thục,Vườn Bi Bô,vuon-bi-bo,Dự trữ,du-tru/mam-non/vuon-bi-bo/bien-ngang.png,,
+Mầm non tư thục,Chim Sâu Nhỏ,chim-sau-nho,Dự trữ,du-tru/mam-non/chim-sau-nho/bien-ngang.png,,
+Mầm non tư thục,Lớp Lá Vui,lop-la-vui,Dự trữ,du-tru/mam-non/lop-la-vui/bien-ngang.png,,
+Mầm non tư thục,Cá Nóc Con,ca-noc-con,Dự trữ,du-tru/mam-non/ca-noc-con/bien-ngang.png,,
+Mầm non tư thục,Bầu Trời Bé,bau-troi-be,Dự trữ,du-tru/mam-non/bau-troi-be/bien-ngang.png,,
+Mầm non tư thục,Đồng Cỏ Nhỏ,dong-co-nho,Dự trữ,du-tru/mam-non/dong-co-nho/bien-ngang.png,,
+Mầm non tư thục,Nhà Kẹo Bông,nha-keo-bong,Dự trữ,du-tru/mam-non/nha-keo-bong/bien-ngang.png,,
+Mầm non tư thục,Bé Sóc Nâu,be-soc-nau,Dự trữ,du-tru/mam-non/be-soc-nau/bien-ngang.png,,
+Mầm non tư thục,Dép Xinh,dep-xinh,Dự trữ,du-tru/mam-non/dep-xinh/bien-ngang.png,,
+Mầm non tư thục,Cánh Diều Bé,canh-dieu-be,Dự trữ,du-tru/mam-non/canh-dieu-be/bien-ngang.png,,
+Phòng khám tư,Nhịp Vườn,nhip-vuon,Bổ sung 01,bo-sung-01/nhip-vuon/bien-ngang.png,,"Quầy tiếp đón, thẻ, đồng phục"
+Phòng khám tư,Mạch Dịu,mach-diu,Dự trữ,du-tru/phong-kham/mach-diu/bien-ngang.png,,
+Phòng khám tư,An Dưỡng Viên,an-duong-vien,Dự trữ,du-tru/phong-kham/an-duong-vien/bien-ngang.png,,
+Phòng khám tư,Nhịp Bình An,nhip-binh-an,Dự trữ,du-tru/phong-kham/nhip-binh-an/bien-ngang.png,,
+Phòng khám tư,Thềm An Lành,them-an-lanh,Dự trữ,du-tru/phong-kham/them-an-lanh/bien-ngang.png,,
+Phòng khám tư,Mộc Tâm Y,moc-tam-y,Dự trữ,du-tru/phong-kham/moc-tam-y/bien-ngang.png,,
+Phòng khám tư,Y Quán Sớm,y-quan-som,Dự trữ,du-tru/phong-kham/y-quan-som/bien-ngang.png,,
+Phòng khám tư,Bình Yên Mới,binh-yen-moi,Dự trữ,du-tru/phong-kham/binh-yen-moi/bien-ngang.png,,
+Phòng khám tư,Bên Hiên Xanh,ben-hien-xanh,Dự trữ,du-tru/phong-kham/ben-hien-xanh/bien-ngang.png,,
+Phòng khám tư,Đồi An Tĩnh,doi-an-tinh,Dự trữ,du-tru/phong-kham/doi-an-tinh/bien-ngang.png,,
+Phòng khám tư,Thanh Mạch,thanh-mach,Dự trữ,du-tru/phong-kham/thanh-mach/bien-ngang.png,,
+Phòng khám tư,Vườn Sức Khỏe,vuon-suc-khoe,Dự trữ,du-tru/phong-kham/vuon-suc-khoe/bien-ngang.png,,
+Phòng khám tư,An Hòa Viên,an-hoa-vien,Dự trữ,du-tru/phong-kham/an-hoa-vien/bien-ngang.png,,
+Phòng khám tư,Nhịp Sống Êm,nhip-song-em,Dự trữ,du-tru/phong-kham/nhip-song-em/bien-ngang.png,,
+Phòng khám tư,Thân Tâm Việt,than-tam-viet,Dự trữ,du-tru/phong-kham/than-tam-viet/bien-ngang.png,,
+Phòng khám tư,Minh Y Đường,minh-y-duong,Dự trữ,du-tru/phong-kham/minh-y-duong/bien-ngang.png,,
+Phòng khám tư,Mạch Ban Mai,mach-ban-mai,Dự trữ,du-tru/phong-kham/mach-ban-mai/bien-ngang.png,,
+Phòng khám tư,Khu Vườn Lành,khu-vuon-lanh,Dự trữ,du-tru/phong-kham/khu-vuon-lanh/bien-ngang.png,,
+Phòng khám tư,Tâm An Viện,tam-an-vien,Dự trữ,du-tru/phong-kham/tam-an-vien/bien-ngang.png,,
+Phòng khám tư,Y Gia Nhỏ,y-gia-nho,Dự trữ,du-tru/phong-kham/y-gia-nho/bien-ngang.png,,
+Xưởng tàu,Neo Cát,neo-cat,Bổ sung 01,bo-sung-01/neo-cat/bien-ngang.png,,"Mạn tàu, bảng xưởng, áo thợ"
+Xưởng tàu,Mũi Ván,mui-van,Dự trữ,du-tru/xuong-tau/mui-van/bien-ngang.png,,
+Xưởng tàu,Lườn Gỗ,luon-go,Dự trữ,du-tru/xuong-tau/luon-go/bien-ngang.png,,
+Xưởng tàu,Ụ Xanh,u-xanh,Dự trữ,du-tru/xuong-tau/u-xanh/bien-ngang.png,,
+Xưởng tàu,Neo Đồng,neo-dong,Dự trữ,du-tru/xuong-tau/neo-dong/bien-ngang.png,,
+Xưởng tàu,Sườn Sóng,suon-song,Dự trữ,du-tru/xuong-tau/suon-song/bien-ngang.png,,
+Xưởng tàu,Bánh Lái Đỏ,banh-lai-do,Dự trữ,du-tru/xuong-tau/banh-lai-do/bien-ngang.png,,
+Xưởng tàu,Ván Mạn,van-man,Dự trữ,du-tru/xuong-tau/van-man/bien-ngang.png,,
+Xưởng tàu,Cọc Bến,coc-ben,Dự trữ,du-tru/xuong-tau/coc-ben/bien-ngang.png,,
+Xưởng tàu,Bến Sơn Tàu,ben-son-tau,Dự trữ,du-tru/xuong-tau/ben-son-tau/bien-ngang.png,,
+Xưởng tàu,Ke Gỗ,ke-go,Dự trữ,du-tru/xuong-tau/ke-go/bien-ngang.png,,
+Xưởng tàu,Đà Trượt,da-truot,Dự trữ,du-tru/xuong-tau/da-truot/bien-ngang.png,,
+Xưởng tàu,Đinh Tán,dinh-tan,Dự trữ,du-tru/xuong-tau/dinh-tan/bien-ngang.png,,
+Xưởng tàu,Hải Đà,hai-da,Dự trữ,du-tru/xuong-tau/hai-da/bien-ngang.png,,
+Xưởng tàu,Cánh Buồm Thép,canh-buom-thep,Dự trữ,du-tru/xuong-tau/canh-buom-thep/bien-ngang.png,,
+Xưởng tàu,Sóng Đầu Mũi,song-dau-mui,Dự trữ,du-tru/xuong-tau/song-dau-mui/bien-ngang.png,,
+Xưởng tàu,Sườn Lim,suon-lim,Dự trữ,du-tru/xuong-tau/suon-lim/bien-ngang.png,,
+Xưởng tàu,Neo Mỏ Vịt,neo-mo-vit,Dự trữ,du-tru/xuong-tau/neo-mo-vit/bien-ngang.png,,
+Xưởng tàu,Mạn Xanh,man-xanh,Dự trữ,du-tru/xuong-tau/man-xanh/bien-ngang.png,,
+Xưởng tàu,Chân Vịt Vàng,chan-vit-vang,Dự trữ,du-tru/xuong-tau/chan-vit-vang/bien-ngang.png,,
+Gara và phụ tùng,Vân Lốp,van-lop,Bổ sung 01,bo-sung-01/van-lop/bien-ngang.png,,"Cửa cuốn, tem linh kiện, áo thợ"
+Gara và phụ tùng,Cờ Lê Nâu,co-le-nau,Dự trữ,du-tru/gara/co-le-nau/bien-ngang.png,,
+Gara và phụ tùng,Nâng Gầm,nang-gam,Dự trữ,du-tru/gara/nang-gam/bien-ngang.png,,
+Gara và phụ tùng,Bánh Răng Đỏ,banh-rang-do,Dự trữ,du-tru/gara/banh-rang-do/bien-ngang.png,,
+Gara và phụ tùng,Đầu Tuýp,dau-tuyp,Dự trữ,du-tru/gara/dau-tuyp/bien-ngang.png,,
+Gara và phụ tùng,Hộp Số Xanh,hop-so-xanh,Dự trữ,du-tru/gara/hop-so-xanh/bien-ngang.png,,
+Gara và phụ tùng,Trục Bền,truc-ben,Dự trữ,du-tru/gara/truc-ben/bien-ngang.png,,
+Gara và phụ tùng,Ốc Lục Giác,oc-luc-giac,Dự trữ,du-tru/gara/oc-luc-giac/bien-ngang.png,,
+Gara và phụ tùng,Đường Pít Tông,duong-pit-tong,Dự trữ,du-tru/gara/duong-pit-tong/bien-ngang.png,,
+Gara và phụ tùng,Vành Bạc,vanh-bac,Dự trữ,du-tru/gara/vanh-bac/bien-ngang.png,,
+Gara và phụ tùng,Bơm Hơi Nhanh,bom-hoi-nhanh,Dự trữ,du-tru/gara/bom-hoi-nhanh/bien-ngang.png,,
+Gara và phụ tùng,Cầu Nâng Số Ba,cau-nang-so-ba,Dự trữ,du-tru/gara/cau-nang-so-ba/bien-ngang.png,,
+Gara và phụ tùng,Bugi Sáng,bugi-sang,Dự trữ,du-tru/gara/bugi-sang/bien-ngang.png,,
+Gara và phụ tùng,Lốp Đồi,lop-doi,Dự trữ,du-tru/gara/lop-doi/bien-ngang.png,,
+Gara và phụ tùng,Dầu Máy Mượt,dau-may-muot,Dự trữ,du-tru/gara/dau-may-muot/bien-ngang.png,,
+Gara và phụ tùng,Thợ Bánh Xe,tho-banh-xe,Dự trữ,du-tru/gara/tho-banh-xe/bien-ngang.png,,
+Gara và phụ tùng,Chỉnh Lái,chinh-lai,Dự trữ,du-tru/gara/chinh-lai/bien-ngang.png,,
+Gara và phụ tùng,Moay Ơ,moay-o,Dự trữ,du-tru/gara/moay-o/bien-ngang.png,,
+Gara và phụ tùng,Nhông Xích,nhong-xich,Dự trữ,du-tru/gara/nhong-xich/bien-ngang.png,,
+Gara và phụ tùng,Chốt Thép,chot-thep,Dự trữ,du-tru/gara/chot-thep/bien-ngang.png,,
+Nước uống,Giọt Đèo,giot-deo,Bổ sung 01,bo-sung-01/giot-deo/bien-ngang.png,,"Nhãn chai, lốc nước, tủ lạnh"
+Nước uống,Mạch Sỏi,mach-soi,Dự trữ,du-tru/nuoc-uong/mach-soi/bien-ngang.png,,
+Nước uống,Suối Lưng Đồi,suoi-lung-doi,Dự trữ,du-tru/nuoc-uong/suoi-lung-doi/bien-ngang.png,,
+Nước uống,Bọt Biển Nhỏ,bot-bien-nho,Dự trữ,du-tru/nuoc-uong/bot-bien-nho/bien-ngang.png,,
+Nước uống,Đá Tan,da-tan,Dự trữ,du-tru/nuoc-uong/da-tan/bien-ngang.png,,
+Nước uống,Chanh Rừng,chanh-rung,Dự trữ,du-tru/nuoc-uong/chanh-rung/bien-ngang.png,,
+Nước uống,Hạt Mưa Mát,hat-mua-mat,Dự trữ,du-tru/nuoc-uong/hat-mua-mat/bien-ngang.png,,
+Nước uống,Dừa Bên Sông,dua-ben-song,Dự trữ,du-tru/nuoc-uong/dua-ben-song/bien-ngang.png,,
+Nước uống,Tắc Mật,tac-mat,Dự trữ,du-tru/nuoc-uong/tac-mat/bien-ngang.png,,
+Nước uống,Quýt Gió,quyt-gio,Dự trữ,du-tru/nuoc-uong/quyt-gio/bien-ngang.png,,
+Nước uống,Hương Sả,huong-sa,Dự trữ,du-tru/nuoc-uong/huong-sa/bien-ngang.png,,
+Nước uống,Giếng Trăng,gieng-trang,Dự trữ,du-tru/nuoc-uong/gieng-trang/bien-ngang.png,,
+Nước uống,Giọt Nguồn,giot-nguon,Dự trữ,du-tru/nuoc-uong/giot-nguon/bien-ngang.png,,
+Nước uống,Trà Đồi Xa,tra-doi-xa,Dự trữ,du-tru/nuoc-uong/tra-doi-xa/bien-ngang.png,,
+Nước uống,Mía Xanh Rì,mia-xanh-ri,Dự trữ,du-tru/nuoc-uong/mia-xanh-ri/bien-ngang.png,,
+Nước uống,Nước Mây,nuoc-may,Dự trữ,du-tru/nuoc-uong/nuoc-may/bien-ngang.png,,
+Nước uống,Sen Lạnh,sen-lanh,Dự trữ,du-tru/nuoc-uong/sen-lanh/bien-ngang.png,,
+Nước uống,Vườn Cam Mọng,vuon-cam-mong,Dự trữ,du-tru/nuoc-uong/vuon-cam-mong/bien-ngang.png,,
+Nước uống,Mơ Ngâm Nắng,mo-ngam-nang,Dự trữ,du-tru/nuoc-uong/mo-ngam-nang/bien-ngang.png,,
+Nước uống,Sương Khe,suong-khe,Dự trữ,du-tru/nuoc-uong/suong-khe/bien-ngang.png,,
+Tiệm bánh,Lò Nắng,lo-nang,Bổ sung 01,bo-sung-01/lo-nang/bien-ngang.png,,"Tủ kính, hộp bánh, xe đẩy"
+Tiệm bánh,Bột Nở,bot-no,Dự trữ,du-tru/tiem-banh/bot-no/bien-ngang.png,,
+Tiệm bánh,Mẻ Sáng,me-sang,Dự trữ,du-tru/tiem-banh/me-sang/bien-ngang.png,,
+Tiệm bánh,Vỏ Giòn,vo-gion,Dự trữ,du-tru/tiem-banh/vo-gion/bien-ngang.png,,
+Tiệm bánh,Lúa Bơ,lua-bo,Dự trữ,du-tru/tiem-banh/lua-bo/bien-ngang.png,,
+Tiệm bánh,Bánh Mật Ong,banh-mat-ong,Dự trữ,du-tru/tiem-banh/banh-mat-ong/bien-ngang.png,,
+Tiệm bánh,Mẩu Bánh Nhỏ,mau-banh-nho,Dự trữ,du-tru/tiem-banh/mau-banh-nho/bien-ngang.png,,
+Tiệm bánh,Que Quế,que-que,Dự trữ,du-tru/tiem-banh/que-que/bien-ngang.png,,
+Tiệm bánh,Lò Hẻm,lo-hem,Dự trữ,du-tru/tiem-banh/lo-hem/bien-ngang.png,,
+Tiệm bánh,Bơ Mềm,bo-mem,Dự trữ,du-tru/tiem-banh/bo-mem/bien-ngang.png,,
+Tiệm bánh,Ruột Bông,ruot-bong,Dự trữ,du-tru/tiem-banh/ruot-bong/bien-ngang.png,,
+Tiệm bánh,Mứt Vỏ Cam,mut-vo-cam,Dự trữ,du-tru/tiem-banh/mut-vo-cam/bien-ngang.png,,
+Tiệm bánh,Men Sớm,men-som,Dự trữ,du-tru/tiem-banh/men-som/bien-ngang.png,,
+Tiệm bánh,Bánh Sừng Mây,banh-sung-may,Dự trữ,du-tru/tiem-banh/banh-sung-may/bien-ngang.png,,
+Tiệm bánh,Khay Nóng,khay-nong,Dự trữ,du-tru/tiem-banh/khay-nong/bien-ngang.png,,
+Tiệm bánh,Hạnh Nhân Nâu,hanh-nhan-nau,Dự trữ,du-tru/tiem-banh/hanh-nhan-nau/bien-ngang.png,,
+Tiệm bánh,Kem Trứng,kem-trung,Dự trữ,du-tru/tiem-banh/kem-trung/bien-ngang.png,,
+Tiệm bánh,Lát Bơ Vàng,lat-bo-vang,Dự trữ,du-tru/tiem-banh/lat-bo-vang/bien-ngang.png,,
+Tiệm bánh,Tầng Bột,tang-bot,Dự trữ,du-tru/tiem-banh/tang-bot/bien-ngang.png,,
+Tiệm bánh,Bánh Trên Kệ,banh-tren-ke,Dự trữ,du-tru/tiem-banh/banh-tren-ke/bien-ngang.png,,
+Hải sản,Vị Bãi,vi-bai,Bổ sung 01,bo-sung-01/vi-bai/bien-ngang.png,,"Bể cá, thùng xốp, túi đông lạnh"
+Hải sản,Mẻ Lưới,me-luoi,Dự trữ,du-tru/hai-san/me-luoi/bien-ngang.png,,
+Hải sản,Đầm Ngao,dam-ngao,Dự trữ,du-tru/hai-san/dam-ngao/bien-ngang.png,,
+Hải sản,Sóng Bạc Đầu,song-bac-dau,Dự trữ,du-tru/hai-san/song-bac-dau/bien-ngang.png,,
+Hải sản,Rổ Ghẹ,ro-ghe,Dự trữ,du-tru/hai-san/ro-ghe/bien-ngang.png,,
+Hải sản,Mực Một Nắng,muc-mot-nang,Dự trữ,du-tru/hai-san/muc-mot-nang/bien-ngang.png,,
+Hải sản,Chài Sớm,chai-som,Dự trữ,du-tru/hai-san/chai-som/bien-ngang.png,,
+Hải sản,Chợ Cá Nhỏ,cho-ca-nho,Dự trữ,du-tru/hai-san/cho-ca-nho/bien-ngang.png,,
+Hải sản,Vịnh Tôm,vinh-tom,Dự trữ,du-tru/hai-san/vinh-tom/bien-ngang.png,,
+Hải sản,Hàu Bờ Đá,hau-bo-da,Dự trữ,du-tru/hai-san/hau-bo-da/bien-ngang.png,,
+Hải sản,Cua Mắt Biếc,cua-mat-biec,Dự trữ,du-tru/hai-san/cua-mat-biec/bien-ngang.png,,
+Hải sản,Thúng Hải Vị,thung-hai-vi,Dự trữ,du-tru/hai-san/thung-hai-vi/bien-ngang.png,,
+Hải sản,Ốc Xoắn,oc-xoan,Dự trữ,du-tru/hai-san/oc-xoan/bien-ngang.png,,
+Hải sản,Bè Cá Xanh,be-ca-xanh,Dự trữ,du-tru/hai-san/be-ca-xanh/bien-ngang.png,,
+Hải sản,San Hô Đỏ,san-ho-do,Dự trữ,du-tru/hai-san/san-ho-do/bien-ngang.png,,
+Hải sản,Khoang Đầy,khoang-day,Dự trữ,du-tru/hai-san/khoang-day/bien-ngang.png,,
+Hải sản,Bãi Sò,bai-so,Dự trữ,du-tru/hai-san/bai-so/bien-ngang.png,,
+Hải sản,Nước Ròng,nuoc-rong,Dự trữ,du-tru/hai-san/nuoc-rong/bien-ngang.png,,
+Hải sản,Lưới Đêm,luoi-dem,Dự trữ,du-tru/hai-san/luoi-dem/bien-ngang.png,,
+Hải sản,Cá Về Bến,ca-ve-ben,Dự trữ,du-tru/hai-san/ca-ve-ben/bien-ngang.png,,
+Nội thất,Nếp Gỗ,nep-go,Bổ sung 01,bo-sung-01/nep-go/bien-ngang.png,,"Showroom, nhãn ghế, thùng carton"
+Nội thất,Ghế Mây Đan,ghe-may-dan,Dự trữ,du-tru/noi-that/ghe-may-dan/bien-ngang.png,,
+Nội thất,Thớ Lim,tho-lim,Dự trữ,du-tru/noi-that/tho-lim/bien-ngang.png,,
+Nội thất,Mộng Gỗ,mong-go,Dự trữ,du-tru/noi-that/mong-go/bien-ngang.png,,
+Nội thất,Chân Bàn,chan-ban,Dự trữ,du-tru/noi-that/chan-ban/bien-ngang.png,,
+Nội thất,Bếp Gọn,bep-gon,Dự trữ,du-tru/noi-that/bep-gon/bien-ngang.png,,
+Nội thất,Góc Tựa,goc-tua,Dự trữ,du-tru/noi-that/goc-tua/bien-ngang.png,,
+Nội thất,Kệ Dài,ke-dai,Dự trữ,du-tru/noi-that/ke-dai/bien-ngang.png,,
+Nội thất,Đệm Êm Nhà,dem-em-nha,Dự trữ,du-tru/noi-that/dem-em-nha/bien-ngang.png,,
+Nội thất,Vân Sồi,van-soi,Dự trữ,du-tru/noi-that/van-soi/bien-ngang.png,,
+Nội thất,Phòng Nhỏ,phong-nho,Dự trữ,du-tru/noi-that/phong-nho/bien-ngang.png,,
+Nội thất,Tủ Mây,tu-may,Dự trữ,du-tru/noi-that/tu-may/bien-ngang.png,,
+Nội thất,Đèn Góc Nhà,den-goc-nha,Dự trữ,du-tru/noi-that/den-goc-nha/bien-ngang.png,,
+Nội thất,Nhà Có Nắng,nha-co-nang,Dự trữ,du-tru/noi-that/nha-co-nang/bien-ngang.png,,
+Nội thất,Chạm Tre,cham-tre,Dự trữ,du-tru/noi-that/cham-tre/bien-ngang.png,,
+Nội thất,Ván Nâu,van-nau,Dự trữ,du-tru/noi-that/van-nau/bien-ngang.png,,
+Nội thất,Bàn Trà Thấp,ban-tra-thap,Dự trữ,du-tru/noi-that/ban-tra-thap/bien-ngang.png,,
+Nội thất,Khung Mộc,khung-moc,Dự trữ,du-tru/noi-that/khung-moc/bien-ngang.png,,
+Nội thất,Chỗ Ngồi Êm,cho-ngoi-em,Dự trữ,du-tru/noi-that/cho-ngoi-em/bien-ngang.png,,
+Nội thất,Hiên Sồi,hien-soi,Dự trữ,du-tru/noi-that/hien-soi/bien-ngang.png,,
+Giao hàng,Cánh Kiện,canh-kien,Bổ sung 01,bo-sung-01/canh-kien/bien-ngang.png,,"Thùng xe, kiện hàng, áo khoác"
+Giao hàng,Kiện Bay,kien-bay,Dự trữ,du-tru/giao-hang/kien-bay/bien-ngang.png,,
+Giao hàng,Thùng Nhanh,thung-nhanh,Dự trữ,du-tru/giao-hang/thung-nhanh/bien-ngang.png,,
+Giao hàng,Đến Tận Ngõ,den-tan-ngo,Dự trữ,du-tru/giao-hang/den-tan-ngo/bien-ngang.png,,
+Giao hàng,Bưu Én,buu-en,Dự trữ,du-tru/giao-hang/buu-en/bien-ngang.png,,
+Giao hàng,Túi Gió,tui-gio,Dự trữ,du-tru/giao-hang/tui-gio/bien-ngang.png,,
+Giao hàng,Chuyền Tay,chuyen-tay,Dự trữ,du-tru/giao-hang/chuyen-tay/bien-ngang.png,,
+Giao hàng,Chạm Cửa,cham-cua,Dự trữ,du-tru/giao-hang/cham-cua/bien-ngang.png,,
+Giao hàng,Gói Thần Tốc,goi-than-toc,Dự trữ,du-tru/giao-hang/goi-than-toc/bien-ngang.png,,
+Giao hàng,Nối Hai Nhà,noi-hai-nha,Dự trữ,du-tru/giao-hang/noi-hai-nha/bien-ngang.png,,
+Giao hàng,Chuyến Cuối Phố,chuyen-cuoi-pho,Dự trữ,du-tru/giao-hang/chuyen-cuoi-pho/bien-ngang.png,,
+Giao hàng,Hộp Có Cánh,hop-co-canh,Dự trữ,du-tru/giao-hang/hop-co-canh/bien-ngang.png,,
+Giao hàng,Đúng Hẹn Nhé,dung-hen-nhe,Dự trữ,du-tru/giao-hang/dung-hen-nhe/bien-ngang.png,,
+Giao hàng,Dây Buộc,day-buoc,Dự trữ,du-tru/giao-hang/day-buoc/bien-ngang.png,,
+Giao hàng,Nhanh Chân,nhanh-chan,Dự trữ,du-tru/giao-hang/nhanh-chan/bien-ngang.png,,
+Giao hàng,Nửa Vòng Phố,nua-vong-pho,Dự trữ,du-tru/giao-hang/nua-vong-pho/bien-ngang.png,,
+Giao hàng,Bưu Xe Nhỏ,buu-xe-nho,Dự trữ,du-tru/giao-hang/buu-xe-nho/bien-ngang.png,,
+Giao hàng,Trạm Gửi,tram-gui,Dự trữ,du-tru/giao-hang/tram-gui/bien-ngang.png,,
+Giao hàng,Gói Sang Sông,goi-sang-song,Dự trữ,du-tru/giao-hang/goi-sang-song/bien-ngang.png,,
+Giao hàng,Sáng Gửi Chiều Nhận,sang-gui-chieu-nhan,Dự trữ,du-tru/giao-hang/sang-gui-chieu-nhan/bien-ngang.png,,
+Rạp phim,Đèn Bắp,den-bap,Bổ sung 01,bo-sung-01/den-bap/bien-ngang.png,,"Sảnh rạp, vé, hộp bắp"
+Rạp phim,Màn Nhung,man-nhung,Dự trữ,du-tru/rap-phim/man-nhung/bien-ngang.png,,
+Rạp phim,Thước Phim,thuoc-phim,Dự trữ,du-tru/rap-phim/thuoc-phim/bien-ngang.png,,
+Rạp phim,Hàng Ghế Đỏ,hang-ghe-do,Dự trữ,du-tru/rap-phim/hang-ghe-do/bien-ngang.png,,
+Rạp phim,Khung Hình Bạc,khung-hinh-bac,Dự trữ,du-tru/rap-phim/khung-hinh-bac/bien-ngang.png,,
+Rạp phim,Suất Khuya,suat-khuya,Dự trữ,du-tru/rap-phim/suat-khuya/bien-ngang.png,,
+Rạp phim,Đèn Chiếu,den-chieu,Dự trữ,du-tru/rap-phim/den-chieu/bien-ngang.png,,
+Rạp phim,Phòng Tối Nhỏ,phong-toi-nho,Dự trữ,du-tru/rap-phim/phong-toi-nho/bien-ngang.png,,
+Rạp phim,Vé Đôi,ve-doi,Dự trữ,du-tru/rap-phim/ve-doi/bien-ngang.png,,
+Rạp phim,Góc Điện Ảnh,goc-dien-anh,Dự trữ,du-tru/rap-phim/goc-dien-anh/bien-ngang.png,,
+Rạp phim,Cuộn Sáng,cuon-sang,Dự trữ,du-tru/rap-phim/cuon-sang/bien-ngang.png,,
+Rạp phim,Sảnh Sao,sanh-sao,Dự trữ,du-tru/rap-phim/sanh-sao/bien-ngang.png,,
+Rạp phim,Phim Trên Mây,phim-tren-may,Dự trữ,du-tru/rap-phim/phim-tren-may/bien-ngang.png,,
+Rạp phim,Màn Bạc Xanh,man-bac-xanh,Dự trữ,du-tru/rap-phim/man-bac-xanh/bien-ngang.png,,
+Rạp phim,Ống Kính Mơ,ong-kinh-mo,Dự trữ,du-tru/rap-phim/ong-kinh-mo/bien-ngang.png,,
+Rạp phim,Cảnh Tiếp Theo,canh-tiep-theo,Dự trữ,du-tru/rap-phim/canh-tiep-theo/bien-ngang.png,,
+Rạp phim,Khán Đài Trăng,khan-dai-trang,Dự trữ,du-tru/rap-phim/khan-dai-trang/bien-ngang.png,,
+Rạp phim,Giờ Lên Phim,gio-len-phim,Dự trữ,du-tru/rap-phim/gio-len-phim/bien-ngang.png,,
+Rạp phim,Rạp Dưới Sao,rap-duoi-sao,Dự trữ,du-tru/rap-phim/rap-duoi-sao/bien-ngang.png,,
+Rạp phim,Vệt Máy Chiếu,vet-may-chieu,Dự trữ,du-tru/rap-phim/vet-may-chieu/bien-ngang.png,,
+Cửa hàng tổng hợp,Gió Lộng,gio-long,Cù Lao,cu-lao/gio-long/gio-long.png,mo-hinh/cu-lao/cua-hang/gio-long.glb,Biển tiệm
+Cửa hàng tổng hợp,Góc Gió,goc-gio,Dự trữ,du-tru/tiem/goc-gio/bien-ngang.png,,
+Cửa hàng tổng hợp,Ngăn Kéo,ngan-keo,Dự trữ,du-tru/tiem/ngan-keo/bien-ngang.png,,
+Cửa hàng tổng hợp,Ô Cửa Nâu,o-cua-nau,Dự trữ,du-tru/tiem/o-cua-nau/bien-ngang.png,,
+Cửa hàng tổng hợp,Kệ Đầu Hè,ke-dau-he,Dự trữ,du-tru/tiem/ke-dau-he/bien-ngang.png,,
+Cửa hàng tổng hợp,Gánh Lẻ,ganh-le,Dự trữ,du-tru/tiem/ganh-le/bien-ngang.png,,
+Cửa hàng tổng hợp,Tiệm Đầu Xóm,tiem-dau-xom,Dự trữ,du-tru/tiem/tiem-dau-xom/bien-ngang.png,,
+Cửa hàng tổng hợp,Hộp Sắc Màu,hop-sac-mau,Dự trữ,du-tru/tiem/hop-sac-mau/bien-ngang.png,,
+Cửa hàng tổng hợp,Nhà Đủ Món,nha-du-mon,Dự trữ,du-tru/tiem/nha-du-mon/bien-ngang.png,,
+Cửa hàng tổng hợp,Chìa Đồng,chia-dong,Dự trữ,du-tru/tiem/chia-dong/bien-ngang.png,,
+Cửa hàng tổng hợp,Góc Xinh Xắn,goc-xinh-xan,Dự trữ,du-tru/tiem/goc-xinh-xan/bien-ngang.png,,
+Cửa hàng tổng hợp,Hộp Diêm Nhỏ,hop-diem-nho,Dự trữ,du-tru/tiem/hop-diem-nho/bien-ngang.png,,
+Cửa hàng tổng hợp,Khay Mây,khay-may,Dự trữ,du-tru/tiem/khay-may/bien-ngang.png,,
+Cửa hàng tổng hợp,Quầy Nho Nhỏ,quay-nho-nho,Dự trữ,du-tru/tiem/quay-nho-nho/bien-ngang.png,,
+Cửa hàng tổng hợp,Tủ Đầu Ngõ,tu-dau-ngo,Dự trữ,du-tru/tiem/tu-dau-ngo/bien-ngang.png,,
+Cửa hàng tổng hợp,Vật Dụng Quanh Nhà,vat-dung-quanh-nha,Dự trữ,du-tru/tiem/vat-dung-quanh-nha/bien-ngang.png,,
+Cửa hàng tổng hợp,Tiệm Cuối Đường,tiem-cuoi-duong,Dự trữ,du-tru/tiem/tiem-cuoi-duong/bien-ngang.png,,
+Cửa hàng tổng hợp,Hộc Bàn,hoc-ban,Dự trữ,du-tru/tiem/hoc-ban/bien-ngang.png,,
+Cửa hàng tổng hợp,Giỏ Vặt,gio-vat,Dự trữ,du-tru/tiem/gio-vat/bien-ngang.png,,
+Cửa hàng tổng hợp,Món Nhỏ Mỗi Ngày,mon-nho-moi-ngay,Dự trữ,du-tru/tiem/mon-nho-moi-ngay/bien-ngang.png,,
+Tiệm tóc,Mái Ngói,mai-ngoi,Cù Lao,cu-lao/mai-ngoi/mai-ngoi.png,mo-hinh/cu-lao/cua-hang/mai-ngoi.glb,Biển tiệm
+Tiệm tóc,Kéo Bạc,keo-bac,Dự trữ,du-tru/toc/keo-bac/bien-ngang.png,,
+Tiệm tóc,Lọn Mây,lon-may,Dự trữ,du-tru/toc/lon-may/bien-ngang.png,,
+Tiệm tóc,Tóc Hạt Dẻ,toc-hat-de,Dự trữ,du-tru/toc/toc-hat-de/bien-ngang.png,,
+Tiệm tóc,Ngôi Giữa,ngoi-giua,Dự trữ,du-tru/toc/ngoi-giua/bien-ngang.png,,
+Tiệm tóc,Sóng Tóc,song-toc,Dự trữ,du-tru/toc/song-toc/bien-ngang.png,,
+Tiệm tóc,Lược Gỗ,luoc-go,Dự trữ,du-tru/toc/luoc-go/bien-ngang.png,,
+Tiệm tóc,Tiệm Uốn Nhỏ,tiem-uon-nho,Dự trữ,du-tru/toc/tiem-uon-nho/bien-ngang.png,,
+Tiệm tóc,Mái Thưa,mai-thua,Dự trữ,du-tru/toc/mai-thua/bien-ngang.png,,
+Tiệm tóc,Đường Kéo,duong-keo,Dự trữ,du-tru/toc/duong-keo/bien-ngang.png,,
+Tiệm tóc,Tiệm Tóc Ngõ,tiem-toc-ngo,Dự trữ,du-tru/toc/tiem-toc-ngo/bien-ngang.png,,
+Tiệm tóc,Tóc Màu Nắng,toc-mau-nang,Dự trữ,du-tru/toc/toc-mau-nang/bien-ngang.png,,
+Tiệm tóc,Gương Tròn,guong-tron,Dự trữ,du-tru/toc/guong-tron/bien-ngang.png,,
+Tiệm tóc,Kéo Lướt,keo-luot,Dự trữ,du-tru/toc/keo-luot/bien-ngang.png,,
+Tiệm tóc,Lọn Xoăn,lon-xoan,Dự trữ,du-tru/toc/lon-xoan/bien-ngang.png,,
+Tiệm tóc,Bím Nhỏ,bim-nho,Dự trữ,du-tru/toc/bim-nho/bien-ngang.png,,
+Tiệm tóc,Nếp Suôn,nep-suon,Dự trữ,du-tru/toc/nep-suon/bien-ngang.png,,
+Tiệm tóc,Góc Cắt Tỉa,goc-cat-tia,Dự trữ,du-tru/toc/goc-cat-tia/bien-ngang.png,,
+Tiệm tóc,Chiếc Lược Xinh,chiec-luoc-xinh,Dự trữ,du-tru/toc/chiec-luoc-xinh/bien-ngang.png,,
+Tiệm tóc,Tóc Phố Chiều,toc-pho-chieu,Dự trữ,du-tru/toc/toc-pho-chieu/bien-ngang.png,,
+Sách và thư viện,Bến Chữ,ben-chu,Cù Lao,cu-lao/ben-chu/ben-chu.png,mo-hinh/cu-lao/cua-hang/ben-chu.glb,Biển tiệm
+Sách và thư viện,Trang Gấp,trang-gap,Dự trữ,du-tru/sach/trang-gap/bien-ngang.png,,
+Sách và thư viện,Dấu Kẹp,dau-kep,Dự trữ,du-tru/sach/dau-kep/bien-ngang.png,,
+Sách và thư viện,Giấy Ngà,giay-nga,Dự trữ,du-tru/sach/giay-nga/bien-ngang.png,,
+Sách và thư viện,Nét Mực,net-muc,Dự trữ,du-tru/sach/net-muc/bien-ngang.png,,
+Sách và thư viện,Gác Sách,gac-sach,Dự trữ,du-tru/sach/gac-sach/bien-ngang.png,,
+Sách và thư viện,Góc Đọc Thầm,goc-doc-tham,Dự trữ,du-tru/sach/goc-doc-tham/bien-ngang.png,,
+Sách và thư viện,Kệ Chữ,ke-chu,Dự trữ,du-tru/sach/ke-chu/bien-ngang.png,,
+Sách và thư viện,Trang Đầu,trang-dau,Dự trữ,du-tru/sach/trang-dau/bien-ngang.png,,
+Sách và thư viện,Cuốn Sách Xanh,cuon-sach-xanh,Dự trữ,du-tru/sach/cuon-sach-xanh/bien-ngang.png,,
+Sách và thư viện,Chữ Bên Thềm,chu-ben-them,Dự trữ,du-tru/sach/chu-ben-them/bien-ngang.png,,
+Sách và thư viện,Vườn Trang Giấy,vuon-trang-giay,Dự trữ,du-tru/sach/vuon-trang-giay/bien-ngang.png,,
+Sách và thư viện,Đèn Đọc,den-doc,Dự trữ,du-tru/sach/den-doc/bien-ngang.png,,
+Sách và thư viện,Mực Tím Nhạt,muc-tim-nhat,Dự trữ,du-tru/sach/muc-tim-nhat/bien-ngang.png,,
+Sách và thư viện,Dấu Chấm Nhỏ,dau-cham-nho,Dự trữ,du-tru/sach/dau-cham-nho/bien-ngang.png,,
+Sách và thư viện,Bìa Vải,bia-vai,Dự trữ,du-tru/sach/bia-vai/bien-ngang.png,,
+Sách và thư viện,Chương Mới,chuong-moi,Dự trữ,du-tru/sach/chuong-moi/bien-ngang.png,,
+Sách và thư viện,Sách Cạnh Cửa,sach-canh-cua,Dự trữ,du-tru/sach/sach-canh-cua/bien-ngang.png,,
+Sách và thư viện,Chồng Sách Nhỏ,chong-sach-nho,Dự trữ,du-tru/sach/chong-sach-nho/bien-ngang.png,,
+Sách và thư viện,Thềm Tri Thức,them-tri-thuc,Dự trữ,du-tru/sach/them-tri-thuc/bien-ngang.png,,
+Điện máy,Dòng Sáng,dong-sang,Dự trữ,du-tru/dien-may/dong-sang/bien-ngang.png,,
+Điện máy,Ổ Cắm Vui,o-cam-vui,Dự trữ,du-tru/dien-may/o-cam-vui/bien-ngang.png,,
+Điện máy,Mạch Đồng,mach-dong,Dự trữ,du-tru/dien-may/mach-dong/bien-ngang.png,,
+Điện máy,Đèn Xanh Nhà,den-xanh-nha,Dự trữ,du-tru/dien-may/den-xanh-nha/bien-ngang.png,,
+Điện máy,Điện Sóng,dien-song,Dự trữ,du-tru/dien-may/dien-song/bien-ngang.png,,
+Điện máy,Quạt Gió Mát,quat-gio-mat,Dự trữ,du-tru/dien-may/quat-gio-mat/bien-ngang.png,,
+Điện máy,Nhà Bật Sáng,nha-bat-sang,Dự trữ,du-tru/dien-may/nha-bat-sang/bien-ngang.png,,
+Điện máy,Phích Cắm,phich-cam,Dự trữ,du-tru/dien-may/phich-cam/bien-ngang.png,,
+Điện máy,Điểm Điện,diem-dien,Dự trữ,du-tru/dien-may/diem-dien/bien-ngang.png,,
+Điện máy,Loa Tròn,loa-tron,Dự trữ,du-tru/dien-may/loa-tron/bien-ngang.png,,
+Điện máy,Tia Đồng,tia-dong,Dự trữ,du-tru/dien-may/tia-dong/bien-ngang.png,,
+Điện máy,Công Tắc Xanh,cong-tac-xanh,Dự trữ,du-tru/dien-may/cong-tac-xanh/bien-ngang.png,,
+Điện máy,Kho Máy Mới,kho-may-moi,Dự trữ,du-tru/dien-may/kho-may-moi/bien-ngang.png,,
+Điện máy,Rơ Le Vàng,ro-le-vang,Dự trữ,du-tru/dien-may/ro-le-vang/bien-ngang.png,,
+Điện máy,Máy Nhà Mình,may-nha-minh,Dự trữ,du-tru/dien-may/may-nha-minh/bien-ngang.png,,
+Điện máy,Điện Bên Hiên,dien-ben-hien,Dự trữ,du-tru/dien-may/dien-ben-hien/bien-ngang.png,,
+Điện máy,Dây Nguồn,day-nguon,Dự trữ,du-tru/dien-may/day-nguon/bien-ngang.png,,
+Điện máy,Máy Đầu Phố,may-dau-pho,Dự trữ,du-tru/dien-may/may-dau-pho/bien-ngang.png,,
+Điện máy,Nhịp Điện,nhip-dien,Dự trữ,du-tru/dien-may/nhip-dien/bien-ngang.png,,
+Điện máy,Sáng Từng Phòng,sang-tung-phong,Dự trữ,du-tru/dien-may/sang-tung-phong/bien-ngang.png,,
+Trạm nhiên liệu,Trụ Gió,tru-gio,Dự trữ,du-tru/nhien-lieu/tru-gio/bien-ngang.png,,
+Trạm nhiên liệu,Bình Đầy,binh-day,Dự trữ,du-tru/nhien-lieu/binh-day/bien-ngang.png,,
+Trạm nhiên liệu,Dọc Quốc Lộ,doc-quoc-lo,Dự trữ,du-tru/nhien-lieu/doc-quoc-lo/bien-ngang.png,,
+Trạm nhiên liệu,Giọt Lửa,giot-lua,Dự trữ,du-tru/nhien-lieu/giot-lua/bien-ngang.png,,
+Trạm nhiên liệu,Trạm Đường Dài,tram-duong-dai,Dự trữ,du-tru/nhien-lieu/tram-duong-dai/bien-ngang.png,,
+Trạm nhiên liệu,Đèo Bình Minh,deo-binh-minh,Dự trữ,du-tru/nhien-lieu/deo-binh-minh/bien-ngang.png,,
+Trạm nhiên liệu,Tiếp Sức Xe,tiep-suc-xe,Dự trữ,du-tru/nhien-lieu/tiep-suc-xe/bien-ngang.png,,
+Trạm nhiên liệu,Trạm Bờ Tre,tram-bo-tre,Dự trữ,du-tru/nhien-lieu/tram-bo-tre/bien-ngang.png,,
+Trạm nhiên liệu,Dặm Lửa,dam-lua,Dự trữ,du-tru/nhien-lieu/dam-lua/bien-ngang.png,,
+Trạm nhiên liệu,Nạp Năng Lượng,nap-nang-luong,Dự trữ,du-tru/nhien-lieu/nap-nang-luong/bien-ngang.png,,
+Trạm nhiên liệu,Đường Ven Núi,duong-ven-nui,Dự trữ,du-tru/nhien-lieu/duong-ven-nui/bien-ngang.png,,
+Trạm nhiên liệu,Vòng Bánh Xa,vong-banh-xa,Dự trữ,du-tru/nhien-lieu/vong-banh-xa/bien-ngang.png,,
+Trạm nhiên liệu,Dầu Biển Lam,dau-bien-lam,Dự trữ,du-tru/nhien-lieu/dau-bien-lam/bien-ngang.png,,
+Trạm nhiên liệu,Cây Số Xanh,cay-so-xanh,Dự trữ,du-tru/nhien-lieu/cay-so-xanh/bien-ngang.png,,
+Trạm nhiên liệu,Trạm Cuối Dốc,tram-cuoi-doc,Dự trữ,du-tru/nhien-lieu/tram-cuoi-doc/bien-ngang.png,,
+Trạm nhiên liệu,Cung Đường Mới,cung-duong-moi,Dự trữ,du-tru/nhien-lieu/cung-duong-moi/bien-ngang.png,,
+Trạm nhiên liệu,Tia Nhiệt,tia-nhiet,Dự trữ,du-tru/nhien-lieu/tia-nhiet/bien-ngang.png,,
+Trạm nhiên liệu,Chặng Tiếp,chang-tiep,Dự trữ,du-tru/nhien-lieu/chang-tiep/bien-ngang.png,,
+Trạm nhiên liệu,Nhiên Liệu Vịnh,nhien-lieu-vinh,Dự trữ,du-tru/nhien-lieu/nhien-lieu-vinh/bien-ngang.png,,
+Trạm nhiên liệu,Bến Tiếp Dầu,ben-tiep-dau,Dự trữ,du-tru/nhien-lieu/ben-tiep-dau/bien-ngang.png,,
+Khách sạn,Phòng Hướng Biển,phong-huong-bien,Dự trữ,du-tru/khach-san/phong-huong-bien/bien-ngang.png,,
+Khách sạn,Đồi Đón Gió,doi-don-gio,Dự trữ,du-tru/khach-san/doi-don-gio/bien-ngang.png,,
+Khách sạn,Thềm Trăng,them-trang,Dự trữ,du-tru/khach-san/them-trang/bien-ngang.png,,
+Khách sạn,Rèm Lụa,rem-lua,Dự trữ,du-tru/khach-san/rem-lua/bien-ngang.png,,
+Khách sạn,Sân Trong,san-trong,Dự trữ,du-tru/khach-san/san-trong/bien-ngang.png,,
+Khách sạn,Đêm Bên Vịnh,dem-ben-vinh,Dự trữ,du-tru/khach-san/dem-ben-vinh/bien-ngang.png,,
+Khách sạn,Hiên Cát,hien-cat,Dự trữ,du-tru/khach-san/hien-cat/bien-ngang.png,,
+Khách sạn,Chăn Mây,chan-may,Dự trữ,du-tru/khach-san/chan-may/bien-ngang.png,,
+Khách sạn,Mái Vòm Trắng,mai-vom-trang,Dự trữ,du-tru/khach-san/mai-vom-trang/bien-ngang.png,,
+Khách sạn,Cửa Sổ Đồi,cua-so-doi,Dự trữ,du-tru/khach-san/cua-so-doi/bien-ngang.png,,
+Khách sạn,Bình Minh Trên Sóng,binh-minh-tren-song,Dự trữ,du-tru/khach-san/binh-minh-tren-song/bien-ngang.png,,
+Khách sạn,Phòng Gác Nhỏ,phong-gac-nho,Dự trữ,du-tru/khach-san/phong-gac-nho/bien-ngang.png,,
+Khách sạn,Nhà Bên Bãi,nha-ben-bai,Dự trữ,du-tru/khach-san/nha-ben-bai/bien-ngang.png,,
+Khách sạn,Bến Nghỉ,ben-nghi,Dự trữ,du-tru/khach-san/ben-nghi/bien-ngang.png,,
+Khách sạn,Đêm Phố Vắng,dem-pho-vang,Dự trữ,du-tru/khach-san/dem-pho-vang/bien-ngang.png,,
+Khách sạn,Đồi Đèn Vàng,doi-den-vang,Dự trữ,du-tru/khach-san/doi-den-vang/bien-ngang.png,,
+Khách sạn,Ban Công Biển,ban-cong-bien,Dự trữ,du-tru/khach-san/ban-cong-bien/bien-ngang.png,,
+Khách sạn,Chìa Khóa Ngọc,chia-khoa-ngoc,Dự trữ,du-tru/khach-san/chia-khoa-ngoc/bien-ngang.png,,
+Khách sạn,Vườn Dưới Trăng,vuon-duoi-trang,Dự trữ,du-tru/khach-san/vuon-duoi-trang/bien-ngang.png,,
+Khách sạn,Ngủ Giữa Mây,ngu-giua-may,Dự trữ,du-tru/khach-san/ngu-giua-may/bien-ngang.png,,

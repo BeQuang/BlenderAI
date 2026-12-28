@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="200" viewBox="0 0 1024 200">
+ <rect width="1024" height="200" fill="#274b79"/><rect x="7" y="7" width="1010" height="186" fill="none" stroke="#ffd98d" stroke-width="4"/>
+ <g transform="translate(25 18)" stroke="#ffe09a" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M80 128Q50 101 18 105V39q40 0 62 24 22-24 62-24v66q-32-4-62 23V63M24 127q25 0 38 10"/></g>
+ <text x="597" y="127" font-family="Arial" font-weight="bold" font-size="70" text-anchor="middle" fill="#fff8e5">THƯ VIỆN BẾN CHỮ</text></svg>

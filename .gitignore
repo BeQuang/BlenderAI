@@ -13,3 +13,23 @@ mo-hinh/nhan-vat/nguoi-that/
 file-blender/nhan-vat/nguoi-that/
 hinh-2d/
 tham-chieu/
+
+# Local tooling, test output and generated archives
+/.venv-face3d/
+/.tour-tools/node_modules/
+/.tour-tools/backup-*/
+/.tour-tools/before-*/
+/.tour-tools/*.log
+/.tour-tools/*.png
+/.tour-tools/*.zip
+/.tour-tools/floor-*.json
+/.tour-tools/pixel-log.json
+/.tour-tools/render-comparison.json
+/Tham-quan-38*.zip
+/Viet-Nam-26.zip
+/thuong-hieu/*.zip
+# Local reference renders and real-person measurement helpers
+/anh-chup/viet-nam-26/chuan/
+/anh-chup/viet-nam-26/kiem-tra.jpg
+/.tour-tools/eval.py
+/.tour-tools/height.py

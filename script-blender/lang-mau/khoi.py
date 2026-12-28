@@ -18,6 +18,7 @@ import kho  # noqa: E402
 CHAT = {"voi": (3, 1, 0), "be-tong": (3, 1, 0), "gach": (1.35, 1, 0), "gach-san": (1.5, 1, 0), "gach-via": (2, 1, 0), "ngoi": (1.7, 1, 0), "ton": (2.4, 1, 1),
         "go": (1, 1, 0), "kim-loai": (1.6, 1, 0), "vai": (1.2, 1, 0), "tranh": (2, 1, 0), "da": (1.6, 1, 0), "vo-cay": (1.3, 1, 0), "nhua-duong": (4, 1, 0), "dat": (4, 1, 0), "la": (0, 1, 0),
         "nhua": (0, .45, 0), "da-nguoi": (0, .6, 0), "kinh": (0, .08, 0), "thep": (0, .3, .9), "den": (0, .5, 0), "nuoc": (0, .05, 0), "bien": (0, .5, 0)}
+LA = ("la", "la-that")  # ảnh lá có phần trong suốt
 rng = np.random.default_rng(2612)
 
 
@@ -87,7 +88,7 @@ class Khoi:
                 u = dv(np.cross(v, n))
                 v = np.cross(n, u)
                 q = np.c_[p @ u, p @ v] / S
-                if chat == "go":
+                if chat in ("go", "that-go"):
                     q = q + np.floor(np.abs(p[0].sum()) * 7.3) / 6
             b["P"].append(W[f]), b["N"].append(np.broadcast_to(n @ R0.T, (len(f), 3))), b["U"].append(q), b["C"].append(C[f])
             b["F"].append([n0 + i for i in range(len(f))])
@@ -131,7 +132,7 @@ class Khoi:
         P, N, U, C, v = [], [], [], [], 0
         S = CHAT[chat][0] or 1
         g = np.linspace(0, 2 * np.pi, n + 1)
-        lap = max(1, round(2 * np.pi * float(np.mean(ban)) / S)) if chat in ("vo-cay", "go") else 2 * np.pi * float(np.mean(ban)) / S
+        lap = max(1, round(2 * np.pi * float(np.mean(ban)) / S)) if chat in ("vo-cay", "go", "that-go") else 2 * np.pi * float(np.mean(ban)) / S
         for i, p in enumerate(D):
             t = dv(huong[i])
             u = dv(u - t * (u @ t))
@@ -266,12 +267,12 @@ class Khoi:
                 S, nham, kim = CHAT[chat]
                 p = {"roughnessFactor": nham, "metallicFactor": kim}
                 m = {"name": chat, "pbrMetallicRoughness": p}
-                if S or chat == "la":
+                if S or chat in LA:
                     def anh(d):
                         J["images"].append({"uri": "../" * sau + f"chat-lieu/{chat}-{d}", "name": f"{chat}-{d}"[:-4]})
                         J["textures"].append({"source": len(J["images"]) - 1, "sampler": 0})
                         return {"index": len(J["textures"]) - 1}
-                    if chat == "la":
+                    if chat in LA:
                         p["baseColorTexture"] = anh("mau.png")
                         m |= {"alphaMode": "MASK", "alphaCutoff": .4, "doubleSided": True}
                     else:
@@ -290,7 +291,7 @@ class Khoi:
                 if n != nut:
                     continue
                 F = np.array([t for f in b["F"] for t in ([f[0], f[i], f[i + 1]] for i in range(1, len(f) - 1))], "u4").ravel()
-                U = b["U"] if chat == "la" else b["U"] * [1, -1] + [0, chat == "bien"]
+                U = b["U"] if chat in LA else b["U"] * [1, -1] + [0, chat == "bien"]
                 C = np.c_[np.clip(b["C"], 0, 1) * 255 + .5, np.full(len(b["C"]), 255)].astype("u1")
                 ps.append({"attributes": {"POSITION": gui((b["P"] - tam_).astype("f4"), 5126, "VEC3", 34962, mm=True), "NORMAL": gui(b["N"].astype("f4"), 5126, "VEC3", 34962),
                                           "TEXCOORD_0": gui(U.astype("f4"), 5126, "VEC2", 34962), "COLOR_0": gui(C, 5121, "VEC4", 34962, True)},
@@ -323,7 +324,7 @@ class Khoi:
             for (n, chat), b in self.mang().items():
                 if n != nut:
                     continue
-                P.append(b["P"] - tam_), N.append(b["N"]), U.append(b["U"] if chat != "la" else b["U"] * [1, -1] + [0, 1]), C.append(b["C"])
+                P.append(b["P"] - tam_), N.append(b["N"]), U.append(b["U"] if chat not in LA else b["U"] * [1, -1] + [0, 1]), C.append(b["C"])
                 F += [[i + n0 for i in q] for q in b["F"]]
                 M += [len(chats)] * len(b["F"])
                 chats.append(chat)
@@ -383,7 +384,7 @@ class Khoi:
             if not mau_:
                 n.image.colorspace_settings.name = "Non-Color"
             return n
-        if chat == "la":
+        if chat in LA:
             a = anh("mau.png", True)
             t.links.new(a.outputs["Color"], mix.inputs[7]), t.links.new(a.outputs["Alpha"], p.inputs["Alpha"])
         elif S:
