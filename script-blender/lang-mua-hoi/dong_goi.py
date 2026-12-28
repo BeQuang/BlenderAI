@@ -29,7 +29,7 @@ def ghi(a):
     dai += len(b)
 
 
-BO = ("nha-cua", "cay-coi", "do-vat", "nhan-vat", "le-hoi", "thanh-pho", "vung-mien", "xe-co", "vui-choi", "the-thao", "vung-moi", "tro-choi", "trang-ram", "duoi-nuoc", "thu-cung", "vu-tru", "pho-phuong", "phim-truong", "truyen-bon", "duong-sat", "pho-vui", "cuu-lut", "phi-vu", "kinh-thanh", "bong-xe", "nong-trai", "vit-vang", "bao-tang", "noel", "duong-may", "su-kien", "gon", "bida", "dia-bay", "hang", "hoi-cho", "xay", "cuop-co", "tau-luon", "ghe-ngo", "nha-ma", "dien-thoai-ban", "pho-bien", "hoi-xuan", "khung-long", "dao-the-thao", "nhay-du", "truot-tuyet")
+BO = ("nha-cua", "cay-coi", "do-vat", "nhan-vat", "le-hoi", "thanh-pho", "vung-mien", "xe-co", "vui-choi", "the-thao", "vung-moi", "tro-choi", "trang-ram", "duoi-nuoc", "thu-cung", "vu-tru", "pho-phuong", "phim-truong", "truyen-bon", "duong-sat", "pho-vui", "cuu-lut", "phi-vu", "kinh-thanh", "bong-xe", "nong-trai", "vit-vang", "bao-tang", "noel", "duong-may", "su-kien", "gon", "bida", "dia-bay", "hang", "hoi-cho", "xay", "cuop-co", "tau-luon", "ghe-ngo", "nha-ma", "dien-thoai-ban", "pho-bien", "hoi-xuan", "khung-long", "dao-the-thao", "nhay-du", "truot-tuyet", "phuong-tien")
 DM = kho.doc_danh_muc()["bo"]
 # File gói không chứa ảnh, nên lấy bản nhẹ ở mo-hinh-xa/ (màu thật nằm sẵn ở đỉnh); mẫu có xương không có bản nhẹ thì lấy bản đủ.
 # Xe đời đầu đã bỏ khỏi kho: game vẫn gọi tên cũ, lấy bản rút từ xe thương hiệu (xe_hang.py).

@@ -751,9 +751,7 @@
    "do-vat/am-nhac-san-khau/trong-dong",
    "vui-choi/cong-vien/vong-quay-banh",
    "vui-choi/cong-vien/vong-quay-buong",
-   "vui-choi/cong-vien/vong-quay-chan",
-   "xe-co/xe-dich-vu/xe-cuu-hoa",
-   "xe-co/xe-dich-vu/xe-cuu-thuong"
+   "vui-choi/cong-vien/vong-quay-chan"
   ],
   "vung-mien": [
    "may-bay/luon-va-khi-cau/cap-treo",
@@ -834,14 +832,8 @@
    "may-bay/may-bay/canh-quat-to",
    "may-bay/luon-va-khi-cau/dieu-luon",
    "tau-thuyen/ghe-thuyen/ghe-ba-la",
-   "tau-thuyen/ghe-thuyen/ghe-hang",
-   "may-bay/may-bay/may-bay",
    "tau-thuyen/ca-no-cuu-ho/moto-nuoc",
-   "tau-thuyen/ghe-thuyen/thuyen-rong",
-   "may-bay/may-bay/truc-thang",
-   "xe-co/xe-dich-vu/xe-cong-an",
-   "xe-co/xe-may-xe-dap/xe-lam",
-   "xe-co/xe-may-xe-dap/xich-lo"
+   "tau-thuyen/ghe-thuyen/thuyen-rong"
   ],
   "lang-mau": [
    "nha-cua/nha-o/nha-ba-gian-que",
@@ -1375,6 +1367,23 @@
    "nha-cua/dia-danh/sg-van-phong",
    "nha-cua/dia-danh/sg-van-phong-xa"
   ],
+  "phuong-tien": [
+   "xe-co/xe-dich-vu/xe-cuu-thuong",
+   "xe-co/xe-dich-vu/xe-cuu-hoa",
+   "xe-co/xe-dich-vu/xe-cong-an",
+   "xe-co/xe-may-xe-dap/xich-lo",
+   "tau-thuyen/ghe-thuyen/ghe-hang",
+   "xe-co/xe-may-xe-dap/xe-lam",
+   "may-bay/may-bay/may-bay",
+   "may-bay/may-bay/truc-thang",
+   "tau-thuyen/ghe-thuyen/thuyen-thung",
+   "xe-co/xe-dich-vu/xe-khach",
+   "xe-co/xe-dich-vu/xe-khach-16",
+   "tau-thuyen/tau-lon/tau-ca",
+   "xe-co/xe-may-xe-dap/xe-loi",
+   "xe-co/xe-dich-vu/xe-buyt-dien",
+   "xe-co/xe-may-xe-dap/xe-ba-gac"
+  ],
   "lang-mau-that": [
    "nha-cua/nha-o/nha-ba-gian-que-that",
    "nha-cua/nha-o/nha-cap-bon-that",
@@ -1674,9 +1683,16 @@
   "nha-cua/cong-chao/cong-dien-tu",
   "nha-cua/dinh-chua/thap-rua",
   "nha-cua/nha-vung-mien/nha-lang-nuoc",
+  "tau-thuyen/ghe-thuyen/thuyen-thung",
+  "tau-thuyen/tau-lon/tau-ca",
   "thien-nhien/nui-da/nui-1",
   "thien-nhien/nui-da/nui-2",
   "thien-nhien/nui-da/nui-3",
-  "xe-co/phu-tung/bien-taxi"
+  "xe-co/phu-tung/bien-taxi",
+  "xe-co/xe-dich-vu/xe-buyt-dien",
+  "xe-co/xe-dich-vu/xe-khach",
+  "xe-co/xe-dich-vu/xe-khach-16",
+  "xe-co/xe-may-xe-dap/xe-ba-gac",
+  "xe-co/xe-may-xe-dap/xe-loi"
  ]
 }
