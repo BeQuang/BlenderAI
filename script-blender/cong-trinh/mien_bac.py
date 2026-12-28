@@ -8,7 +8,19 @@ REU = "#3b3c33"
 
 
 # ===== HÀM RIÊNG =====
-_tuong_that, _vien_that, _ruot_that = tuong_vom, vien_vom, ruot_vom
+_tuong_that, _vien_that, _ruot_that, _hop_that = tuong_vom, vien_vom, ruot_vom, hop
+
+
+def tho(k, o=4.0):
+    """Công trình lớn: hộp to chỉ chia ô lưới cỡ o mét (tính theo toạ độ đang vẽ), thanh dài chia thưa."""
+    k.tho, k.chia_ = o, o
+    return k
+
+
+def hop(k, c, x, y, z, w, h, d, **kw):
+    if getattr(k, "tho", 0):
+        kw = {"chia": max(k.tho, max(w, h, d) / 5)} | kw
+    return _hop_that(k, c, x, y, z, w, h, d, **kw)
 
 
 def tuong_vom(k, a, b, cao, lo=(), day=.3, y=0.0, c=VOI_VANG, chat="voi", oc=1.4, n=8, trong=True, c_trong=None, hoi=None, xa="to", c_lo="#2c2722"):
@@ -41,9 +53,30 @@ def vien_vom(k, *a, **kw):
         _vien_that(k, *a, **kw)
 
 
-def ruot_vom(k, *a, **kw):
+def ruot_vom(k, x, y0, z, w, h, cao=1.0, kieu="kinh", **kw):
     with k.chi("gan"):
-        _ruot_that(k, *a, **kw)
+        if kieu == "chop":
+            chop_nhe(k, x, y0, z, w, h, cao, kw.get("chop") or "#3f5f4c")
+        else:
+            _ruot_that(k, x, y0, z, w, h, cao, kieu, **kw)
+
+
+def chop_nhe(k, x, y0, z, w, h, cao=1.0, c="#3f5f4c", la=7):
+    """Cửa chớp gỗ hai cánh khoảng 60 tam giác: nền, khung nổi và các lá chớp nghiêng gộp một mảnh."""
+    c, r = mau(c), w / 2 * cao
+    P = [(-w / 2, 0), (w / 2, 0)] + _day_vom_xa(w, h, cao)
+    with k.chat("son"):
+        k.them([(x + a, y0 + b, z) for a, b in P], [list(range(len(P)))], c * .7)
+        for u, v, a, b in ((0, h / 2, .14, h), (-w / 2 + .05, (h - r) / 2, .1, h - r), (w / 2 - .05, (h - r) / 2, .1, h - r), (0, h - r, w, .12), (0, (h - r) * .42, w, .12)):
+            op(k, c, x + u, y0 + v, z, a, b, .06)
+        V, F = [], []
+        for s in (-1, 1):
+            for j in range(la):
+                a, b, n = y0 + (j + .15) * (h - r) / la, y0 + (j + .85) * (h - r) / la, len(V)
+                u, v = sorted((x + s * .07, x + s * (w / 2 - .1)))
+                V += [(u, a, z + .05), (v, a, z + .05), (v, b, z + .01), (u, b, z + .01)]
+                F.append([n, n + 1, n + 2, n + 3])
+        k.them(V, F, c * .92)
 
 
 def phong_hoa(k, manh=.35, chat=("voi", "be-tong", "da"), c=REU):
@@ -75,7 +108,7 @@ def mat_cua(k, a, b, cao, lo, y=0.0, c=VOI_VANG, vien="#efe6d0", day=.4, kieu="k
     return dat, ry
 
 
-def con_tien(k, c, a, b, y, cao=.9, buoc=.32, tru=0, day=.26):
+def con_tien(k, c, a, b, y, cao=.9, buoc=.32, tru=0, day=.26, canh=4):
     """Lan can con tiện nhẹ từ a tới b (x, z); tru: số nhịp có trụ vuông."""
     a, b = np.asarray(a, float), np.asarray(b, float)
     L = float(np.linalg.norm(b - a))
@@ -89,7 +122,7 @@ def con_tien(k, c, a, b, y, cao=.9, buoc=.32, tru=0, day=.26):
         n = max(2, round(L / buoc))
         with k.chi("gan"):
             for i in range(n):
-                lang_tru(k, c, [(.14, .04), (.14 + (cao - .28) * .35, .085), (.14 + (cao - .28) * .75, .035), (cao - .14, .06)], 6, x=(i + .5) * L / n, dau=False)
+                lang_tru(k, c, [(.14, .045), (.14 + (cao - .28) * .35, .09), (cao - .14, .04)], canh, x=(i + .5) * L / n, dau=False)
 
 
 NET = [((0, .3, .8, .1), (0, 0, .6, .1), (0, -.34, .85, .1), (0, 0, .1, .8)), ((0, .36, .6, .1), (-.25, 0, .1, .6), (.25, 0, .1, .6), (0, .04, .5, .1), (0, -.3, .6, .1)),
@@ -172,7 +205,7 @@ def khoi_nha(k, x0, x1, z0, z1, y, h, tang, buoc=4.0, c=VOI_VANG, vien="#efe6d0"
         L = math.dist(a, b)
         n = max(1, int((L - 2 * le) // buoc))
         us = [L / 2 + (i - (n - 1) / 2) * (L - 2 * le) / n for i in range(n)]
-        mat_cua(k, a, b, h, [(u, t[1], t[0], t[2], t[3], *t[4:]) for u in us for t in tang], y, c, vien, chat=chat, **kw)
+        mat_cua(k, a, b, h, [(u, t[1], t[0], t[2], t[3], *t[4:]) for u in us for t in tang], y, c, vien, chat=chat, **{"oc": 9, "n": 4, "khoa": False} | kw)
 
 
 def vom_vuong(k, c, x, y, z, r, h, c2="#c9c2b0", n=4, dinh=True, goc=None):
@@ -204,7 +237,7 @@ def oval(k, c, c2, x, y, z, w, h):
 # ===== NHÀ HÁT LỚN =====
 def nha_hat_lon():
     """Nhà hát Lớn Hà Nội (1911), thật 87 x 36 m, cao 26 m tới chóp vòm; mẫu thu còn 0,6: 52 x 22 m."""
-    k = mo("nha-hat-lon-ha-noi", sai=.012)
+    k = tho(mo("nha-hat-lon-ha-noi", sai=.012), 4)
     T, K, K2, NG, CH = "#dfb45f", "#f0e6cf", "#e2d6ba", "#59626a", "#5f7466"
     Y0, Y1, Y2 = .9, 6.6, 14.8  # nền, sàn lầu, chân diềm
     with k.tai(0, 0, 32, s=.6):
@@ -328,7 +361,7 @@ def nha_hat_lon():
             for z in (-24, -33.5, -43):  # ống thoáng trên nóc
                 hop(k, "#c9c2b0", 0, y - .1, z, 1.6, 1.3, 1.6, vat=.04), lang_tru(k, NG, [(y + 1.2, 1.1), (y + 1.9, .1)], 4, 0, z)
         # --- tháp sân khấu
-        khoi_nha(k, -13.5, 13.5, -76, -53, Y0 + 12.8, 8.4, [(3.2, 1.6, 3.2, 1)], 4.4, T, K)
+        khoi_nha(k, -13.5, 13.5, -76, -53, Y0 + 12.8, 8.4, [(3.2, 1.6, 3.2, 1)], 4.4, T, K, oc=2.2)
         khoi_nha(k, -15.4, 15.4, -87, -53, Y0, 13, tang, 4.3, T, K, (1, 2, 3), kieu="chop", chop=CH)
         with k.chat("voi"):
             for y, h, r in ((Y1 - .2, .45, .3), (Y0, .7, .3), (Y0 + 12.3, .5, .35), (Y0 + 12.8, .4, .7)):
@@ -366,6 +399,16 @@ def mai_doc(k, c, x, z, X, Z, Xt, Zt, h, y, hang=6):
 
 
 # ===== CẦU THÊ HÚC =====
+def nan_mong(k, c, a, b, w=.045):
+    """Nan lan can mảnh dọc trục z, tiết diện thoi 4 mặt, bỏ hai đầu (8 tam giác)."""
+    a, b = np.array(a, float), np.array(b, float)
+    t = (b - a) / np.linalg.norm(b - a)
+    e = np.array((1.0, 0, 0))
+    f = np.cross(t, e)
+    G = [e * w / 2, f * w / 2, -e * w / 2, -f * w / 2]
+    k.them([p + g for p in (a, b) for g in G], [[i, (i + 1) % 4, 4 + (i + 1) % 4, 4 + i] for i in range(4)], c)
+
+
 def the_huc():
     """Cầu Thê Húc: cầu gỗ sơn son cong 15 nhịp, dài 45 m, rộng 2,6 m, 32 cột tròn; đầu đảo là cổng Đắc Nguyệt Lâu hai tầng, hồ nước quanh cầu."""
     k = mo("cau-the-huc", sai=.012)
@@ -384,7 +427,7 @@ def the_huc():
                     if i in (0, N):
                         continue
                     k.ong(S2, [(s * 1.12, .02, z), (s * 1.05, y - .3, z)], .15, 8)
-                k.hop(S2, 0, y - .3, z, 3.0, .24, .26, vat=.015)
+                k.hop(S2, 0, y - .3, z, 3.0, .24, .26, vat=0)
                 if 0 < i < N:
                     k.hop(S2, 0, y * .45, z, 2.3, .14, .14, vat=.01)
             for s in (1, -1):  # trụ lan can có búp
@@ -397,7 +440,7 @@ def the_huc():
             with k.chat("go-tron"):
                 for s in (1, 0, -1):
                     thanh(k, S2, (s * 1.05, ya - .13, za), (s * 1.05, yb - .13, zb), .18, .2)
-                m = 12
+                m = 10
                 for j in range(m):
                     t = (j + .5) / m
                     with k.chi("gan"):
@@ -415,22 +458,22 @@ def the_huc():
                         for j in range(4):
                             a, b = (j + .24) / 4, (j + .76) / 4
                             for v in (.36, .6):
-                                thanh(k, S3, (x, ya + (yb - ya) * a + v, za - 3 * a), (x, ya + (yb - ya) * b + v, za - 3 * b), .04, .045)
+                                nan_mong(k, S3, (x, ya + (yb - ya) * a + v, za - 3 * a), (x, ya + (yb - ya) * b + v, za - 3 * b))
                             for t in (a, b):
-                                hop(k, S3, x, ya + (yb - ya) * t + .34, za - 3 * t, .04, .28, .045, vat=0)
+                                nan_mong(k, S3, (x, ya + (yb - ya) * t + .36, za - 3 * t), (x, ya + (yb - ya) * t + .6, za - 3 * t))
     # hai mố bờ
     with k.chat("da"):
         hop(k, "#8d887a", 0, 0, z0 + 24.6, 8, 1.35, 4.2, vat=.06)
     bac(k, "#9d978a", 0, 0, z0 + 28.0, 3.2, 1.55, 6, .3, "da")
     with k.chat("voi"):
         for s in (1, -1):
-            tru_bieu(k, s * 2.1, z0 + 24.0, .7, 1.35, 4.9, "#d9d3c4", "#bfb8a7", 5)
+            tru_bieu(k, s * 2.1, z0 + 24.0, .7, 1.35, 4.9, "#d9d3c4", "#bfb8a7", 4)
             lan_can_hoa(k, "#c9c3b4", (s * 3.9, z0 + 26.6), (s * 3.9, z0 + 22.6), 1.35, .8, 1.3)
     # đảo và Đắc Nguyệt Lâu
     zd = z0 - 22.5 - 3.9
     with k.chat("da"):
-        for i in range(34):  # đá kè đảo
-            a = i * TAU / 34
+        for i in range(30):  # đá kè đảo
+            a = i * TAU / 30
             x, z = math.sin(a) * 6.1, zd + math.cos(a) * 4.1
             if abs(x) > 1.6 or z < zd:
                 r = rng.uniform(.55, .85)
@@ -494,7 +537,7 @@ def the_huc():
 
 
 # ===== THÁP CHÙA TRẤN QUỐC =====
-def mai_nhieu_canh(k, c, y, r0, r1, h, up, n=6, bo="#a5523a", day=.07):
+def mai_nhieu_canh(k, c, y, r0, r1, h, up, n=6, bo="#93594a", day=.07):
     """Mái hiên nhỏ n cạnh, góc hất lên; r tính tới giữa cạnh, y là mép dưới."""
     R = math.tan(PI / n)
     us = np.linspace(-1, 1, 7)
@@ -509,14 +552,14 @@ def mai_nhieu_canh(k, c, y, r0, r1, h, up, n=6, bo="#a5523a", day=.07):
             with k.chi("gan"):
                 e = r0 * R
                 k.ong(bo, [(r1 * R, y + day + h, r1), ((r0 + r1) / 2 * R, y + day + h * .4 + up * .3, (r0 + r1) / 2 + up * .1), (e, y + day + up, r0 + up * .35), (e * 1.05, y + day + up * 1.6, (r0 + up * .35) * 1.05)], [.035, .04, .035, .01], 4)
-                for u in np.linspace(-.8, .8, max(4, round(r0 * 5))):
+                for u in np.linspace(-.8, .8, max(4, round(r0 * 4.4))):
                     k.ong(mau(c) * 1.08, [(u * r0 * R, y + day + up * abs(u) ** 3, r0 + .005), (u * r1 * R, y + day + h, r1)], .025, 4)
 
 
 def tran_quoc():
     """Bảo tháp Lục Độ Đài Sen chùa Trấn Quốc (2003): lục lăng 11 tầng cao 15 m, gạch đỏ, mỗi mặt mỗi tầng một ô vòm có tượng A Di Đà trắng, đỉnh toà sen chín tầng."""
     k = mo("thap-tran-quoc", sai=.006)
-    G, G2, D = "#a94e35", "#8f3f2b", "#a9a396"
+    G, G2, D = "#95604f", "#7f4e41", "#a9a396"
     with k.chat("gach-san"):
         lang_tru(k, "#94604c", [(0, 4.2), (.18, 4.2)], 6)
     with k.chat("da"):
@@ -546,20 +589,22 @@ def tran_quoc():
                     k.them([(a, .13 + b, rr + .055) for a, b in [(-wn / 2, 0), (wn / 2, 0)] + P], [list(range(len(P) + 2))], "#5c2418" if t % 2 else "#642a1b")
                 with k.chat("voi"):
                     Pn = [(-wn / 2, 0)] + P[::-1] + [(wn / 2, 0)]
-                    with k.chi("gan"):
-                        for a, b in zip(Pn, Pn[1:]):
-                            thanh(k, "#e3c58d", (a[0], .13 + a[1], rr + .07), (b[0], .13 + b[1], rr + .07), .045)
+                    with k.chi("gan"):  # viền ô vòm, một dải liền
+                        Q = [np.array((a * f, .13 + b * (f if b > 0 else 1), rr + .09)) for a, b in Pn for f in (.95, 1.09)]
+                        Q += [q - (0, 0, .04) for q in Q[1::2]]
+                        m = len(Pn)
+                        k.them(Q, [[2 * j + 1, 2 * j, 2 * j + 2, 2 * j + 3] for j in range(m - 1)] + [[2 * m + j, 2 * j + 1, 2 * j + 3, 2 * m + j + 1] for j in range(m - 1)], "#dcc598")
                 with k.chat("da-nguoi"):  # tượng đá trắng ngồi thiền trên toà sen
                     W = "#efece2"
                     c_ = hn * .8
                     with k.chi("gan"):
-                        lang_tru(k, W, [(.13, c_ * .2), (.13 + c_ * .13, c_ * .28), (.13 + c_ * .16, c_ * .2)], 6, 0, rr + .12)
-                        lang_tru(k, W, [(.13 + c_ * .15, c_ * .3), (.13 + c_ * .3, c_ * .26), (.13 + c_ * .5, c_ * .16), (.13 + c_ * .66, c_ * .17), (.13 + c_ * .73, c_ * .06)], 6, 0, rr + .11)
+                        lang_tru(k, W, [(.13, c_ * .2), (.13 + c_ * .15, c_ * .28)], 6, 0, rr + .12)
+                        lang_tru(k, W, [(.13 + c_ * .15, c_ * .3), (.13 + c_ * .3, c_ * .26), (.13 + c_ * .64, c_ * .17), (.13 + c_ * .73, c_ * .06)], 6, 0, rr + .11)
                         k.cau(W, 0, .13 + c_ * .84, rr + .12, c_ * .1, c_ * .125, c_ * .1, muc=1)
                     with k.chi("xa"):
                         op(k, W, 0, .13 + c_ * .45, rr + .06, c_ * .42, c_ * .9, .06)
         with k.chat("dat-nung"):
-            mai_nhieu_canh(k, "#a9553c", y + th + .06, r + .34, r * .96, h * .15, .13)
+            mai_nhieu_canh(k, "#936050", y + th + .06, r + .34, r * .96, h * .15, .13)
         y += h
     with k.chat("gach"):
         lang_tru(k, G2, [(y, .8), (y + .2, .8), (y + .24, .6)], 6)

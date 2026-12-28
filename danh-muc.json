@@ -1365,6 +1365,11 @@
    "nha-cua/cong-trinh-viet/nha-hat-lon-ha-noi",
    "nha-cua/cong-trinh-viet/cau-the-huc",
    "nha-cua/cong-trinh-viet/thap-tran-quoc"
+  ],
+  "vn-mien-nam": [
+   "nha-cua/cong-trinh-viet/cho-ben-thanh",
+   "nha-cua/cong-trinh-viet/buu-dien-sai-gon",
+   "nha-cua/cong-trinh-viet/nha-hat-thanh-pho"
   ]
  },
  "thay_the": {
@@ -1407,6 +1412,9 @@
   "nha-cua/cong-trinh-viet/thap-cham",
   "nha-cua/cong-trinh-viet/nha-hat-lon-ha-noi",
   "nha-cua/cong-trinh-viet/cau-the-huc",
-  "nha-cua/cong-trinh-viet/thap-tran-quoc"
+  "nha-cua/cong-trinh-viet/thap-tran-quoc",
+  "nha-cua/cong-trinh-viet/cho-ben-thanh",
+  "nha-cua/cong-trinh-viet/buu-dien-sai-gon",
+  "nha-cua/cong-trinh-viet/nha-hat-thanh-pho"
  ]
 }
