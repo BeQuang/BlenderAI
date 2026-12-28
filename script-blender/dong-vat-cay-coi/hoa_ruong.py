@@ -362,7 +362,7 @@ def ruong(k, ten, cao, rong, c_dat, nuoc=None, moi=2, sang=1.0, xa_c=("#2f4a1c",
             d, ng = huong(a), huong(a + math.pi / 2)
             for sg in (1, -1):  # hai mặt riêng, khỏi bị lật pháp tuyến
                 e = d * sg
-                G.the(ten, p + ng * sg * .012, e, dv(UP + ng * sg * .05), rong * w * g().choice((1, 1.04)), cao * w * cat, m, dv(UP * .6 + ng * sg), .42, cat)
+                G.the(ten, p + ng * sg * .012, e, dv(UP + ng * sg * .05), rong * w * g().choice((1, 1.04)), cao * w * cat, m, dv(UP * .3 + ng * sg), .42, cat)
     G.do()
     # bản xa: mỗi hàng một dải mái nhà mép răng cưa
     m = 12
@@ -378,17 +378,17 @@ def ruong(k, ten, cao, rong, c_dat, nuoc=None, moi=2, sang=1.0, xa_c=("#2f4a1c",
 
 @mau_cay("ruong-lua-xanh", "nong-san", ao=.25, dam=.3, xa=900)
 def ruong_lua_xanh(k):
-    ruong(k, "lua-xanh", .56, .34, "#5a4a30", "#5d6c5c", sang=1.1, n=16)
+    ruong(k, "lua-xanh", .56, .34, "#5a4a30", "#5d6c5c", sang=1.25, n=16)
 
 
 @mau_cay("ruong-lua-tro", "nong-san", ao=.3, dam=.3, xa=900)
 def ruong_lua_tro(k):
-    ruong(k, "lua-tro", .92, .50, "#4f4129", "#434a36", sang=1.05, xa_c=("#46542a", "#a3b25a"))
+    ruong(k, "lua-tro", .92, .50, "#4f4129", "#434a36", sang=1.25, xa_c=("#46542a", "#a3b25a"))
 
 
 @mau_cay("ruong-lua-chin", "nong-san", ao=.3, dam=.3, xa=900)
 def ruong_lua_chin(k):
-    ruong(k, "lua-chin", 1.02, .56, "#6b5436", sang=1.08, xa_c=("#6a5c30", "#c6ac5e"), cat=.77)
+    ruong(k, "lua-chin", 1.02, .56, "#6b5436", sang=1.2, xa_c=("#6a5c30", "#c6ac5e"), cat=.77)
 
 
 # ===== CÂY THẾ TRONG CHẬU =====
