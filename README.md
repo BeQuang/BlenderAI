@@ -194,6 +194,19 @@ Nhân vật dựng theo người thật chỉ để trên máy, git bỏ qua fol
 
 `vai` là `nguoi-choi`, `ban-1`, `ban-2` hoặc `ban-3`. Chỗ nào không có người thì người làng đứng thay.
 
+## Bộ phương tiện Việt Nam
+
+15 mẫu: xe công an, xe cứu thương, xe cứu hoả, xích lô, xe lam, xe lôi, ba gác máy, xe khách giường nằm, xe 16 chỗ, buýt điện, máy bay cánh cao, trực thăng, ghe chợ nổi, thuyền thúng, tàu cá. Mỗi mẫu có bản đủ trong `mo-hinh/`, bản nhẹ khoảng 6.000 tam giác trong `mo-hinh-xa/` và file `.blend`.
+
+Dựng lại bằng Python có `bpy`, `numpy` và `pillow`: `python script-blender/phuong-tien/dung.py xich-lo` (thêm nhiều tên cũng được). Đặt `XEM=thu-muc NHANH=1` ở trước để chỉ kết xuất ảnh nháp, không ghi đè mô hình.
+
+| File trong `script-blender/phuong-tien/` | Việc |
+|---|---|
+| `nen.py`, `khung_xe.py` | Màu sơn, chữ, bản nhẹ; khung dùng chung cho xe lớn |
+| `xe_uu_tien.py`, `xe_ba_banh.py`, `xe_lon.py` | Xe ưu tiên; xích lô và xe ba bánh; xe khách, xe buýt |
+| `may_bay_moi.py`, `tau_thuyen.py` | Máy bay, trực thăng; ghe, thúng, tàu cá |
+| `xe_tai_nang.py` | Bản nháp xe ben, xe bồn, container, xe rác, xe trộn bê tông; chưa xuất mô hình |
+
 ## Các folder
 
 | Folder | Nội dung |
