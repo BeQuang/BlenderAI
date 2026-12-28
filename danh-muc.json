@@ -409,11 +409,7 @@
    "do-vat/le-hoi/thuy-dinh-roi-nuoc",
    "do-vat/le-hoi/chu-teu",
    "do-vat/le-hoi/rong-roi-nuoc",
-   "do-vat/le-hoi/bo-den-hoi-an",
-   "do-vat/le-hoi/hang-to-he",
-   "do-vat/le-hoi/dieu-sao",
-   "do-vat/le-hoi/hang-den-trung-thu",
-   "do-vat/le-hoi/ong-do-cho-chu"
+   "do-vat/le-hoi/bo-den-hoi-an"
   ],
   "dl-hang-quan": [
    "do-vat/cho-que/quay-pho",
@@ -429,15 +425,6 @@
    "do-vat/cho-que/lo-banh-trang",
    "do-vat/cho-que/quay-trai-cay",
    "do-vat/cho-que/mam-bun-dau"
-  ],
-  "dl-xe-hang": [
-   "xe-co/xe-ban-hang/xe-banh-mi",
-   "xe-co/xe-ban-hang/xe-nuoc-mia",
-   "xe-co/xe-ban-hang/xe-hu-tieu",
-   "xe-co/xe-ban-hang/xe-kem-que",
-   "xe-co/xe-ban-hang/xe-bong-bay",
-   "xe-co/xe-ban-hang/xe-bap-nuong",
-   "xe-co/xe-ban-hang/xe-hoa-rong"
   ],
   "dl-duong-pho": [
    "do-vat/duong-pho/den-tin-hieu-can-dai",

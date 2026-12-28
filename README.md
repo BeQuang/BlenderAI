@@ -108,6 +108,20 @@ Folder `script-blender/lang-mua-hoi/` dựng các bộ mô hình cho [game Làng
 | `nhe_xuong.py` | Bản nhẹ cho mẫu có xương (dân và thú làng quê, nghê con, tướng cờ), giữ nguyên xương và động tác. Chạy lại sau khi dựng lại các mẫu đó |
 | `dong_goi.py` | Gói mọi mô hình của game thành một file: `python script-blender/lang-mua-hoi/dong_goi.py ../game-mua-le-hoi/src/assets/lang-mua-hoi.bin` |
 
+### Bộ Đồ vật và lễ hội
+
+124 mẫu đồ vật Việt Nam cỡ thật, script ở `script-blender/do-vat-le-hoi/`. Dựng cả bộ: `python script-blender/do-vat-le-hoi/tet.py`; chỉ vài mẫu thì thêm tên phía sau, ví dụ `tet.py banh-tet mam-ngu-qua`. Game chưa gọi các mẫu này, `dong_goi.py` không gói chúng.
+
+| Script | Dựng gì |
+|---|---|
+| `tet.py` | Bánh chưng, bánh tét, mâm cơm, mâm ngũ quả, bàn thờ, lư đồng, bình đào, tráp cưới |
+| `le_hoi_lang.py` | Rồng múa, lân, kiệu rước, thuỷ đình và rối nước, đèn Hội An, cổng chào, mặt nạ |
+| `hang_quan.py` | Quầy phở, trà đá, gánh hàng rong, lò bánh tráng, sạp trái cây, món ăn |
+| `duong_pho.py`, `bien_bao.py` | Đèn tín hiệu, trạm xe buýt, trạm biến áp, ATM; 15 biển báo giao thông |
+| `do_nha.py` | Quạt, tivi cũ, tủ chè, trường kỷ, ghế nhựa, võng, tủ lạnh |
+| `do_lang.py`, `nhac_cu.py` | Cối, cày, bừa, thúng mủng, nơm; 14 nhạc cụ dân tộc |
+| `chung.py` | Đồ nghề dùng chung: tre, dây, bát đĩa, nồi, ghế nhựa, bánh xe |
+
 ### Chất liệu và bản nhẹ
 
 - Mọi mô hình của bộ này dùng chung các ảnh trong `chat-lieu/`, nên máy chỉ tải mỗi ảnh một lần. Đừng dời riêng file `.glb` ra khỏi kho, vì nó tìm ảnh theo đường dẫn tương đối.

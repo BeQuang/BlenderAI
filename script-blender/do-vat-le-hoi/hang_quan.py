@@ -148,7 +148,7 @@ def thia(k, x, y, z, ry=0.0, L=.13, c=INOX, chat="thep"):
 # ===== THỨC ĂN =====
 def o_banh_mi(k, L=.2, r=.036, m=10):
     """Ổ bánh mì đặc ruột nằm dọc trục x, đáy ở y = 0; rạch dọc sống lưng."""
-    A = np.array([0, .2, .36, .75, 1.25, 1.95, 2.7, 3.58, 4.33, 5.03, 5.53, 5.93, 6.08])
+    A = np.array([0, .07, .2, .75, 1.25, 1.95, 2.7, 3.58, 4.33, 5.03, 5.53, 5.93, 6.08])
     V, C, sac = [], [], rng.uniform(-.2, .35)
     for i in range(m + 1):
         t = i / m
@@ -157,7 +157,7 @@ def o_banh_mi(k, L=.2, r=.036, m=10):
         for j, a in enumerate(A):
             g = (1, .93, 1.07)[j] if j < 3 and rach else 1
             V.append(((t - .5) * L, max(q * g * math.cos(a) * .92, -.62 * q) + .62 * r, q * g * math.sin(a)))
-            C.append(mau(RUOT) * .92 if rach and j < 2 else mau(VO_BANH2) * .8 if rach and j == 2 else tron(VO_BANH, VO_BANH2, .35 + sac + .4 * math.cos(a) + .25 * math.sin(i * 2.1 + a * 2)))
+            C.append(mau("#d8b472") if rach and j < 2 else mau(VO_BANH2) * .8 if rach and j == 2 else tron(VO_BANH, VO_BANH2, .35 + sac + .4 * math.cos(a) + .25 * math.sin(i * 2.1 + a * 2)))
     n = len(A)
     with k.chat("dat-nung", co=.5):
         k.them(V, o_luoi(m, n, kin=True) + [list(range(n))[::-1], [m * n + j for j in range(n)]], np.array(C))
@@ -459,8 +459,8 @@ def chom_chom(k, x, y, z, ry=0.0):
     trai(k, (x, y, z), tron_qua(r, 1.1, 5), c, 8, ry=ry)
     with k.chat("la-xanh"), k.chi("gan"):
         V, F, M = [], [], []
-        for i in range(30):
-            h = 1 - 2 * (i + .5) / 30
+        for i in range(20):
+            h = 1 - 2 * (i + .5) / 20
             a, w = i * 2.4 + ry, math.sqrt(1 - h * h)
             d = np.array([math.sin(a) * w, h, math.cos(a) * w])
             t = np.cross(d, (.3, .9, .2)); t /= np.linalg.norm(t)
@@ -477,7 +477,7 @@ def sau_rieng(k, x, y, z, ry=0.0, rx=0.0, rz=0.0, s=1.0):
     with k.tai(x, y, z, ry=ry, rx=rx, rz=rz, s=s), k.chat("son"):
         be = lambda a: 1 + .06 * math.cos(a * 5)
         tien_song(k, tron_qua(R, H / R, 8), 15, lambda a, t: "#6a6a34", lambda a, t: be(a))
-        V, F, M, n = [], [], [], 190
+        V, F, M, n = [], [], [], 130
         for i in range(n):
             h = 1 - 2 * (i + .5) / n
             a, w = (i * 2.39996) % TAU, math.sqrt(1 - h * h)
@@ -485,7 +485,7 @@ def sau_rieng(k, x, y, z, ry=0.0, rx=0.0, rz=0.0, s=1.0):
             d = np.array([p[0] / R ** 2, p[1] / H ** 2, p[2] / R ** 2]); d /= np.linalg.norm(d)
             e = np.cross(d, (.2, .3, 1)); e /= np.linalg.norm(e)
             f = np.cross(d, e)
-            V += [p + .0125 * (math.cos(q) * e + math.sin(q) * f) - d * .002 for q in (0, TAU / 4, TAU / 2, TAU * .75)] + [p + d * .0155]
+            V += [p + .015 * (math.cos(q) * e + math.sin(q) * f) - d * .002 for q in (0, TAU / 4, TAU / 2, TAU * .75)] + [p + d * .0155]
             F += [[5 * i + j, 5 * i + (j + 1) % 4, 5 * i + 4] for j in range(4)]
             M += [mau("#5f6430")] * 4 + [tron("#a39a50", "#8f7a3c", rng.uniform(0, 1))]
         k.them(V, F, np.array(M))
@@ -555,6 +555,8 @@ def xep(k, ham, W, D, nx, nz, tang, cach, y0=0.0, xo=.12):
     for t in range(tang):
         for i in range(nx - t):
             for j in range(max(1, nz - t)):
+                if t < tang - 1 and 0 < i < nx - t - 1 and 0 < j < nz - t - 1:  # quả bị tầng trên che kín
+                    continue
                 dx, dz = W / nx, D / nz
                 ham(k, (i - (nx - t - 1) / 2) * dx + rng.uniform(-xo, xo) * dx, y0 + t * cach, (j - (max(1, nz - t) - 1) / 2) * dz + rng.uniform(-xo, xo) * dz, rng.uniform(0, TAU))
 
@@ -678,6 +680,9 @@ def _(k):
             a = i * TAU / n + t * .5
             with k.tai(math.sin(a) * R, y + rng.uniform(0, .012), math.cos(a) * R, ry=a + rng.uniform(-.25, .25), rx=rng.uniform(-.2, .2), rz=rng.uniform(-.3, -.05)):
                 o_banh_mi(k, rng.uniform(.2, .225), .038, 9)
+    for i in range(3):  # lấp lòng giỏ
+        with k.tai((i - 1) * .055, h - .005 + .01 * (i % 2), 0, ry=math.pi / 2 + .1 * (i - 1)):
+            o_banh_mi(k, .2, .036, 8)
 
 
 @mau_vat("dia-banh-mi", ao=.08, dat=False)

@@ -31,8 +31,10 @@ def long_bat(prof):
     def f(u, v):
         x, z = 2 * u - 1, 1 - 2 * v
         q = max(abs(x), abs(z), 1e-6)
-        s = np.interp(q, t, P[:, 0]) / q
-        return x * math.sqrt(1 - z * z / 2) * s, np.interp(q, t, P[:, 1]), z * math.sqrt(1 - x * x / 2) * s
+        dx, dz, r = x * math.sqrt(1 - z * z / 2), z * math.sqrt(1 - x * x / 2), np.interp(q, t, P[:, 0])
+        d = math.hypot(dx, dz) + 1e-9
+        r *= 1 + (d / q - 1) * (1 - (r / P[-1, 0]) ** 2)  # góc vuông chỉ lộ ở đáy, tan dần trước khi tới cạp
+        return dx / d * r, np.interp(q, t, P[:, 1]), dz / d * r
     return f
 
 
@@ -189,12 +191,12 @@ def dong_hat(k, R, h, c, so=120, mep=0.0):
 def thung(k, r=.25, h=.25, m=26, hat_=None, day_=.8, c=(NAN, NAN2)):
     """Thúng, mủng: phên đan nong mốt ép lòng tròn, cạp nẹp ở miệng. hat_: màu hạt đựng bên trong."""
     P = [(0, .005), (r * .3, .005), (r * .55, .007), (r * .74, h * .13), (r * .86, h * .38), (r * .94, h * .68), (r, h)]
-    dan(k, long_bat(P), m, m, c, day=.006, nen=(m // 2 * 2, m // 2 * 2))
+    dan(k, long_bat(P), m, m, c, day=.006, nen=(m * 2 // 3, m * 2 // 3))
     cap(k, h, r, .011, .026, 18)
     if hat_:
         q = np.interp(day_, [q[1] / h for q in P], [q[0] for q in P])
         with k.tai(y=h * day_):
-            dong_hat(k, q * .985, h * .34, hat_, 260)
+            dong_hat(k, q * .985, h * .34, hat_, 170)
 
 
 def nia(k, r=.36, h=.045, m=30, c=(NAN, NAN2)):
@@ -328,17 +330,17 @@ def _(k):
 @mau_vat("bo-thung-mung", ao=.25)
 def _(k):
     with k.tai(-.27, 0, -.02):
-        thung(k, .25, .26, 26, THOC, .85)
+        thung(k, .25, .26, 20, THOC, .85)
     with k.tai(.26, 0, .0, ry=.35):
-        thung(k, .18, .19, 22, GAO, .7, ("#a88652", "#80602f"))
+        thung(k, .18, .19, 18, GAO, .7, ("#a88652", "#80602f"))
     with k.tai(.05, .012, -.31, rx=1.33):
-        nia(k, .37, .05, 30)
+        nia(k, .37, .05, 24)
     with k.tai(.03, 0, .42, ry=.2):
-        nia(k, .24, .045, 32, ("#c0a064", "#a5834a"))
+        nia(k, .24, .045, 16, ("#c0a064", "#a5834a"))
         with k.tai(.05, .055, .02, rz=.03, ry=.5):
             sang_thua(k, .24)
             with k.chat("hat", co=.1), k.chi("gan"):
-                for i in range(70):
+                for i in range(45):
                     q, a = .17 * math.sqrt(rng.uniform(0, 1)), i * 2.4
                     with k.tai(math.sin(a) * q, .0125, math.cos(a) * q, ry=rng.uniform(0, 6)):
                         k.cau(mau(THOC if i % 3 else GAO) * rng.uniform(.85, 1.15), 0, 0, 0, .0022, .0015, .0055, muc=0)
