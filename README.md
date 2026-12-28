@@ -171,6 +171,10 @@ Mỗi xe đẩy nặng từ 10.000 tam giác, một nhà hai gian đầy hàng n
 
 Tên hãng chưa được tra nhãn hiệu chính thức. Hãy tra lại trước khi phát hành game.
 
+## Bộ mẫu công trình Việt Nam
+
+14 công trình dựng theo dáng thật, có vân bề mặt và bản nhẹ, nằm ở `nha-cua/cong-trinh-viet/`. Cách dựng lại và quy ước ở `script-blender/cong-trinh/README.md`.
+
 ## Làng mẫu: nơi câu chuyện bắt đầu
 
 Mở `mo-trang-xem.bat` rồi bấm **Đi dạo trong Làng mẫu** (hoặc vào `http://localhost:5180/lang-mau.html`).
