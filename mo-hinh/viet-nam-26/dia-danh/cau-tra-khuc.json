@@ -1,0 +1,34 @@
+{
+ "title": "Cầu Trà Khúc 1 cũ",
+ "key": "dia-danh/cau-tra-khuc",
+ "pivots": {},
+ "anchors": {},
+ "box": [
+  [
+   -321.5,
+   -5.0,
+   0.0
+  ],
+  [
+   321.5,
+   5.0,
+   17.283998489379883
+  ]
+ ],
+ "colliders": [
+  [
+   [
+    0,
+    0,
+    9
+   ],
+   [
+    643,
+    10,
+    1.68
+   ]
+  ]
+ ],
+ "automatic": false,
+ "motion": []
+}

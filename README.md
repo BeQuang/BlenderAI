@@ -1,5 +1,9 @@
 # BlenderAI: xem mô hình Blender trên trình duyệt
 
+[Tra cứu 560 thương hiệu theo 28 ngành](thuong-hieu/du-tru/index.html) · [Hướng dẫn dùng biển hiệu và tem](thuong-hieu/du-tru/README.md)
+
+**27/12/2026 · Tạm dừng dựng map.** [Kế hoạch kho mô hình 3D](ke-hoach/KHO-3D.md) · [Bản lưu Bình Sơn 2D](<hinh-2d/khu vực map Bình Sơn Quảng Ngãi/Binh-Son-2D-02/index.html>) · [12 bộ logo mới](thuong-hieu/bo-sung-01/README.md)
+
 ## Xem mô hình
 
 Mở `mo-trang-xem.bat`. Trình duyệt tự mở `http://localhost:5180`. Cần có Node.js, không phải cài gói nào khác.

@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"../trang-xem/thu-vien/three.module.js","three/addons/":"../trang-xem/thu-vien/addons/"}}</script><canvas id="c"></canvas>
+<script type="module">
+import * as T from 'three'; import { nap } from '../trang-xem/pho-thuong-hieu/kho.js';
+const N = 1024, ve = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, alpha: true, preserveDrawingBuffer: true }); ve.setPixelRatio(1); ve.setSize(N, N); ve.setClearColor(0, 0); ve.autoClear = false; ve.toneMapping = T.NoToneMapping;
+// ô của từng phía trong ảnh (x0,y0,x1,y1, gốc trên trái): trước, sau, trái, phải, trên
+export const O = { F: [0, 0, .6, .52], B: [.6, 0, 1, .52], L: [0, .52, .36, 1], R: [.36, .52, .72, 1], T: [.72, .52, 1, 1] };
+const ds = await (await fetch('../thuong-hieu/danh-sach.json')).json(); globalThis.R = { n: 0, loi: [], xong: false };
+const chi = new URLSearchParams(location.search).get('chi');
+for (const h of ds) { if (chi && h.ma !== chi) continue; try {
+  const g = await nap.loadAsync(`../mo-hinh/thuong-hieu/${h.loai}/${h.ma}.glb`), o = g.scene, c = new T.Scene(); c.add(o); o.updateMatrixWorld(true);
+  const ngoai = new T.Box3(); o.traverse((v) => { if (v.isMesh) { let p = v, trong = false; while (p) { if (p.name?.startsWith('ruot-')) trong = true; p = p.parent; } if (!trong) ngoai.expandByObject(v); } });
+  const goc = new Map(); o.traverse((v) => { if (v.isMesh) goc.set(v, v.material); });
+  const s = ngoai.getSize(new T.Vector3()), m = ngoai.getCenter(new T.Vector3());
+  for (const loai of ['mau', 'den']) {
+    for (const [v, l] of goc) { const k = { vertexColors: l.vertexColors && loai === 'mau', transparent: l.transparent, opacity: l.opacity, alphaTest: l.alphaTest, side: l.side, depthWrite: l.depthWrite };
+      if (loai === 'mau') Object.assign(k, { map: l.map, color: l.color, aoMap: l.aoMap, aoMapIntensity: .8 }); else { const f = Math.min(1, l.emissiveIntensity / 2); Object.assign(k, { map: l.emissiveMap, color: l.emissive.clone().multiplyScalar(f), alphaMap: null }); if (l.alphaTest) { k.alphaTest = 0; } if (l.transparent) k.color = new T.Color(0); }
+      v.material = new T.MeshBasicMaterial(k); }
+    ve.setScissorTest(false); ve.clear();
+    ve.setScissorTest(true);
+    for (const [k, [x0, y0, x1, y1]] of Object.entries(O)) {
+      const [w, cao, d] = { F: [s.x, s.y, [0, 0, 1]], B: [s.x, s.y, [0, 0, -1]], L: [s.z, s.y, [-1, 0, 0]], R: [s.z, s.y, [1, 0, 0]], T: [s.x, s.z, [0, 1, 0]] }[k], may = new T.OrthographicCamera(-w / 2, w / 2, cao / 2, -cao / 2, .01, 200);
+      may.up.set(0, k === 'T' ? 0 : 1, k === 'T' ? -1 : 0); may.position.copy(m).addScaledVector(new T.Vector3(...d), 60); may.lookAt(m);
+      const b = [Math.round(x0 * N) + 4, Math.round((1 - y1) * N) + 4, Math.round((x1 - x0) * N) - 8, Math.round((y1 - y0) * N) - 8]; ve.setViewport(...b); ve.setScissor(...b); ve.clearDepth(); ve.render(c, may);
+    }
+    const bl = await new Promise((r) => ve.domElement.toBlob(r, 'image/png')); await fetch(`/luu/${h.loai}__${h.ma}__${loai}.png`, { method: 'POST', body: bl });
+  }
+  await fetch(`/luu/${h.loai}__${h.ma}__hop.json`, { method: 'POST', body: JSON.stringify([ngoai.min.toArray(), ngoai.max.toArray()]) });
+  o.traverse((v) => { if (v.isMesh) v.material.dispose(); }); for (const l of goc.values()) for (const t of Object.values(l)) if (t?.isTexture) t.dispose(); R.n++;
+} catch (e) { R.loi.push(h.ma + ' ' + e.message); } await new Promise((r) => setTimeout(r, 0)); }
+R.xong = true;
+</script>

@@ -1,0 +1,237 @@
+﻿Tên,Nhóm,Đường dẫn,Tam giác gần,Tam giác xa,Byte gần,Byte xa,Primitive gần,Primitive xa,RGBA gần (byte),RGBA xa (byte),Ngang m,Sâu m,Cao m,Nhãn,Số điểm xoay,Số phần động,Va chạm
+Chung cư ban công phơi đồ,Nhà ở,nha-o/chung-cu-ban-cong,19601,3908,1161256,269404,41,1,0,0,19.73,11.9397,18.74,,40,0,Từng phần
+Dãy trọ năm phòng,Nhà ở,nha-o/day-tro,6290,1002,365724,65648,11,1,0,0,19.81,8.169,4.515,,10,0,Từng phần
+Nhà góc hai mặt tiền,Nhà ở,nha-o/nha-goc-pho,6938,1456,383412,100056,13,1,0,0,10.325,11.9397,12.14,,12,0,Từng phần
+Nhà ống hai tầng,Nhà ở,nha-o/nha-ong-2-tang,2629,608,140380,41836,5,1,0,0,5.33,11.9397,8.84,,4,0,Từng phần
+Nhà ống ba tầng,Nhà ở,nha-o/nha-ong-3-tang,3573,812,191884,56120,7,1,0,0,5.33,11.9397,12.14,,6,0,Từng phần
+Nhà ống bốn tầng,Nhà ở,nha-o/nha-ong-4-tang,4517,1016,243348,70404,9,1,0,0,5.33,11.9397,15.44,,8,0,Từng phần
+Nhà mái tôn có hiên,Nhà ở,nha-o/nha-ton-hien,2974,458,439860,31284,6,1,3145728,0,9.09,9.1245,4.6,,2,0,Từng phần
+Nhà nổi miền Tây,Nhà vùng miền,nha-vung-mien/nha-noi-mien-tay,3226,550,326328,34660,4,1,1048576,0,9.09,8.669,5.0196,,2,0,Từng phần
+Nhà rường,Nhà vùng miền,nha-vung-mien/nha-ruong,6566,1202,714916,74640,6,1,3145728,0,12.6808,9.3464,6.4841,,2,0,Từng phần
+Nhà ven biển sân phơi,Nhà vùng miền,nha-vung-mien/nha-san-phoi,3442,710,409744,43548,5,1,2097152,0,9.09,12.7645,4.6,,2,0,Từng phần
+Nhà vườn Nam Bộ,Nhà vùng miền,nha-vung-mien/nha-vuon-nam-bo,6626,1350,744760,88340,7,1,4194304,0,16.6566,11.8082,5.6434,,2,0,Từng phần
+Biển ngang 4:1,Lắp ghép,lap-ghep/bien-ngang,424,24,19860,2860,1,1,0,0,4,0.1145,1,,0,0,Hộp bao
+Biển vuông,Lắp ghép,lap-ghep/bien-vuong,424,24,19864,2864,1,1,0,0,1,0.1145,1,,0,0,Hộp bao
+Bồn nước inox,Lắp ghép,lap-ghep/bon-nuoc,600,96,27312,7136,1,1,0,0,1.161,1.0802,1.91,,0,0,Hộp bao
+Cổng sắt,Lắp ghép,lap-ghep/cong-sat,840,312,52164,23024,3,1,0,0,3.48,0.35,2.0529,,2,0,Từng phần
+Cửa cuốn,Lắp ghép,lap-ghep/cua-cuon,356,60,27200,5376,2,1,0,0,3.22,0.32,2.865,,1,0,Từng phần
+Cửa xếp,Lắp ghép,lap-ghep/cua-xep,2356,228,158036,16628,3,1,0,0,3.22,0.3214,2.865,,2,0,Từng phần
+Đồng hồ điện,Lắp ghép,lap-ghep/dong-ho-dien,429,52,22112,4452,1,1,0,0,0.26,0.1885,0.412,,0,0,Hộp bao
+Hàng rào,Lắp ghép,lap-ghep/hang-rao,768,288,47336,21344,3,1,0,0,3.48,0.35,2.04,,2,0,Từng phần
+Mái ngói,Lắp ghép,lap-ghep/mai-ngoi,478,62,212932,5596,3,1,2097152,0,5.01,5.1944,1.4253,,0,0,Hộp bao
+Mái tôn,Lắp ghép,lap-ghep/mai-ton,550,62,40016,5596,1,1,0,0,5.01,5.169,0.965,,0,0,Hộp bao
+Máy lạnh,Lắp ghép,lap-ghep/may-lanh,414,24,26060,2852,1,1,0,0,0.93,0.288,0.336,,0,0,Hộp bao
+Nhịp tường,Lắp ghép,lap-ghep/nhip-tuong,84,60,71072,5336,2,1,1048576,0,3.04,0.3,3,,0,0,Hộp bao
+Ô thoáng,Lắp ghép,lap-ghep/o-thoang,600,132,43184,10420,1,1,0,0,2.1,0.14,0.798,,0,0,Hộp bao
+Số nhà,Lắp ghép,lap-ghep/so-nha,157,12,8804,2008,1,1,0,0,0.46,0.128,0.28,,0,0,Hộp bao
+Bàn nhựa,Nội thất,noi-that/ban-nhua,160,80,10576,6264,1,1,0,0,0.86,0.76,0.64,,0,0,Hộp bao
+Bếp gas,Nội thất,noi-that/bep-gas,1112,128,67756,7828,1,1,0,0,0.744,0.4715,0.184,,0,0,Hộp bao
+Chậu rửa,Nội thất,noi-that/chau-rua,492,176,28444,11320,1,1,0,0,1.1,0.599,1.1701,,0,0,Hộp bao
+Ghế nhựa,Nội thất,noi-that/ghe-nhua,280,72,16504,5528,1,1,0,0,0.4447,0.478,0.8396,,0,0,Hộp bao
+Giàn phơi,Nội thất,noi-that/gian-phoi,608,176,36592,10448,1,1,0,0,1.746,0.99,1.4767,,0,0,Hộp bao
+Kệ tivi,Nội thất,noi-that/ke-tivi,354,176,137608,12980,3,1,2488576,0,1.81,0.4835,0.5025,nep-go,1,0,Hộp bao
+Nồi cơm,Nội thất,noi-that/noi-com,496,120,27736,7724,2,1,0,0,0.393,0.3425,0.286,,1,0,Hộp bao
+Phản gỗ,Nội thất,noi-that/phan-go,390,116,141668,8784,3,1,2488576,0,1.6567,2.01,0.4605,nep-go,1,0,Hộp bao
+Quạt đứng,Nội thất,noi-that/quat-dung,1324,200,56280,9812,2,1,0,0,0.478,0.466,1.1847,,1,0,Hộp bao
+Tủ lạnh,Nội thất,noi-that/tu-lanh,318,60,24368,5376,3,1,0,0,0.688,0.7265,1.783,,2,0,Hộp bao
+Võng xếp,Nội thất,noi-that/vong-xep,1132,336,57972,20044,1,1,0,0,2.3556,0.854,1.0432,,0,0,Hộp bao
+Cân đồng hồ,Bán lẻ,ban-le/can,828,120,38164,6904,1,1,0,0,0.414,0.414,0.33,,0,0,Hộp bao
+Điện máy,Bán lẻ,ban-le/dien-may,3956,828,500176,50080,6,1,4194304,0,7.9605,7.9245,5.1065,dong-sang,2,0,Từng phần
+Kệ hàng,Bán lẻ,ban-le/ke-hang,708,180,50744,13780,1,1,0,0,1.308,0.663,1.9395,,0,0,Hộp bao
+Nhà sách,Bán lẻ,ban-le/nha-sach,6226,550,682596,39120,5,1,3964928,0,5.814,9.8171,5.4616,ben-chu,1,0,Từng phần
+Quầy tính tiền,Bán lẻ,ban-le/quay-tinh-tien,182,84,119828,7128,3,1,2097152,0,1.72,0.711,1.3908,gio-coi,1,0,Hộp bao
+Thú cưng,Bán lẻ,ban-le/thu-cung,5419,844,571236,44788,5,1,4194304,0,5.814,10.101,4.1285,goc-xinh-xan,1,0,Từng phần
+Điện thoại,Bán lẻ,ban-le/tiem-dien-thoai,3920,612,516540,44172,6,1,4194304,0,5.9605,6.9245,4.7065,mach-dong,2,0,Từng phần
+Tiệm hoa,Bán lẻ,ban-le/tiem-hoa,8611,964,765232,47808,5,1,4194304,0,4.814,8.101,4.1285,hop-sac-mau,1,0,Từng phần
+Tủ mát,Bán lẻ,ban-le/tu-mat,2786,240,143304,17984,3,1,1440000,0,0.908,0.72,1.9395,giot-deo,2,0,Hộp bao
+Vật liệu xây dựng,Bán lẻ,ban-le/vat-lieu-xay-dung,3290,540,466484,39148,6,1,4194304,0,6.814,7.9245,4.5285,ngan-keo,2,0,Từng phần
+Máy bơm lốp,Dịch vụ,dich-vu/bom-lop,758,324,60472,20032,2,1,1440000,0,0.9361,0.449,0.824,van-lop,1,0,Hộp bao
+Giao nhận,Dịch vụ,dich-vu/giao-nhan,3119,588,451540,42484,6,1,4585728,0,5.814,7.9245,4.1285,canh-kien,2,0,Từng phần
+Giặt sấy,Dịch vụ,dich-vu/giat-say,3894,780,493552,46712,6,1,4194304,0,5.9605,7.9245,4.7065,tu-dau-ngo,2,0,Từng phần
+In ấn,Dịch vụ,dich-vu/in-an,3110,544,453544,39144,5,1,4194304,0,4.814,9.4171,4.1285,net-muc,1,0,Từng phần
+Sửa điện thoại,Dịch vụ,dich-vu/sua-dien-thoai,4010,612,522864,44184,6,1,4194304,0,4.9605,6.9245,4.7065,o-cam-vui,2,0,Từng phần
+Tiệm tóc,Dịch vụ,dich-vu/tiem-toc,4674,624,528824,41676,6,1,3964928,0,4.604,8.101,4.1285,mai-ngoi,2,0,Từng phần
+Trụ sạc,Dịch vụ,dich-vu/tru-sac,758,324,53984,20020,2,1,1048576,0,0.937,0.449,1.61,tru-gio,1,0,Hộp bao
+Bàn inox,Quán ăn,an-uong/ban-inox,368,144,19764,8692,1,1,0,0,1.24,0.772,0.7735,,0,0,Hộp bao
+Bếp than,Quán ăn,an-uong/bep-than,1088,396,41496,17760,1,1,0,0,0.4436,0.4436,0.2875,,0,0,Hộp bao
+Lò bánh,Quán ăn,an-uong/lo-banh,8952,550,726820,39120,5,1,4585728,0,5.814,9.8171,5.4616,lo-nang,1,0,Từng phần
+Quán cơm,Quán ăn,an-uong/quan-com,5214,574,573828,36964,5,1,4194304,0,5.814,7.8171,5.1766,san-gach,1,0,Từng phần
+Hải sản,Quán ăn,an-uong/quan-hai-san,5938,798,616300,42144,5,1,4585728,0,7.814,8.8171,5.8906,vi-bai,1,0,Từng phần
+Sọt rau,Quán ăn,an-uong/sot-rau,1492,340,44692,12432,1,1,0,0,0.52,0.52,0.5263,,0,0,Hộp bao
+Tủ bánh mì,Quán ăn,an-uong/tu-banh-mi,2402,120,78348,9584,2,1,1440000,0,1.388,0.6685,1.6495,lo-nang,1,0,Hộp bao
+Bánh ít lá gai,Món ăn,mon-an/banh-it,500,88,21912,5488,1,1,0,0,0.256,0.256,0.1028,,0,0,Hộp bao
+Bánh xèo,Món ăn,mon-an/banh-xeo,1992,424,62864,15948,1,1,0,0,0.256,0.256,0.06,,0,0,Hộp bao
+Bún bò,Món ăn,mon-an/bun-bo,2824,216,103692,8676,1,1,0,0,0.2073,0.2184,0.2402,,0,0,Hộp bao
+Cá nướng,Món ăn,mon-an/ca-nuong,2088,264,58196,9228,1,1,0,0,0.256,0.256,0.065,,0,0,Hộp bao
+Cơm tấm,Món ăn,mon-an/com-tam,2040,244,57088,8740,1,1,0,0,0.256,0.256,0.082,,0,0,Hộp bao
+Don Quảng Ngãi,Món ăn,mon-an/don,1728,184,49056,7212,1,1,0,0,0.2073,0.2184,0.2402,,0,0,Hộp bao
+Kẹo gương,Món ăn,mon-an/keo-guong,2648,136,85492,9232,1,1,0,0,0.256,0.256,0.053,,0,0,Hộp bao
+Mì Quảng,Món ăn,mon-an/mi-quang,2736,224,98684,8216,1,1,0,0,0.2073,0.2184,0.2402,,0,0,Hộp bao
+Ram bắp,Món ăn,mon-an/ram-bap,2068,144,66384,7856,1,1,0,0,0.256,0.256,0.056,,0,0,Hộp bao
+Đĩa trái cây,Món ăn,mon-an/trai-cay,3348,304,84196,11400,1,1,0,0,0.256,0.256,0.1176,,0,0,Hộp bao
+Chai nước,Đồ uống,do-uong/chai-nuoc,480,48,42156,3568,3,1,1440000,0,0.069,0.0692,0.21,giot-deo,3,0,Hộp bao
+Két nước,Đồ uống,do-uong/ket-nuoc,5746,816,259424,46084,4,1,1440000,0,0.304,0.249,0.21,giot-deo,3,0,Hộp bao
+Lốc sáu chai,Đồ uống,do-uong/loc-sau-chai,2786,336,134916,18620,4,1,1440000,0,0.229,0.1545,0.21,giot-deo,3,0,Hộp bao
+Lon nước,Đồ uống,do-uong/lon,532,100,45036,6444,3,1,1440000,0,0.069,0.0692,0.1219,giot-deo,3,0,Hộp bao
+Nước dừa,Đồ uống,do-uong/nuoc-dua,436,84,20380,5328,3,1,0,0,0.156,0.156,0.2517,,2,0,Hộp bao
+Nước mía,Đồ uống,do-uong/nuoc-mia,664,60,38052,4156,3,1,0,0,0.0941,0.09,0.233,,2,0,Hộp bao
+Phin cà phê,Đồ uống,do-uong/phin,660,148,29088,8784,2,1,0,0,0.1173,0.106,0.158,,1,0,Hộp bao
+Sữa hộp,Đồ uống,do-uong/sua-hop,114,68,29780,5868,3,1,1440000,0,0.0705,0.0585,0.148,giot-deo,2,0,Hộp bao
+Trà đá,Đồ uống,do-uong/tra-da,664,60,38052,4152,3,1,0,0,0.0941,0.09,0.233,,2,0,Hộp bao
+Áo mưa,Vật phẩm,vat-pham/ao-mua,1196,120,36188,6176,1,1,0,0,1.2729,0.9512,1.357,,0,0,Hộp bao
+Cặp học sinh,Vật phẩm,vat-pham/cap,412,172,24464,11508,1,1,0,0,0.327,0.3326,0.4601,,0,0,Hộp bao
+Chùm chìa khóa,Vật phẩm,vat-pham/chia-khoa,1080,336,53860,21364,1,1,0,0,0.0871,0.0544,0.0076,,0,0,Hộp bao
+Dép quai kẹp,Vật phẩm,vat-pham/dep,1584,128,39364,5792,1,1,0,0,0.246,0.266,0.0654,,0,0,Hộp bao
+Điện thoại,Vật phẩm,vat-pham/dien-thoai,740,132,55356,9976,1,1,0,0,0.077,0.018,0.158,,0,0,Hộp bao
+Giỏ đi chợ,Vật phẩm,vat-pham/gio-di-cho,1448,252,61136,14536,1,1,0,0,0.3723,0.3723,0.3872,,0,0,Hộp bao
+Kiện hàng,Vật phẩm,vat-pham/kien-hang,310,36,40480,3772,2,1,1440000,0,0.444,0.3465,0.2845,canh-kien,1,0,Hộp bao
+Mũ bảo hiểm,Vật phẩm,vat-pham/mu-bao-hiem,1560,100,46276,4804,1,1,0,0,0.292,0.372,0.2601,,0,0,Hộp bao
+Nón lá,Vật phẩm,vat-pham/non-la,1056,64,44976,4452,1,1,0,0,0.47,0.47,0.3218,,0,0,Hộp bao
+Túi giấy,Vật phẩm,vat-pham/tui-giay,442,216,39756,13288,2,1,1440000,0,0.244,0.1335,0.3954,lo-nang,1,0,Hộp bao
+Vé giấy,Vật phẩm,vat-pham/ve,456,156,33108,12104,1,1,0,0,0.142,0.061,0.0012,,0,0,Hộp bao
+Ví da,Vật phẩm,vat-pham/vi,476,36,32708,3432,1,1,0,0,0.122,0.088,0.033,,0,0,Hộp bao
+Bãi xe,Thương mại,thuong-mai/bai-xe,1210,432,86520,31100,1,1,0,0,17,15,2.87,,0,0,Từng phần
+Biển tầng,Thương mại,thuong-mai/bien-tang,1087,180,71992,13780,2,1,1440000,0,1.09,0.478,2.1235,san-may,1,0,Hộp bao
+Gian ghép,Thương mại,thuong-mai/gian-ghep,2340,168,297120,12972,2,1,1048576,0,4,2.984,3.19,,0,0,Từng phần
+Khu ăn uống,Thương mại,thuong-mai/khu-an-uong,14885,2580,1310772,160240,2,1,1048576,0,12,9.005,3.19,,0,0,Từng phần
+Lối nhập hàng,Thương mại,thuong-mai/loi-nhap-hang,697,144,43164,10752,1,1,0,0,8.42,8.2281,5.4845,,0,0,Từng phần
+Rạp phim Đèn Bắp,Thương mại,thuong-mai/rap-phim,9482,840,597712,62992,2,1,1440000,0,11.001,8.089,5.518,den-bap,1,0,Từng phần
+Sảnh thông tầng,Thương mại,thuong-mai/sanh-thong-tang,2838,796,179840,51492,2,1,1440000,0,16,13.1866,7.412,san-may,1,0,Từng phần
+Thang cuốn,Thương mại,thuong-mai/thang-cuon,1080,192,79848,14612,1,1,0,0,1.573,8.09,4.7102,,0,0,Từng phần
+Thang máy,Thương mại,thuong-mai/thang-may,490,116,49396,8524,4,1,1440000,0,2.61,2.791,3.212,san-may,3,0,Hộp bao
+Trung tâm thương mại Sân Mây,Thương mại,thuong-mai/trung-tam-thuong-mai,16202,3444,1335248,202904,7,1,2488576,0,40.858,25.155,15.6557,san-may,5,0,Từng phần
+Bàn ghế học sinh,Giáo dục,giao-duc/ban-ghe-hoc-sinh,664,224,145832,15044,2,1,1048576,0,1.218,0.9045,0.7793,,0,0,Hộp bao
+Cột cờ,Giáo dục,giao-duc/cot-co,164,96,9516,7384,1,1,0,0,2.4,0.84,6.071,,0,0,Hộp bao
+Đại học,Giáo dục,giao-duc/dai-hoc,12223,2104,1089704,147564,4,1,1048576,0,41.728,16.99,15.936,,2,0,Từng phần
+Mầm non Mầm Khơi,Giáo dục,giao-duc/mam-non,5594,782,601008,56000,7,1,3537152,0,19.94,12.4294,6.3584,mam-khoi,4,0,Từng phần
+Nhà xe,Giáo dục,giao-duc/nha-xe,3385,302,184144,22372,1,1,0,0,12.86,5.8575,3.5979,,0,0,Từng phần
+Phòng học,Giáo dục,giao-duc/phong-hoc,7853,964,758032,61612,3,1,2097152,0,7.8045,7.5035,3.702,,0,0,Từng phần
+Sân thể thao,Giáo dục,giao-duc/san-the-thao,2084,764,123456,50256,1,1,0,0,18,31,4.1485,,0,0,Từng phần
+Trường THCS,Giáo dục,giao-duc/thcs,9698,1874,924992,131924,5,1,2097152,0,34.82,13.9572,10.622,,2,0,Từng phần
+Trường THPT,Giáo dục,giao-duc/thpt,11739,2811,1131976,196524,5,1,2097152,0,34.82,14.9572,15.614,,2,0,Từng phần
+Thư viện,Giáo dục,giao-duc/thu-vien,4255,736,413724,52320,4,1,1048576,0,19.408,13.4622,8.576,,2,0,Từng phần
+Trường tiểu học,Giáo dục,giao-duc/tieu-hoc,9843,2198,909080,127736,5,1,2097152,0,27.38,13.9572,10.2584,,2,0,Từng phần
+Trống trường,Giáo dục,giao-duc/trong-truong,4356,224,317392,10808,2,1,1048576,0,0.802,1.009,1.428,,0,0,Hộp bao
+Bàn khám,Y tế,y-te/ban-kham,408,120,25564,8628,2,1,0,0,0.762,2.05,1.1469,,1,0,Hộp bao
+Bảng hướng dẫn,Y tế,y-te/bang-huong-dan,791,216,43228,16316,1,1,0,0,1.09,0.478,2.1235,,0,0,Hộp bao
+Cáng cứu thương,Y tế,y-te/cang-cuu-thuong,1852,396,82396,21588,2,1,0,0,0.807,2.05,1.1217,,1,0,Hộp bao
+Giường bệnh,Y tế,y-te/giuong-benh,2392,540,117632,31536,2,1,0,0,1.076,2.162,1.8843,,1,0,Hộp bao
+Khoa cấp cứu,Y tế,y-te/khoa-cap-cuu,2956,504,303772,36468,4,1,1048576,0,19.408,15.3722,4.896,,2,0,Từng phần
+Phòng khám Nhịp Vườn,Y tế,y-te/phong-kham,2980,564,334856,40688,6,1,2488576,0,11.968,11.4622,8.576,nhip-vuon,4,0,Từng phần
+Quầy thuốc Lá Hiền,Y tế,y-te/quay-thuoc,2198,180,172036,13800,2,1,1440000,0,3.397,2.4455,2.382,la-hien,1,0,Từng phần
+Sảnh chờ,Y tế,y-te/sanh-cho,2859,724,171584,47448,1,1,0,0,8,6,3.494,,0,0,Từng phần
+Xe lăn,Y tế,y-te/xe-lan,2576,520,119400,28180,5,1,0,0,0.6751,0.9647,0.9706,,4,0,Hộp bao
+Bến xe,Công cộng,cong-cong/ben-xe,3690,564,362372,40656,4,1,1048576,0,26.8865,14.3722,4.896,,2,0,Từng phần
+Ghế đá công viên,Công cộng,cong-cong/ghe-da-cong-vien,264,72,21296,6320,1,1,0,0,1.838,0.5614,0.8886,,0,0,Từng phần
+Nhà chờ,Công cộng,cong-cong/nha-cho,1830,288,103244,21156,1,1,0,0,6.3,2.665,2.9337,,0,0,Từng phần
+Nhà văn hóa,Công cộng,cong-cong/nha-van-hoa,4036,582,479492,41608,5,1,2097152,0,19.94,14.4294,6.7984,,2,0,Từng phần
+Nhà vệ sinh,Công cộng,cong-cong/nha-ve-sinh,2229,372,246888,27220,4,1,1048576,0,11.968,7.4622,4.896,,2,0,Từng phần
+Sân chơi,Công cộng,cong-cong/san-choi,1312,460,76064,27044,1,1,0,0,9,6,3.9,,0,0,Từng phần
+Trạm cứu hỏa,Công cộng,cong-cong/tram-cuu-hoa,4199,600,407564,43192,4,1,1048576,0,23.058,14.4622,9.896,,2,0,Từng phần
+Xe khách giường nằm,Xe cộ,xe-co/giuong-nam,3350,644,182696,36156,8,1,1048576,0,2.876,12.3125,3.9295,dam-dai,7,0,Từng phần
+Máy gặt đập liên hợp,Xe cộ,xe-co/may-gat,2556,220,141680,15168,2,1,0,0,5.781,4.6838,3.3269,,1,0,Hộp bao
+Máy kéo,Xe cộ,xe-co/may-keo,1932,384,95588,21648,5,1,0,0,2.033,3.155,2.789,,4,0,Hộp bao
+Máy xúc bánh xích,Xe cộ,xe-co/may-xuc,2172,236,119268,15124,3,1,0,0,2.542,6.3294,3.9045,,2,0,Hộp bao
+Toa tàu khách,Xe cộ,xe-co/tau-khach,2420,476,129896,28108,5,1,0,0,3.099,16.364,3.9295,,4,0,Từng phần
+Taxi,Xe cộ,xe-co/taxi,2211,544,123288,32580,6,1,1048576,0,2.12,4.6465,1.743,chim-sao,5,0,Từng phần
+Xe ba gác chở hàng,Xe cộ,xe-co/xe-ba-gac,2238,584,111728,30908,8,1,1048576,0,1.33,3.1931,1.22,se-nau,7,0,Từng phần
+Xe bán tải,Xe cộ,xe-co/xe-ban-tai,2346,556,129828,33436,6,1,1048576,0,2.12,5.0465,1.9098,trau-vang,5,0,Từng phần
+Xe gia đình 7 chỗ,Xe cộ,xe-co/xe-bay-cho,2322,508,128060,30084,6,1,1048576,0,2.12,4.8365,1.8798,song-ca,5,0,Từng phần
+Xe ben,Xe cộ,xe-co/xe-ben,2890,612,152340,34912,9,1,1048576,0,2.67,7.488,2.884,cuu-van,8,0,Từng phần
+Xe bồn,Xe cộ,xe-co/xe-bon,3190,664,160812,36252,8,1,1048576,0,2.67,7.488,3.46,voi-con,7,0,Từng phần
+Xe đạp điện,Xe cộ,xe-co/xe-dap-dien,2598,492,132152,26004,7,1,1048576,0,0.73,1.798,1.2179,thoi-dua,6,0,Từng phần
+Xe tải đông lạnh,Xe cộ,xe-co/xe-lanh,3124,564,177284,31580,9,1,1440000,0,2.67,7.488,3.665,canh-kien,8,0,Từng phần
+Xe máy điện,Xe cộ,xe-co/xe-may-dien,1722,452,85980,23584,7,1,1048576,0,0.73,1.8001,1.22,dom-dom,6,0,Từng phần
+Xe nâng hàng,Xe cộ,xe-co/xe-nang,1664,416,78972,24260,6,1,0,0,1.8544,3.9865,2.65,,5,0,Hộp bao
+Xe ép rác,Xe cộ,xe-co/xe-rac,2926,656,151692,36980,8,1,1048576,0,2.67,7.524,3.23,cuu-van,7,0,Từng phần
+Ghe máy,Tàu thuyền,tau-thuyen/ghe-may,1540,496,190168,29456,5,1,1048576,0,1.6632,8.3984,1.6518,,3,0,Từng phần
+Phà chở xe,Tàu thuyền,tau-thuyen/pha,2552,624,135264,36896,6,1,0,0,7.7026,24.232,7.9099,,5,0,Từng phần
+Sà lan cát,Tàu thuyền,tau-thuyen/sa-lan,2684,600,130456,31376,4,1,0,0,6.7565,22.1515,5.1072,,3,0,Từng phần
+Tàu cao tốc,Tàu thuyền,tau-thuyen/tau-cao-toc,2264,636,131584,38508,4,1,0,0,3.9006,18.3593,7.5589,,3,0,Từng phần
+Tàu câu mực,Tàu thuyền,tau-thuyen/tau-cau-muc,4990,824,468768,49364,10,1,2488576,0,10.6507,16.2148,8.4977,neo-cat,6,0,Từng phần
+Tàu lưới vây,Tàu thuyền,tau-thuyen/tau-luoi-vay,4222,808,392096,45692,6,1,2488576,0,5.5142,17.9656,9.0128,neo-cat,4,0,Từng phần
+Lờ bắt cua,Bến cảng và xưởng,ben-cang/bay-cua,1488,384,70036,21940,1,1,0,0,0.5044,0.746,0.5044,,0,0,Hộp bao
+Bè nuôi cá,Bến cảng và xưởng,ben-cang/be-nuoi,2300,516,238656,32720,2,1,1048576,0,8.66,8.936,1.302,,0,0,Từng phần
+Đá cây,Bến cảng và xưởng,ben-cang/da-cay,88,24,7848,2856,1,1,0,0,0.279,0.937,0.2015,,0,0,Hộp bao
+Cuộn dây neo,Bến cảng và xưởng,ben-cang/day-neo,2276,240,251644,14036,2,1,1048576,0,0.9661,1.3019,0.5435,,0,0,Hộp bao
+Kho lạnh,Bến cảng và xưởng,ben-cang/kho-lanh,658,432,60908,30152,2,1,1440000,0,12.0531,14.88,6.6085,vi-bai,1,0,Từng phần
+Chồng lưới cá,Bến cảng và xưởng,ben-cang/luoi,3112,168,77856,6424,1,1,0,0,2.21,1.57,0.991,,0,0,Hộp bao
+Phao đánh dấu,Bến cảng và xưởng,ben-cang/phao,216,100,9920,5516,1,1,0,0,0.528,0.528,0.67,,0,0,Hộp bao
+Thùng xốp ướp cá,Bến cảng và xưởng,ben-cang/thung-xop,114,48,27316,4580,3,1,1440000,0,0.596,0.446,0.369,vi-bai,2,0,Hộp bao
+Ụ sửa tàu,Bến cảng và xưởng,ben-cang/u-sua-tau,562,324,149444,21128,3,1,2488576,0,6.483,15.332,6.7355,neo-cat,1,0,Từng phần
+Xưởng cơ khí,Bến cảng và xưởng,ben-cang/xuong-co-khi,494,492,153112,35652,3,1,2488576,0,12.0531,14.607,6.6085,neo-cat,1,0,Từng phần
+Bê con,Động vật,dong-vat/be,4340,872,125716,50740,7,7,0,0,0.6093,1.6442,1.0116,,7,7,Từng phần
+Bò vàng,Động vật,dong-vat/bo,4716,920,139172,53068,7,7,0,0,0.9506,2.565,1.6514,,7,7,Từng phần
+Bồ câu,Động vật,dong-vat/bo-cau,2308,512,62460,22744,6,6,0,0,0.9643,0.5668,0.3799,,5,5,Hộp bao
+Bướm,Động vật,dong-vat/buom,1660,340,42320,14188,3,3,0,0,0.1021,0.0783,0.0241,,2,2,Hộp bao
+Cá bống,Động vật,dong-vat/ca-bong,1348,268,34544,9820,2,2,0,0,0.0619,0.1474,0.0476,,1,1,Hộp bao
+Cá cơm,Động vật,dong-vat/ca-com,1004,244,26396,9224,2,2,0,0,0.0419,0.1397,0.0411,,1,1,Hộp bao
+Chuồn chuồn,Động vật,dong-vat/chuon-chuon,1628,324,40856,13332,3,3,0,0,0.1021,0.0659,0.0203,,2,2,Hộp bao
+Dê,Động vật,dong-vat/de,4436,908,129752,52492,7,7,0,0,0.5834,1.6748,1.1712,,7,7,Từng phần
+Ếch đồng,Động vật,dong-vat/ech,1376,344,47148,20188,5,5,0,0,0.1559,0.1709,0.0964,,4,4,Hộp bao
+Chim én,Động vật,dong-vat/en,2308,512,62468,22748,6,6,0,0,0.5274,0.3398,0.2078,,5,5,Hộp bao
+Gà con,Động vật,dong-vat/ga-con,2140,280,61000,20912,6,6,0,0,0.1008,0.1855,0.1626,,5,5,Hộp bao
+Heo hồng,Động vật,dong-vat/heo,3508,920,110216,54168,7,7,0,0,0.5563,1.7651,0.8565,,7,7,Từng phần
+Ngan,Động vật,dong-vat/ngan,2908,432,74988,23044,6,6,0,0,0.4235,1.0396,0.7047,,5,5,Hộp bao
+Chim sẻ,Động vật,dong-vat/se,2668,584,70588,24540,6,6,0,0,0.5832,0.3428,0.2298,,5,5,Hộp bao
+Thằn lằn,Động vật,dong-vat/than-lan,1432,368,51024,22852,6,6,0,0,0.1559,0.3401,0.0824,,5,5,Hộp bao
+Cây bàng,Cây và nông nghiệp,nong-nghiep/bang,3640,376,297416,15616,2,1,1048576,0,7.571,7.2266,6.3446,,0,0,Từng phần
+Cây cau,Cây và nông nghiệp,nong-nghiep/cau,3060,420,330788,29700,2,1,1048576,0,4.0006,3.984,7.8031,,0,0,Từng phần
+Chuồng nuôi,Cây và nông nghiệp,nong-nghiep/chuong,1092,300,182740,20644,2,1,1048576,0,4.781,3.5455,3.0172,,0,0,Từng phần
+Bụi dâm bụt,Cây và nông nghiệp,nong-nghiep/dam-but,5586,544,589384,16756,2,1,1048576,0,2.8492,1.9952,1.5427,,0,0,Hộp bao
+Giếng nước,Cây và nông nghiệp,nong-nghiep/gieng,560,444,135704,30348,2,1,1048576,0,1.94,1.5985,2.4227,,0,0,Hộp bao
+Hoa giấy,Cây và nông nghiệp,nong-nghiep/hoa-giay,5586,544,589208,16744,2,1,1048576,0,2.6681,1.9952,2.2915,,0,0,Hộp bao
+Lúa chín,Cây và nông nghiệp,nong-nghiep/lua-chin,3068,588,147080,33128,1,1,0,0,1.3557,1.3495,1.1028,,0,0,Hộp bao
+Lúa non,Cây và nông nghiệp,nong-nghiep/lua-non,2636,300,130660,17568,1,1,0,0,1.2022,1.1971,0.5928,,0,0,Hộp bao
+Máng ăn,Cây và nông nghiệp,nong-nghiep/mang-an,564,60,17612,5376,1,1,0,0,1.572,0.5764,0.436,,0,0,Hộp bao
+Phượng vĩ,Cây và nông nghiệp,nong-nghiep/phuong,4840,576,377660,20660,2,1,1048576,0,8.4144,8.1191,6.2249,,0,0,Từng phần
+Đụn rơm,Cây và nông nghiệp,nong-nghiep/rom,1588,148,216756,7700,2,1,1048576,0,1.7941,1.781,2.407,,0,0,Hộp bao
+Luống tỏi,Cây và nông nghiệp,nong-nghiep/toi,3356,480,147084,22112,1,1,0,0,1.2021,1.1971,0.593,,0,0,Hộp bao
+Bạt chợ,Hạ tầng,ha-tang/bat-cho,1800,432,63184,30656,1,1,0,0,3.204,3.1788,2.7989,,0,0,Từng phần
+Biển tên đường,Hạ tầng,ha-tang/bien-duong,583,104,26748,6560,1,1,0,0,1.341,0.1824,2.97,,0,0,Từng phần
+Bó dây điện,Hạ tầng,ha-tang/bo-day,1400,64,64112,4972,1,1,0,0,0.384,12.0139,0.9555,,0,0,Hộp bao
+Cột điện,Hạ tầng,ha-tang/cot-dien,1308,228,178156,13724,2,1,1048576,0,1.788,0.5645,8.404,,0,0,Từng phần
+Đèn lồng,Hạ tầng,ha-tang/den-long,2144,160,90404,6688,1,1,0,0,0.5309,0.516,1.043,,0,0,Hộp bao
+Ghế chờ,Hạ tầng,ha-tang/ghe-cho,796,284,157164,18212,2,1,1048576,0,1.864,0.5878,0.9407,,0,0,Hộp bao
+Loa phát thanh,Hạ tầng,ha-tang/loa,228,108,11696,6308,2,1,0,0,0.508,0.657,0.649,,1,0,Hộp bao
+Nắp cống,Hạ tầng,ha-tang/nap-cong,1464,132,95216,6576,1,1,0,0,0.756,0.756,0.076,,0,0,Hộp bao
+Rạp cưới,Hạ tầng,ha-tang/rap-cuoi,4315,976,140136,35712,1,1,0,0,6.3037,8.7522,4.0761,,0,0,Từng phần
+Trụ nước,Hạ tầng,ha-tang/tru-nuoc,980,240,32984,11588,1,1,0,0,0.658,0.435,1.041,,0,0,Hộp bao
+Xe rác đẩy tay,Hạ tầng,ha-tang/xe-day-rac,638,188,34284,11040,1,1,0,0,1.082,1.4245,1.19,,0,0,Hộp bao
+Tủ nhận hàng Cánh Kiện,Tiện ích,tien-ich/bot-giao-nhan,2835,288,216268,21372,21,1,1440000,0,2.85,0.975,2.29,canh-kien,20,0,Từng phần
+Thùng phân loại rác,Tiện ích,tien-ich/thung-phan-loai,1086,204,64988,13196,4,1,0,0,1.67,0.571,1.0256,,3,0,Hộp bao
+Trạm đỗ xe đạp,Tiện ích,tien-ich/tram-xe-dap,3544,792,151468,38192,1,1,0,0,3.5,0.78,1.013,,0,0,Từng phần
+Điều dưỡng,Nhân vật,nhan-vat/dieu-duong,3608,1046,115564,42776,6,5,0,0,0.5391,0.3937,1.6932,,5,4,Từng phần
+Học sinh,Nhân vật,nhan-vat/hoc-sinh,3720,1118,116496,44676,6,5,0,0,0.4674,0.3862,1.4518,,5,4,Từng phần
+Ngư dân,Nhân vật,nhan-vat/ngu-dan,3720,1118,115236,45052,6,5,0,0,0.5701,0.4428,1.7985,,5,4,Từng phần
+Người bán hàng,Nhân vật,nhan-vat/nguoi-ban-hang,3828,1194,124380,48528,6,5,0,0,0.5237,0.4916,1.7196,,5,4,Từng phần
+Tài xế,Nhân vật,nhan-vat/tai-xe,3672,1046,114088,41680,6,5,0,0,0.5596,0.39,1.7654,,5,4,Từng phần
+Cầu Rồng,Địa danh,dia-danh/cau-rong,33668,892,1650952,46928,1,1,0,0,666,36,47.8981,,0,0,Từng phần
+Cầu Thê Húc,Địa danh,dia-danh/cau-the-huc,7356,1940,380952,117028,1,1,0,0,43.648,3.3861,5.0782,,0,0,Từng phần
+Cầu Trà Khúc 1 cũ,Địa danh,dia-danh/cau-tra-khuc,6952,944,407920,52636,1,1,0,0,643,10,17.284,,0,0,Từng phần
+Chợ nổi Cái Răng,Địa danh,dia-danh/cho-noi-cai-rang,9520,1660,281356,81564,1,1,0,0,19.5135,17.6334,6.263,,0,0,Từng phần
+Chùa Một Cột,Địa danh,dia-danh/chua-mot-cot,4688,1612,443460,103152,2,1,1048576,0,5.1129,8.0924,7.887,,0,0,Từng phần
+Cột cờ Lũng Cú,Địa danh,dia-danh/cot-co-lung-cu,3920,1112,177680,56640,1,1,0,0,16.85,15.46,33.12,,0,0,Hộp bao
+Gành Yến,Địa danh,dia-danh/ganh-yen,14344,856,593884,34328,1,1,0,0,47.4161,31.3831,12.5159,,0,0,Hộp bao
+Hồ T’Nưng,Địa danh,dia-danh/ho-tnung,4244,1256,166560,57124,1,1,0,0,270.3717,256.6271,36.3853,,0,0,Hộp bao
+Khuê Văn Các,Địa danh,dia-danh/khue-van-cac,11656,2176,910020,132528,2,1,1048576,0,6.7657,6.7657,8.7194,,0,0,Từng phần
+Mũi Cà Mau,Địa danh,dia-danh/mui-ca-mau,1065,248,44532,14124,1,1,0,0,13.48,6.442,11.721,,0,0,Từng phần
+Nhà thờ gỗ Kon Tum,Địa danh,dia-danh/nha-tho-go-kon-tum,6784,2276,632748,135264,3,1,2097152,0,20.4897,53.532,28.916,,0,0,Từng phần
+Núi Bà Đen,Địa danh,dia-danh/nui-ba-den,9478,488,324988,36032,1,1,0,0,4259.2051,3078.2787,1063,,0,0,Hộp bao
+Núi Thiên Ấn,Địa danh,dia-danh/nui-thien-an,27970,2676,1181632,152096,1,1,0,0,616.0712,445.2565,117.204,,0,0,Hộp bao
+Thác Dray Nur,Địa danh,dia-danh/thac-dray-nur,9516,1848,300800,70472,1,1,0,0,276,94,37.8394,,0,0,Hộp bao
+Bảo tàng cà phê Buôn Ma Thuột,Di sản,di-san/bmt-bao-tang-cf,4896,1662,196092,69676,2,2,0,0,31,23.3,12.2,,0,0,Hộp bao
+Nhà dài,Di sản,di-san/bmt-nha-dai,2746,350,150112,22512,2,2,0,0,21.8161,6.0013,6.925,,0,0,Từng phần
+Nhà rông,Di sản,di-san/bmt-nha-rong,3270,706,197172,46548,2,2,0,0,11.6,11.5773,16.3421,,0,0,Từng phần
+Cổng Tò Vò,Di sản,di-san/cong-to-vo,7268,952,242772,31940,2,2,0,0,33.3952,20.6304,9.0199,,0,0,Hộp bao
+Bến Ninh Kiều,Di sản,di-san/ct-ninh-kieu,4150,1908,369000,113720,3,2,1048576,0,38,14.525,10.1025,,0,0,Từng phần
+Chùa Cầu,Di sản,di-san/ha-chua-cau,9164,1722,490208,102380,2,2,0,0,20.1,10.1977,11.97,,0,0,Từng phần
+Hòn Trống Mái,Di sản,di-san/hon-trong-mai,7156,1136,170008,32792,2,2,0,0,32.2406,19.9708,19.552,,0,0,Hộp bao
+Ngọ Môn,Di sản,di-san/hue-ngo-mon,28030,3044,1413008,192288,2,2,0,0,45.7575,26.2107,22.864,,0,0,Từng phần
+Chùa Thiên Mụ,Di sản,di-san/hue-thien-mu,16564,2812,895828,174280,2,2,0,0,24,33.5,29.03,,0,0,Hộp bao
+Tháp Mỹ Sơn,Di sản,di-san/ms-thap-lon,6628,1348,416820,93660,2,2,0,0,13.1133,12.635,21.6414,,0,0,Hộp bao
+Nhà thờ đá Sa Pa,Di sản,di-san/nha-tho-da-sp,4902,1140,228604,64264,2,2,0,0,15.102,37.045,23.4,,0,0,Từng phần
+Bưu điện Trung tâm Sài Gòn,Di sản,di-san/sg-buu-dien,7347,914,448768,49720,2,2,0,0,24.8,15.305,21.6189,,0,0,Từng phần
+Chợ Bến Thành,Di sản,di-san/sg-cho-ben-thanh,8106,1516,484976,84372,2,2,0,0,32,31.858,16.014,,0,0,Từng phần
+Tháp Rùa,Di sản,di-san/thap-rua,19669,3275,6033712,116192,6,2,40894464,0,14.7878,13.7466,9.7087,,0,0,Hộp bao
+Đàn nguyệt khảm sen,Vật phẩm,vat-pham/dan-nguyet-kham-sen,2712,552,131684,31812,1,1,0,0,0.32,0.115,0.976,,0,0,Từng phần

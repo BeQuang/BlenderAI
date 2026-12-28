@@ -1,0 +1,107 @@
+{
+  "nha-ong-2-tang": {
+    "them_ngang_moi_nhip": 0.4,
+    "them_sau": 1
+  },
+  "nha-ong-3-tang": {
+    "them_ngang_moi_nhip": 0.2,
+    "them_sau": 1.5
+  },
+  "phong-kham": {
+    "them_sau": 1
+  },
+  "lo-banh": {
+    "them_sau": 1
+  },
+  "nha-ong-4-tang": {
+    "them_sau": 0,
+    "them_ngang_moi_nhip": 0
+  },
+  "nha-goc-pho": {
+    "them_sau": 0,
+    "them_ngang_moi_nhip": 0
+  },
+  "day-tro": {
+    "them_sau": 0,
+    "them_ngang_moi_nhip": 0
+  },
+  "chung-cu-ban-cong": {
+    "them_sau": 0,
+    "them_ngang_moi_nhip": 0
+  },
+  "trung-tam-thuong-mai": {
+    "them_sau": 0
+  },
+  "mam-non": {
+    "them_sau": 0
+  },
+  "tieu-hoc": {
+    "them_sau": 0
+  },
+  "thcs": {
+    "them_sau": 0
+  },
+  "thpt": {
+    "them_sau": 0
+  },
+  "dai-hoc": {
+    "them_sau": 0
+  },
+  "thu-vien": {
+    "them_sau": 0
+  },
+  "khoa-cap-cuu": {
+    "them_sau": 0
+  },
+  "nha-van-hoa": {
+    "them_sau": 0
+  },
+  "ben-xe": {
+    "them_sau": 0
+  },
+  "nha-ve-sinh": {
+    "them_sau": 0
+  },
+  "tram-cuu-hoa": {
+    "them_sau": 0
+  },
+  "tiem-dien-thoai": {
+    "them_sau": 0
+  },
+  "dien-may": {
+    "them_sau": 0
+  },
+  "nha-sach": {
+    "them_sau": 0
+  },
+  "tiem-hoa": {
+    "them_sau": 0
+  },
+  "vat-lieu-xay-dung": {
+    "them_sau": 0
+  },
+  "thu-cung": {
+    "them_sau": 0
+  },
+  "tiem-toc": {
+    "them_sau": 0
+  },
+  "giat-say": {
+    "them_sau": 0
+  },
+  "in-an": {
+    "them_sau": 0
+  },
+  "sua-dien-thoai": {
+    "them_sau": 0
+  },
+  "giao-nhan": {
+    "them_sau": 0
+  },
+  "quan-com": {
+    "them_sau": 0
+  },
+  "quan-hai-san": {
+    "them_sau": 0
+  }
+}

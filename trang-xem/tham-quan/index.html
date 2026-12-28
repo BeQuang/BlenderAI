@@ -1,0 +1,68 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tham quan · Việt Nam 26</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#132f31;color:#fff;font:15px system-ui}canvas{display:block;touch-action:none}body>canvas{position:fixed;inset:0;z-index:0;cursor:grab}header,footer,aside{position:fixed;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:9px;background:#102c2bf0;padding:12px;border-radius:15px;box-shadow:0 5px 30px #182e2925}header{top:16px;left:16px;right:16px}b{color:#ffda98;padding:0 9px}button,select,a{font:inherit;color:white;border:1px solid #ffffff33;background:#264644;border-radius:8px;padding:8px 11px;cursor:pointer;text-decoration:none}button:hover,a:hover,#go{background:#ffd28b;color:#17332e}footer{bottom:16px;left:16px;max-width:calc(100% - 32px);font-size:13px}aside{bottom:16px;right:16px;display:grid;text-align:center}#msg{margin-left:auto;font-size:13px}#pad{display:none}input{width:90px}select{max-width:75vw}@media(max-width:900px){aside{display:none}header,footer{left:5px;right:5px;font-size:12px;gap:4px;padding:6px}#msg{margin:auto}b{display:none}}@media(pointer:coarse){#pad{display:flex;touch-action:none}#pad button{touch-action:none}}
+#action{position:fixed;bottom:23%;left:50%;transform:translateX(-50%);z-index:3;background:#ffda98;color:#123430;font-weight:700;box-shadow:0 4px 18px #0004}
+#seatViews{width:max-content;position:fixed;bottom:23%;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:3;white-space:nowrap}
+#oilMode{min-width:100px}
+@media(max-width:410px){#seatViews:has(#oilView:not([hidden])){gap:3px}#seatViews:has(#oilView:not([hidden])) button{font-size:12px;padding-inline:3px}}
+@media(min-width:901px){#seatViews:has(#oilView[aria-pressed="true"],#flaskView[aria-pressed="true"]){bottom:max(12%,68px)}}
+#seatViews button{background:#f9d898;color:#163e45;font-weight:700}
+#seatViews:has(button:not(#action):not([hidden])) #action{position:static;transform:none}
+#seatViews:not(:has(button:not(#action):not([hidden]))){display:contents}
+@media(max-width:900px){#seatViews{bottom:74px}#seatViews button{font-size:13px;padding-inline:6px}}
+@media(max-width:350px){#seatViews{gap:3px}#seatViews button{font-size:12px;padding-inline:4px}}
+@media(min-width:901px){#seatViews:has(#trayView[aria-pressed="true"]){bottom:max(12%,68px)}}
+@media(max-width:600px){#seatViews #flaskUse,#seatViews #flaskCork{width:max-content;min-width:0}#seatViews:has(#flaskUse:not([hidden])) #flaskCork{left:auto;right:51%;transform:none}#flaskUse{position:absolute;bottom:calc(100% + 6px);left:51%}#drinkLotus,#refillLotus,#flaskCork{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%)}}
+#tvControls{display:flex;align-items:center;gap:5px;position:fixed;z-index:4;bottom:calc(23% + 47px);left:50%;transform:translateX(-50%);background:#102c2bf2;padding:5px;border-radius:12px;max-width:96vw;font-size:13px;white-space:nowrap}
+#tvControls button{padding:8px;min-height:37px}
+@media(max-width:420px){#tvControls button{font-size:12px;padding:5px}#tvControls{gap:3px;font-size:12px}}
+#tvControls span{overflow:hidden;text-overflow:ellipsis;padding:0 3px}
+@media(max-width:900px){#tvControls{bottom:120px}}
+@media(max-width:900px) and (max-height:510px) and (min-width:550px){#tvControls{left:8px;transform:none;bottom:74px;max-width:calc(50vw - 134px);flex-wrap:wrap;justify-content:center}#tvControls span{display:none}}
+[hidden]{display:none!important}
+#tools{display:contents}
+#options,#showMap,#hideMap{display:none}
+header{z-index:6}
+header label{display:flex;align-items:center;gap:5px;font-size:13px}
+@media(min-width:901px){
+ footer{max-width:calc(100vw - 260px)}
+ header{padding:9px;gap:6px;font-size:14px}
+ header button,header a,header select{padding:7px 9px}
+ header b{display:none}
+}
+@media(max-width:900px){
+ header{flex-wrap:nowrap;top:6px;left:6px;right:6px;gap:5px}
+ header button,header select,header a,#pad button,#hideMap{min-height:39px;padding:7px 9px;font-size:13px}
+ #place{flex:1;min-width:0;text-overflow:ellipsis}
+ #options,#showMap,#hideMap{display:block}
+ #options[aria-expanded=true]{background:#ffda98;color:#132f31}
+ #tools{display:none;position:absolute;top:calc(100% + 5px);right:0;width:min(344px,100%);padding:10px;gap:7px;max-height:calc(100dvh - 74px);overflow:auto;background:#102c2b;border-radius:14px;box-shadow:0 8px 28px #0004}
+ #options[aria-expanded=true]+#tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #tools>*{min-width:0;text-align:center}
+ #tools label{grid-column:1/-1;justify-content:center;min-height:36px}
+ #tools input{flex:1}
+ #msg{position:absolute;top:calc(100% + 6px);left:2px;color:white;background:#102c2be8;border-radius:9px;padding:5px 9px;pointer-events:none;font-size:12px}
+ #msg:empty,#options[aria-expanded=true]~#msg,#tips,footer{display:none}
+ aside.open{display:grid;z-index:7;right:6px;bottom:auto;top:63px;max-height:calc(100dvh - 70px);overflow:auto}
+ #action{bottom:74px;white-space:nowrap;max-width:96vw;font-size:13px}
+ body>div:not([hidden]):not(#seatViews){max-width:min(180px,45vw)!important}
+ body>div button{font-size:12px;padding:7px 6px;min-height:36px;width:100%}
+}
+@media(max-width:900px) and (pointer:coarse){
+ footer{display:flex;width:fit-content;max-width:none;left:50%;right:auto;transform:translateX(-50%)}
+ #pad{gap:5px}
+ #pad button{width:48px;font-size:18px}
+}
+#gasPanel{top:29%}@media(max-width:600px) and (min-height:600px){#gasPanel{top:10%}}@media(min-width:901px){#seatViews:has(#luteView[aria-pressed="true"]){bottom:max(12%,68px)}}
+@media(max-width:480px){
+ #seatViews:has(#luteView:not([hidden])){max-width:96vw;flex-wrap:wrap;justify-content:center}
+ #seatViews:has(#luteView:not([hidden])) button{width:auto;min-width:0;flex:none}
+ body:has(#luteView:not([hidden])) #tvControls{bottom:164px}
+}
+</style><div id="seatViews"><button id="action" hidden>Mở cửa</button></div><header><b>VN 26　/　THAM QUAN</b><select id="place" aria-label="Công trình"></select><button id="go">Vào nhanh</button><button id="options" aria-expanded="false" aria-controls="tools">Tùy chọn</button>
+<div id="tools"><select id="floor" aria-label="Tầng"></select><select id="unit" aria-label="Căn"></select><button id="reset">Ra ngoài</button><button id="night">N · Buổi tối</button><button id="lamp">L · Tắt đèn</button><a id="blend">Blender ↓</a><a id="glb">GLB ↓</a><button id="showMap">Sơ đồ</button><label>Tầm mắt <input type="range" id="eye" min="1.2" max="1.85" value="1.6" step=".01"><span id="height">1,60 m</span></label><label id="handSetting" hidden>Quạt tay <select id="handSpeed" aria-label="Tốc độ quạt tay">
+<option value="auto">Tự động</option><option value="slow">Chậm</option><option value="normal">Vừa</option><option value="fast">Nhanh</option><option value="still">Giữ yên</option>
+</select></label></div><span id="msg"></span></header>
+<aside><button id="hideMap">Đóng sơ đồ</button><canvas id="map" width="180" height="158"></canvas><small id="size"></small></aside>
+<footer><span id="tips">E mở/đóng cửa · WASD đi bộ · Thang màu cam　·　Kéo chuột hoặc ← → để nhìn　·　R về cửa　</span><div id="pad"><button>←</button><button>↑</button><button>↓</button><button>→</button></div></footer>
+<script src="lamps.js"></script><script src="list.js"></script><script src="bep.js"></script><script src="tour.js"></script></html>
