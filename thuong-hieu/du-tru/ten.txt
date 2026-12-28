@@ -1,0 +1,28 @@
+﻿o-to-sang|Ô tô sang|Lạc Vân,Trầm Sơn,Uy Vũ,Thiên Trác,Dạ Lam,Kim Thạch,Ngân Kình,Hổ Phách,Đan Phong,Nhật Quế
+o-to-pho-thong|Ô tô phổ thông|Đồi Xa,Thềm Gió,Đá Cuội,Lượn Sóng,Thảo Lộ,Nắng Bền,Dốc Mượt,Hải Yến,Chim Di,Đường Quanh
+xe-may|Xe máy|Cào Cào Đỏ,Bọ Rùa,Én Chao,Cánh Cứng,Tia Chớp Nhỏ,Lướt Ngõ,Bánh Gió,Vệt Nắng,Ong Đất,Chim Ri
+van-tai|Vận tải|Vạn Nẻo,Chuyến Xanh,Cột Cây Số,Cầu Bến,Nối Miền,Đường Mía,Dọc Ngang,Dặm Tre,Xuyên Đồi,Đón Bình Minh
+ca-phe|Cà phê|Ngói Ướt,Phin Nâu,Tháng Chạp,Hiên Khuya,Hẻm Gạch,Thềm Me,Chái Bếp,Rêu Trên Mái,Nhà Bên Dốc,Giờ Tan Tầm
+tra-sua|Trà sữa|Mây Dẻo,Bông Bưởi,Gấu Ú,Trà Tí Hon,Bọt Mơ,Khoai Tròn,Hồng Lựu,Ly Lắc,Lá Ngọt,Thỏ Mận
+an-nhanh|Ăn nhanh|Giòn Rụm,Bếp Chớp,Cắn Một Miếng,Gà Bắp,Khói Que,Bánh Kẹp Vui,Đùi Vàng,Chảo Tí Tách,Khoai Xoáy,Xốt Me
+pho-bun|Quán ăn Việt|Bếp Củi Hồng,Đũa Cau,Nồi Đồng Nhỏ,Cọng Bún,Tiệm Mì Gánh,Lá É Xanh,Bún Sớm Mai,Cơm Mùa Gặt,Quán Nước Lèo,Phở Sân Ga
+thoi-trang|Thời trang|Vạt Xéo,Mũi Thùa,Vải Mộc,Đường May,Áo Bông Gạo,Nếp Xếp,Lụa Rủ,Chỉ Son,Vạt Nắng,Đũi Mây
+sieu-thi|Siêu thị và tạp hóa|Sọt Tre,Rổ Đầy,Gần Ngõ,Túi Quê,Chạn Nhỏ,Giỏ Trưa,Bốn Bữa,Góc Bếp Xanh,Lối Chợ,Sạp Thân Quen
+trung-tam|Trung tâm thương mại|Vòm Phố,Bến Kính,Quảng Trường Mơ,Tầng Nắng,Phố Hội Tụ,Cánh Cổng Lam,Nhịp Thành,Thềm Đô Thị,Trục Sao,Đài Vân,Sảnh Ngọc,Vòng Phố,Phố Trên Cao,Lầu Ánh Sáng,Dải Thiên Hà,Hiên Phố Mới,Ngã Tư Vui,Khối Lụa,Vườn Trên Mái
+nha-thuoc|Nhà thuốc|Dược Thảo Viên,Cành Hương,Búp Lành,Tủ Thuốc Xanh,Lá An Nhiên,Nhành Tía Tô,Dược Bình Minh,Hạt Sương Lành,Góc Dược,Sen Dịu,Mạch Lá,Trạm An Tâm,Gừng Mật,Hương Tràm Non,Dược Hiên,Diệp Hòa,Vườn Dược Nhỏ,Chồi An,Thiện Mầm
+mam-non|Mầm non tư thục|Bé Hạt Dẻ,Cầu Mây Nhỏ,Búp Tre Non,Nhím Con,Mèo Tam Thể,Cầu Vồng Bé,Nhà Của Gấu,Hạt Mít Con,Bồ Câu Non,Vườn Bi Bô,Chim Sâu Nhỏ,Lớp Lá Vui,Cá Nóc Con,Bầu Trời Bé,Đồng Cỏ Nhỏ,Nhà Kẹo Bông,Bé Sóc Nâu,Dép Xinh,Cánh Diều Bé
+phong-kham|Phòng khám tư|Mạch Dịu,An Dưỡng Viên,Nhịp Bình An,Thềm An Lành,Mộc Tâm Y,Y Quán Sớm,Bình Yên Mới,Bên Hiên Xanh,Đồi An Tĩnh,Thanh Mạch,Vườn Sức Khỏe,An Hòa Viên,Nhịp Sống Êm,Thân Tâm Việt,Minh Y Đường,Mạch Ban Mai,Khu Vườn Lành,Tâm An Viện,Y Gia Nhỏ
+xuong-tau|Xưởng tàu|Mũi Ván,Lườn Gỗ,Ụ Xanh,Neo Đồng,Sườn Sóng,Bánh Lái Đỏ,Ván Mạn,Cọc Bến,Bến Sơn Tàu,Ke Gỗ,Đà Trượt,Đinh Tán,Hải Đà,Cánh Buồm Thép,Sóng Đầu Mũi,Sườn Lim,Neo Mỏ Vịt,Mạn Xanh,Chân Vịt Vàng
+gara|Gara và phụ tùng|Cờ Lê Nâu,Nâng Gầm,Bánh Răng Đỏ,Đầu Tuýp,Hộp Số Xanh,Trục Bền,Ốc Lục Giác,Đường Pít Tông,Vành Bạc,Bơm Hơi Nhanh,Cầu Nâng Số Ba,Bugi Sáng,Lốp Đồi,Dầu Máy Mượt,Thợ Bánh Xe,Chỉnh Lái,Moay Ơ,Nhông Xích,Chốt Thép
+nuoc-uong|Nước uống|Mạch Sỏi,Suối Lưng Đồi,Bọt Biển Nhỏ,Đá Tan,Chanh Rừng,Hạt Mưa Mát,Dừa Bên Sông,Tắc Mật,Quýt Gió,Hương Sả,Giếng Trăng,Giọt Nguồn,Trà Đồi Xa,Mía Xanh Rì,Nước Mây,Sen Lạnh,Vườn Cam Mọng,Mơ Ngâm Nắng,Sương Khe
+tiem-banh|Tiệm bánh|Bột Nở,Mẻ Sáng,Vỏ Giòn,Lúa Bơ,Bánh Mật Ong,Mẩu Bánh Nhỏ,Que Quế,Lò Hẻm,Bơ Mềm,Ruột Bông,Mứt Vỏ Cam,Men Sớm,Bánh Sừng Mây,Khay Nóng,Hạnh Nhân Nâu,Kem Trứng,Lát Bơ Vàng,Tầng Bột,Bánh Trên Kệ
+hai-san|Hải sản|Mẻ Lưới,Đầm Ngao,Sóng Bạc Đầu,Rổ Ghẹ,Mực Một Nắng,Chài Sớm,Chợ Cá Nhỏ,Vịnh Tôm,Hàu Bờ Đá,Cua Mắt Biếc,Thúng Hải Vị,Ốc Xoắn,Bè Cá Xanh,San Hô Đỏ,Khoang Đầy,Bãi Sò,Nước Ròng,Lưới Đêm,Cá Về Bến
+noi-that|Nội thất|Ghế Mây Đan,Thớ Lim,Mộng Gỗ,Chân Bàn,Bếp Gọn,Góc Tựa,Kệ Dài,Đệm Êm Nhà,Vân Sồi,Phòng Nhỏ,Tủ Mây,Đèn Góc Nhà,Nhà Có Nắng,Chạm Tre,Ván Nâu,Bàn Trà Thấp,Khung Mộc,Chỗ Ngồi Êm,Hiên Sồi
+giao-hang|Giao hàng|Kiện Bay,Thùng Nhanh,Đến Tận Ngõ,Bưu Én,Túi Gió,Chuyền Tay,Chạm Cửa,Gói Thần Tốc,Nối Hai Nhà,Chuyến Cuối Phố,Hộp Có Cánh,Đúng Hẹn Nhé,Dây Buộc,Nhanh Chân,Nửa Vòng Phố,Bưu Xe Nhỏ,Trạm Gửi,Gói Sang Sông,Sáng Gửi Chiều Nhận
+rap-phim|Rạp phim|Màn Nhung,Thước Phim,Hàng Ghế Đỏ,Khung Hình Bạc,Suất Khuya,Đèn Chiếu,Phòng Tối Nhỏ,Vé Đôi,Góc Điện Ảnh,Cuộn Sáng,Sảnh Sao,Phim Trên Mây,Màn Bạc Xanh,Ống Kính Mơ,Cảnh Tiếp Theo,Khán Đài Trăng,Giờ Lên Phim,Rạp Dưới Sao,Vệt Máy Chiếu
+tiem|Cửa hàng tổng hợp|Góc Gió,Ngăn Kéo,Ô Cửa Nâu,Kệ Đầu Hè,Gánh Lẻ,Tiệm Đầu Xóm,Hộp Sắc Màu,Nhà Đủ Món,Chìa Đồng,Góc Xinh Xắn,Hộp Diêm Nhỏ,Khay Mây,Quầy Nho Nhỏ,Tủ Đầu Ngõ,Vật Dụng Quanh Nhà,Tiệm Cuối Đường,Hộc Bàn,Giỏ Vặt,Món Nhỏ Mỗi Ngày
+toc|Tiệm tóc|Kéo Bạc,Lọn Mây,Tóc Hạt Dẻ,Ngôi Giữa,Sóng Tóc,Lược Gỗ,Tiệm Uốn Nhỏ,Mái Thưa,Đường Kéo,Tiệm Tóc Ngõ,Tóc Màu Nắng,Gương Tròn,Kéo Lướt,Lọn Xoăn,Bím Nhỏ,Nếp Suôn,Góc Cắt Tỉa,Chiếc Lược Xinh,Tóc Phố Chiều
+sach|Sách và thư viện|Trang Gấp,Dấu Kẹp,Giấy Ngà,Nét Mực,Gác Sách,Góc Đọc Thầm,Kệ Chữ,Trang Đầu,Cuốn Sách Xanh,Chữ Bên Thềm,Vườn Trang Giấy,Đèn Đọc,Mực Tím Nhạt,Dấu Chấm Nhỏ,Bìa Vải,Chương Mới,Sách Cạnh Cửa,Chồng Sách Nhỏ,Thềm Tri Thức
+dien-may|Điện máy|Dòng Sáng,Ổ Cắm Vui,Mạch Đồng,Đèn Xanh Nhà,Điện Sóng,Quạt Gió Mát,Nhà Bật Sáng,Phích Cắm,Điểm Điện,Loa Tròn,Tia Đồng,Công Tắc Xanh,Kho Máy Mới,Rơ Le Vàng,Máy Nhà Mình,Điện Bên Hiên,Dây Nguồn,Máy Đầu Phố,Nhịp Điện,Sáng Từng Phòng
+nhien-lieu|Trạm nhiên liệu|Trụ Gió,Bình Đầy,Dọc Quốc Lộ,Giọt Lửa,Trạm Đường Dài,Đèo Bình Minh,Tiếp Sức Xe,Trạm Bờ Tre,Dặm Lửa,Nạp Năng Lượng,Đường Ven Núi,Vòng Bánh Xa,Dầu Biển Lam,Cây Số Xanh,Trạm Cuối Dốc,Cung Đường Mới,Tia Nhiệt,Chặng Tiếp,Nhiên Liệu Vịnh,Bến Tiếp Dầu
+khach-san|Khách sạn|Phòng Hướng Biển,Đồi Đón Gió,Thềm Trăng,Rèm Lụa,Sân Trong,Đêm Bên Vịnh,Hiên Cát,Chăn Mây,Mái Vòm Trắng,Cửa Sổ Đồi,Bình Minh Trên Sóng,Phòng Gác Nhỏ,Nhà Bên Bãi,Bến Nghỉ,Đêm Phố Vắng,Đồi Đèn Vàng,Ban Công Biển,Chìa Khóa Ngọc,Vườn Dưới Trăng,Ngủ Giữa Mây

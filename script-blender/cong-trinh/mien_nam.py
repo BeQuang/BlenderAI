@@ -594,6 +594,10 @@ def buu_dien():
                     with k.chi("gan"):
                         thanh(k, c, (sx * q, y, -5.2 + sz * q), (sz * q1, y + 1.7, -5.2 - sx * q1), .06)
             k.ong("#ece8de", [(0, T3 + 14.5, -5.2), (0, T3 + 18, -5.2)], [.07, .03], 5)
+        with k.chi("xa"), k.chat("son"):  # bản nhẹ: cột ăng ten gộp thành ba đốt trơn
+            for i in range(3):
+                a, b = T3 - .4 + i * 5.1, T3 + 4.7 + i * 5.1
+                lang_tru(k, "#c0392b" if i % 2 == 0 else "#ece8de", [(a, .75 - i * .19), (b, .56 - i * .19)], 4, 0, -5.2)
         co_to_quoc(k, 0, T3 - .3, 0, 5.5, 3.0, .07)
         # --- đại sảnh mái vòm phía sau và hai dãy thấp
         H, W, z0, z1 = 9.0, 9.2, -62, -12

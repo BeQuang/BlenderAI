@@ -1,0 +1,64 @@
+THAM QUAN 3D VIỆT NAM • 38 CÔNG TRÌNH
+
+Giải nén toàn bộ ZIP, giữ nguyên cấu trúc thư mục. Mở MO-THAM-QUAN.html bằng Edge hoặc Chrome trên máy tính có WebGL 2. Nếu trình duyệt chặn chuyển trang, mở trang-xem/tham-quan/index.html. Không cần mạng hay máy chủ.
+
+Với cửa sổ rộng từ 900 px trở xuống, mở Tùy chọn để đổi tầng, chọn căn, chỉnh đèn, tầm mắt và xem Sơ đồ. Chạm vào cảnh hoặc nhấn Esc để đóng. Trên màn hình cảm ứng, dùng các mũi tên để đi và kéo trên cảnh để nhìn quanh.
+
+WASD đi bộ, Shift chạy, kéo chuột để nhìn, R trở về cửa. Đến gần cửa, nhấn E và đi tiếp. Tìm cầu thang màu cam trên sơ đồ. N đổi ngày đêm, L bật tắt đèn. Có thể chọn tầng hoặc căn để vào nhanh.
+
+Thử ở nhà ống 2, 3 hoặc 4 tầng
+• E ngồi sofa, đứng dậy, nằm hoặc rời giường theo lời nhắc. T bật TV khi ngồi tầng trệt.
+• Q đổi tốc độ quạt, O đổi giữa đảo gió và giữ hướng.
+• B bật đèn ngủ. Nhìn tủ đầu giường, F/G mở ngăn trên/dưới. V lấy hoặc cất đèn pin trong ngăn trên, H bật tắt đèn pin.
+• Ở bếp tầng trệt, đứng cách tủ lạnh khoảng 1,4 m. Z mở ngăn đá, C mở ngăn mát. X lấy/cất chai, U uống. Nhìn máy lọc bên trái chậu rửa và nhấn P để châm đầy. Đứng yên đến khi đầy chai.
+
+• Nhìn vào chén hoặc điểm đến trước khi nhấn M. Vòng xanh ngọc đánh dấu chén có thể lấy, vòng vàng chỉ nơi đặt hoặc rửa. Nếu vật khác che chén, bước sang bên để nhìn rõ rồi nhấn M.
+• Nồi cơm điện bên phải bếp. K mở hoặc đóng nắp. Đóng nắp rồi nhấn J để nấu. Sau 8 giây, nồi chuyển sang giữ ấm. Khi cơm chín, nhấn K mở nắp rồi nhấn I để xới một chén. Cất chai nước trước. Nhìn chén, nhấn M để bưng, quay về đĩa gần bếp trên bàn ăn rồi nhấn M để đặt. Đứng cạnh ghế phía bếp, nhìn ghế và nhấn E để ngồi. Nhấn Y để ăn từng muỗng, E để đứng dậy. Ăn hết rồi nhấn M để bưng chén trống. Nhìn vào vòi bên phải máy lọc, nhấn M để rửa và giữ hướng nhìn tới khi chén sạch. Quay đi sẽ hủy. Nhìn giá bên phải bồn, nhấn M để úp chén sạch. Nhấn M lấy chén, nhìn chỗ cũ bên nồi rồi nhấn M đặt lại trước khi nấu tiếp. Nhấn J khi nắp đóng để tắt giữ ấm.
+
+Các nút Blender và GLB mở tệp công trình tương ứng. Tùy trình duyệt, tệp có thể được tải xuống. Đồ dùng bổ sung nằm trong các thư mục viet-nam-26 của file-blender, mo-hinh và mo-hinh-xa. Trình xem ghép các món này vào cảnh và điều khiển tương tác. Mở tệp Blender riêng sẽ không có toàn bộ tương tác. Trạng thái chỉ lưu trong phiên.
+
+
+
+
+Trong ba nhà ống, đến gần và nhìn xuống bếp đôi. Nhấn 1 (trái), 2 (phải) hoặc chạm nút tương ứng để chuyển Tắt → Nhỏ → Lớn → Tắt. Bếp tự tắt khi đi xa hơn 1,52 m hoặc đổi nhà. Lửa chỉ là hiệu ứng, chưa làm chín thức ăn.
+Ấm men hoa mai có sẵn nước trên kiềng trái. Khi cả hai bếp tắt, nhấn 3 hoặc chạm Dời ấm để đổi bên. Dùng 1 hoặc 2 bật đúng bên có ấm. Từ nguội, lửa lớn cần 8 giây mô phỏng, lửa nhỏ 16 giây. Khi sôi, bếp bên đó tự tắt và khóa 4 giây.
+Tách trà hoa mai nằm bên phải chén cơm. Khi ấm đã sôi và cả hai bếp tắt, nhấn 4 hoặc chọn Rót trà. Ấm trở về đúng kiềng sau khi rót. Mỗi lần tải nhà có một tách trống.
+Uống trà trong ba nhà ống. Khi tách đầy, tắt hai bếp và đến gần tách trong phạm vi 1,05 m. Nhấn 5 hoặc chạm Uống trà để nhấc tách, uống và đặt lại trên đĩa. Nhấn 4 để rót tiếp.
+Một ấm rót được 4 tách. Khi cạn, tắt hai bếp, đến gần ấm và nhấn 6 để mang đi. Nhìn vào máy lọc bên trái bồn rửa, nhấn P và đợi 2,4 giây. Quay đi hoặc rời máy sẽ hủy lần châm. Quay về gần kiềng cũ, nhìn xuống và nhấn 6 đặt lại ấm. Đun sôi nước mới trước khi rót.
+Cà phê phin ở bàn ăn ba nhà ống. Đến ghế phía bếp, nhìn về bàn, nhấn E để ngồi rồi nhấn 7 hoặc chọn Pha cà phê. Phin đã có sẵn nước và bột. Sau 10 giây mô phỏng, phin tự nhấc khỏi ly. Mỗi lần tải nhà pha được một ly.
+Sau khi phin được nhấc ra, nhấn 8 để khuấy sữa, rồi 9 để uống và đặt ly rỗng về bàn. Có thể chạm nút tương ứng. Nếu đang cầm chai nước, hãy cất chai trước.
+Bánh cuốn chả lụa ở bàn ăn ba nhà ống. Nhấn E ngồi vào bàn, nhấn 0 hoặc chạm Gắp bánh để gắp, chấm nước mắm và ăn một cuốn. Có bốn cuốn mỗi lần tải nhà. Cất chai nước trước khi ăn.
+Đũa tre cán đỏ nằm trên gác men ngọc cạnh đĩa. Khi nhấn 0 để gắp bánh, đũa tự nhấc lên và đặt lại sau mỗi cuốn.
+Có thể mở trực tiếp một công trình bằng cách thêm ?place=nha-o/nha-ton-hien hoặc ?place=nha-o/nha-ong-3-tang sau trang-xem/tham-quan/index.html. Giữ nguyên kitchen-props.js trong thư mục tham-quan để ba nhà ống tải được phụ kiện bếp.
+Hộp khăn sơn mài hoa sen nằm ở đầu bàn đối diện chậu cây trong ba nhà ống. Nhấn E ngồi ở ghế phía bếp rồi nhìn sang phải để xem. Khi ngồi ở bàn, nhấn phím dấu trừ (-) hoặc chọn Rút khăn để lau miệng và gấp khăn lại cạnh hộp. Hãy cất chai nước trước. Nhìn về đầu bàn bên phải để thấy thùng xanh cạnh hộp khăn. Nhấn dấu trừ (-) lần nữa hoặc chọn Dọn khăn để bỏ khăn vào thùng trước khi dùng tờ mới.
+Đồng hồ sơn mài ở tầng trệt ba nhà ống nằm trên TV. Nhìn lên phía trên màn hình để xem giờ Việt Nam (UTC+7) theo đồng hồ thiết bị. Đổi ngày đêm chỉ đổi ánh sáng.
+Khi ngồi sofa tầng trệt của ba nhà ống, nhấn = hoặc chọn Xem giờ để nhìn gần đồng hồ. Nhấn = lần nữa, Esc hoặc Trở lại để khôi phục góc nhìn. Đứng dậy bằng E cũng thoát chế độ này.
+Loa thanh vỏ gỗ nằm dưới TV trong ba nhà ống. Ngồi sofa tầng trệt bằng E rồi nhấn T để bật hoặc tắt TV. Đèn loa màu xanh khi TV bật và màu cam khi chờ. Mẫu chỉ hiển thị trạng thái, chưa phát âm thanh.
+TV tầng trệt ba nhà ống. Nhấn E ngồi sofa, T bật/tắt, [ và ] đổi kênh hoặc chạm hai nút mũi tên. Ba kênh minh họa tĩnh Vịnh Hạ Long, Hội An, Mù Cang Chải. Mỗi nhà nhớ kênh trong phiên hiện tại. Thoát xem gần đồng hồ trước khi đổi kênh.
+Khi ngồi sofa tầng trệt ở ba nhà ống, nhấn T để bật/tắt TV hoặc [ và ] để đổi kênh khi TV đang bật. Điều khiển tự nhấc lên, nháy đèn rồi trở về bàn sau lần bấm cuối.
+Ngồi sofa tầng trệt nhà ống, chọn Khay trà hoặc nhấn / để xem gần. Chọn Trở lại, nhấn / lần nữa hoặc Esc để quay về. Có thể đứng dậy bằng E ngay khi xem.
+Khi đang xem gần khay trà, nhấn phím dấu chấm (.) hoặc chọn Nhấc chén. Nhấn lần nữa để đặt xuống. Thoát góc nhìn hoặc đứng dậy sẽ trả chén về khay.
+Khi đã nhấc chén bên phải, nhấn dấu phẩy (,) hoặc chọn Uống. Chén có ba ngụm. Đặt chén còn thiếu trà lên khay, nhấn 4 hoặc chọn Rót trà. Đợi ấm trở về khay rồi nhấc chén lên uống tiếp.
+Ở sofa tầng trệt ba nhà ống, nhấn G hoặc chọn Quạt tay để dùng quạt nan. Bấm lại để cất. Quạt tạm hạ khi dùng điều khiển TV và tự cất khi xem khay trà, xem đồng hồ hoặc đứng dậy.
+Khi ngồi sofa, chỉnh Quạt tay trên thanh trên cùng hoặc mở Tùy chọn trên màn hình nhỏ. Chọn Chậm, Vừa, Nhanh hay Giữ yên. Tự động dùng mức Vừa và chuyển sang Giữ yên khi thiết bị bật giảm chuyển động. Trình xem nhớ lựa chọn nếu trình duyệt cho phép lưu cục bộ.
+Đèn dầu hột vịt men ngọc ở góc bàn khách cạnh chậu cây trong ba nhà ống. Nhấn N chuyển sang buổi tối để thấy ngọn lửa.
+Ngồi sofa tầng trệt nhà ống, nhấn B hoặc chọn Đèn dầu để xem gần. Chọn Bật đèn, Tắt đèn hoặc Tự động theo ngày đêm. Mỗi nhà nhớ lựa chọn trong phiên. Nhấn B hoặc Esc để trở lại. Phím B ở tủ đầu giường vẫn điều khiển đèn ngủ.
+Ngồi ghế bàn ăn ở ba nhà ống, nhấn B hoặc chọn Bình thủy để xem gần. Nhấn dấu chấm (.) hoặc chạm Mở nắp và Đóng nắp. B, Esc hoặc đứng dậy sẽ tự đậy nắp. Khi nắp đã nằm trên bàn, nhấn dấu phẩy (,) hoặc chọn Rút nút. Nhấn lại để đậy nút. Đóng nắp ngoài sẽ tự đặt nút về trước.
+Khi nắp và nút bần đã nằm trên bàn, chọn Rót nước hoặc nhấn 4. Đợi bình trở về chỗ rồi nhấn 4 lần nữa để uống nước trong nắp. Trong lúc rót hoặc khi nắp còn nước, không thể đóng nắp bằng phím dấu chấm. Thoát góc xem sẽ đặt lại bình và làm trống nắp.
+Trong ba nhà ống, đứng cạnh ghế có giỏ rau ở bàn ăn tầng trệt, nhìn xuống quai giỏ rồi nhấn B hoặc chạm Nhấc giỏ. Nhấn B lần nữa, chọn Đặt lại ghế, nhấn Esc hoặc di chuyển để hạ giỏ trước khi bước đi.
+Ngồi ở bàn ăn nhà ống, nhấn / hoặc chọn Vắt chanh. Đũa gắp lát chanh, vắt hai giọt vào chén nước chấm rồi đặt lại thớt. Mỗi lần tải nhà có thể vắt một lần. Sau đó nhấn 0 để gắp bánh cuốn.
+Ngồi bàn ăn nhà ống, nhấn G hoặc chọn Hũ tỏi ớt để xem gần. Nhấn dấu chấm (.) hoặc chọn Mở nắp hũ để đặt nắp lên bàn. Nhấn lại để đậy hũ. G, Esc hoặc đứng dậy sẽ tự đậy nắp và rời góc xem.
+Khi hũ đã mở, nhấn 4 hoặc chọn Múc tỏi ớt. Camera theo muỗng đến chén nước chấm rồi quay lại hũ. Có thể thêm một phần mỗi lần tải nhà. Thoát trước khi gia vị rơi vào chén sẽ trả phần đó về hũ.
+Muỗng gia vị nằm trên gác men ngọc giữa hũ và đôi đũa. Khi múc xong hoặc thoát góc xem giữa chừng, muỗng tự trở về gác.
+Ở các tầng trên của ba nhà ống, quạt bàn men ngọc nằm bên cạnh màn hình máy tính. Nhấn Q đổi ba tốc độ hoặc tắt, O giữ hướng hay đảo gió. Tầng trệt vẫn dùng quạt đứng.
+Đến gần quạt bàn trên lầu, nhìn xuống đế rồi nhấp hoặc chạm trực tiếp nút một, hai hoặc ba chấm để chọn tốc độ. Nút đỏ có ô vuông dùng để tắt. Tầm bấm tối đa 1,6 m. Phím Q vẫn đổi tốc độ lần lượt.
+Khi quạt bàn đang chạy, nhấn O hoặc chạm núm tròn trên mô-tơ trong tầm 1,6 m. Núm nhô lên để giữ hướng và hạ xuống để đảo gió. Mỗi tầng nhớ lựa chọn riêng trong phiên.
+Trên các tầng lầu nhà ống, nhấn J hoặc chọn Bật đèn học để chiếu sáng riêng bàn làm việc. Mỗi tầng nhớ trạng thái trong phiên. Phím J ở bếp tầng trệt vẫn dùng cho nồi cơm.
+Đứng gần bàn trên lầu, nhìn xuống nút nguồn màu kem trên đế đèn học. Nhấp hoặc chạm trong tầm 1,6 m để bật hoặc tắt. Nút hạ 3 mm khi bật, đồng bộ với phím J và nút trên màn hình.
+Trên bàn làm việc ở các tầng lầu nhà ống có sổ mở với tranh sen hồng và bút chì.
+Đến gần bàn trên lầu trong tầm 1,6 m và nhấp hoặc chạm sổ sen hồng để xem gần. Chạm lại khung cảnh, chọn Trở lại hoặc nhấn Esc để về góc nhìn cũ. Phím J vẫn bật tắt đèn học.
+Khi xem gần sổ, chạm thân bút chì hoặc chọn Nhấc bút. Chạm bút lần nữa hoặc chọn Đặt bút xuống để trả về trang giấy. Bút tự trở lại khi thoát hay đổi tầng.
+Khi đã nhấc bút, chọn Vẽ lá sen. Đầu chì tự vẽ cuống, viền và gân lá rồi dịch sang lề trái. Khi bút đang nhấc, chọn Dùng tẩy. Hộp tự mở, tẩy xóa ba lượt rồi về chỗ cũ. Thoát trước khi xóa hết sẽ giữ hình ban đầu. Thoát lúc đang vẽ sẽ hủy nét dở. Hình hoàn chỉnh giữ trên sổ đến khi đổi tầng hoặc tải lại cảnh.
+Trên lầu nhà ống, đến gần bàn trong tầm 1,6 m rồi chọn hộp bút tre hoa mai cạnh sổ. Chạm hộp lần nữa hoặc chọn Mở hộp để trượt nắp. Chọn Đóng hộp để thu nắp, nhấn Esc hoặc Trở lại để rời góc xem.
+Trong phòng khách tầng trệt nhà ống, ngồi sofa rồi chọn Đàn nguyệt để xem cây đàn khảm sen treo cạnh TV. Nhấn Esc hoặc Trở lại để khôi phục góc nhìn. Đàn là vật trang trí.
+Khi đứng ở tầng trệt nhà ống, nhìn thẳng vào đàn nguyệt trong tầm 1,6 m rồi nhấp hoặc chạm thân đàn để xem gần. Chạm lại khung cảnh, nhấn Esc hoặc chọn Trở lại để thoát.

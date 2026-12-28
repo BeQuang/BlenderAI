@@ -619,6 +619,8 @@ def tran_quoc():
                     a = i * TAU / 8 + j * .4
                     k.la("#e2ddd0", (math.sin(a) * r * .8, v + .03, math.cos(a) * r * .8), (math.sin(a), .9, math.cos(a)), r * .5, r * .42, None, -.3, dot=2)
         k.tien("#c9c4b7", [(yy + 1.5, .1), (yy + 1.62, .16), (yy + 1.78, .13), (yy + 1.95, .05), (yy + 2.15, .012)], 10)
+        with k.chi("xa"):  # bản nhẹ: đỉnh tháp chín tầng sen là một chóp trơn
+            lang_tru(k, "#b9b4a7", [(yy - .1, .55), (yy + .6, .42), (yy + 1.5, .16), (yy + 2.15, .02)], 6)
     # lan can đá quanh chân, bậc lên, đỉnh hương
     with k.chat("da"):
         for i in range(6):

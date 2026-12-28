@@ -1,5 +1,9 @@
 # BlenderAI: xem mô hình Blender trên trình duyệt
 
+[Tra cứu 560 thương hiệu theo 28 ngành](thuong-hieu/du-tru/index.html) · [Hướng dẫn dùng biển hiệu và tem](thuong-hieu/du-tru/README.md)
+
+**27/12/2026 · Tạm dừng dựng map.** [Kế hoạch kho mô hình 3D](ke-hoach/KHO-3D.md) · [Bản lưu Bình Sơn 2D](<hinh-2d/khu vực map Bình Sơn Quảng Ngãi/Binh-Son-2D-02/index.html>) · [12 bộ logo mới](thuong-hieu/bo-sung-01/README.md)
+
 ## Xem mô hình
 
 Mở `mo-trang-xem.bat`. Trình duyệt tự mở `http://localhost:5180`. Cần có Node.js, không phải cài gói nào khác.
@@ -166,6 +170,10 @@ Script ghi đè file trong `thuong-hieu/` của `file-blender/` và `mo-hinh/`, 
 Mỗi xe đẩy nặng từ 10.000 tam giác, một nhà hai gian đầy hàng nặng tới 156.000 tam giác, nên các mẫu này hợp đặt gần người chơi. Muốn rải cả phố thì cần thêm bản nhẹ để nhìn từ xa. `dong_goi.py` của game Làng Mùa Hội chưa đọc được các mô hình có ảnh này.
 
 Tên hãng chưa được tra nhãn hiệu chính thức. Hãy tra lại trước khi phát hành game.
+
+## Bộ mẫu công trình Việt Nam
+
+14 công trình dựng theo dáng thật, có vân bề mặt và bản nhẹ, nằm ở `nha-cua/cong-trinh-viet/`. Cách dựng lại và quy ước ở `script-blender/cong-trinh/README.md`.
 
 ## Làng mẫu: nơi câu chuyện bắt đầu
 

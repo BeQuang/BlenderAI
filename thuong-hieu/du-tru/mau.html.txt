@@ -1,0 +1,24 @@
+﻿<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kho thương hiệu Việt · BlenderAI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f3ed;color:#16392f;font:16px/1.5 "Segoe UI",sans-serif}main{max-width:1500px;margin:auto;padding:32px 4%}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}h1{font-size:clamp(28px,4vw,50px);margin:6px 0;letter-spacing:-.045em;line-height:1.08}small{font-size:12px;font-weight:700;letter-spacing:.13em}a{color:#175644;text-underline-offset:3px}nav{display:flex;gap:12px;flex-wrap:wrap;padding:18px 0;background:#f3f3ed;position:sticky;top:0}input,select,button{font:inherit;border-radius:8px;padding:10px;color:inherit;border:1px solid #bdc9c3;background:white;min-width:0;max-width:100%}input{flex:2;min-width:min(240px,100%)}button{cursor:pointer;background:#164838;color:white}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(356px,100%),1fr));gap:18px}article{border:1px solid #dfe2dc;background:white;border-radius:12px;overflow:hidden}article img{width:100%;display:block;aspect-ratio:4;object-fit:contain}section{padding:13px 16px}b{font-size:18px}p{margin:4px 0 10px}section a,section p,footer{font-size:14px}section a{margin-right:13px}em{font-size:12px;background:#dcf3dd;float:right;padding:2px 7px;font-style:normal;border-radius:5px}footer{margin:28px 0}#count{margin-bottom:14px}@media(max-width:700px){nav{position:static}select{flex:1 1 135px}}
+</style><main><header><div><small>BLENDERAI &nbsp; / &nbsp; THƯ VIỆN THIẾT KẾ</small><h1>Kho thương hiệu Việt</h1>560 thương hiệu · 28 nhóm · 20 tên mỗi nhóm</div><a href="danh-muc.csv">Danh mục CSV ↗</a></header>
+<nav><input id="query" type="search" placeholder="Tìm tên, ngành hoặc mã không dấu…" aria-label="Tìm kiếm"><select id="cat" aria-label="Ngành"><option value="">Tất cả ngành</option></select><select id="source" aria-label="Nguồn"><option value="">Tất cả nguồn</option><option value="3d">Đã có mẫu 3D</option><option>Dự trữ</option><option>Kho gốc</option><option>Bổ sung 01</option><option>Cù Lao</option></select><button id="reset">Đặt lại</button></nav>
+<div id="count" aria-live="polite"></div><div id="grid"></div>
+<footer>Mở “Thư mục” để lấy các biến thể. Nhãn “Có GLB” chỉ mẫu hiện có trong dự án. Gói đồ họa không kèm mô hình 3D. Tên hư cấu chưa được tra cứu nhãn hiệu.</footer></main>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/-/g,' ');
+const cats=[...new Map(data.map(x=>[x.loai,x.nganh]))].sort((a,b)=>a[1].localeCompare(b[1],'vi'));
+for(let [id,n] of cats)$('cat').add(new Option(n,id));
+function show(){
+ let q=norm($('query').value.trim()),cat=$('cat').value,s=$('source').value;
+ let rows=data.filter(x=>(!cat||cat===x.loai)&&(!s||(s==='3d'?x.glb:x.nguon===s))&&norm(x.ten+' '+x.ma+' '+x.nganh).includes(q));
+ $('count').innerHTML=rows.length+' kết quả'+(cat?' · <a href="'+cat+'/bang-mau.png">Xem bảng 20 biển hiệu</a>':'');
+ $('grid').innerHTML=rows.map(x=>{
+ let p='../'+x.tep,d=p.slice(0,p.lastIndexOf('/')+1);
+ return '<article><img loading="lazy" src="'+p+'.png" alt="'+x.ten+'"><section>'+(x.glb?'<em title="'+x.glb+'">Có GLB</em>':'')+'<b>'+x.ten+'</b><p>'+x.nganh+' · '+x.nguon+'</p><a href="'+p+'.png">PNG</a><a href="'+p+'.svg">SVG</a>'+(x.nguon!=='Cù Lao'?'<a href="'+d+'logo-mau.png">Logo</a>':'')+'<a href="'+d+'">Thư mục ↗</a></section></article>'
+ }).join('')||'Không tìm thấy. Hãy thử bỏ bộ lọc hoặc tìm theo mã.';
+}
+for(let id of ['cat','source','query'])$(id).oninput=show;
+$('reset').onclick=()=>{$('cat').value=$('source').value=$('query').value='';show()};show()
+</script></html>
