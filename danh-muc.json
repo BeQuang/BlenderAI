@@ -1646,6 +1646,66 @@
    "viet-nam-26/di-san/sg-buu-dien",
    "viet-nam-26/di-san/sg-cho-ben-thanh",
    "viet-nam-26/di-san/thap-rua"
+  ],
+  "thu-moi": [
+   "dong-vat/lang-que/be-con",
+   "dong-vat/lang-que/bo-vang",
+   "dong-vat/lang-que/cho-phu-quoc",
+   "dong-vat/lang-que/de",
+   "dong-vat/lang-que/heo-con",
+   "dong-vat/lang-que/heo-mong-cai",
+   "dong-vat/lang-que/meo-muop",
+   "dong-vat/lang-que/ngua"
+  ],
+  "chim-moi": [
+   "dong-vat/hoang-da/co-bay",
+   "dong-vat/hoang-da/co-trang",
+   "dong-vat/hoang-da/seu-bay",
+   "dong-vat/hoang-da/seu-dau-do",
+   "dong-vat/lang-que/ga-con",
+   "dong-vat/lang-que/ga-mai",
+   "dong-vat/lang-que/ngong"
+  ],
+  "thu-rung": [
+   "dong-vat/hoang-da/ho-dong-duong",
+   "dong-vat/hoang-da/khi-vang",
+   "dong-vat/hoang-da/khi-vang-ngoi",
+   "dong-vat/hoang-da/vooc-cha-va"
+  ],
+  "cay-moi": [
+   "cay-coi/cay-lon/bang-lang",
+   "cay-coi/cay-lon/cay-da-lang",
+   "cay-coi/cay-lon/duoc",
+   "cay-coi/cay-lon/hoa-gao",
+   "cay-coi/cay-lon/mit",
+   "cay-coi/cay-lon/phuong-vi",
+   "cay-coi/cay-lon/xoai",
+   "cay-coi/tre-dua-chuoi/cau-trau",
+   "cay-coi/tre-dua-chuoi/chuoi-buong",
+   "cay-coi/tre-dua-chuoi/dua-cao",
+   "cay-coi/tre-dua-chuoi/dua-xiem",
+   "cay-coi/tre-dua-chuoi/thot-not",
+   "cay-coi/tre-dua-chuoi/tre-gai"
+  ],
+  "hoa-ruong-moi": [
+   "cay-coi/hoa-canh/bong-sen",
+   "cay-coi/hoa-canh/dam-sen",
+   "cay-coi/hoa-canh/dao-bich",
+   "cay-coi/hoa-canh/hoa-da-quy",
+   "cay-coi/hoa-canh/hoa-giay",
+   "cay-coi/hoa-canh/hoa-sung",
+   "cay-coi/hoa-canh/luc-binh",
+   "cay-coi/hoa-canh/mai-vang",
+   "cay-coi/nong-san/bi-do",
+   "cay-coi/nong-san/ca-phe-chin",
+   "cay-coi/nong-san/ca-phe-hoa",
+   "cay-coi/nong-san/cai-xanh",
+   "cay-coi/nong-san/doi-che",
+   "cay-coi/nong-san/dua-thom",
+   "cay-coi/nong-san/ho-tieu",
+   "cay-coi/nong-san/ruong-lua-chin",
+   "cay-coi/nong-san/ruong-lua-tro",
+   "cay-coi/nong-san/ruong-lua-xanh"
   ]
  },
  "thay_the": {
