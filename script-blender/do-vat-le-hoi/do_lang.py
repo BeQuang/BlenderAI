@@ -333,7 +333,7 @@ def _(k):
         thung(k, .25, .26, 20, THOC, .85)
     with k.tai(.26, 0, .0, ry=.35):
         thung(k, .18, .19, 18, GAO, .7, ("#a88652", "#80602f"))
-    with k.tai(.05, .012, -.31, rx=1.33):
+    with k.tai(.05, .372, -.36, rx=1.8):  # nia dựng tựa lưng thúng
         nia(k, .37, .05, 24)
     with k.tai(.03, 0, .42, ry=.2):
         nia(k, .24, .045, 16, ("#c0a064", "#a5834a"))
